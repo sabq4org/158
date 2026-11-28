@@ -465,10 +465,37 @@ body.is-admin [data-teacher] { display: none !important; }
 .hero-btn:hover { background: rgba(255,255,255,.2); }
 .hero-btn svg { width: 17px; height: 17px; }
 /* The year bar moves into the hero while the school's home is open. */
+body.yb-away #yearBar { display: none !important; }
 .hero .yearbar { margin: 18px 0 0; background: rgba(255,255,255,.1); border: 0; box-shadow: none; color: #fff; border-radius: 14px; }
 .hero .yb-top span, .hero .yearbar .note { color: rgba(255,255,255,.8); }
 .hero .yearbar .bar { background: rgba(255,255,255,.2); border: 0; }
 .hero .yearbar .bar i { background: var(--mint); }
+/* The other school tabs: a shorter hero with the tab's title and actions, and the tab's content lifted over its lower edge. */
+.page-hero { display: block; margin-top: 16px; padding: 22px 26px 78px; }
+.page-hero h2 { margin: 0 0 2px; font-size: 24px; }
+.page-hero .hero-txt { align-self: center; }
+label.hero-btn { cursor: pointer; }
+body.is-admin .page-hero + .lift, body.viewer .page-hero[data-panel="reports"] + .lift { position: relative; z-index: 1; margin: -60px 16px 0 !important; }
+.lift { display: flex; flex-direction: column; gap: 16px; }
+.ph-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ph-tile { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ph-tile .v { font-size: 26px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ph-tile .v small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.ph-tile .k { font-size: 13px; color: var(--muted); }
+.ph-tile .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+.ph-tile .ic.warn { background: var(--warn-soft); color: var(--warn); }
+.ph-tile .ic svg { width: 20px; height: 20px; }
+/* The settings' sections read as cards of their own. */
+[data-panel="platform"].lift .set fieldset { background: var(--surface); }
+/* The admin's log has no filters, and its note is the hero's subtitle; the reports' PDF button sits in the hero. */
+body.is-admin #auditTools, body.is-admin [data-panel="audit"].lift > .help { display: none; }
+body:not(.is-teacher) #rpxPdf { display: none; }
+@media (max-width: 760px) { .ph-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 640px) {
+  .page-hero { padding: 18px 16px 72px; }
+  .page-hero h2 { font-size: 20px; }
+  body.is-admin .page-hero + .lift, body.viewer .page-hero[data-panel="reports"] + .lift { margin: -56px 0 0 !important; }
+}
 .sh-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 16px; margin: -80px 16px 16px; }
 .sh-card { padding: 18px 20px; display: flex; flex-direction: column; min-width: 0; }
 .sh-card h3 { margin: 0 0 12px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -815,7 +842,14 @@ body.is-admin [data-teacher] { display: none !important; }
     </div>
 
     <!-- Audit log -->
-    <div class="card" data-panel="audit" style="margin-top:16px" hidden>
+    <section class="hero page-hero" data-panel="audit" data-only-admin hidden>
+      <div class="hero-row">
+        <span class="hero-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+        <div class="hero-txt"><h2>السجل</h2><div class="hero-sub">كل تعديل يُحفظ هنا مع مين سوّاه ومتى ومن أي جهاز، وما ينحذف من أي حساب.</div></div>
+        
+      </div>
+    </section>
+    <div class="card lift" data-panel="audit" style="margin-top:16px" hidden>
       <div class="help" style="padding-top:16px">كل تعديل يُحفظ هنا مع مين سوّاه ومتى ومن أي جهاز، وما ينحذف من أي حساب. كل تعديل على طالبة يقدر يتراجع عنه، ولو الحقل تعدّل مرة ثانية بعده يبقى على آخر قيمة. رفع الإكسل والاسترجاع يرجعون من "النسخ الاحتياطية".</div>
       <div class="toolbar" id="auditTools">
         <input class="in grow" id="auditSearch" type="search" placeholder="ابحثي بالاسم أو رقم الهوية" data-teacher-log>
@@ -850,12 +884,19 @@ body.is-admin [data-teacher] { display: none !important; }
     </div>
 
     <!-- School staff (the platform admin) -->
-    <div class="card" data-panel="staff" style="margin-top:16px" hidden>
-      <div class="toolbar">
-        <div class="grow note">كل معلمة لها لوحة مستقلة فيها فصولها وطالباتها فقط. تدخل بإيميلها والرقم السري.</div>
-        <button class="btn" type="button" id="staffAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>إضافة معلمة</button>
-        <label class="btn quiet" for="staffFile" style="cursor:pointer">رفع ملف إكسل المعلمات<input type="file" id="staffFile" accept=".xlsx" hidden></label>
+    <section class="hero page-hero" data-panel="staff" hidden>
+      <div class="hero-row">
+        <span class="hero-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span>
+        <div class="hero-txt"><h2>منسوبات المدرسة</h2><div class="hero-sub">كل معلمة لها لوحة مستقلة فيها فصولها وطالباتها فقط. تدخل بإيميلها والرقم السري.</div></div>
+        <div class="hero-acts"><button class="hero-btn" type="button" id="staffAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>إضافة معلمة</button>
+          <label class="hero-btn" for="staffFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg>رفع ملف إكسل المعلمات<input type="file" id="staffFile" accept=".xlsx" hidden></label></div>
       </div>
+    </section>
+    <div class="lift" data-panel="staff" hidden>
+      <div class="ph-tiles" id="staffStats"></div>
+      <div class="card">
+      <div class="sec-head sh-head"><h3>المعلمات</h3><span class="note" id="staffCount"></span>
+        <input class="in sh-search" type="search" id="staffSearch" placeholder="ابحث بالاسم أو المادة أو الإيميل" aria-label="بحث في المنسوبات"></div>
       <p class="msg err" id="staffErr" hidden style="margin:0 16px 12px"></p>
       <div id="staffPreview" hidden></div>
       <div class="table-wrap">
@@ -873,6 +914,7 @@ body.is-admin [data-teacher] { display: none !important; }
           <li>المادة تنختار من قائمة المواد في تبويب "الفصول والمواد"، والمادة الجديدة في ملف الإكسل تنضاف للقائمة.</li>
           <li>المعلمة اللي تدرّس أكثر من مادة: اكتب موادها في نفس الخانة بينها فاصلة، مثل "رياضيات، فيزياء". تصير لها لوحة لكل مادة وتتنقّل بينها بنفس الإيميل والرقم السري.</li>
         </ul>
+      </div>
       </div>
     </div>
 
@@ -943,10 +985,25 @@ body.is-admin [data-teacher] { display: none !important; }
     <div data-panel="exams" id="examsPanel" style="margin-top:16px" hidden></div>
 
     <!-- Classes and subjects compared across the school (public/school-reports.js) -->
-    <div data-panel="reports" id="reports" hidden></div>
+    <section class="hero page-hero" data-panel="reports" hidden>
+      <div class="hero-row">
+        <span class="hero-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <div class="hero-txt"><h2>تقارير المدرسة</h2><div class="hero-sub">مقارنة الفصول والمواد، وتطور المستوى أسبوع بأسبوع، وتقرير PDF للطباعة.</div></div>
+        <div class="hero-acts"><button class="hero-btn" type="button" id="heroPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>تقرير PDF</button></div>
+      </div>
+    </section>
+    <div class="lift" data-panel="reports" id="reports" hidden></div>
 
     <!-- The school's classes and subjects (the platform admin) -->
-    <div data-panel="catalog" style="margin-top:16px; display:flex; flex-direction:column; gap:16px" hidden>
+    <section class="hero page-hero" data-panel="catalog" hidden>
+      <div class="hero-row">
+        <span class="hero-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></span>
+        <div class="hero-txt"><h2>الفصول والمواد</h2><div class="hero-sub">قائمة فصول المدرسة وموادها، وكل معلمة تختار منها فصولها ومادتها.</div></div>
+        <div class="hero-acts"><button class="hero-btn" type="button" id="heroSubject"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>إضافة مادة</button></div>
+      </div>
+    </section>
+    <div class="lift" data-panel="catalog" style="display:flex; flex-direction:column; gap:16px" hidden>
+      <div class="ph-tiles" id="catalogStats"></div>
       <div class="card">
         <div class="sec-head"><h3>فصول المدرسة</h3><span class="note" id="scNote">كل معلمة تختار فصولها من هذي القائمة.</span></div>
         <div class="table-wrap">
@@ -968,7 +1025,14 @@ body.is-admin [data-teacher] { display: none !important; }
     </div>
 
     <!-- Platform settings (the platform admin) -->
-    <div data-panel="platform" style="margin-top:16px" hidden>
+    <section class="hero page-hero" data-panel="platform" hidden>
+      <div class="hero-row">
+        <span class="hero-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+        <div class="hero-txt"><h2>إعدادات المنصة</h2><div class="hero-sub">صفحة الاستعلام، بيانات المدرسة، التقويم الدراسي، وحساب المديرة.</div></div>
+        
+      </div>
+    </section>
+    <div class="lift" data-panel="platform" hidden>
       <form class="card set" id="schoolForm" novalidate>
         <fieldset>
           <legend>صفحة الاستعلام لكل المدرسة</legend>
@@ -2416,6 +2480,7 @@ const ICON = {
   stage: svgIcon('<path d="M3 21h18M5 21V10l7-5 7 5v11"/>'),
   person: svgIcon('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
   calendar: svgIcon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  mail: svgIcon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
   clock: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
 };
 // ---------- The school (the platform admin) ----------
@@ -2494,8 +2559,9 @@ function trendSvg(weeks) {
 }
 
 // While the school's home is open the year bar sits inside the hero; elsewhere it goes back above the tabs.
-function placeYearBar(onHome) {
+function placeYearBar(onHome, tab) {
   const bar = $("#yearBar");
+  document.body.classList.toggle("yb-away", !onHome && (role === "admin" || tab === "reports"));
   if (onHome) $("#heroYear").append(bar);
   else if (bar.parentElement.id === "heroYear") $("#teacherBar").after(bar);
 }
@@ -2587,6 +2653,8 @@ $("#teacherFilter").addEventListener("click", e => {
   teacherFilter = f; renderTeacherFilter(); renderSchoolRows();
 });
 $("#teacherSearch").addEventListener("input", renderSchoolRows);
+$("#heroPdf").addEventListener("click", () => { const b = $("#rpxPdf"); if (b && !b.disabled) b.click(); else toast("ما فيه درجات للتقرير بعد"); });
+$("#heroSubject").addEventListener("click", () => { $("#subjectName").scrollIntoView({ block: "center", behavior: "smooth" }); $("#subjectName").focus({ preventScroll: true }); });
 $("#heroReports").addEventListener("click", () => { $("#tab-reports").click(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
 async function loadCatalog() {
@@ -2595,6 +2663,11 @@ async function loadCatalog() {
   renderCatalog();
 }
 function renderCatalog() {
+  const noTeacherSub = catalog.subjects.filter(x => !x.teachers.length).length, noTeacherCls = catalog.classes.filter(c => !c.teachers.length).length;
+  $("#catalogStats").innerHTML = phTile("فصول", catalog.classes.length, ICON.classes)
+    + phTile("مادة", catalog.subjects.length, ICON.subjects)
+    + phTile("فصول بدون معلمة", noTeacherCls, ICON.classes, noTeacherCls ? "warn" : "")
+    + phTile("مواد بدون معلمة", noTeacherSub, ICON.subjects, noTeacherSub ? "warn" : "");
   const row = c => `<tr>
     <td class="name">${esc(classLabel(c.name))}</td>
     <td>${c.grade === 1 ? '<span class="note">السنة الأولى المشتركة</span>' : esc(c.track || "—")}</td>
@@ -2655,7 +2728,7 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   if (t.dataset.tab === "overview") requestAnimationFrame(fitLabels);
   if (t.dataset.tab === "staff") loadStaff();
   if (t.dataset.tab === "school") loadSchoolOverview();
-  placeYearBar(t.dataset.tab === "school");
+  placeYearBar(t.dataset.tab === "school", t.dataset.tab);
   if (t.dataset.tab === "reports") SchoolReports.load();
   if (t.dataset.tab === "catalog") loadCatalog();
   // The principal's teacher picker belongs to the teacher's tabs, not to the school's page.
@@ -3020,8 +3093,17 @@ async function loadStaff() {
   staffList = data.teachers;
   renderStaff();
 }
+const phTile = (k, v, ic, tone = "", u = "") => `<div class="card ph-tile"><div><div class="v">${v}${u ? ` <small>${esc(u)}</small>` : ""}</div><div class="k">${k}</div></div><span class="ic ${tone}">${ic}</span></div>`;
 function renderStaff() {
-  $("#staffRows").innerHTML = staffList.map(t => `<tr${t.active ? "" : ' class="st-off"'}>
+  const act = staffList.filter(t => t.active), noMail = act.filter(t => !t.user).length, inn = act.filter(t => t.last_login).length;
+  $("#staffStats").innerHTML = phTile("معلمة", act.length, ICON.teachers, "", staffList.length > act.length ? `+${staffList.length - act.length} موقوف` : "")
+    + phTile("دخلن المنصة", inn, ICON.person, "", `من ${act.length}`)
+    + phTile("بدون إيميل", noMail, ICON.mail, noMail ? "warn" : "")
+    + phTile("بدون رقم سري", act.filter(t => !t.has_password).length, ICON.lock, act.some(t => !t.has_password) ? "warn" : "");
+  const q = $("#staffSearch").value.trim();
+  const list = q ? staffList.filter(t => `${t.name} ${t.subjects.join(" ")} ${t.user || ""} ${t.phone || ""}`.includes(q)) : staffList;
+  $("#staffCount").textContent = q ? `${list.length} من ${staffList.length}` : "";
+  $("#staffRows").innerHTML = !list.length ? '<tr><td colspan="8" class="note" style="text-align:center;padding:18px">ما فيه معلمات بهذا البحث.</td></tr>' : list.map(t => `<tr${t.active ? "" : ' class="st-off"'}>
       <td class="name">${esc(t.name)}${t.active ? "" : ' <span class="pill low">موقوف</span>'}${t.has_password ? "" : ' <span class="pill warn">بدون رقم سري</span>'}</td>
       <td>${t.subjects.length ? esc(t.subjects.join("، ")) : "—"}</td>
       <td class="ltr">${t.user ? esc(t.user) : '<span class="pill warn">بدون إيميل</span>'}</td>
@@ -3034,6 +3116,7 @@ function renderStaff() {
       </div></td>
     </tr>`).join("");
 }
+$("#staffSearch").addEventListener("input", renderStaff);
 $("#staffRows").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
   const t = staffList.find(x => String(x.id) === (b.dataset.pw || b.dataset.editT));
