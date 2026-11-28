@@ -7,6 +7,7 @@ const ORDINALS = ["الأول", "الثاني", "الثالث"];
 
 // Secondary school only. The first grade is the common first year; tracks start in the second.
 const STAGE = "المرحلة الثانوية";
+const NAME = "الثانوية 158";
 const TRACKS = ["المسار العام", "علوم الحاسب والهندسة", "الصحة والحياة", "إدارة الأعمال", "الشرعي"];
 const trackFor = (grade, track) => (grade === 1 ? null : TRACKS.includes(track) ? track : TRACKS[0]);
 
@@ -170,4 +171,4 @@ function parseClass(text) {
   return null;
 }
 
-module.exports = { STAGE, GRADES, TRACKS, ORDINALS, trackFor, load, getYears, situation, now, today, currentYear, semesterName, semesterTitle, cleanYear, saveYear, className, parseClass, isLdGroup, toLatin, plain };
+module.exports = { NAME, STAGE, GRADES, TRACKS, ORDINALS, trackFor, load, getYears, situation, now, today, currentYear, semesterName, semesterTitle, cleanYear, saveYear, className, parseClass, isLdGroup, toLatin, plain };

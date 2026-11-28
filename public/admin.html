@@ -443,6 +443,103 @@ a.wa { background: #1f8f4e; }
 body.is-admin [data-teacher] { display: none !important; }
 .stats.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 760px) { .stats.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The school's home: a navy hero band (name, page status, actions, the year bar), five cards over its lower edge, then the teachers. */
+.hero { position: relative; border-radius: 20px; color: #fff; padding: 24px 26px 96px; overflow: hidden;
+  background: linear-gradient(135deg, var(--navy) 0%, #3a3586 55%, #0d6e6a 140%); }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); background-size: 18px 18px; }
+.hero > * { position: relative; }
+.hero-row { display: flex; gap: 14px 18px; align-items: flex-start; flex-wrap: wrap; }
+.hero-ic { width: 58px; height: 58px; border-radius: 16px; background: rgba(255,255,255,.14); display: grid; place-items: center; flex: none; }
+.hero-ic svg { width: 30px; height: 30px; }
+.hero-txt { flex: 1 1 280px; min-width: 0; }
+.hero-status { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.14); border-radius: 999px; padding: 3px 12px; font-size: 13px; }
+.hero-status i { width: 9px; height: 9px; border-radius: 50%; background: #5fd38d; box-shadow: 0 0 0 3px rgba(95,211,141,.25); flex: none; }
+.hero-status.off i { background: #f08a8a; box-shadow: 0 0 0 3px rgba(240,138,138,.25); }
+.hero h2 { margin: 8px 0 2px; font-size: 28px; line-height: 1.3; }
+.hero-sub { opacity: .82; font-size: 14px; }
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.hero-chips span { border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 2px 12px; font-size: 13px; }
+.hero-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1); color: #fff;
+  border-radius: 12px; padding: 9px 16px; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.hero-btn:hover { background: rgba(255,255,255,.2); }
+.hero-btn svg { width: 17px; height: 17px; }
+/* The year bar moves into the hero while the school's home is open. */
+.hero .yearbar { margin: 18px 0 0; background: rgba(255,255,255,.1); border: 0; box-shadow: none; color: #fff; border-radius: 14px; }
+.hero .yb-top span, .hero .yearbar .note { color: rgba(255,255,255,.8); }
+.hero .yearbar .bar { background: rgba(255,255,255,.2); border: 0; }
+.hero .yearbar .bar i { background: var(--mint); }
+.sh-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 16px; margin: -80px 16px 16px; }
+.sh-card { padding: 18px 20px; display: flex; flex-direction: column; min-width: 0; }
+.sh-card h3 { margin: 0 0 12px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sh-perf { grid-row: span 2; }
+.gauge { position: relative; display: grid; place-items: center; margin: 4px 0; }
+.gauge svg { width: 240px; max-width: 100%; height: auto; }
+.gauge .val { position: absolute; top: 34%; text-align: center; }
+.gauge .val b { font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
+.gauge .val b small { font-size: 20px; }
+.gauge .val .pill { display: block; margin: 8px auto 0; width: fit-content; font-size: 13px; padding: 2px 14px; }
+.sh-note { text-align: center; color: var(--muted); font-size: 13.5px; margin: 6px 0 14px; }
+.sh-mini2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.sh-mini { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; }
+.sh-mini .k { font-size: 12.5px; color: var(--muted); }
+.sh-mini .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sh-mini .u { font-size: 12px; color: var(--muted); }
+.sh-badge { font-size: 12px; border-radius: 999px; padding: 1px 10px; font-weight: 700; white-space: nowrap; }
+.sh-badge.up { background: var(--good-soft); color: var(--good); }
+.sh-badge.down { background: var(--warn-soft); color: var(--warn); }
+.sh-foot { font-size: 12.5px; color: var(--muted); margin-top: auto; padding-top: 8px; }
+#trend svg { display: block; width: 100%; height: auto; overflow: visible; }
+@media (prefers-color-scheme: dark) { #trend polyline, #trend circle { stroke: var(--accent); } }
+.trend-x { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.sh-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sh-tile { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.sh-tile .v { font-size: 24px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.sh-tile .v small { font-size: 12px; color: var(--muted); font-weight: 500; }
+.sh-tile .k { font-size: 12.5px; color: var(--muted); }
+.sh-tile .ic, .sh-info .ic { border-radius: 10px; display: grid; place-items: center; flex: none; }
+.sh-tile .ic { width: 34px; height: 34px; background: var(--accent-soft); color: var(--accent); }
+.sh-tile .ic svg { width: 18px; height: 18px; }
+.sh-bars { display: flex; flex-direction: column; gap: 12px; }
+.sh-bar { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 44px; align-items: center; gap: 10px; font-size: 13.5px; }
+.sh-bar b { font-weight: 600; }
+.sh-bar .bar i { min-width: 6px; }
+.sh-bar .p { text-align: left; font-weight: 600; font-variant-numeric: tabular-nums; direction: ltr; }
+.sh-bar .pill { font-size: 11px; padding: 0 7px; margin-inline-start: 4px; }
+.sh-info { display: flex; flex-direction: column; gap: 10px; }
+.sh-info > div { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+.sh-info .ic { width: 30px; height: 30px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); border-radius: 9px; }
+.sh-info .ic svg { width: 16px; height: 16px; }
+.sh-info .k { color: var(--muted); flex: 1; }
+.sh-info b { font-weight: 600; text-align: left; }
+.sh-head .note { flex: 1 1 240px; }
+.sh-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.sh-filter button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 2px 12px; font-size: 13px; cursor: pointer; }
+.sh-filter button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sh-search { width: 230px; flex: 0 1 230px; padding: 6px 12px; font-size: 14px; }
+@media (max-width: 960px) {
+  .sh-grid { grid-template-columns: 1fr 1fr; }
+  .sh-perf { grid-row: auto; grid-column: span 2; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 20px 16px 86px; border-radius: 16px; }
+  .hero h2 { font-size: 22px; }
+  .hero-ic { width: 46px; height: 46px; }
+  .hero-acts { width: 100%; }
+  .hero-btn { flex: 1; }
+  .sh-grid { grid-template-columns: minmax(0, 1fr); margin: -70px 0 16px; }
+  .sh-perf { grid-column: auto; }
+  .sh-search { flex: 1 1 100%; width: 100%; }
+  /* On a phone each teacher is a small card: her name, then the numbers in a row of labels. */
+  .sh-table thead { display: none; }
+  .sh-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .sh-table td { display: flex; flex-direction: column; align-items: flex-start; padding: 0; border: 0; white-space: normal; text-align: start; font-size: 13.5px; }
+  .sh-table td.num { text-align: start; }
+  .sh-table td[data-l]::before { content: attr(data-l); font-size: 11.5px; color: var(--muted); }
+  .sh-table td.name { grid-column: 1 / -1; min-width: 0; font-size: 15px; }
+  .sh-table td[data-viewer-only] { grid-column: 1 / -1; }
+  .sh-table tr:hover td { background: none; }
+}
 /* A teacher's subjects in the staff dialog: one or more. */
 .subj-picks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .subj-picks label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; background: var(--surface-2); cursor: pointer; font-weight: 400; }
@@ -779,14 +876,59 @@ body.is-admin [data-teacher] { display: none !important; }
       </div>
     </div>
 
-    <!-- The school at a glance (the platform admin) -->
-    <div data-panel="school" style="margin-top:16px; display:flex; flex-direction:column; gap:16px" hidden>
-      <div class="card gate" id="siteGate"><span class="dot"></span><b id="siteGateText"></b><button class="btn sm quiet" type="button" id="siteGateBtn" data-admin></button></div>
-      <div class="stats five" id="schoolStats"></div>
+    <!-- The school at a glance (the platform admin and the principal): a hero band with the year bar, five cards, the teachers -->
+    <div data-panel="school" class="school-home" style="margin-top:16px" hidden>
+      <div class="sh-top">
+        <section class="hero" id="schoolHero">
+          <div class="hero-row">
+            <span class="hero-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M10 11h4"/></svg></span>
+            <div class="hero-txt">
+              <span class="hero-status" id="siteGate"><i></i><span id="siteGateText"></span></span>
+              <h2 id="heroName"></h2>
+              <div class="hero-sub" id="heroSub"></div>
+              <div class="hero-chips" id="heroChips"></div>
+            </div>
+            <div class="hero-acts">
+              <button class="hero-btn" type="button" id="siteGateBtn" data-admin></button>
+              <button class="hero-btn" type="button" id="heroReports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>تقارير المدرسة</button>
+            </div>
+          </div>
+          <div id="heroYear"></div>
+        </section>
+        <div class="sh-grid">
+          <div class="card sh-card sh-perf">
+            <h3>الأداء العام للمدرسة</h3>
+            <div class="gauge" id="gauge"></div>
+            <p class="sh-note" id="gaugeNote"></p>
+            <div class="sh-mini2" id="gaugeMini"></div>
+          </div>
+          <div class="card sh-card">
+            <h3>الاستعلامات عبر الأسابيع <span class="sh-badge" id="trendBadge" hidden></span></h3>
+            <div id="trend"></div>
+            <div class="sh-foot" id="trendFoot"></div>
+          </div>
+          <div class="card sh-card">
+            <h3>مجتمع المدرسة</h3>
+            <div class="sh-tiles" id="schoolStats"></div>
+            <div class="sh-foot" id="communityFoot"></div>
+          </div>
+          <div class="card sh-card">
+            <h3>جاهزية المنصة</h3>
+            <div class="sh-bars" id="readiness"></div>
+            <div class="sh-foot">«الأولوية» للخطوة الأقل اكتمالًا بين المعلمات.</div>
+          </div>
+          <div class="card sh-card">
+            <h3>بيانات المدرسة</h3>
+            <div class="sh-info" id="schoolFacts"></div>
+          </div>
+        </div>
+      </div>
       <div class="card">
-        <div class="sec-head"><h3>المعلمات</h3><span class="note" id="schoolNote">أرقام عامة لكل معلمة. الإدارة ما تشوف درجات الطالبات، والمديرة تتابعها من حسابها.</span></div>
+        <div class="sec-head sh-head"><h3>المعلمات</h3><span class="note" id="schoolNote">أرقام عامة لكل معلمة. الإدارة ما تشوف درجات الطالبات، والمديرة تتابعها من حسابها.</span>
+          <div class="sh-filter" role="group" aria-label="تصفية المعلمات" id="teacherFilter"></div>
+          <input class="in sh-search" type="search" id="teacherSearch" placeholder="ابحث باسم المعلمة أو المادة" aria-label="بحث في المعلمات"></div>
         <div class="table-wrap">
-          <table>
+          <table class="sh-table">
             <thead><tr><th>المعلمة</th><th>المادة</th><th class="num">الفصول</th><th class="num">الطالبات</th><th class="num">المتوسط</th><th class="num">الاستعلامات</th><th>صفحتها</th><th>آخر دخول</th><th data-viewer-only></th></tr></thead>
             <tbody id="schoolRows"></tbody>
           </table>
@@ -2262,6 +2404,20 @@ $("#classDlgForm").addEventListener("submit", async e => {
   } finally { btn.disabled = false; }
 });
 
+// Line icons for the school's home (24px box, stroked in the text colour).
+const svgIcon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  lock: svgIcon('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+  unlock: svgIcon('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>'),
+  teachers: svgIcon('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>'),
+  students: svgIcon('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>'),
+  classes: svgIcon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>'),
+  subjects: svgIcon('<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/>'),
+  stage: svgIcon('<path d="M3 21h18M5 21V10l7-5 7 5v11"/>'),
+  person: svgIcon('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+  calendar: svgIcon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  clock: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+};
 // ---------- The school (the platform admin) ----------
 // A subject picker: the school's list, with the current one kept even if it left the list.
 function subjectOptions(sel, current, blank) {
@@ -2277,8 +2433,8 @@ function applySchool(s) {
   $("#sc_principal").value = s.principal_name || "";
   $("#sc_stage").value = schoolInfo.stage;
   $("#siteGate").classList.toggle("off", !s.site_open);
-  $("#siteGateText").textContent = s.site_open ? "صفحة الاستعلام مفتوحة، وكل معلمة تتحكم بنتائج مادتها." : "صفحة الاستعلام مقفلة للمدرسة كلها، والطالبات يشوفن رسالة القفل.";
-  $("#siteGateBtn").textContent = s.site_open ? "قفل الصفحة للجميع" : "فتح الصفحة";
+  $("#siteGateText").textContent = s.site_open ? "صفحة الاستعلام مفتوحة · كل معلمة تتحكم بنتائج مادتها" : "صفحة الاستعلام مقفلة للمدرسة كلها";
+  $("#siteGateBtn").innerHTML = (s.site_open ? ICON.lock : ICON.unlock) + (s.site_open ? "قفل الصفحة للجميع" : "فتح الصفحة");
 }
 async function saveSchool(next) {
   applySchool(await api("/school/settings", { method: "PUT", body: { ...schoolSettings, ...next } }));
@@ -2298,27 +2454,140 @@ $("#schoolForm").addEventListener("submit", async e => {
   finally { btn.disabled = false; }
 });
 
+const levelName = p => (p >= 90 ? "متقدم" : p >= 75 ? "متمكن" : p >= 60 ? "متوسط" : "يحتاج دعم");
+const levelTone = p => (p >= 75 ? "good" : p >= 60 ? "warn" : "low");
+
+// The gauge: a 270° ring with the school's average, and a thin outer ring in the levels' colours (60 and 75 as everywhere else).
+function gaugeSvg(p) {
+  const cx = 120, cy = 115, arc = (r, from, to) => { const c = 2 * Math.PI * r, k = c * 0.75 / 100;
+    return `stroke-dasharray="0 ${(from * k).toFixed(1)} ${((to - from) * k).toFixed(1)} ${c.toFixed(0)}"`; };
+  const tick = (v, r) => { const a = (135 + v * 2.7) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)].map(n => n.toFixed(1)); };
+  const [x60, y60] = tick(60, 112), [x75, y75] = tick(75, 112);
+  return `<svg viewBox="0 0 240 205" role="img" aria-label="متوسط المدرسة ${p ?? "غير متاح"}">
+    <g transform="rotate(135 ${cx} ${cy})" fill="none" stroke-linecap="round">
+      <circle cx="${cx}" cy="${cy}" r="98" stroke="var(--low)" stroke-width="4" ${arc(98, 0, 59)}/>
+      <circle cx="${cx}" cy="${cy}" r="98" stroke="var(--warn)" stroke-width="4" ${arc(98, 61, 74)}/>
+      <circle cx="${cx}" cy="${cy}" r="98" stroke="var(--good)" stroke-width="4" ${arc(98, 76, 100)}/>
+      <circle cx="${cx}" cy="${cy}" r="82" stroke="var(--surface-2)" stroke-width="16" ${arc(82, 0, 100)}/>
+      ${p == null ? "" : `<circle cx="${cx}" cy="${cy}" r="82" stroke="var(--accent)" stroke-width="16" ${arc(82, 0, Math.max(1, Math.min(100, p)))}/>`}
+    </g>
+    <text x="${x60}" y="${y60}" font-size="11" fill="var(--muted)" text-anchor="middle">60</text>
+    <text x="${x75}" y="${y75}" font-size="11" fill="var(--muted)" text-anchor="middle">75</text></svg>
+    <div class="val">${p == null ? '<b style="color:var(--muted)">—</b>' : `<b style="color:var(--${levelTone(p)})">${p}<small>%</small></b><span class="pill ${levelTone(p)}">${levelName(p)}</span>`}</div>`;
+}
+
+// Views per study week: a line from the oldest week (right, as the page reads) to this week (left).
+const shortDay = iso => atDay(iso).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", timeZone: "UTC" });
+function trendSvg(weeks) {
+  const W = 300, H = 120, top = 18, bottom = 110, max = Math.max(1, ...weeks.map(w => w.n)), n = weeks.length;
+  const pts = weeks.map((w, i) => [W - 14 - i * (W - 28) / Math.max(1, n - 1), bottom - (w.n / max) * (bottom - top)]);
+  const line = pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ");
+  const peak = weeks.reduce((b, w, i) => (w.n > weeks[b].n ? i : b), 0);
+  const label = new Set([peak, n - 1, 0]);
+  return `<svg viewBox="0 0 ${W} ${H + 4}" role="img" aria-label="الاستعلامات في آخر ${n} أسابيع">
+    <defs><linearGradient id="trendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".22"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+    <path d="M${pts[0].join(" ")} L${pts.slice(1).map(p => p.join(" ")).join(" L")} L${pts[n - 1][0]} ${bottom} L${pts[0][0]} ${bottom}Z" fill="url(#trendFill)"/>
+    <polyline points="${line}" fill="none" stroke="var(--navy)" stroke-width="2.5" stroke-linejoin="round"/>
+    ${pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="4" fill="var(--surface)" stroke="var(--navy)" stroke-width="2"><title>${weeks[i].n} استعلام · أسبوع ${shortDay(weeks[i].starts)}</title></circle>`).join("")}
+    ${[...label].map(i => `<text x="${pts[i][0]}" y="${pts[i][1] - 9}" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="middle">${weeks[i].n}</text>`).join("")}
+  </svg><div class="trend-x"><span>${esc(shortDay(weeks[0].starts))}</span><span>${esc(shortDay(weeks[Math.floor((n - 1) / 2)].starts))}</span><span>هذا الأسبوع</span></div>`;
+}
+
+// While the school's home is open the year bar sits inside the hero; elsewhere it goes back above the tabs.
+function placeYearBar(onHome) {
+  const bar = $("#yearBar");
+  if (onHome) $("#heroYear").append(bar);
+  else if (bar.parentElement.id === "heroYear") $("#teacherBar").after(bar);
+}
+
+let schoolTeachers = [], teacherFilter = "all";
 async function loadSchoolOverview() {
   if (role === "teacher") return;
   const o = await api("/school/overview");
   applySchool(o.settings);
   if (role === "viewer") renderWho();
-  const active = o.teachers.filter(t => t.active);
+  const active = o.teachers.filter(t => t.active), n = active.length || 1;
+  const n_ = (k, pred) => [k, active.filter(pred).length];
+  schoolTeachers = o.teachers;
+
+  // Hero
+  const now = cal?.now, year = now && cal.years.find(y => y.hijri === now.year), sem = year?.semesters.find(x => x.num === now.semester);
+  $("#heroName").textContent = schoolInfo.name || "المدرسة";
+  $("#heroSub").textContent = [role === "viewer" ? "لوحة المتابعة" : "لوحة إدارة المنصة", o.settings?.principal_name && `المديرة ${o.settings.principal_name}`].filter(Boolean).join(" · ");
+  $("#heroChips").innerHTML = [schoolInfo.stage, now && `العام ${now.year}هـ`, sem && semName(sem.num), now?.holiday?.name].filter(Boolean).map(c => `<span>${esc(c)}</span>`).join("");
+
+  // The school's average and who it comes from
+  const graded = active.filter(t => t.students > 0), withAvg = active.filter(t => t.avg != null);
+  $("#gauge").innerHTML = gaugeSvg(o.totals.avg);
+  $("#gaugeNote").textContent = o.totals.avg == null ? "يظهر المتوسط بعد ما ترفع المعلمات درجات طالباتهن." :
+    `متوسط درجات الطالبات عند ${withAvg.length === 1 ? "معلمة واحدة" : `${withAvg.length} معلمات`} رفعن الدرجات (بدون طالبات صعوبات التعلم).`;
+  const openPages = graded.filter(t => t.open).length;
+  $("#gaugeMini").innerHTML = [["معلمات رفعن الدرجات", graded.length, `من ${active.length}`], ["صفحات نتائج مفتوحة", openPages, `من ${graded.length}`]]
+    .map(([k, v, u]) => `<div class="sh-mini"><div class="k">${k}</div><div class="v">${v}</div><div class="u">${u}</div></div>`).join("");
+
+  // Views per week
+  const w = o.weeks || [], last = w[w.length - 1]?.n ?? 0, prev = w[w.length - 2]?.n ?? 0;
+  $("#trend").innerHTML = w.length > 1 ? trendSvg(w) : '<p class="note">ما فيه استعلامات بعد.</p>';
+  const badge = $("#trendBadge");
+  badge.hidden = !prev && !last;
+  badge.className = "sh-badge " + (now?.holiday ? "down" : last >= prev ? "up" : "down");
+  badge.textContent = now?.holiday ? "إجازة" : last >= prev ? `▲ ${last - prev}` : `▼ ${prev - last}`;
+  const allViews = o.teachers.reduce((a, t) => a + t.lookups, 0);
+  $("#trendFoot").textContent = `${allViews} استعلام منذ البداية · ${o.totals.week} في آخر 7 أيام`;
+
+  // The school's people and lists
   $("#schoolStats").innerHTML = [
-    ["المعلمات", active.length, o.teachers.length > active.length ? `+${o.teachers.length - active.length} موقوف` : ""],
-    ["الطالبات", o.totals.students, ""],
-    ["فصول المدرسة", o.totals.classes, ""],
-    ["المواد", o.totals.subjects, ""],
-    ["استعلامات آخر 7 أيام", o.totals.week, ""],
-  ].map(([k, v, u]) => `<div class="card stat"><div class="k">${k}</div><div class="v">${v}<small> ${esc(u)}</small></div></div>`).join("");
-  $("#schoolRows").innerHTML = o.teachers.map(t => `<tr${t.active ? "" : ' class="st-off"'}>
-      <td class="name">${esc(t.name)}${t.active ? "" : ' <span class="pill low">موقوف</span>'}${t.has_password ? "" : ' <span class="pill warn">بدون رقم سري</span>'}</td>
-      <td>${esc(t.subject || "—")}</td><td class="num">${t.classes}</td><td class="num">${t.students}</td>
-      <td class="num">${t.students ? levelPill(t.avg) : "—"}</td><td class="num">${t.lookups}</td>
-      <td>${!t.students ? '<span class="note">—</span>' : t.open ? '<span class="pill good">مفتوحة</span>' : '<span class="pill none">مقفلة</span>'}</td>
-      <td>${t.last_login ? esc(ago(t.last_login)) : '<span class="note">لم تدخل</span>'}</td>
-      <td data-viewer-only><button class="btn sm quiet" type="button" data-open-teacher="${t.id}">لوحتها</button></td></tr>`).join("");
+    ["معلمة", active.length, o.teachers.length > active.length ? `+${o.teachers.length - active.length} موقوف` : "", ICON.teachers],
+    ["طالبة", o.totals.students, "", ICON.students],
+    ["فصول", o.totals.classes, "", ICON.classes],
+    ["مادة", o.totals.subjects, "", ICON.subjects],
+  ].map(([k, v, u, ic]) => `<div class="sh-tile"><div><div class="v">${v}${u ? ` <small>${esc(u)}</small>` : ""}</div><div class="k">${k}</div></div><span class="ic">${ic}</span></div>`).join("");
+  $("#communityFoot").textContent = [o.totals.ld ? `${o.totals.ld} من طالبات صعوبات التعلم` : "", o.totals.classes ? `${Math.round(o.totals.students / o.totals.classes)} طالبة لكل فصل تقريبًا` : ""].filter(Boolean).join(" · ");
+
+  // How far the teachers have got with the platform
+  const steps = [n_("استلمن الرقم السري", t => t.has_password), n_("دخلن المنصة", t => t.last_login), n_("رفعن الدرجات", t => t.students > 0)]
+    .map(([k, v]) => [k, Math.round(v / n * 100)]);
+  steps.push(["صفحاتهن مفتوحة", graded.length ? Math.round(openPages / graded.length * 100) : 0]);
+  const low = steps.slice(0, 3).reduce((b, x, i) => (x[1] < steps[b][1] ? i : b), 0);
+  $("#readiness").innerHTML = steps.map(([k, p], i) => `<div class="sh-bar"><b>${k}${i === low && p < 100 ? '<span class="pill low">الأولوية</span>' : ""}</b>
+    <span class="bar"><i style="width:${p}%;background:var(--${p >= 75 ? "accent" : p >= 30 ? "warn" : "low"})"></i></span><span class="p">${p}%</span></div>`).join("");
+
+  // The school's facts
+  $("#schoolFacts").innerHTML = [
+    [ICON.stage, "المرحلة", schoolInfo.stage.replace(/^المرحلة\s*/, "")],
+    [ICON.person, "المديرة", o.settings?.principal_name || "—"],
+    [ICON.calendar, "الفصل الدراسي", sem ? `${semName(sem.num).replace("الفصل الدراسي ", "")} ${now.year}هـ` : "—"],
+    [ICON.clock, "نهاية الفصل", sem ? `${hijriOf(atDay(sem.ends), "UTC")}` : "—"],
+  ].map(([ic, k, v]) => `<div><span class="ic">${ic}</span><span class="k">${k}</span><b>${esc(v)}</b></div>`).join("");
+
+  renderTeacherFilter();
+  renderSchoolRows();
 }
+
+function renderTeacherFilter() {
+  const all = schoolTeachers, inn = all.filter(t => t.last_login).length;
+  $("#teacherFilter").innerHTML = [["all", "الكل", all.length], ["in", "دخلن", inn], ["out", "لم تدخل", all.length - inn]]
+    .map(([k, l, c]) => `<button type="button" data-f="${k}" aria-pressed="${teacherFilter === k}">${l} ${c}</button>`).join("");
+}
+function renderSchoolRows() {
+  const q = $("#teacherSearch").value.trim();
+  const list = schoolTeachers.filter(t => (teacherFilter === "all" || (teacherFilter === "in") === !!t.last_login)
+    && (!q || `${t.name} ${t.subject || ""}`.includes(q)));
+  $("#schoolRows").innerHTML = list.length ? list.map(t => `<tr${t.active ? "" : ' class="st-off"'}>
+      <td class="name">${esc(t.name)}${t.active ? "" : ' <span class="pill low">موقوف</span>'}${t.has_password ? "" : ' <span class="pill warn">بدون رقم سري</span>'}</td>
+      <td data-l="المادة">${esc(t.subject || "—")}</td><td class="num" data-l="الفصول">${t.classes}</td><td class="num" data-l="الطالبات">${t.students}</td>
+      <td class="num" data-l="المتوسط">${t.students ? levelPill(t.avg) : "—"}</td><td class="num" data-l="الاستعلامات">${t.lookups}</td>
+      <td data-l="صفحتها">${!t.students ? '<span class="note">—</span>' : t.open ? '<span class="pill good">مفتوحة</span>' : '<span class="pill none">مقفلة</span>'}</td>
+      <td data-l="آخر دخول">${t.last_login ? esc(ago(t.last_login)) : '<span class="note">لم تدخل</span>'}</td>
+      <td data-viewer-only><button class="btn sm quiet" type="button" data-open-teacher="${t.id}">لوحتها</button></td></tr>`).join("")
+    : '<tr><td colspan="9" class="note" style="text-align:center;padding:18px">ما فيه معلمات بهذا البحث.</td></tr>';
+}
+$("#teacherFilter").addEventListener("click", e => {
+  const f = e.target.closest("[data-f]")?.dataset.f; if (!f) return;
+  teacherFilter = f; renderTeacherFilter(); renderSchoolRows();
+});
+$("#teacherSearch").addEventListener("input", renderSchoolRows);
+$("#heroReports").addEventListener("click", () => { $("#tab-reports").click(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
 async function loadCatalog() {
   if (role !== "admin") return;
@@ -2386,6 +2655,7 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   if (t.dataset.tab === "overview") requestAnimationFrame(fitLabels);
   if (t.dataset.tab === "staff") loadStaff();
   if (t.dataset.tab === "school") loadSchoolOverview();
+  placeYearBar(t.dataset.tab === "school");
   if (t.dataset.tab === "reports") SchoolReports.load();
   if (t.dataset.tab === "catalog") loadCatalog();
   // The principal's teacher picker belongs to the teacher's tabs, not to the school's page.

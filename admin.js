@@ -438,7 +438,7 @@ module.exports = function mountAdmin(app, pool) {
   router.get("/me", async (req, res) => {
     if (req.role === "admin") {
       return res.json({ ok: true, role: "admin", plan: true, schoolSettings: getSchool(), calendar: await calendarInfo(null, "admin"),
-        school: { stage: school.STAGE, tracks: school.TRACKS } });
+        school: { name: school.NAME, stage: school.STAGE, tracks: school.TRACKS } });
     }
     const t = getTeacher(req.tid), mine = req.role === "teacher" ? panelsOf(req.login) : [];
     res.json({ ok: true, role: req.role, teacher: t ? teacherInfo(t) : null, plan: req.role !== "teacher" || req.login === PLAN_HEAD,
@@ -449,7 +449,7 @@ module.exports = function mountAdmin(app, pool) {
       lessons: lessons.panelLessons(req.role, req.login, t?.subject).map(l => l.key),
       exams: exams.panelExams(req.role, req.login, t?.subject).map(e => e.key),
       max: maxOf(getSettings(req.tid)), styles: STYLES, settings: getSettings(req.tid),
-      calendar: await calendarInfo(req.tid), school: { stage: school.STAGE, tracks: school.TRACKS } });
+      calendar: await calendarInfo(req.tid), school: { name: school.NAME, stage: school.STAGE, tracks: school.TRACKS } });
   });
 
   // A teacher changes her own password. Her other sessions end; this one carries on.
@@ -1325,16 +1325,27 @@ module.exports = function mountAdmin(app, pool) {
       FROM teachers t LEFT JOIN teachers o ON o.id = t.owner_id ORDER BY coalesce(t.owner_id, t.id), t.id`)).rows;
     const rows = (await pool.query("SELECT teacher_id, test1, test2, test3, test4, test_avg, participation, projects, homework, final_exam, learning_difficulty FROM students")).rows;
     // Fewer graded students than a class average needs would give away a grade: no average then.
+    const all = [];
     for (const t of teachers) {
       const mine = rows.filter(r => r.teacher_id === t.id), max = maxOf(getSettings(t.id));
       const pcts = mine.filter(r => !r.learning_difficulty).map(r => grades.Report.scores(r, max).pct).filter(p => p != null);
       Object.assign(t, { students: mine.length, avg: pcts.length >= grades.Report.MIN_CLASS ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : null,
         open: getSettings(t.id).lookup_open });
+      if (t.avg != null) all.push(...pcts);
     }
     const totals = (await pool.query(`SELECT (SELECT count(DISTINCT national_id)::int FROM students) AS students,
       (SELECT count(*)::int FROM school_classes) AS classes, (SELECT count(*)::int FROM subjects) AS subjects,
-      (SELECT count(*)::int FROM lookups WHERE kind = 'view' AND created_at > now() - interval '7 days') AS week`)).rows[0];
-    res.json({ teachers, totals, settings: getSchool() });
+      (SELECT count(*)::int FROM lookups WHERE kind = 'view' AND created_at > now() - interval '7 days') AS week,
+      (SELECT count(DISTINCT national_id)::int FROM students WHERE learning_difficulty) AS ld`)).rows[0];
+    // The school's average: every graded student of the teachers whose own average shows (none from a smaller class).
+    totals.avg = all.length ? Math.round(all.reduce((a, b) => a + b, 0) / all.length) : null;
+    // Views per study week (Sunday to Saturday, Riyadh time), the last eight weeks, the current one last.
+    const weeks = (await pool.query(`WITH w AS (SELECT generate_series(0, 7) AS i,
+        (now() AT TIME ZONE 'Asia/Riyadh')::date - extract(dow FROM now() AT TIME ZONE 'Asia/Riyadh')::int AS sun)
+      SELECT to_char(w.sun - 7 * w.i, 'YYYY-MM-DD') AS starts, count(l.*)::int AS n FROM w
+      LEFT JOIN lookups l ON l.kind = 'view' AND (l.created_at AT TIME ZONE 'Asia/Riyadh')::date BETWEEN w.sun - 7 * w.i AND w.sun - 7 * w.i + 6
+      GROUP BY w.i, w.sun ORDER BY w.i DESC`)).rows;
+    res.json({ teachers, totals, weeks, settings: getSchool() });
   });
 
   router.get("/school/classes", adminOnly, async (req, res) => res.json({ classes: await schoolClasses(), subjects: await subjectList() }));
