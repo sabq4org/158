@@ -51,11 +51,20 @@
 .t-sale .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #831843 55%, #500724); }
 .t-threads .cover { background: radial-gradient(120% 120% at 85% 0%, #b45309, #78350f 55%, #451a03); }
 .t-garage .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
+.t-honey .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #713f12 55%, #422006); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  honey: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#422006"/>
+    <g fill="#a16207" stroke="#facc15" stroke-width="3">
+      <polygon points="150,30 176,45 176,75 150,90 124,75 124,45"/><polygon points="202,60 228,75 228,105 202,120 176,105 176,75"/><polygon points="98,60 124,75 124,105 98,120 72,105 72,75"/>
+      <polygon points="150,90 176,105 176,135 150,150 124,135 124,105"/>
+    </g>
+    <polygon points="150,30 176,45 176,75 150,90 124,75 124,45" fill="#facc15"/>
+  </svg>`,
   garage: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#042f2e"/>
     <rect x="0" y="128" width="300" height="22" fill="#134e4a"/>
