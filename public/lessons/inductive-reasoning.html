@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة المحطة</title>
+<meta name="description" content="درس تفاعلي: التبرير الاستقرائي والتخمين، رياضيات 1، الدرس 1-1">
+<meta name="theme-color" content="#164e63">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «لوحة المحطة»: lesson 1-1 told at a bus station. The departure board hides the next time and the student
+   conjectures it from the pattern (example 1). Stations: the board, pattern-conjecture-next term (example 1),
+   examples then a conjecture (example 2), the barber's data (example 3), counterexamples (example 4), the
+   bus game, the quiz and the summary. */
+:root {
+  --bg: #eef4ef;
+  --panel: #ffffff;
+  --panel-2: #f2f7f3;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #d3e2d7;
+  --rail: #1d6b3c;
+  --rail-soft: #dcefe2;
+  --zone: rgba(31, 111, 120, .22);
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sub { font-size: .68em; vertical-align: -.32em; line-height: 0; font-style: normal; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: pitch lines along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, #0e7490, #164e63 55%, #082f3a); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#a5f3fc, #a5f3fc) 0 1px / 100% 2px no-repeat, linear-gradient(#a5f3fc, #a5f3fc) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #5fae78 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #fde047; }
+.hero .sub { color: #a5f3fc; font-weight: 600; }
+.hero .lead { color: #e3f3e8; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Matrices */
+.mxbox { direction: ltr; text-align: center; overflow-x: auto; padding: 4px 0; }
+.mxbox.pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mxbox .m.q { font-size: 26px; }
+.mx { display: inline-table; border-collapse: separate; border-spacing: 3px; direction: ltr; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.mx td.e { padding: 1px 9px; text-align: center; font-size: 1.12em; border-radius: 8px; min-width: 2em; white-space: nowrap; transition: background .2s, box-shadow .2s, opacity .2s; }
+.mx td.e .m { font-size: 1em; }
+.mx td.bl, .mx td.br { width: 7px; border: 2px solid currentColor; padding: 0; }
+.mx td.bl { border-right: 0; border-radius: 4px 0 0 4px; }
+.mx td.br { border-left: 0; border-radius: 0 4px 4px 0; }
+.mx th { font: 600 12.5px var(--font); color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.mx th.rl { text-align: left; padding-left: 8px; }
+.mx th.th-tap { cursor: pointer; color: var(--rail); text-decoration: underline dotted; }
+.mx th.th-tap:hover { color: var(--ink); }
+.mx.big td.e { font-size: 1.5em; padding: 4px 13px; }
+.mx.sm td.e { font-size: 1em; padding: 0 6px; min-width: 1.4em; }
+.mx.tap td.e { cursor: pointer; background: var(--panel-2); box-shadow: inset 0 -3px 0 var(--line); }
+.mx.tap td.e:hover { box-shadow: inset 0 0 0 2px var(--rail); }
+.mx td.e.r { background: var(--blue-soft); }
+.mx td.e.c { background: var(--red-soft); }
+.mx td.e.on { background: #fde047; color: #1a1a1a; font-weight: 700; box-shadow: 0 0 0 2px #e0a800; }
+.mx td.e.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); font-weight: 700; }
+.mx td.e.no { background: var(--rose-soft); box-shadow: inset 0 0 0 2px var(--rose); }
+.mx td.e.dim { opacity: .35; }
+.cb { color: var(--blue); } .cr { color: var(--red); }
+.hero .stand { background: rgba(0, 0, 0, .18); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 12px; }
+.hero .cap { font-size: 12.5px; color: #a5f3fc; text-align: center; }
+.hero .mx { color: #fff; }
+.hero .mx th { color: #a5f3fc; }
+.hero .mx.tap td.e { background: rgba(255, 255, 255, .08); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.hero .mx td.e.r { background: rgba(127, 179, 238, .32); }
+.hero .mx td.e.c { background: rgba(255, 154, 102, .32); }
+.hero .mx td.e.on { background: #fde047; color: #1a1a1a; }
+.hero .cb { color: #9cc8ff; } .hero .cr { color: #ffb08a; }
+.hero .ord { background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 10px 14px; }
+.big-ord { font-size: 30px; text-align: center; }
+.kind { display: inline-block; margin-top: 6px; background: #fde047; color: #1a1a1a; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 14px; }
+.btn.sm { padding: 3px 12px; font-size: 14px; }
+.hero .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 15px; }
+.piece.done { border-color: var(--ok); }
+.chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.chip.x { opacity: .5; }
+.btn.bad { background: var(--rose-soft); border-color: var(--rose); }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.type { border: 1.5px solid var(--line); border-top: 5px solid var(--rail); border-radius: 14px; padding: 10px; background: var(--panel-2); text-align: center; }
+.type:nth-child(2) { border-top-color: var(--red); } .type:nth-child(3) { border-top-color: var(--blue); } .type:nth-child(4) { border-top-color: var(--plum); }
+.type h4 { margin: 0; font-size: 15px; } .type p { font-size: 13.5px; }
+.mini-h { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.cardsP { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.pc { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel-2); font-size: 14px; }
+.pc b { display: block; color: var(--rail); }
+.ftbl { border-collapse: collapse; margin: 8px auto 0; font-size: 14px; text-align: center; }
+.ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
+.ftbl th { background: var(--rail-soft); }
+.qq .mx { margin: 4px 0; }
+@media (max-width: 760px) {
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
+}
+
+.work { display: flex; flex-direction: column; gap: 8px; }
+.wl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; direction: ltr; padding: 6px 10px; border-radius: 12px; overflow-x: auto; }
+.wl small { direction: rtl; color: var(--rail); font-weight: 700; font-size: 13px; margin-left: auto; }
+.wl.rtl { direction: rtl; flex-wrap: nowrap; align-items: flex-start; }
+.wl.rtl small { margin-left: 0; min-width: 1.4em; height: 1.4em; display: inline-grid; place-items: center; border-radius: 50%; background: var(--rail); color: #fff; font-size: 12px; flex: none; }
+.wl.cur { background: var(--rail-soft); }
+.verdict { text-align: center; font-weight: 700; border-radius: 12px; padding: 8px 12px; }
+.verdict.yes { background: var(--ok-soft); color: var(--ok); } .verdict.no { background: var(--rose-soft); color: var(--rose); }
+.plot { width: 100%; max-width: 560px; display: block; margin: 0 auto; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel-2); }
+.plot text { font-family: "Times New Roman", serif; fill: currentColor; }
+.plot .lb { font-size: 16px; font-style: italic; font-weight: 700; }
+.plot .ax { font-family: inherit; font-size: 12px; opacity: .75; }
+.plot .gr { stroke: var(--line); }
+.plot .ln { stroke: currentColor; stroke-width: 2.2; fill: none; }
+.plot .ln.a { stroke: var(--rail); } .plot .ln.b { stroke: #f59e0b; } .plot .ln.dim { opacity: .3; stroke-dasharray: 5 5; }
+.plot .sh { fill: var(--rail-soft); stroke: currentColor; stroke-width: 2; }
+.plot .pt { fill: currentColor; }
+.plot .arc { fill: none; stroke-width: 2.5; } .plot .arc.a { stroke: var(--rail); } .plot .arc.b { stroke: #f59e0b; }
+.plot .tick line { stroke: var(--rose); stroke-width: 2.5; }
+.key { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 13px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 5px; vertical-align: -1px; }
+.conj { text-align: center; font-size: 17px; background: var(--panel-2); border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; }
+.hero .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.hero .chip.wrong { background: rgba(244, 63, 94, .3); }
+.hero .chip.right { background: rgba(16, 185, 129, .35); border-color: #34d399; }
+
+/* «لوحة المحطة» theme: night-teal bus station, a lane line of dashes along the cards */
+:root { --rail: #0e7490; --rail-soft: #dcf3f8; --bg: #f1f6f7; --panel-2: #f6fafb; --line: #d6e5e9; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rail: #22d3ee; --rail-soft: #12343d; } }
+:root[data-theme="dark"] { --rail: #22d3ee; --rail-soft: #12343d; }
+.card::after { height: 6px; inset: auto 0 9px 0; opacity: .8; background: repeating-linear-gradient(90deg, #facc15 0 26px, transparent 26px 44px); }
+.hero::after { opacity: .95; }
+.board { background: #0b1a1f; border: 2px solid #1f3a42; border-radius: 16px; padding: 8px; font-family: "IBM Plex Sans Arabic", sans-serif; max-width: 520px; margin-inline: auto; }
+.brow { display: grid; grid-template-columns: 3.5em 1fr 7em; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; color: #fde68a; }
+.brow + .brow { border-top: 1px dashed #24434b; }
+.brow.hd { color: #67e8f9; font-size: 13px; font-weight: 700; }
+.brow b { font-size: 20px; letter-spacing: .5px; white-space: nowrap; }
+@media (max-width: 520px) { .brow { grid-template-columns: 2em 1fr 5.4em; padding: 6px; } .brow b { font-size: 17px; } }
+.brow small { color: #67e8f9; font-size: 13px; }
+.brow.q b { color: #fff; animation: blink 1.4s steps(2) infinite; }
+.brow.q.ok { background: rgba(16, 185, 129, .18); } .brow.q.ok b { color: #6ee7b7; animation: none; }
+@keyframes blink { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .brow.q b { animation: none; } }
+.seq { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; direction: ltr; }
+.term { min-width: 3em; padding: 8px 10px; text-align: center; border-radius: 12px; border: 1.5px solid var(--line); background: var(--panel-2); font-weight: 700; font-size: 17px; }
+.term.q { border-style: dashed; color: var(--rail); } .term.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+.dif { min-width: 1.2em; font-size: 12.5px; color: var(--muted); align-self: flex-start; }
+.dif.on { color: var(--rail); font-weight: 700; }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>لوحة المحطة</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the departure board -->
+  <section class="card hero" id="s0" data-name="لوحة المحطة">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>لوحة <span>المحطة</span></h1>
+    <p class="sub">الدرس 1-1 · التبرير الاستقرائي والتخمين · رياضيات 1 · الفصل الأول</p>
+    <p class="lead">في محطة الحافلات لوحة مواعيد، والسطر الأخير مخفي. ما أحد قال لك القاعدة، بس تشوفين المواعيد اللي قبله. لما تلاحظين نمطًا في أمثلة محددة وتفترضين إنه يستمر، فأنتِ تستعملين <b>التبرير الاستقرائي</b>، والعبارة اللي توصلين لها اسمها <b>تخمين</b>. خمّني موعد الحافلة التالية.</p>
+    <div class="board" id="hBoard" style="margin-top:12px"></div>
+    <div class="chips" id="hC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="hNarr" style="margin-top:10px"></p>
+    <div class="row" style="margin-top:10px;justify-content:center"><button class="btn go" id="hNew" type="button">لوحة جديدة</button></div>
+  </section>
+
+  <!-- 1: patterns -->
+  <section class="card" id="s1" data-name="ابحثي عن نمط">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">الأنماط والتخمين · مثال 1</span><h2>نمط، تخمين، الحد التالي</h2></div></div>
+    <p class="lead">ثلاث خطوات ثابتة: <b>1</b> ابحثي عن نمط، <b>2</b> ضعي تخمينًا يصف النمط، <b>3</b> استعملي التخمين لإيجاد الحد التالي.</p>
+    <div class="chips" id="aPick" style="margin-top:12px"></div>
+    <div class="seq" id="aSeq" style="margin-top:12px"></div>
+    <div class="work" id="aW" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="aPrev" type="button">السابقة</button><button class="btn go" id="aNext" type="button">الخطوة التالية</button></div>
+  </section>
+
+  <!-- 2: algebraic and geometric conjectures -->
+  <section class="card" id="s2" data-name="أمثلة وتخمين">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">التخمينات الجبرية والهندسية · مثال 2</span><h2>أمثلة كثيرة، ثم تخمين</h2></div></div>
+    <p class="lead">عشان تضعين تخمينًا جبريًا أو هندسيًا، اكتبي أمثلة عددية أو ارسمي أشكالًا، ثم ابحثي عن نمط يجمعها. اضغطي «مثال جديد» أكثر من مرة.</p>
+    <div class="chips" id="bPick" style="margin-top:12px"></div>
+    <div id="bFig" style="margin-top:12px"></div>
+    <div class="work" id="bW" style="margin-top:10px"></div>
+    <p class="verdict yes" id="bConj" hidden style="margin-top:10px"></p>
+    <div class="row" style="margin-top:10px"><button class="btn go" id="bMore" type="button">مثال جديد</button><button class="btn" id="bClear" type="button">من البداية</button></div>
+  </section>
+
+  <!-- 3: conjectures from data -->
+  <section class="card" id="s3" data-name="من البيانات">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">التخمينات في المواقف الحياتية · مثال 3</span><h2>صالون الحلاقة</h2></div></div>
+    <p class="lead">صاحب صالون جمع عدد الزبائن أيام الخميس والجمعة والسبت مدة ستة أشهر، عشان يقرر هل يزيد عدد الحلاقين. النمط هنا مرتبط بالزمن، فأنسب تمثيل <b>شكل الانتشار</b>: الأشهر أفقيًا وعدد الزبائن رأسيًا. اختاري ما تعرضينه.</p>
+    <div class="chips" id="cPick" style="margin-top:12px"></div>
+    <div id="cFig" style="margin-top:10px"></div>
+    <p class="narr" id="cNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 4: counterexamples -->
+  <section class="card" id="s4" data-name="المثال المضاد">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">المثال المضاد · مثال 4</span><h2>مثال واحد يكفي للنقض</h2></div></div>
+    <p class="lead">لإثبات صحة تخمين في كل الحالات نحتاج <b>برهانًا</b>. لكن لإثبات أنه خاطئ يكفي <b>مثال مضاد</b> واحد: عدد أو رسم أو عبارة يتحقق فيها الفرض ولا تتحقق النتيجة. اختاري المثال المضاد لكل تخمين.</p>
+    <div class="chips" id="dPick" style="margin-top:12px"></div>
+    <p style="font-weight:700;margin-top:12px" id="dAsk"></p>
+    <div id="dFig" style="margin-top:8px"></div>
+    <div class="chips" id="dC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="dNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 5: game -->
+  <section class="card" id="s5" data-name="رحلات المحطة">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">تدرب وحل المسائل</span><h2>ثماني رحلات</h2></div></div>
+    <p class="lead">مرة تجدين الحد التالي في متتابعة، ومرة تختارين المثال المضاد لتخمين. كل إجابة صحيحة تطلق حافلة.</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <p style="text-align:center;font-weight:700;margin-top:6px" id="gAsk"></p>
+      <div id="gM" style="margin-top:8px"></div>
+      <div class="chips" id="gC" style="justify-content:center;margin-top:10px"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">ابدئي.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>الرحلة التالية</button><button class="btn" id="gReset" type="button">من جديد</button></div>
+    </div>
+  </section>
+
+  <!-- 6: quiz -->
+  <section class="card" id="s6" data-name="الاختبار">
+    <div class="head"><span class="sign">6</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 7: summary -->
+  <section class="card" id="s7" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">آخر محطة</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>التبرير الاستقرائي</h3><p>تبرير يستعمل أمثلة محددة للوصول إلى نتيجة. ونتيجته اسمها <b>تخمين</b>.</p></div>
+      <div class="plate"><h3>خطوات التخمين</h3><p>ابحثي عن نمط، ثم ضعي تخمينًا يصفه، ثم استعمليه لإيجاد الحد التالي أو تحققي منه بأمثلة جديدة.</p></div>
+      <div class="plate"><h3>المثال المضاد</h3><p>مثال واحد يتحقق فيه الفرض ولا تتحقق النتيجة يكفي لإثبات أن التخمين خاطئ. أما إثبات صحته فيحتاج برهانًا.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, _x subscript, @f{a}{b} fraction, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+
+/* ---------- Matrices ----------
+   M(rows, o) draws a matrix as one table so the brackets always span the rows. Entries are numbers or tex strings.
+   o.cols: headings over the columns; o.rl: labels after the closing bracket (on the right, as in the book);
+   o.cls(i, j): extra classes for an entry; o.tap: entries are buttons-like cells; o.big: hero size. */
+const range = n => [...Array(n).keys()];
+const val = v => typeof v === "number" ? neg(String(v)) : tex(v);
+function M(rows, o = {}) {
+  const m = rows.length;
+  let h = `<table class="mx${o.big ? " big" : ""}${o.tap ? " tap" : ""}${o.sm ? " sm" : ""}">`;
+  if (o.cols) h += `<tr class="hd"><th></th>${o.cols.map((c, j) => `<th data-j="${j}" class="${o.tapHead ? "th-tap" : ""}">${c}</th>`).join("")}<th></th>${o.rl ? "<th></th>" : ""}</tr>`;
+  rows.forEach((r, i) => {
+    h += `<tr>${i === 0 ? `<td class="bl" rowspan="${m}"></td>` : ""}${r.map((v, j) => `<td class="e ${o.cls ? o.cls(i, j) : ""}" data-i="${i}" data-j="${j}"${o.tap ? ` tabindex="0" role="button" aria-label="الصف ${i + 1} العمود ${j + 1}"` : ""}>${val(v)}</td>`).join("")}${i === 0 ? `<td class="br" rowspan="${m}"></td>` : ""}${o.rl ? `<th class="rl${o.tapHead ? " th-tap" : ""}" data-i="${i}">${o.rl[i]}</th>` : ""}</tr>`;
+  });
+  return h + "</table>";
+}
+const sub = (L, i, j) => `${L.toLowerCase()}_{${i}${j}}`;
+const ordTx = (m, n) => `${m} × ${n}`;
+const cnt = (k, one, two, many) => k === 1 ? one : k === 2 ? two : `<b>${k}</b> ${many}`;
+function kinds(rows) {
+  const m = rows.length, n = rows[0].length, k = [];
+  if (m === 1) k.push("row");
+  if (n === 1) k.push("col");
+  if (m === n) k.push("sq");
+  if (rows.every(r => r.every(v => v === 0))) k.push("zero");
+  return k;
+}
+const KN = { row: "مصفوفة صف", col: "مصفوفة عمود", sq: "مصفوفة مربعة", zero: "مصفوفة صفرية" };
+function onCell(el, fn) {
+  el.addEventListener("click", e => { const td = e.target.closest("td.e"); if (td) fn(+td.dataset.i, +td.dataset.j, td); });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("td.e")) { e.preventDefault(); fn(+e.target.dataset.i, +e.target.dataset.j, e.target); } });
+}
+const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() => rnd(lo, hi)));
+
+
+/* ---------- Helpers for this lesson ---------- */
+const fmtT = m => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = m % 60, h12 = h % 12 || 12; return `${h12}:${String(mm).padStart(2, "0")} ${h < 12 ? "صباحًا" : "مساءً"}`; };
+const sgn = v => v >= 0 ? `+${v}` : neg(v);
+const nf = v => neg(String(r6(v)));
+const svgEl = (w, h, inner, cls = "plot") => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+
+/* ---------- 0. The departure board ---------- */
+const H = { start: 510, step: 40, done: false };
+function hDraw() {
+  const t = k => H.start + k * H.step, done = H.done;
+  $("#hBoard").innerHTML = `<div class="brow hd"><span>رقم</span><span>الموعد</span><span>الفرق</span></div>` +
+    range(5).map(k => `<div class="brow${k === 4 ? " q" + (done ? " ok" : "") : ""}"><span>${k + 1}</span><b>${k === 4 && !done ? "؟" : fmtT(t(k))}</b><small>${k && (k < 4 || done) ? `+${H.step} دقيقة` : ""}</small></div>`).join("");
+}
+function hRound() {
+  H.done = false; hDraw();
+  const right = H.start + 4 * H.step, opts = shuffle([right, right - 10, right + H.step, right + 20].filter((v, k, a) => a.indexOf(v) === k)).slice(0, 4);
+  if (!opts.includes(right)) opts[0] = right;
+  $("#hC").innerHTML = shuffle(opts).map(v => `<button type="button" class="chip" data-ok="${v === right}">${fmtT(v)}</button>`).join("");
+  $("#hNarr").textContent = "اختاري موعد الرحلة الخامسة.";
+}
+$("#hC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || H.done) return;
+  if (b.dataset.ok !== "true") { b.classList.add("wrong"); $("#hNarr").innerHTML = `<span class="tagno">راجعي</span> احسبي الفرق بين كل موعدين متتاليين، هل هو ثابت؟`; return; }
+  H.done = true; b.classList.add("right"); hDraw();
+  $("#hNarr").innerHTML = `<span class="tagok">صحيح</span> <b>التخمين:</b> يزيد موعد كل حافلة ${H.step} دقيقة عن موعد الحافلة التي قبلها. فالحافلة الخامسة ${fmtT(H.start + 4 * H.step)}.${H.start === 510 && H.step === 40 ? " (مثال 1a في الكتاب)" : ""}`;
+});
+$("#hNew").onclick = () => { H.start = rnd(12, 40) * 15 + rnd(0, 2) * 5; H.step = [15, 20, 25, 30, 35, 45, 50][rnd(0, 6)]; hRound(); };
+hRound();
+
+/* ---------- 1. Pattern, conjecture, next term ---------- */
+const MONTHS = ["محرّم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+const S1 = [
+  { name: "مثال 1a: الحافلات", terms: [510, 550, 590, 630].map(fmtT), diffs: ["+40 دقيقة", "+40 دقيقة", "+40 دقيقة"], conj: "يزيد موعد وصول كل حافلة 40 دقيقة عن موعد الحافلة التي قبلها.", nd: "+40 دقيقة", next: fmtT(670), how: "10:30 صباحًا + 40 دقيقة" },
+  { name: "مثال 1b: القطع المستقيمة", terms: [4, 10, 18, 28, 40], diffs: ["+6", "+8", "+10", "+12"], conj: "تزيد الزيادة في كل شكل عن الزيادة السابقة بمقدار 2.", nd: "+14", next: "54", how: "الزيادة التالية $12 + 2 = 14$، و $40 + 14 = 54$ قطعة" },
+  { name: "تحقق 1A: الأشهر", terms: [1, 6, 11, 4].map(k => MONTHS[k]), diffs: ["+5 أشهر", "+5 أشهر", "+5 أشهر"], conj: "كل شهر في المتتابعة يأتي بعد الشهر الذي قبله بخمسة أشهر.", nd: "+5 أشهر", next: MONTHS[9], how: "جمادى الأولى + 5 أشهر" },
+  { name: "تحقق 1B", terms: [-8, -2, 4, 10].map(nf), diffs: ["+6", "+6", "+6"], conj: "كل حد يزيد 6 عن الحد الذي قبله.", nd: "+6", next: "16", how: "$10 + 6 = 16$" },
+  { name: "عشوائية", rand: true },
+];
+function s1Rand() {
+  const t = rnd(0, 2);
+  if (t === 0) { const a = rnd(-9, 9), d = rnd(-6, 8) || 3, v = range(5).map(k => a + k * d); return { terms: v.slice(0, 4).map(nf), diffs: range(3).map(() => sgn(d)), conj: `كل حد ${d > 0 ? "يزيد" : "ينقص"} ${Math.abs(d)} عن الحد الذي قبله.`, nd: sgn(d), next: nf(v[4]), how: `$${v[3]} ${d > 0 ? "+" : "-"} ${Math.abs(d)} = ${v[4]}$` }; }
+  if (t === 1) { const a = rnd(1, 5), r = rnd(2, 3), v = range(5).map(k => a * r ** k); return { terms: v.slice(0, 4).map(String), diffs: range(3).map(() => `×${r}`), conj: `كل حد يساوي الحد الذي قبله مضروبًا في ${r}.`, nd: `×${r}`, next: String(v[4]), how: `$${v[3]} × ${r} = ${v[4]}$` }; }
+  const a = rnd(1, 6), d0 = rnd(1, 4), v = [a]; range(4).forEach(k => v.push(v[k] + d0 + 2 * k));
+  return { terms: v.slice(0, 4).map(String), diffs: range(3).map(k => `+${d0 + 2 * k}`), conj: "تزيد الزيادة كل مرة بمقدار 2.", nd: `+${d0 + 6}`, next: String(v[4]), how: `الزيادة التالية $${d0 + 6}$، و $${v[3]} + ${d0 + 6} = ${v[4]}$` };
+}
+const A1 = { d: null, st: 0 };
+function s1Draw() {
+  const d = A1.d, st = A1.st, n = d.terms.length;
+  $("#aSeq").innerHTML = d.terms.map((t, k) => `${k ? `<span class="dif${st >= 1 ? " on" : ""}">${st >= 1 ? d.diffs[k - 1] : ""}</span>` : ""}<span class="term">${t}</span>`).join("") +
+    `<span class="dif${st >= 1 ? " on" : ""}">${st >= 3 ? d.nd : ""}</span><span class="term ${st >= 3 ? "ok" : "q"}">${st >= 3 ? d.next : "؟"}</span>`;
+  const L = [`<div class="wl rtl"><small>1</small><span>ابحثي عن نمط: انظري كيف يتغير كل حد عن الذي قبله.</span></div>`,
+    `<div class="wl rtl"><small>1</small><span>النمط ظاهر فوق الأسهم: ${[...new Set(d.diffs)].join("، ")}</span></div>`,
+    `<div class="wl rtl"><small>2</small><span><b>التخمين:</b> ${d.conj}</span></div>`,
+    `<div class="wl rtl"><small>3</small><span><b>الحد التالي:</b> ${T(d.how)}، فالحد التالي <b>${d.next}</b>.</span></div>`];
+  $("#aW").innerHTML = L.slice(st ? 1 : 0, st + 1).map((l, k, a) => k === a.length - 1 ? l.replace('class="wl rtl"', 'class="wl rtl cur"') : l).join("");
+  $("#aPrev").disabled = st === 0; $("#aNext").disabled = st >= 3;
+}
+$("#aPrev").onclick = () => { A1.st--; s1Draw(); };
+$("#aNext").onclick = () => { A1.st++; s1Draw(); };
+pickChips($("#aPick"), S1, d => d.name, d => { A1.d = d.rand ? { ...s1Rand(), rand: true } : d; A1.st = 0; s1Draw(); });
+
+/* ---------- 2. Examples, then a conjecture ---------- */
+const odd = () => 2 * rnd(0, 24) + 1, even = () => 2 * rnd(0, 24);
+const S2 = [
+  { name: "مثال 2a: فرديان", make: () => { const a = odd(), b = odd(); return [`${a} + ${b} = ${a + b}`, "زوجي"]; }, conj: "ناتج جمع عددين فرديين هو عدد <b>زوجي</b>." },
+  { name: "تحقق 2A: زوجيان", make: () => { const a = even(), b = even(); return [`${a} + ${b} = ${a + b}`, "زوجي"]; }, conj: "ناتج جمع عددين زوجيين هو عدد <b>زوجي</b>." },
+  { name: "تحقق 2C: مربعان متتاليان", make: () => { const n = rnd(0, 15); return [`${n}^2 + ${n + 1}^2 = ${n * n} + ${(n + 1) ** 2} = ${n * n + (n + 1) ** 2}`, "فردي"]; }, conj: "مجموع مربعي عددين كليين متتاليين هو عدد <b>فردي</b>." },
+  { name: "مثال 2b: قطرا المستطيل", rect: true, conj: "القطعتان المستقيمتان الواصلتان بين كل رأسين متقابلين في المستطيل (القطران) <b>متطابقتان</b>." },
+];
+const B2 = { d: null, rows: [] };
+function rectFig(w, h) {
+  const s = Math.min(240 / w, 130 / h), W = w * s, Hh = h * s, x0 = 160 - W / 2, y0 = 80 - Hh / 2;
+  const P = { A: [x0, y0], B: [x0 + W, y0], C: [x0 + W, y0 + Hh], D: [x0, y0 + Hh] };
+  return svgEl(320, 165, `<rect x="${x0}" y="${y0}" width="${W}" height="${Hh}" class="sh"/>
+    <line x1="${P.A[0]}" y1="${P.A[1]}" x2="${P.C[0]}" y2="${P.C[1]}" class="ln a"/><line x1="${P.B[0]}" y1="${P.B[1]}" x2="${P.D[0]}" y2="${P.D[1]}" class="ln b"/>
+    ${Object.entries(P).map(([k, [x, y]]) => `<text x="${x + (x > 160 ? 8 : -16)}" y="${y + (y > 80 ? 16 : -6)}" class="lb">${k}</text>`).join("")}`);
+}
+function s2Draw() {
+  const d = B2.d;
+  $("#bW").innerHTML = B2.rows.map((r, k) => `<div class="wl${k === B2.rows.length - 1 ? " cur" : ""}"><span class="m">${tex(r[0])}</span><small>${r[1]}</small></div>`).join("") || `<p class="muted">ما فيه أمثلة بعد.</p>`;
+  $("#bConj").hidden = B2.rows.length < 3;
+  $("#bConj").innerHTML = `<b>التخمين:</b> ${d.conj}`;
+}
+$("#bMore").onclick = () => {
+  const d = B2.d;
+  if (d.rect) {
+    const w = rnd(3, 12), h = rnd(2, 8), dg = Math.hypot(w, h).toFixed(2);
+    $("#bFig").innerHTML = rectFig(w, h);
+    B2.rows.push([`AB = ${w}, BC = ${h}: AC = ${dg}, BD = ${dg}`, "متساويان"]);
+  } else B2.rows.push(d.make());
+  if (B2.rows.length > 6) B2.rows.shift();
+  s2Draw();
+};
+$("#bClear").onclick = () => { B2.rows = []; $("#bFig").innerHTML = ""; s2Draw(); };
+pickChips($("#bPick"), S2, d => d.name, d => { B2.d = d; B2.rows = []; $("#bFig").innerHTML = ""; $("#bMore").click(); });
+
+/* ---------- 3. The barber's data ---------- */
+const BARB = { "الخميس": [225, 255, 321, 406, 540, 450], "الجمعة": [552, 635, 642, 692, 685, 705], "السبت": [603, 658, 652, 712, 746, 832] };
+BARB["المجموع"] = range(6).map(k => BARB["الخميس"][k] + BARB["الجمعة"][k] + BARB["السبت"][k]);
+const BCOL = { "الخميس": "#f59e0b", "الجمعة": "#0ea5e9", "السبت": "#a855f7", "المجموع": "#10b981" };
+const S3 = [{ name: "الأيام الثلاثة", keys: ["الخميس", "الجمعة", "السبت"] }, { name: "المجموع", keys: ["المجموع"] }, { name: "الكل", keys: ["الخميس", "الجمعة", "السبت", "المجموع"] }];
+function s3Draw(d) {
+  const X = m => 52 + m * 52, Y = v => 200 - v / 2000 * 180;
+  let g = range(5).map(k => `<line x1="40" x2="350" y1="${Y(k * 500)}" y2="${Y(k * 500)}" class="gr"/><text x="34" y="${Y(k * 500) + 4}" class="ax" text-anchor="end">${k * 500}</text>`).join("");
+  g += range(6).map(m => `<text x="${X(m + 1)}" y="218" class="ax" text-anchor="middle">${m + 1}</text>`).join("") + `<text x="200" y="236" class="ax" text-anchor="middle">الشهر</text>`;
+  d.keys.forEach(k => { g += `<polyline points="${BARB[k].map((v, m) => `${X(m + 1)},${Y(v)}`).join(" ")}" fill="none" stroke="${BCOL[k]}" stroke-opacity=".35" stroke-width="2"/>` + BARB[k].map((v, m) => `<circle cx="${X(m + 1)}" cy="${Y(v)}" r="5" fill="${BCOL[k]}"><title>${k}، الشهر ${m + 1}: ${v}</title></circle>`).join(""); });
+  $("#cFig").innerHTML = svgEl(370, 242, g) + `<div class="key">${d.keys.map(k => `<span><i style="background:${BCOL[k]}"></i>${k}</span>`).join("")}</div>`;
+  $("#cNarr").innerHTML = d.keys.includes("المجموع") && d.keys.length === 1
+    ? `المجموع الكلي يزداد كل شهر عن الشهر الذي قبله: ${BARB["المجموع"].join("، ")}. <b>التخمين:</b> العمل في الأيام الثلاثة الأخيرة من الأسبوع يزداد، فيحتاج الصالون حلاقين أكثر.`
+    : `عدد الزبائن في كل يوم يبدو آخذًا في الازدياد بمرور الأشهر (مع تذبذب بسيط مثل الخميس في الشهر السادس). <b>التخمين:</b> البيانات تؤيد أن العمل يزداد، فيزيد عدد الحلاقين.`;
+}
+pickChips($("#cPick"), S3, d => d.name, s3Draw);
+
+/* ---------- 4. Counterexamples ---------- */
+const ray = (x0, y0, deg, L, lab) => { const r = deg * Math.PI / 180, x = x0 + L * Math.cos(r), y = y0 - L * Math.sin(r); return `<line x1="${x0}" y1="${y0}" x2="${x}" y2="${y}" class="ln"/><circle cx="${x}" cy="${y}" r="3.5" class="pt"/><text x="${x + 10 * Math.cos(r) - 5}" y="${y - 10 * Math.sin(r) + 5}" class="lb">${lab}</text>`; };
+const arc = (x0, y0, a, b, r, cls) => { const p = d => [x0 + r * Math.cos(d * Math.PI / 180), y0 - r * Math.sin(d * Math.PI / 180)], [x1, y1] = p(a), [x2, y2] = p(b); return `<path d="M${x1} ${y1} A${r} ${r} 0 0 0 ${x2} ${y2}" class="arc ${cls}"/>`; };
+const S4 = [
+  { name: "مثال 4a", ask: "التخمين: إذا كان $n$ عددًا حقيقيًا، فإن $n^2 > n$", opts: ["$n = 1$", "$n = 3$", "$n = -2$", "$n = 5$"], why: "عندما $n = 1$: $1^2 = 1$، و $1$ ليس أكبر من $1$. فالتخمين خاطئ. (و $n = -2$ يحقق التخمين: $4 > -2$)" },
+  { name: "مثال 4b", ask: "التخمين: إذا كان $KL = JK$، فإن $K$ منتصف $JL$", opts: ["$K$ خارج المستقيم $JL$ و $KJ = KL$", "$K$ على $JL$ في منتصفها", "$K$ على $JL$ وأقرب إلى $J$", "$K$ خارج المستقيم و $KJ ≠ KL$"],
+    fig: () => svgEl(320, 150, `<line x1="50" y1="125" x2="270" y2="125" class="ln dim"/><polyline points="50,125 160,30 270,125" class="ln a" fill="none"/>${[["J", 50, 125, -16, 16], ["L", 270, 125, 6, 16], ["K", 160, 30, -5, -10]].map(([l, x, y, dx, dy]) => `<circle cx="${x}" cy="${y}" r="4" class="pt"/><text x="${x + dx}" y="${y + dy}" class="lb">${l}</text>`).join("")}<g class="tick"><line x1="99" y1="72" x2="111" y2="83"/><line x1="209" y1="83" x2="221" y2="72"/></g>`),
+    why: "عندما لا تقع $J$ و $K$ و $L$ على استقامة واحدة يكون $KL = JK$ لكن $K$ ليست منتصف $JL$، لأنها ليست عليها أصلًا." },
+  { name: "تحقق 4A", ask: "التخمين: إذا كان $n$ عددًا حقيقيًا، فإن $-n$ سالب", opts: ["$n = -3$", "$n = 4$", "$n = 0.5$", "$n = 9$"], why: "عندما $n = -3$: $-n = 3$، وهو موجب لا سالب. فالتخمين خاطئ." },
+  { name: "تحقق 4B", ask: "التخمين: إذا كانت $∠ABE ≅ ∠DBC$، فإن $∠ABE$ و $∠DBC$ متقابلتان بالرأس", opts: ["قياس كل منهما 40° وأضلاعهما ليست أنصاف مستقيمات متضادة", "متقابلتان بالرأس وقياس كل منهما 40°", "$m∠ABE = 40°$ و $m∠DBC = 50°$", "زاويتان قائمتان متقابلتان بالرأس"],
+    fig: () => svgEl(320, 160, `${ray(160, 135, 10, 120, "A")}${ray(160, 135, 50, 120, "E")}${ray(160, 135, 115, 120, "D")}${ray(160, 135, 155, 120, "C")}${arc(160, 135, 10, 50, 34, "a")}${arc(160, 135, 115, 155, 34, "b")}<circle cx="160" cy="135" r="4" class="pt"/><text x="155" y="154" class="lb">B</text><text x="214" y="112" class="ax">40°</text><text x="94" y="112" class="ax">40°</text>`),
+    why: "الزاويتان متطابقتان (40° لكل منهما) فالفرض متحقق، لكنهما ليستا متقابلتين بالرأس. أما الخيار $40°$ و $50°$ فما يحقق الفرض أصلًا، فلا يصلح مثالًا مضادًا." },
+];
+const D4 = { d: null, done: false };
+function s4Show(d) {
+  D4.d = d; D4.done = false;
+  $("#dAsk").innerHTML = T(d.ask);
+  $("#dFig").innerHTML = "";
+  $("#dC").innerHTML = shuffle(d.opts.map((o, k) => ({ o, ok: k === 0 }))).map(x => `<button type="button" class="chip" data-ok="${x.ok}">${T(x.o)}</button>`).join("");
+  $("#dNarr").textContent = "اختاري المثال الذي يتحقق فيه الفرض ولا تتحقق النتيجة.";
+}
+$("#dC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || D4.done) return;
+  const ok = b.dataset.ok === "true"; D4.done = true;
+  $("#dC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  if (D4.d.fig) $("#dFig").innerHTML = D4.d.fig();
+  $("#dNarr").innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(D4.d.why)}`;
+});
+pickChips($("#dPick"), S4, d => d.name, s4Show);
+
+/* ---------- 5. Game ---------- */
+const BANK = [
+  { ask: "مجموع أي عددين أكبر من كل منهما", opts: ["$-2$ و $4$", "$3$ و $5$", "$10$ و $1$", "$7$ و $7$"], why: "$-2 + 4 = 2$، و $2$ ليس أكبر من $4$." },
+  { ask: "ناتج ضرب أي عددين أكبر من كل منهما", opts: ["$0.5$ و $4$", "$2$ و $3$", "$5$ و $6$", "$3$ و $10$"], why: "$0.5 × 4 = 2$، و $2$ أصغر من $4$." },
+  { ask: "كل عدد أولي عدد فردي", opts: ["$2$", "$3$", "$7$", "$11$"], why: "$2$ عدد أولي وزوجي." },
+  { ask: "إذا كان $n$ عددًا صحيحًا، فإن $n^3 >= n$", opts: ["$n = -2$", "$n = 2$", "$n = 0$", "$n = 1$"], why: "$(-2)^3 = -8$، و $-8 < -2$." },
+  { ask: "ناتج قسمة عدد موجب على عدد موجب أصغر من المقسوم", opts: ["$6 ÷ 0.5$", "$8 ÷ 2$", "$9 ÷ 3$", "$10 ÷ 5$"], why: "$6 ÷ 0.5 = 12$، وهو أكبر من $6$." },
+  { ask: "مربع أي عدد أكبر من العدد نفسه", opts: ["$0.5$", "$2$", "$3$", "$-4$"], why: "$0.5^2 = 0.25$، وهو أصغر من $0.5$." },
+  { ask: "إذا كانت زاويتان متكاملتين، فإنهما متجاورتان", opts: ["زاوية 120° في مثلث وزاوية 60° في مثلث آخر", "زاويتا 120° و 60° متجاورتان على مستقيم", "زاويتا 100° و 70°", "زاويتان قائمتان متجاورتان"], why: "مجموعهما 180° فهما متكاملتان، لكنهما في شكلين مختلفين فليستا متجاورتين." },
+  { ask: "كل عدد آحاده 3 يقبل القسمة على 3", opts: ["$13$", "$33$", "$63$", "$3$"], why: "آحاد $13$ هو $3$، لكن $13$ لا يقبل القسمة على $3$." },
+  { ask: "إذا كان العدد يقبل القسمة على 2، فإنه يقبل القسمة على 4", opts: ["$6$", "$8$", "$12$", "$16$"], why: "$6$ يقبل القسمة على $2$ ولا يقبل القسمة على $4$." },
+];
+const G = { n: 0, right: 0, res: [], cur: null, done: false, bank: [] };
+const ROUNDS = 8;
+function gLamps() { $("#gLamps").innerHTML = range(ROUNDS).map(k => `<i class="${G.res[k] === true ? "on" : G.res[k] === false ? "bad" : ""}"></i>`).join(""); }
+function gMake() {
+  if (G.n % 2) {
+    const b = G.bank.pop();
+    return { ask: "اختاري المثال المضاد", html: `<p class="conj">${T("التخمين: " + b.ask)}</p>`, opts: b.opts.map(T), ans: 0, why: b.why };
+  }
+  const d = s1Rand(), nx = d.next, v = +nx.replace("−", "-");
+  const wrong = [...new Set([v + 1, v - 1, v + 2, v * 2, v - 3])].filter(x => x !== v).slice(0, 3);
+  return { ask: "ما الحد التالي؟", html: `<div class="seq">${d.terms.map(t => `<span class="term">${t}</span>`).join("")}<span class="term q">؟</span></div>`, opts: [v, ...wrong].map(x => tex(String(x))), ans: 0, why: `${d.conj} ${d.how}.` };
+}
+function gRound() {
+  const c = G.cur = gMake(); G.done = false;
+  $("#gNo").textContent = `الرحلة ${G.n + 1} من ${ROUNDS}`;
+  $("#gNext").disabled = true;
+  $("#gAsk").innerHTML = c.ask; $("#gM").innerHTML = c.html;
+  $("#gC").innerHTML = shuffle(c.opts.map((o, k) => ({ o, ok: k === c.ans }))).map(x => `<button type="button" class="chip" data-ok="${x.ok}">${x.o}</button>`).join("");
+  $("#gNarr").textContent = "اختاري الإجابة.";
+}
+$("#gC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || G.done) return;
+  const c = G.cur, ok = b.dataset.ok === "true"; G.done = true;
+  $("#gC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  G.res[G.n] = ok; if (ok) G.right++; gLamps();
+  $("#gNarr").innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(c.why)}`;
+  if (G.n + 1 < ROUNDS) $("#gNext").disabled = false;
+  else $("#gNarr").innerHTML += `<br><b>انطلقت ${G.right} من ${ROUNDS} حافلات${G.right === ROUNDS ? " 🚌 كلها في موعدها!" : ""}</b>`;
+});
+$("#gNext").onclick = () => { G.n++; gRound(); };
+$("#gReset").onclick = () => { Object.assign(G, { n: 0, right: 0, res: [], bank: shuffle([...BANK]) }); gLamps(); gRound(); };
+G.bank = shuffle([...BANK]); gLamps(); gRound();
+
+/* ---------- 6. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const QUIZ = [
+  { q: () => "التكلفة: 4.50 ريالات، 6.75 ريالات، 9.00 ريالات، ... ما الحد التالي؟", ref: "تأكد 1",
+    opts: ["11.25 ريالًا", "11.00 ريالًا", "13.50 ريالًا", "10.50 ريالات"], why: "كل حد يزيد 2.25 ريال عن الذي قبله: $9.00 + 2.25 = 11.25$." },
+  { q: () => "مواعيد انطلاق الحافلات: 10:15 صباحًا، 11:00 صباحًا، 11:45 صباحًا، ... ما الموعد التالي؟", ref: "تأكد 2",
+    opts: ["12:30 مساءً", "12:15 مساءً", "12:45 مساءً", "1:00 مساءً"], why: "كل موعد بعد الذي قبله بـ 45 دقيقة: 11:45 + 45 دقيقة = 12:30 مساءً." },
+  { q: () => "ما الحد التالي في المتتابعة: $3, 3, 6, 9, 15, ...$", ref: "تأكد 5",
+    opts: ["$24$", "$21$", "$18$", "$30$"], why: "كل حد يساوي مجموع الحدين اللذين قبله: $9 + 15 = 24$." },
+  { q: () => "ما الحد التالي في المتتابعة: $2, 6, 14, 30, 62, ...$", ref: "تأكد 6",
+    opts: ["$126$", "$94$", "$124$", "$64$"], why: "الفروق $4, 8, 16, 32$ تتضاعف، فالفرق التالي $64$: $62 + 64 = 126$. (أو: كل حد = الذي قبله × 2 + 2)" },
+  { q: () => "ضعي تخمينًا: ناتج ضرب عددين زوجيين هو ...", ref: "تأكد 7",
+    opts: ["عدد زوجي", "عدد فردي", "عدد أولي", "يقبل القسمة على 8 دائمًا"], why: "أمثلة: $2 × 4 = 8$، $6 × 10 = 60$، $2 × 2 = 4$. كلها زوجية. (و $4$ لا يقبل القسمة على $8$)" },
+  { q: () => "أعطي مثالًا مضادًا: إذا كانت $∠A$ و $∠B$ متتامتين، فإن لهما ضلعًا مشتركًا.", ref: "تأكد 12",
+    opts: ["$m∠A = 30°$ في مثلث، و $m∠B = 60°$ في مثلث آخر", "$m∠A = 30°$ و $m∠B = 60°$ متجاورتان تكوّنان زاوية قائمة", "$m∠A = 40°$ و $m∠B = 40°$", "$m∠A = 90°$ و $m∠B = 90°$"],
+    why: "مجموعهما $90°$ فهما متتامتان، لكنهما في شكلين منفصلين فما بينهما ضلع مشترك. والخيار المتجاور يحقق التخمين، والباقيان ليسا متتامتين." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q())} <span class="muted" style="font-size:13px">(${it.ref})</span></div>
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "🚌 في الموعد!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("inductive-reasoning", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>

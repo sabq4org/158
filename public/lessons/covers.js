@@ -34,11 +34,57 @@
 .t-pool .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #155e75 55%, #082f3a); }
 .t-reserve .cover { background: radial-gradient(120% 120% at 85% 0%, #9a3412, #431407 55%, #1c0a03); }
 .t-road .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #2e1065 55%, #1a0638); }
+.t-bus .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #164e63 55%, #082f3a); }
+.t-phone .cover { background: radial-gradient(120% 120% at 85% 0%, #047857, #064e3b 55%, #022c22); }
+.t-detective .cover { background: radial-gradient(120% 120% at 85% 0%, #57534e, #292524 55%, #1c1917); }
+.t-scale .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #422006 55%, #1c0f02); }
+.t-fabric .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #500724 55%, #2a0414); }
+.t-crossroads .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  crossroads: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1e293b"/>
+    <line x1="0" y1="80" x2="300" y2="80" stroke="#64748b" stroke-width="30"/><line x1="60" y1="170" x2="240" y2="-10" stroke="#64748b" stroke-width="30"/>
+    <line x1="0" y1="80" x2="300" y2="80" stroke="#f8fafc" stroke-width="2" stroke-dasharray="10 9"/><line x1="60" y1="170" x2="240" y2="-10" stroke="#f8fafc" stroke-width="2" stroke-dasharray="10 9"/>
+    <path d="M180 80 A30 30 0 0 0 171 59" stroke="#fbbf24" stroke-width="4" fill="none"/><path d="M120 80 A30 30 0 0 0 129 101" stroke="#fbbf24" stroke-width="4" fill="none"/>
+  </svg>`,
+  fabric: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="cf" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#be185d"/><rect width="7" height="14" fill="#db2777"/></pattern></defs>
+    <rect x="30" y="40" width="240" height="46" rx="4" fill="url(#cf)"/>
+    <line x1="190" y1="30" x2="190" y2="96" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/>
+    <rect x="16" y="100" width="268" height="30" rx="5" fill="#fde68a" stroke="#a16207"/>
+    <g stroke="#713f12" stroke-width="1.5"><line x1="30" y1="100" x2="30" y2="112"/><line x1="42" y1="100" x2="42" y2="107"/><line x1="54" y1="100" x2="54" y2="112"/><line x1="66" y1="100" x2="66" y2="107"/><line x1="78" y1="100" x2="78" y2="112"/><line x1="90" y1="100" x2="90" y2="107"/><line x1="102" y1="100" x2="102" y2="112"/><line x1="114" y1="100" x2="114" y2="107"/><line x1="126" y1="100" x2="126" y2="112"/><line x1="138" y1="100" x2="138" y2="107"/><line x1="150" y1="100" x2="150" y2="112"/><line x1="162" y1="100" x2="162" y2="107"/><line x1="174" y1="100" x2="174" y2="112"/><line x1="186" y1="100" x2="186" y2="107"/><line x1="198" y1="100" x2="198" y2="112"/><line x1="210" y1="100" x2="210" y2="107"/><line x1="222" y1="100" x2="222" y2="112"/><line x1="234" y1="100" x2="234" y2="107"/><line x1="246" y1="100" x2="246" y2="112"/><line x1="258" y1="100" x2="258" y2="107"/><line x1="270" y1="100" x2="270" y2="112"/></g>
+  </svg>`,
+  scale: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M130 140 L170 140 L160 130 L140 130Z" fill="#ca8a04"/><line x1="150" y1="130" x2="150" y2="34" stroke="#ca8a04" stroke-width="6" stroke-linecap="round"/>
+    <line x1="62" y1="34" x2="238" y2="34" stroke="#facc15" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="34" r="7" fill="#fef08a"/>
+    <g stroke="#fde68a" stroke-width="1.5"><path d="M62 34 L30 86 M62 34 L94 86 M238 34 L206 86 M238 34 L270 86"/></g>
+    <path d="M24 86 Q62 104 100 86Z M200 86 Q238 104 276 86Z" fill="#eab308"/>
+    <text x="62" y="80" font-family="Times New Roman" font-size="18" fill="#fff" text-anchor="middle" font-style="italic">x</text>
+    <text x="238" y="80" font-family="Times New Roman" font-size="18" fill="#fff" text-anchor="middle">−18</text>
+  </svg>`,
+  detective: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g transform="rotate(-4 80 70)"><rect x="40" y="30" width="80" height="90" rx="6" fill="#f5e6c8"/><circle cx="80" cy="62" r="18" fill="#3b2a14"/><rect x="56" y="88" width="48" height="6" rx="3" fill="#3b2a14" opacity=".5"/></g>
+    <g transform="rotate(5 210 70)"><rect x="170" y="28" width="80" height="90" rx="6" fill="#f5e6c8"/><circle cx="210" cy="60" r="18" fill="#3b2a14"/><path d="M182 40 L238 104 M238 40 L182 104" stroke="#dc2626" stroke-width="6" stroke-linecap="round" opacity=".85"/></g>
+    <path d="M80 30 Q145 8 210 28" stroke="#dc2626" stroke-width="2" fill="none"/><circle cx="80" cy="30" r="5" fill="#dc2626"/><circle cx="210" cy="28" r="5" fill="#dc2626"/>
+    <circle cx="140" cy="118" r="16" fill="none" stroke="#fde68a" stroke-width="4"/><line x1="152" y1="130" x2="166" y2="144" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/>
+  </svg>`,
+  phone: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="96" y="14" width="108" height="124" rx="16" fill="#052e22" stroke="#34d399" stroke-opacity=".5"/>
+    <rect x="106" y="24" width="88" height="34" rx="8" fill="#0b3d2e"/><text x="150" y="46" font-family="Times New Roman" font-size="17" fill="#fde68a" text-anchor="middle" font-style="italic">p → q</text>
+    <g fill="#a7f3d0" fill-opacity=".8">${[0, 1, 2].map(r => [0, 1, 2].map(c => `<circle cx="${122 + c * 28}" cy="${76 + r * 20}" r="7"/>`).join("")).join("")}</g>
+    <g stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"><path d="M222 50 q12 14 0 28"/><path d="M232 42 q20 22 0 44"/></g>
+  </svg>`,
+  bus: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="30" y="22" width="150" height="96" rx="10" fill="#0b1a1f" stroke="#22d3ee" stroke-opacity=".5"/>
+    <g font-family="IBM Plex Sans Arabic" font-size="15" fill="#fde68a"><text x="48" y="46">8:30</text><text x="48" y="66">9:10</text><text x="48" y="86">9:50</text><text x="48" y="106" fill="#fff">؟</text></g>
+    <g font-size="11" fill="#67e8f9" font-family="IBM Plex Sans Arabic"><text x="110" y="66">+40</text><text x="110" y="86">+40</text></g>
+    <rect x="195" y="70" width="90" height="42" rx="10" fill="#facc15"/><rect x="203" y="78" width="20" height="14" rx="3" fill="#0b1a1f" opacity=".7"/><rect x="229" y="78" width="20" height="14" rx="3" fill="#0b1a1f" opacity=".7"/><rect x="255" y="78" width="20" height="14" rx="3" fill="#0b1a1f" opacity=".7"/>
+    <circle cx="215" cy="114" r="7" fill="#0b1a1f"/><circle cx="265" cy="114" r="7" fill="#0b1a1f"/>
+  </svg>`,
   road: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <circle cx="230" cy="52" r="22" fill="#fbbf24" fill-opacity=".85"/>
     <path d="M0 105 L60 80 L110 96 L170 70 L230 92 L300 78 L300 150 L0 150 Z" fill="#4c1d95" fill-opacity=".7"/>

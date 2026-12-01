@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرد الآلي</title>
+<meta name="description" content="درس تفاعلي: العبارات الشرطية، رياضيات 1، الدرس 1-3">
+<meta name="theme-color" content="#064e3b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «الرد الآلي»: lesson 1-3 told through an automated phone menu, whose instructions are conditionals
+   ("if you want customer service, press 2"). Stations: the phone, hypothesis and conclusion (examples 1-2),
+   truth value (example 3), converse, inverse and contrapositive (examples 4-5), the call game, the quiz and
+   the summary. */
+:root {
+  --bg: #eef4ef;
+  --panel: #ffffff;
+  --panel-2: #f2f7f3;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #d3e2d7;
+  --rail: #1d6b3c;
+  --rail-soft: #dcefe2;
+  --zone: rgba(31, 111, 120, .22);
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sub { font-size: .68em; vertical-align: -.32em; line-height: 0; font-style: normal; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: pitch lines along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, #047857, #064e3b 55%, #022c22); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#a7f3d0, #a7f3d0) 0 1px / 100% 2px no-repeat, linear-gradient(#a7f3d0, #a7f3d0) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #5fae78 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #fcd34d; }
+.hero .sub { color: #a7f3d0; font-weight: 600; }
+.hero .lead { color: #e3f3e8; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Matrices */
+.mxbox { direction: ltr; text-align: center; overflow-x: auto; padding: 4px 0; }
+.mxbox.pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mxbox .m.q { font-size: 26px; }
+.mx { display: inline-table; border-collapse: separate; border-spacing: 3px; direction: ltr; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.mx td.e { padding: 1px 9px; text-align: center; font-size: 1.12em; border-radius: 8px; min-width: 2em; white-space: nowrap; transition: background .2s, box-shadow .2s, opacity .2s; }
+.mx td.e .m { font-size: 1em; }
+.mx td.bl, .mx td.br { width: 7px; border: 2px solid currentColor; padding: 0; }
+.mx td.bl { border-right: 0; border-radius: 4px 0 0 4px; }
+.mx td.br { border-left: 0; border-radius: 0 4px 4px 0; }
+.mx th { font: 600 12.5px var(--font); color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.mx th.rl { text-align: left; padding-left: 8px; }
+.mx th.th-tap { cursor: pointer; color: var(--rail); text-decoration: underline dotted; }
+.mx th.th-tap:hover { color: var(--ink); }
+.mx.big td.e { font-size: 1.5em; padding: 4px 13px; }
+.mx.sm td.e { font-size: 1em; padding: 0 6px; min-width: 1.4em; }
+.mx.tap td.e { cursor: pointer; background: var(--panel-2); box-shadow: inset 0 -3px 0 var(--line); }
+.mx.tap td.e:hover { box-shadow: inset 0 0 0 2px var(--rail); }
+.mx td.e.r { background: var(--blue-soft); }
+.mx td.e.c { background: var(--red-soft); }
+.mx td.e.on { background: #fcd34d; color: #1a1a1a; font-weight: 700; box-shadow: 0 0 0 2px #e0a800; }
+.mx td.e.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); font-weight: 700; }
+.mx td.e.no { background: var(--rose-soft); box-shadow: inset 0 0 0 2px var(--rose); }
+.mx td.e.dim { opacity: .35; }
+.cb { color: var(--blue); } .cr { color: var(--red); }
+.hero .stand { background: rgba(0, 0, 0, .18); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 12px; }
+.hero .cap { font-size: 12.5px; color: #a7f3d0; text-align: center; }
+.hero .mx { color: #fff; }
+.hero .mx th { color: #a7f3d0; }
+.hero .mx.tap td.e { background: rgba(255, 255, 255, .08); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.hero .mx td.e.r { background: rgba(127, 179, 238, .32); }
+.hero .mx td.e.c { background: rgba(255, 154, 102, .32); }
+.hero .mx td.e.on { background: #fcd34d; color: #1a1a1a; }
+.hero .cb { color: #9cc8ff; } .hero .cr { color: #ffb08a; }
+.hero .ord { background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 10px 14px; }
+.big-ord { font-size: 30px; text-align: center; }
+.kind { display: inline-block; margin-top: 6px; background: #fcd34d; color: #1a1a1a; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 14px; }
+.btn.sm { padding: 3px 12px; font-size: 14px; }
+.hero .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 15px; }
+.piece.done { border-color: var(--ok); }
+.chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.chip.x { opacity: .5; }
+.btn.bad { background: var(--rose-soft); border-color: var(--rose); }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.type { border: 1.5px solid var(--line); border-top: 5px solid var(--rail); border-radius: 14px; padding: 10px; background: var(--panel-2); text-align: center; }
+.type:nth-child(2) { border-top-color: var(--red); } .type:nth-child(3) { border-top-color: var(--blue); } .type:nth-child(4) { border-top-color: var(--plum); }
+.type h4 { margin: 0; font-size: 15px; } .type p { font-size: 13.5px; }
+.mini-h { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.cardsP { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.pc { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel-2); font-size: 14px; }
+.pc b { display: block; color: var(--rail); }
+.ftbl { border-collapse: collapse; margin: 8px auto 0; font-size: 14px; text-align: center; }
+.ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
+.ftbl th { background: var(--rail-soft); }
+.qq .mx { margin: 4px 0; }
+@media (max-width: 760px) {
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
+}
+
+.work { display: flex; flex-direction: column; gap: 8px; }
+.wl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; direction: ltr; padding: 6px 10px; border-radius: 12px; overflow-x: auto; }
+.wl small { direction: rtl; color: var(--rail); font-weight: 700; font-size: 13px; margin-left: auto; }
+.wl.rtl { direction: rtl; flex-wrap: nowrap; align-items: flex-start; }
+.wl.rtl small { margin-left: 0; min-width: 1.4em; height: 1.4em; display: inline-grid; place-items: center; border-radius: 50%; background: var(--rail); color: #fff; font-size: 12px; flex: none; }
+.wl.cur { background: var(--rail-soft); }
+.verdict { text-align: center; font-weight: 700; border-radius: 12px; padding: 8px 12px; }
+.verdict.yes { background: var(--ok-soft); color: var(--ok); } .verdict.no { background: var(--rose-soft); color: var(--rose); }
+.plot { width: 100%; max-width: 560px; display: block; margin: 0 auto; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel-2); }
+.plot text { font-family: "Times New Roman", serif; fill: currentColor; }
+.plot .lb { font-size: 16px; font-style: italic; font-weight: 700; }
+.plot .ax { font-family: inherit; font-size: 12px; opacity: .75; }
+.plot .gr { stroke: var(--line); }
+.plot .ln { stroke: currentColor; stroke-width: 2.2; fill: none; }
+.plot .ln.a { stroke: var(--rail); } .plot .ln.b { stroke: #f59e0b; } .plot .ln.dim { opacity: .3; stroke-dasharray: 5 5; }
+.plot .sh { fill: var(--rail-soft); stroke: currentColor; stroke-width: 2; }
+.plot .pt { fill: currentColor; }
+.plot .arc { fill: none; stroke-width: 2.5; } .plot .arc.a { stroke: var(--rail); } .plot .arc.b { stroke: #f59e0b; }
+.plot .tick line { stroke: var(--rose); stroke-width: 2.5; }
+.key { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 13px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 5px; vertical-align: -1px; }
+.conj { text-align: center; font-size: 17px; background: var(--panel-2); border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; }
+.hero .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.hero .chip.wrong { background: rgba(244, 63, 94, .3); }
+.hero .chip.right { background: rgba(16, 185, 129, .35); border-color: #34d399; }
+
+.tt table { margin: 0 auto; border-collapse: separate; border-spacing: 4px; direction: ltr; }
+.tt th, .tt td { min-width: 3em; padding: 7px 9px; text-align: center; border-radius: 10px; font-weight: 700; }
+.tt th { background: var(--rail-soft); } .tt th.res { background: var(--rail); color: #fff; }
+.tt td { background: var(--panel-2); border: 1.5px solid var(--line); }
+.tt td.ok { color: var(--ok); } .tt td.no { color: var(--rose); }
+.tt tr.hl td { background: var(--rail-soft); border-color: var(--rail); }
+
+/* «الرد الآلي» theme: emerald call-centre, a row of keypad dots along the cards */
+:root { --rail: #047857; --rail-soft: #dcf5ea; --bg: #f2f6f4; --panel-2: #f7faf8; --line: #d7e6de; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rail: #34d399; --rail-soft: #12352a; } }
+:root[data-theme="dark"] { --rail: #34d399; --rail-soft: #12352a; }
+.card::after { height: 8px; inset: auto 0 7px 0; opacity: .7; background: radial-gradient(circle, #10b981 0 3px, transparent 3.5px) 0 50% / 18px 8px repeat-x; }
+.hero::after { opacity: .95; }
+.phone { max-width: 420px; margin-inline: auto; background: #052e22; border: 2px solid #0f5a43; border-radius: 22px; padding: 12px; }
+.scr { background: #0b3d2e; border-radius: 14px; padding: 10px 14px; min-height: 5.5em; }
+.scr small { color: #6ee7b7; font-size: 12px; }
+.scr p { font-size: 18px; line-height: 2; margin: 4px 0 0; color: #ecfdf5; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; direction: ltr; }
+.keys i { font-style: normal; text-align: center; padding: 6px 0; border-radius: 10px; background: rgba(255, 255, 255, .07); color: #a7f3d0; font-weight: 700; }
+.seg { font: inherit; color: inherit; background: none; border: 0; padding: 1px 3px; border-radius: 8px; cursor: pointer; border-bottom: 2px dashed currentColor; }
+.seg.sp { background: rgba(251, 191, 36, .35); border-bottom-color: #f59e0b; } .seg.sq { background: rgba(56, 189, 248, .3); border-bottom-color: #0ea5e9; }
+.seg.bad { background: var(--rose-soft); }
+.kp { background: rgba(251, 191, 36, .35); padding: 0 6px; border-radius: 6px; } .kq { background: rgba(56, 189, 248, .3); padding: 0 6px; border-radius: 6px; }
+.btn.hp { background: rgba(251, 191, 36, .25); color: #fff; border-color: #f59e0b; } .btn.hq { background: rgba(56, 189, 248, .22); color: #fff; border-color: #38bdf8; }
+.sent { font-size: 19px; line-height: 2.1; text-align: center; background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+.rel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 600px) { .rel { grid-template-columns: 1fr; } }
+.rc { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); display: flex; flex-direction: column; gap: 6px; }
+.rc .rh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.rc-c { border-top: 4px solid #10b981; } .rc-cv { border-top: 4px solid #f59e0b; } .rc-iv { border-top: 4px solid #f59e0b; } .rc-cp { border-top: 4px solid #10b981; }
+.rc.ok { background: var(--ok-soft); } .rc.no { background: var(--rose-soft); }
+.rc p { margin: 0; } .rc .rw { font-size: 14px; }
+.eqv summary { cursor: pointer; font-weight: 700; color: var(--rail); }
+.tt .h-c, .tt .h-cp { background: #d1fae5; } .tt .h-cv, .tt .h-iv { background: #fef3c7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tt .h-c, :root:not([data-theme="light"]) .tt .h-cp { background: #12352a; } :root:not([data-theme="light"]) .tt .h-cv, :root:not([data-theme="light"]) .tt .h-iv { background: #3a2c12; } }
+:root[data-theme="dark"] .tt .h-c, :root[data-theme="dark"] .tt .h-cp { background: #12352a; } :root[data-theme="dark"] .tt .h-cv, :root[data-theme="dark"] .tt .h-iv { background: #3a2c12; }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>الرد الآلي</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the phone menu -->
+  <section class="card hero" id="s0" data-name="الرد الآلي">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>الرد <span>الآلي</span></h1>
+    <p class="sub">الدرس 1-3 · العبارات الشرطية · رياضيات 1 · الفصل الأول</p>
+    <p class="lead">لما تتصلين بمؤسسة، يسمعك الرد الآلي إرشادات على صورة <b>إذا ... فإن ...</b>. هذه <b>عبارة شرطية</b> <span class="m">p → q</span>: الجزء بعد «إذا» هو <b>الفرض</b> <span class="m">p</span>، والجزء بعد «فإن» هو <b>النتيجة</b> <span class="m">q</span>. اضغطي «الفرض» و«النتيجة» لتلوين كل جزء، وجربي رسائل أخرى.</p>
+    <div class="phone" id="hPh" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:10px;justify-content:center"><button class="btn hp" id="hP" type="button">الفرض p</button><button class="btn hq" id="hQ" type="button">النتيجة q</button><button class="btn go" id="hN" type="button">رسالة أخرى</button></div>
+    <p class="narr" id="hNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 1: hypothesis and conclusion -->
+  <section class="card" id="s1" data-name="الفرض والنتيجة">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">الفرض والنتيجة · المثالان 1 و 2</span><h2>أين الفرض؟</h2></div></div>
+    <p class="lead">العبارة قد تأتي بالترتيب المعكوس، أو بلا كلمتي «إذا» و«فإن» أصلًا. تذكري: <b>النتيجة تعتمد على الفرض</b>. اضغطي الجزء الذي يمثل الفرض.</p>
+    <div class="chips" id="aPick" style="margin-top:12px"></div>
+    <div class="sent" id="aS" style="margin-top:12px"></div>
+    <div class="work" id="aW" style="margin-top:10px"></div>
+  </section>
+
+  <!-- 2: truth value -->
+  <section class="card" id="s2" data-name="قيمة الصواب">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">قيمة الصواب للعبارة الشرطية · مثال 3</span><h2>متى تكون الشرطية خاطئة؟</h2></div></div>
+    <p class="lead">العبارة الشرطية خاطئة في حالة واحدة فقط: <b>فرض صائب ونتيجة خاطئة</b>. ولإثبات أنها خاطئة يكفي مثال مضاد. وإذا كان الفرض خاطئًا فالشرطية صائبة مهما كانت النتيجة.</p>
+    <div class="tt" id="bT" style="margin-top:12px"></div>
+    <div class="chips" id="bPick" style="margin-top:12px"></div>
+    <p class="conj" id="bAsk" style="margin-top:10px"></p>
+    <div class="chips" id="bC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="bNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3: related conditionals -->
+  <section class="card" id="s3" data-name="العكس والمعاكس">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">العبارات الشرطية المرتبطة · المثالان 4 و 5</span><h2>أربع عبارات من عبارة واحدة</h2></div></div>
+    <p class="lead"><b>العكس</b> <span class="m">q → p</span> نبدّل الفرض والنتيجة. <b>المعكوس</b> <span class="m">~p → ~q</span> ننفي الاثنين. <b>المعاكس الإيجابي</b> <span class="m">~q → ~p</span> نبدّل وننفي. احكمي على كل بطاقة، ولاحظي من يتفق مع من.</p>
+    <div class="chips" id="cPick" style="margin-top:12px"></div>
+    <div class="rel" id="cR" style="margin-top:12px"></div>
+    <p class="narr" id="cNarr" style="margin-top:10px"></p>
+    <details class="eqv" style="margin-top:12px"><summary>جدول التكافؤ المنطقي (مثال 4)</summary><div class="tt" id="cT" style="margin-top:10px"></div><p class="muted" style="margin-top:6px;font-size:14px">العبارة الشرطية ومعاكسها الإيجابي لهما قيم الصواب نفسها، فهما <b>متكافئتان منطقيًا</b>، وكذلك العكس والمعكوس.</p></details>
+  </section>
+
+  <!-- 4: game -->
+  <section class="card" id="s4" data-name="التحويلة">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">تدرب وحل المسائل</span><h2>حوّلي المكالمة صح</h2></div></div>
+    <p class="lead">ثماني مكالمات: حددي الفرض، أو احكمي على شرطية، أو سمّي العبارة المرتبطة. كل إجابة صحيحة توصل مكالمة.</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <p style="text-align:center;font-weight:700;margin-top:6px" id="gAsk"></p>
+      <div id="gM" style="margin-top:8px"></div>
+      <div class="chips" id="gC" style="justify-content:center;margin-top:10px"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">ابدئي.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>المكالمة التالية</button><button class="btn" id="gReset" type="button">من جديد</button></div>
+    </div>
+  </section>
+
+  <!-- 5: quiz -->
+  <section class="card" id="s5" data-name="الاختبار">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 6: summary -->
+  <section class="card" id="s6" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">آخر محطة</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>العبارة الشرطية</h3><p><span class="m">p → q</span>: إذا <span class="m">p</span> فإن <span class="m">q</span>. <span class="m">p</span> الفرض، و <span class="m">q</span> النتيجة، وقد تُكتب بلا «إذا» و«فإن».</p></div>
+      <div class="plate"><h3>قيمة صوابها</h3><p>خاطئة فقط إذا كان الفرض صائبًا والنتيجة خاطئة. ويكفي مثال مضاد واحد لإثبات أنها خاطئة.</p></div>
+      <div class="plate"><h3>المرتبطة</h3><p>العكس <span class="m">q → p</span>، والمعكوس <span class="m">~p → ~q</span>، والمعاكس الإيجابي <span class="m">~q → ~p</span>. الشرطية تكافئ معاكسها الإيجابي، والعكس يكافئ المعكوس.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, _x subscript, @f{a}{b} fraction, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+
+/* ---------- Matrices ----------
+   M(rows, o) draws a matrix as one table so the brackets always span the rows. Entries are numbers or tex strings.
+   o.cols: headings over the columns; o.rl: labels after the closing bracket (on the right, as in the book);
+   o.cls(i, j): extra classes for an entry; o.tap: entries are buttons-like cells; o.big: hero size. */
+const range = n => [...Array(n).keys()];
+const val = v => typeof v === "number" ? neg(String(v)) : tex(v);
+function M(rows, o = {}) {
+  const m = rows.length;
+  let h = `<table class="mx${o.big ? " big" : ""}${o.tap ? " tap" : ""}${o.sm ? " sm" : ""}">`;
+  if (o.cols) h += `<tr class="hd"><th></th>${o.cols.map((c, j) => `<th data-j="${j}" class="${o.tapHead ? "th-tap" : ""}">${c}</th>`).join("")}<th></th>${o.rl ? "<th></th>" : ""}</tr>`;
+  rows.forEach((r, i) => {
+    h += `<tr>${i === 0 ? `<td class="bl" rowspan="${m}"></td>` : ""}${r.map((v, j) => `<td class="e ${o.cls ? o.cls(i, j) : ""}" data-i="${i}" data-j="${j}"${o.tap ? ` tabindex="0" role="button" aria-label="الصف ${i + 1} العمود ${j + 1}"` : ""}>${val(v)}</td>`).join("")}${i === 0 ? `<td class="br" rowspan="${m}"></td>` : ""}${o.rl ? `<th class="rl${o.tapHead ? " th-tap" : ""}" data-i="${i}">${o.rl[i]}</th>` : ""}</tr>`;
+  });
+  return h + "</table>";
+}
+const sub = (L, i, j) => `${L.toLowerCase()}_{${i}${j}}`;
+const ordTx = (m, n) => `${m} × ${n}`;
+const cnt = (k, one, two, many) => k === 1 ? one : k === 2 ? two : `<b>${k}</b> ${many}`;
+function kinds(rows) {
+  const m = rows.length, n = rows[0].length, k = [];
+  if (m === 1) k.push("row");
+  if (n === 1) k.push("col");
+  if (m === n) k.push("sq");
+  if (rows.every(r => r.every(v => v === 0))) k.push("zero");
+  return k;
+}
+const KN = { row: "مصفوفة صف", col: "مصفوفة عمود", sq: "مصفوفة مربعة", zero: "مصفوفة صفرية" };
+function onCell(el, fn) {
+  el.addEventListener("click", e => { const td = e.target.closest("td.e"); if (td) fn(+td.dataset.i, +td.dataset.j, td); });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("td.e")) { e.preventDefault(); fn(+e.target.dataset.i, +e.target.dataset.j, e.target); } });
+}
+const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() => rnd(lo, hi)));
+
+
+/* ---------- Helpers ---------- */
+$$(".lead .m, .plate .m").forEach(m => { if (!m.children.length) m.outerHTML = tex(m.textContent); });
+const TF = b => b ? "T" : "F";
+const tw = b => b ? "صائبة" : "خاطئة";
+const lit = (s, v) => s.startsWith("~") ? !v[s[1]] : v[s];
+const imp = (e, v) => { const [a, b] = e.split("→").map(s => s.trim()); return !lit(a, v) || lit(b, v); };
+const segHtml = (segs, show) => segs.map((s, i) => s.r ? `<button type="button" class="seg ${show && show.includes(s.r) ? "s" + s.r : ""}" data-i="${i}">${s.t}</button>` : `<span>${s.t}</span>`).join("");
+
+/* ---------- 0. The phone menu ---------- */
+const MSG = [
+  [{ t: "إذا " }, { t: "كنتَ تريد التحدث إلى قسم خدمة العملاء", r: "p" }, { t: "، ف" }, { t: "اضغط الرقم 2", r: "q" }],
+  [{ t: "إذا " }, { t: "أردتَ معرفة رصيدك", r: "p" }, { t: "، ف" }, { t: "اضغط الرقم 1", r: "q" }],
+  [{ t: "اضغط الرقم 9", r: "q" }, { t: " إذا " }, { t: "أردتَ العودة إلى القائمة الرئيسية", r: "p" }],
+  [{ t: "لتحويل مكالمتك إلى موظف", r: "p" }, { t: "، " }, { t: "اضغط الرقم 0", r: "q" }],
+];
+const HN = ["الفرض بعد «إذا» والنتيجة بعد «فإن».", "نفس الصورة: إذا ... فإن ...", "انتبهي: النتيجة جاءت أولًا، والفرض بعد «إذا».", "ما فيها «إذا» أصلًا، لكنها شرطية: إذا أردت تحويل مكالمتك إلى موظف، فاضغط الرقم 0."];
+const H = { k: 0, on: [] };
+function hDraw() {
+  $("#hPh").innerHTML = `<div class="scr"><small>☎ الرد الآلي</small><p>${segHtml(MSG[H.k], H.on)}</p></div><div class="keys">${"123456789*0#".split("").map(c => `<i>${c}</i>`).join("")}</div>`;
+  $("#hNarr").innerHTML = H.on.length === 2 ? `<b>الفرض</b> <span class="kp">p</span> و<b>النتيجة</b> <span class="kq">q</span>. ${HN[H.k]}` : "اضغطي «الفرض» ثم «النتيجة».";
+}
+$("#hP").onclick = () => { if (!H.on.includes("p")) H.on.push("p"); hDraw(); };
+$("#hQ").onclick = () => { if (!H.on.includes("q")) H.on.push("q"); hDraw(); };
+$("#hN").onclick = () => { H.k = (H.k + 1) % MSG.length; H.on = []; hDraw(); };
+hDraw();
+
+/* ---------- 1. Find the hypothesis ---------- */
+const S1 = [
+  { name: "مثال 1a", segs: [{ t: "إذا " }, { t: "كان الطقس ماطرًا", r: "p" }, { t: "، ف" }, { t: "سوف أستعمل المظلة", r: "q" }, { t: "." }], P: "الطقس ماطر.", Q: "سوف أستعمل المظلة.", W: "مكتوبة أصلًا على صورة (إذا ... فإن ...)." },
+  { name: "مثال 1b", segs: [{ t: "يقبل العدد القسمة على 10", r: "q" }, { t: " إذا " }, { t: "كان آحاده صفرًا", r: "p" }, { t: "." }], P: "آحاد العدد صفر.", Q: "يقبل العدد القسمة على 10", W: "إذا كان آحاد العدد صفرًا، فإنه يقبل القسمة على 10" },
+  { name: "تحقق 1A", segs: [{ t: "إذا " }, { t: "كان لمضلع ستة أضلاع", r: "p" }, { t: "، ف" }, { t: "إنه سداسي", r: "q" }, { t: "." }], P: "للمضلع ستة أضلاع.", Q: "المضلع سداسي.", W: "مكتوبة أصلًا على صورة (إذا ... فإن ...)." },
+  { name: "تحقق 1B", segs: [{ t: "سيتم إنجاز طبعة ثانية من الكتاب", r: "q" }, { t: "، إذا " }, { t: "بيعت نسخ الطبعة الأولى كلها", r: "p" }, { t: "." }], P: "بيعت نسخ الطبعة الأولى كلها.", Q: "سيتم إنجاز طبعة ثانية من الكتاب.", W: "إذا بيعت نسخ الطبعة الأولى كلها، فإنه سيتم إنجاز طبعة ثانية من الكتاب." },
+  { name: "مثال 2a", segs: [{ t: "الثدييات", r: "p" }, { t: " " }, { t: "حيوانات من ذوات الدم الحار", r: "q" }, { t: "." }], P: "الحيوان من الثدييات.", Q: "هو من ذوات الدم الحار.", W: "إذا كان الحيوان من الثدييات، فإنه من ذوات الدم الحار." },
+  { name: "مثال 2b", segs: [{ t: "المنشور الذي قاعدتاه مضلعان منتظمان", r: "p" }, { t: "، " }, { t: "يكون منتظمًا", r: "q" }, { t: "." }], P: "قاعدتا المنشور مضلعان منتظمان.", Q: "يكون المنشور منتظمًا.", W: "إذا كانت قاعدتا المنشور مضلعين منتظمين، فإنه يكون منتظمًا." },
+];
+const A1 = { d: null, done: false };
+function s1Show(d) {
+  A1.d = d; A1.done = false;
+  $("#aS").innerHTML = segHtml(d.segs);
+  $("#aW").innerHTML = `<p class="muted">اضغطي الجزء الذي يمثل الفرض.</p>`;
+}
+$("#aS").addEventListener("click", e => {
+  const b = e.target.closest(".seg"); if (!b || A1.done) return;
+  const d = A1.d, s = d.segs[+b.dataset.i];
+  if (s.r !== "p") { b.classList.add("bad"); $("#aW").innerHTML = `<p class="narr"><span class="tagno">راجعي</span> هذا الجزء يعتمد على الآخر، فهو النتيجة. الفرض هو الشرط الذي إذا تحقق تحققت النتيجة.</p>`; return; }
+  A1.done = true; $("#aS").innerHTML = segHtml(d.segs, ["p", "q"]);
+  $("#aW").innerHTML = `<div class="wl rtl"><small>p</small><span><b>الفرض:</b> ${d.P}</span></div><div class="wl rtl"><small>q</small><span><b>النتيجة:</b> ${d.Q}</span></div><div class="wl rtl cur"><small>←</small><span><b>إذا ... فإن ...:</b> ${d.W}</span></div>`;
+});
+pickChips($("#aPick"), S1, d => d.name, s1Show);
+
+/* ---------- 2. Truth value of a conditional ---------- */
+const ROWS = [[true, true], [true, false], [false, true], [false, false]];
+function ttImp(hl) {
+  $("#bT").innerHTML = `<table><tr><th>${tex("p")}</th><th>${tex("q")}</th><th class="res">${tex("p → q")}</th></tr>${ROWS.map(([p, q], i) => `<tr class="${hl.includes(i) ? "hl" : ""}"><td>${TF(p)}</td><td>${TF(q)}</td><td class="${p && !q ? "no" : "ok"}">${TF(!p || q)}</td></tr>`).join("")}</table>`;
+}
+const S2 = [
+  { name: "مثال 3a", s: "عند قسمة عدد صحيح على عدد صحيح آخر، يكون الناتج عددًا صحيحًا أيضًا.", v: false, rows: [1], why: "مثال مضاد: $1 ÷ 2 = 0.5$، و $0.5$ ليس عددًا صحيحًا. الفرض صائب والنتيجة خاطئة، فالشرطية خاطئة." },
+  { name: "مثال 3b", s: "إذا كان الشهر القادم هو رمضان، فإن هذا الشهر هو شهر شعبان.", v: true, rows: [0], why: "رمضان يلي شعبان، فكلما كان الفرض صائبًا كانت النتيجة صائبة أيضًا." },
+  { name: "مثال 3c", s: "إذا كان للمثلث أربعة أضلاع، فإنه مضلع مقعر.", v: true, rows: [2, 3], why: "لا يمكن أن يكون للمثلث أربعة أضلاع، فالفرض خاطئ. وعندما يكون الفرض خاطئًا تكون الشرطية صائبة." },
+  { name: "تحقق 3A", s: "إذا كانت $∠A$ حادة، فإن $m∠A = 35°$.", v: false, rows: [1], why: "مثال مضاد: $m∠A = 50°$ زاوية حادة، لكن قياسها ليس $35°$." },
+  { name: "تحقق 3B", s: "إذا كان $√x = -1$، فإن $(-1)^2 = -1$.", v: true, rows: [2, 3], why: "الجذر التربيعي الرئيسي لا يكون سالبًا، فالفرض خاطئ دائمًا، إذن الشرطية صائبة." },
+];
+const B2 = { d: null, done: false };
+function s2Show(d) {
+  B2.d = d; B2.done = false; ttImp([]);
+  $("#bAsk").innerHTML = T(d.s);
+  $("#bC").innerHTML = [true, false].map(b => `<button type="button" class="chip" data-v="${b}">${tw(b)}</button>`).join("");
+  $("#bNarr").textContent = "صائبة أم خاطئة؟";
+}
+$("#bC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || B2.done) return;
+  const d = B2.d, ok = (b.dataset.v === "true") === d.v; B2.done = true;
+  $("#bC").querySelectorAll(".chip").forEach(x => (x.dataset.v === "true") === d.v && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  ttImp(d.rows);
+  $("#bNarr").innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(d.why)}`;
+});
+pickChips($("#bPick"), S2, d => d.name, s2Show);
+
+/* ---------- 3. Converse, inverse, contrapositive ---------- */
+const KINDS = [
+  { k: "c", name: "العبارة الشرطية", e: "p → q" },
+  { k: "cv", name: "العكس", e: "q → p" },
+  { k: "iv", name: "المعكوس", e: "~p → ~q" },
+  { k: "cp", name: "المعاكس الإيجابي", e: "~q → ~p" },
+];
+const S3 = [
+  { name: "مثال 5: الأسد", p: "كان الحيوان أسدًا", q: "قط يستطيع أن يزأر", s: { c: "إذا كان الحيوان أسدًا، فإنه قط يستطيع أن يزأر.", cv: "إذا كان الحيوان قطًا يستطيع أن يزأر، فإنه أسد.", iv: "إذا لم يكن الحيوان أسدًا، فإنه لا يكون قطًا يستطيع أن يزأر.", cp: "إذا لم يكن الحيوان قطًا يستطيع أن يزأر، فإنه لا يكون أسدًا." },
+    v: { c: true, cv: false, iv: false, cp: true }, why: { c: "الأسود قطط تستطيع أن تزأر.", cv: "مثال مضاد: النمر قط يستطيع أن يزأر، لكنه ليس أسدًا.", iv: "مثال مضاد: النمر ليس أسدًا، لكنه قط يستطيع أن يزأر.", cp: "تكافئ العبارة الشرطية الصائبة." } },
+  { name: "الزاوية 35°", s: { c: "إذا كانت $m∠A = 35°$، فإن $∠A$ حادة.", cv: "إذا كانت $∠A$ حادة، فإن $m∠A = 35°$.", iv: "إذا كانت $m∠A ≠ 35°$، فإن $∠A$ ليست حادة.", cp: "إذا لم تكن $∠A$ حادة، فإن $m∠A ≠ 35°$." },
+    v: { c: true, cv: false, iv: false, cp: true }, why: { c: "$35°$ أقل من $90°$.", cv: "مثال مضاد: $m∠A = 50°$.", iv: "مثال مضاد: $m∠A = 50°$ ليست $35°$ لكنها حادة.", cp: "الزاوية غير الحادة قياسها $90°$ أو أكثر، فليس $35°$." } },
+  { name: "تحقق 5A", s: { c: "إذا كان للزاويتين القياس نفسه، فإنهما متطابقتان.", cv: "إذا كانت الزاويتان متطابقتين، فإن لهما القياس نفسه.", iv: "إذا لم يكن للزاويتين القياس نفسه، فإنهما غير متطابقتين.", cp: "إذا كانت الزاويتان غير متطابقتين، فإنه ليس لهما القياس نفسه." },
+    v: { c: true, cv: true, iv: true, cp: true }, why: { c: "هذا تعريف تطابق الزوايا.", cv: "التطابق يعني تساوي القياس.", iv: "إذا اختلف القياس فلا تطابق.", cp: "تكافئ العبارة الشرطية." } },
+  { name: "تحقق 5B: الفأر", s: { c: "إذا كان الحيوان فأرًا، فإنه من القوارض.", cv: "إذا كان الحيوان من القوارض، فإنه فأر.", iv: "إذا لم يكن الحيوان فأرًا، فإنه ليس من القوارض.", cp: "إذا لم يكن الحيوان من القوارض، فإنه ليس فأرًا." },
+    v: { c: true, cv: false, iv: false, cp: true }, why: { c: "الفأر من القوارض.", cv: "مثال مضاد: السنجاب من القوارض وليس فأرًا.", iv: "مثال مضاد: السنجاب ليس فأرًا لكنه من القوارض.", cp: "تكافئ العبارة الشرطية الصائبة." } },
+];
+const C3 = { d: null, ans: {} };
+function s3Draw() {
+  const d = C3.d;
+  $("#cR").innerHTML = KINDS.map(K => {
+    const a = C3.ans[K.k], done = a !== undefined, ok = a === d.v[K.k];
+    return `<div class="rc rc-${K.k}${done ? (ok ? " ok" : " no") : ""}" data-k="${K.k}"><div class="rh"><b>${K.name}</b>${tex(K.e)}</div><p>${T(d.s[K.k])}</p>
+      ${done ? `<p class="rw">${ok ? "✓" : "✗"} ${tw(d.v[K.k])}: ${T(d.why[K.k])}</p>` : `<div class="chips"><button type="button" class="chip" data-v="true">صائبة</button><button type="button" class="chip" data-v="false">خاطئة</button></div>`}</div>`;
+  }).join("");
+  const n = Object.keys(C3.ans).length;
+  $("#cNarr").innerHTML = n < 4 ? "احكمي على البطاقات الأربع." : `لاحظي: العبارة الشرطية ومعاكسها الإيجابي ${d.v.c === d.v.cp ? "لهما القيمة نفسها" : "مختلفتان"}، والعكس والمعكوس ${d.v.cv === d.v.iv ? "لهما القيمة نفسها" : "مختلفان"}. العبارات التي لها قيم الصواب نفسها <b>متكافئة منطقيًا</b>.`;
+}
+$("#cR").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const k = b.closest(".rc").dataset.k; C3.ans[k] = b.dataset.v === "true"; s3Draw();
+});
+pickChips($("#cPick"), S3, d => d.name.replace(/(\d+°)/, "$1"), d => { C3.d = d; C3.ans = {}; s3Draw(); });
+$("#cT").innerHTML = `<table><tr><th>${tex("p")}</th><th>${tex("q")}</th>${KINDS.map(K => `<th class="h-${K.k}">${tex(K.e)}</th>`).join("")}</tr>${ROWS.map(([p, q]) => `<tr><td>${TF(p)}</td><td>${TF(q)}</td>${KINDS.map(K => `<td class="h-${K.k}">${TF(imp(K.e, { p, q }))}</td>`).join("")}</tr>`).join("")}</table>`;
+
+/* ---------- 4. Game ---------- */
+const HYP = [...S1, ...MSG.map((segs, k) => ({ segs, P: segs.find(s => s.r === "p").t }))];
+const G = { n: 0, right: 0, res: [], cur: null, done: false };
+const ROUNDS = 8;
+function gLamps() { $("#gLamps").innerHTML = range(ROUNDS).map(k => `<i class="${G.res[k] === true ? "on" : G.res[k] === false ? "bad" : ""}"></i>`).join(""); }
+function gMake() {
+  const t = G.n % 3;
+  if (t === 0) {
+    const d = HYP[rnd(0, HYP.length - 1)], ps = d.segs.filter(s => s.r);
+    return { ask: "ما الفرض في هذه العبارة؟", html: `<p class="conj">${d.segs.map(s => s.t).join("")}</p>`, opts: [ps.find(s => s.r === "p").t, ps.find(s => s.r === "q").t], ans: 0, why: "الفرض هو الشرط، والنتيجة تعتمد عليه." };
+  }
+  if (t === 1) {
+    const K = KINDS[rnd(0, 3)], v = { p: Math.random() < .5, q: Math.random() < .5 }, val = imp(K.e, v);
+    const [a, b] = K.e.split("→").map(s => s.trim());
+    return { ask: `إذا كانت ${tex("p")} ${tw(v.p)} و ${tex("q")} ${tw(v.q)}، فما قيمة صواب ${tex(K.e)}؟`, html: "", opts: [tw(val), tw(!val)], ans: 0, two: true,
+      why: `الفرض ${tex(a)} ${tw(lit(a, v))} والنتيجة ${tex(b)} ${tw(lit(b, v))}. ${lit(a, v) && !lit(b, v) ? "فرض صائب ونتيجة خاطئة، فالشرطية خاطئة." : "ما فيه فرض صائب مع نتيجة خاطئة، فالشرطية صائبة."}` };
+  }
+  const d = S3[rnd(0, S3.length - 1)], K = KINDS[rnd(1, 3)];
+  return { ask: "ما علاقة العبارة الثانية بالأولى؟", html: `<p class="conj">${T(d.s.c)}</p><p class="conj" style="margin-top:6px">${T(d.s[K.k])}</p>`, opts: [K.name, ...KINDS.slice(1).filter(x => x !== K).map(x => x.name)], ans: 0, why: `${K.name} ${tex(K.e)}: ${{ cv: "بدّلنا الفرض والنتيجة", iv: "نفينا الفرض والنتيجة", cp: "بدّلنا ونفينا" }[K.k]}.` };
+}
+function gRound() {
+  const c = G.cur = gMake(); G.done = false;
+  $("#gNo").textContent = `المكالمة ${G.n + 1} من ${ROUNDS}`;
+  $("#gNext").disabled = true;
+  $("#gAsk").innerHTML = c.ask; $("#gM").innerHTML = c.html;
+  const opts = c.opts.map((o, k) => ({ o, ok: k === c.ans }));
+  $("#gC").innerHTML = (c.two ? opts.sort((a, b) => a.o === "صائبة" ? -1 : 1) : shuffle(opts)).map(x => `<button type="button" class="chip" data-ok="${x.ok}">${x.o}</button>`).join("");
+  $("#gNarr").textContent = "اختاري الإجابة.";
+}
+$("#gC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || G.done) return;
+  const c = G.cur, ok = b.dataset.ok === "true"; G.done = true;
+  $("#gC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  G.res[G.n] = ok; if (ok) G.right++; gLamps();
+  $("#gNarr").innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(c.why)}`;
+  if (G.n + 1 < ROUNDS) $("#gNext").disabled = false;
+  else $("#gNarr").innerHTML += `<br><b>وصّلتِ ${G.right} من ${ROUNDS} مكالمات${G.right === ROUNDS ? " ☎ ولا مكالمة ضاعت!" : ""}</b>`;
+});
+$("#gNext").onclick = () => { G.n++; gRound(); };
+$("#gReset").onclick = () => { Object.assign(G, { n: 0, right: 0, res: [] }); gLamps(); gRound(); };
+gLamps(); gRound();
+
+/* ---------- 5. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const QUIZ = [
+  { q: () => "ما الفرض في العبارة: «يوم غد هو السبت إذا كان اليوم هو الجمعة»؟", ref: "تأكد 1",
+    opts: ["اليوم هو الجمعة", "يوم غد هو السبت", "اليوم هو السبت", "يوم غد هو الجمعة"], why: "الفرض جاء بعد «إذا»: اليوم هو الجمعة. والنتيجة: يوم غد هو السبت." },
+  { q: () => "اكتبي على صورة (إذا ... فإن ...): «الشخص الذي تجاوز عمره 18 عامًا يمكنه استخراج رخصة قيادة».", ref: "تأكد 5",
+    opts: ["إذا تجاوز عمر الشخص 18 عامًا، فإنه يمكنه استخراج رخصة قيادة.", "إذا استخرج الشخص رخصة قيادة، فإن عمره تجاوز 18 عامًا.", "إذا لم يتجاوز عمر الشخص 18 عامًا، فإنه لا يستخرج رخصة قيادة.", "إذا كان الشخص يقود، فإن عمره 18 عامًا."], why: "الفرض: تجاوز عمر الشخص 18 عامًا. النتيجة: يمكنه استخراج رخصة قيادة. (الخيار الثاني هو العكس، والثالث هو المعكوس)" },
+  { q: () => "ما قيمة صواب العبارة: «إذا كان $x^2 = 16$، فإن $x = 4$»؟", ref: "تأكد 10",
+    opts: ["خاطئة، مثال مضاد: $x = -4$", "صائبة دائمًا", "خاطئة، مثال مضاد: $x = 4$", "صائبة لأن الفرض خاطئ"], why: "$(-4)^2 = 16$ فالفرض صائب، لكن $x = -4 ≠ 4$ فالنتيجة خاطئة. إذن العبارة خاطئة." },
+  { q: () => "ما قيمة صواب العبارة: «إذا كان قياس الزاوية القائمة $95°$، فإن الزاوية تكون حادة»؟", ref: "تأكد 14",
+    opts: ["صائبة، لأن الفرض خاطئ", "خاطئة، لأن النتيجة خاطئة", "خاطئة، لأن $95°$ زاوية منفرجة", "لا يمكن تحديدها"], why: "قياس الزاوية القائمة $90°$ دائمًا، فالفرض خاطئ. وعندما يكون الفرض خاطئًا تكون الشرطية صائبة." },
+  { q: () => "ما عكس العبارة: «إذا كان العدد يقبل القسمة على 2، فإنه يقبل القسمة على 4»؟ وما قيمة صوابه؟", ref: "تأكد 17",
+    opts: ["إذا كان العدد يقبل القسمة على 4، فإنه يقبل القسمة على 2. صائب", "إذا كان العدد يقبل القسمة على 4، فإنه يقبل القسمة على 2. خاطئ", "إذا لم يقبل العدد القسمة على 2، فإنه لا يقبل القسمة على 4. خاطئ", "إذا لم يقبل العدد القسمة على 4، فإنه لا يقبل القسمة على 2. صائب"], why: "العكس نبدّل فيه الفرض والنتيجة. وكل عدد يقبل القسمة على 4 يقبل القسمة على 2، فالعكس صائب. (أما الأصلية فخاطئة: 6)" },
+  { q: () => "ما المعاكس الإيجابي للعبارة: «جميع الأعداد الكلية أعداد صحيحة»؟", ref: "تأكد 18",
+    opts: ["إذا لم يكن العدد صحيحًا، فإنه لا يكون كليًا.", "إذا كان العدد صحيحًا، فإنه عدد كلي.", "إذا لم يكن العدد كليًا، فإنه لا يكون صحيحًا.", "إذا كان العدد كليًا، فإنه عدد صحيح."], why: "الشرطية: إذا كان العدد كليًا، فإنه صحيح. المعاكس الإيجابي نبدّل وننفي: إذا لم يكن العدد صحيحًا، فإنه لا يكون كليًا. وهو صائب مثل الشرطية." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q())} <span class="muted" style="font-size:13px">(${it.ref})</span></div>
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "☎ تحويلة ممتازة!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("conditional-statements", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>

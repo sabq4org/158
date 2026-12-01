@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوح المسامير</title>
+<meta name="description" content="درس تفاعلي: المسلّمات والبراهين الحرّة، رياضيات 1، الدرس 1-5">
+<meta name="theme-color" content="#172554">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «لوح المسامير»: lesson 1-5 told on a workshop pegboard. Two nails take one straight string, three nails not
+   on one string hold one pane of glass: the postulates. Stations: the board, the seven postulates (example 1),
+   always/sometimes/never (example 2), building a paragraph proof (example 3), the workshop game, the quiz and
+   the summary. */
+:root {
+  --bg: #eef4ef;
+  --panel: #ffffff;
+  --panel-2: #f2f7f3;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #d3e2d7;
+  --rail: #1d6b3c;
+  --rail-soft: #dcefe2;
+  --zone: rgba(31, 111, 120, .22);
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sub { font-size: .68em; vertical-align: -.32em; line-height: 0; font-style: normal; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: pitch lines along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, #1e40af, #172554 55%, #0b1533); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#bfdbfe, #bfdbfe) 0 1px / 100% 2px no-repeat, linear-gradient(#bfdbfe, #bfdbfe) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #5fae78 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #fde047; }
+.hero .sub { color: #bfdbfe; font-weight: 600; }
+.hero .lead { color: #e3f3e8; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Matrices */
+.mxbox { direction: ltr; text-align: center; overflow-x: auto; padding: 4px 0; }
+.mxbox.pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mxbox .m.q { font-size: 26px; }
+.mx { display: inline-table; border-collapse: separate; border-spacing: 3px; direction: ltr; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.mx td.e { padding: 1px 9px; text-align: center; font-size: 1.12em; border-radius: 8px; min-width: 2em; white-space: nowrap; transition: background .2s, box-shadow .2s, opacity .2s; }
+.mx td.e .m { font-size: 1em; }
+.mx td.bl, .mx td.br { width: 7px; border: 2px solid currentColor; padding: 0; }
+.mx td.bl { border-right: 0; border-radius: 4px 0 0 4px; }
+.mx td.br { border-left: 0; border-radius: 0 4px 4px 0; }
+.mx th { font: 600 12.5px var(--font); color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.mx th.rl { text-align: left; padding-left: 8px; }
+.mx th.th-tap { cursor: pointer; color: var(--rail); text-decoration: underline dotted; }
+.mx th.th-tap:hover { color: var(--ink); }
+.mx.big td.e { font-size: 1.5em; padding: 4px 13px; }
+.mx.sm td.e { font-size: 1em; padding: 0 6px; min-width: 1.4em; }
+.mx.tap td.e { cursor: pointer; background: var(--panel-2); box-shadow: inset 0 -3px 0 var(--line); }
+.mx.tap td.e:hover { box-shadow: inset 0 0 0 2px var(--rail); }
+.mx td.e.r { background: var(--blue-soft); }
+.mx td.e.c { background: var(--red-soft); }
+.mx td.e.on { background: #fde047; color: #1a1a1a; font-weight: 700; box-shadow: 0 0 0 2px #e0a800; }
+.mx td.e.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); font-weight: 700; }
+.mx td.e.no { background: var(--rose-soft); box-shadow: inset 0 0 0 2px var(--rose); }
+.mx td.e.dim { opacity: .35; }
+.cb { color: var(--blue); } .cr { color: var(--red); }
+.hero .stand { background: rgba(0, 0, 0, .18); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 12px; }
+.hero .cap { font-size: 12.5px; color: #bfdbfe; text-align: center; }
+.hero .mx { color: #fff; }
+.hero .mx th { color: #bfdbfe; }
+.hero .mx.tap td.e { background: rgba(255, 255, 255, .08); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.hero .mx td.e.r { background: rgba(127, 179, 238, .32); }
+.hero .mx td.e.c { background: rgba(255, 154, 102, .32); }
+.hero .mx td.e.on { background: #fde047; color: #1a1a1a; }
+.hero .cb { color: #9cc8ff; } .hero .cr { color: #ffb08a; }
+.hero .ord { background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 10px 14px; }
+.big-ord { font-size: 30px; text-align: center; }
+.kind { display: inline-block; margin-top: 6px; background: #fde047; color: #1a1a1a; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 14px; }
+.btn.sm { padding: 3px 12px; font-size: 14px; }
+.hero .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 15px; }
+.piece.done { border-color: var(--ok); }
+.chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.chip.x { opacity: .5; }
+.btn.bad { background: var(--rose-soft); border-color: var(--rose); }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.type { border: 1.5px solid var(--line); border-top: 5px solid var(--rail); border-radius: 14px; padding: 10px; background: var(--panel-2); text-align: center; }
+.type:nth-child(2) { border-top-color: var(--red); } .type:nth-child(3) { border-top-color: var(--blue); } .type:nth-child(4) { border-top-color: var(--plum); }
+.type h4 { margin: 0; font-size: 15px; } .type p { font-size: 13.5px; }
+.mini-h { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.cardsP { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.pc { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel-2); font-size: 14px; }
+.pc b { display: block; color: var(--rail); }
+.ftbl { border-collapse: collapse; margin: 8px auto 0; font-size: 14px; text-align: center; }
+.ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
+.ftbl th { background: var(--rail-soft); }
+.qq .mx { margin: 4px 0; }
+@media (max-width: 760px) {
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
+}
+
+.work { display: flex; flex-direction: column; gap: 8px; }
+.wl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; direction: ltr; padding: 6px 10px; border-radius: 12px; overflow-x: auto; }
+.wl small { direction: rtl; color: var(--rail); font-weight: 700; font-size: 13px; margin-left: auto; }
+.wl.rtl { direction: rtl; flex-wrap: nowrap; align-items: flex-start; }
+.wl.rtl small { margin-left: 0; min-width: 1.4em; height: 1.4em; display: inline-grid; place-items: center; border-radius: 50%; background: var(--rail); color: #fff; font-size: 12px; flex: none; }
+.wl.cur { background: var(--rail-soft); }
+.verdict { text-align: center; font-weight: 700; border-radius: 12px; padding: 8px 12px; }
+.verdict.yes { background: var(--ok-soft); color: var(--ok); } .verdict.no { background: var(--rose-soft); color: var(--rose); }
+.plot { width: 100%; max-width: 560px; display: block; margin: 0 auto; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel-2); }
+.plot text { font-family: "Times New Roman", serif; fill: currentColor; }
+.plot .lb { font-size: 16px; font-style: italic; font-weight: 700; }
+.plot .ax { font-family: inherit; font-size: 12px; opacity: .75; }
+.plot .gr { stroke: var(--line); }
+.plot .ln { stroke: currentColor; stroke-width: 2.2; fill: none; }
+.plot .ln.a { stroke: var(--rail); } .plot .ln.b { stroke: #f59e0b; } .plot .ln.dim { opacity: .3; stroke-dasharray: 5 5; }
+.plot .sh { fill: var(--rail-soft); stroke: currentColor; stroke-width: 2; }
+.plot .pt { fill: currentColor; }
+.plot .arc { fill: none; stroke-width: 2.5; } .plot .arc.a { stroke: var(--rail); } .plot .arc.b { stroke: #f59e0b; }
+.plot .tick line { stroke: var(--rose); stroke-width: 2.5; }
+.key { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 13px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 5px; vertical-align: -1px; }
+.conj { text-align: center; font-size: 17px; background: var(--panel-2); border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; }
+.hero .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.hero .chip.wrong { background: rgba(244, 63, 94, .3); }
+.hero .chip.right { background: rgba(16, 185, 129, .35); border-color: #34d399; }
+
+/* «لوح المسامير» theme: blueprint navy with a workshop pegboard, a row of nail heads along the cards */
+:root { --rail: #1d4ed8; --rail-soft: #dbe7fe; --bg: #f2f5fb; --panel-2: #f7f9fd; --line: #d8e0ef; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rail: #93c5fd; --rail-soft: #172a52; } }
+:root[data-theme="dark"] { --rail: #93c5fd; --rail-soft: #172a52; }
+.card::after { height: 10px; inset: auto 0 6px 0; opacity: .75; background: radial-gradient(circle, #94a3b8 0 3.5px, #475569 3.6px 4.5px, transparent 5px) 0 50% / 30px 10px repeat-x; }
+.hero::after { opacity: .95; }
+.m .co { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.board { max-width: 460px; margin-inline: auto; }
+.plot.nb .wood { fill: #8b5e34; stroke: #5b3a1d; stroke-width: 3; }
+.plot.nb .grain { fill: none; stroke: #6f4826; stroke-width: 1.2; opacity: .55; }
+.plot.nb .fan { stroke: rgba(254, 240, 138, .45); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.plot.nb .str { stroke: #fde047; stroke-width: 3; }
+.plot.nb .glass { fill: rgba(191, 219, 254, .45); stroke: none; }
+.plot.nb .nail { cursor: pointer; }
+.plot.nb .hd { fill: #d1d5db; stroke: #1f2937; stroke-width: 2.5; }
+.plot.nb .nail.on .hd { fill: #fde047; stroke: #713f12; }
+.plot.nb .nl { fill: #fff; font-size: 15px; font-weight: 700; font-style: italic; font-family: "Times New Roman", serif; }
+.plot .lbs { font-size: 12px; font-style: italic; font-family: "Times New Roman", serif; fill: currentColor; }
+.plot .pl { fill: var(--rail-soft); stroke: var(--rail); stroke-width: 1.5; } .plot .pl.v { opacity: .75; }
+.plot .pane { fill: var(--panel-2); stroke: var(--line); stroke-width: 1.5; }
+.plot .tick { stroke: var(--rail); stroke-width: 2; }
+.posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.pos { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 10px; transition: box-shadow .3s, border-color .3s; }
+.pos svg { display: block; width: 100%; max-width: 170px; margin: 0 auto 4px; }
+.pos b { color: var(--rail); font-size: 14px; } .pos p { margin: 2px 0 0; font-size: 14px; line-height: 1.7; }
+.pos.hit { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, .35); }
+#aC .chip { direction: ltr; min-width: 3.2em; }
+.steps5 { margin: 0; padding-inline-start: 1.4em; display: grid; gap: 2px; font-size: 15px; }
+.steps5 li::marker { color: var(--rail); font-weight: 700; }
+.gp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 600px) { .gp { grid-template-columns: 1fr; } }
+.gp > div { background: var(--rail-soft); border-radius: 12px; padding: 6px 12px; }
+.gp small { display: block; color: var(--rail); font-weight: 700; font-size: 12.5px; }
+.para { min-height: 3.4em; background: var(--panel-2); border: 1.5px dashed var(--rail); border-radius: 14px; padding: 10px 14px; line-height: 2; }
+.para.fin { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
+.para span + span { margin-inline-start: 4px; }
+.bank { display: grid; gap: 6px; }
+.bk { font: inherit; color: inherit; text-align: start; background: var(--panel); border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 12px; cursor: pointer; line-height: 1.9; }
+.bk:hover { border-color: var(--rail); }
+.bk.shake { animation: shk .4s; border-color: var(--rose); background: var(--rose-soft); }
+@keyframes shk { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>لوح المسامير</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the nail board -->
+  <section class="card hero" id="s0" data-name="لوح المسامير">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>لوح <span>المسامير</span></h1>
+    <p class="sub">الدرس 1-5 · المسلّمات والبراهين الحرّة · رياضيات 1 · الفصل الأول</p>
+    <p class="lead">في ورشة النجارة لوح فيه ستة مسامير وخيط مشدود. اختاري مسمارين: كم خيطًا مستقيمًا يمر بهما؟ ثم أضيفي مسمارًا ثالثًا. هذه الحقائق نقبلها <b>دون برهان</b>، وتسمّى <b>مسلّمات</b>.</p>
+    <div class="board" id="hB" style="margin-top:12px"></div>
+    <p class="narr" id="hNarr" style="margin-top:10px"></p>
+    <div class="row" style="margin-top:10px;justify-content:center"><button class="btn" id="hR" type="button">فكّي الخيوط</button></div>
+  </section>
+
+  <!-- 1: the seven postulates -->
+  <section class="card" id="s1" data-name="المسلّمات السبع">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">النقاط والمستقيمات والمستويات · مثال 1</span><h2>سبع مسلّمات</h2></div></div>
+    <p class="lead"><b>المسلّمة</b> (البدهية) عبارة تصف علاقة أساسية بين المفاهيم الهندسية، وتُقبل على أنها صحيحة دون برهان. اختاري عبارة، ثم حددي المسلّمة التي تبررها.</p>
+    <div class="posts" id="aG" style="margin-top:12px"></div>
+    <div class="chips" id="aPick" style="margin-top:14px"></div>
+    <p class="conj" id="aAsk" style="margin-top:10px"></p>
+    <div class="chips" id="aC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="aNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 2: always, sometimes, never -->
+  <section class="card" id="s2" data-name="دائمًا أم أحيانًا؟">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">تحليل العبارات بالمسلّمات · مثال 2</span><h2>دائمًا، أحيانًا، أم أبدًا؟</h2></div></div>
+    <p class="lead">العبارة <b>صائبة دائمًا</b> إذا كانت مسلّمة تضمنها، و<b>أحيانًا</b> إذا وُجد شكل يحققها وشكل لا يحققها، و<b>غير صائبة أبدًا</b> إذا كانت تناقض مسلّمة.</p>
+    <div class="chips" id="bPick" style="margin-top:12px"></div>
+    <p class="conj" id="bAsk" style="margin-top:10px"></p>
+    <div class="chips" id="bC" style="justify-content:center;margin-top:10px"></div>
+    <div id="bFig" style="margin-top:10px"></div>
+    <p class="narr" id="bNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3: paragraph proof -->
+  <section class="card" id="s3" data-name="البرهان الحر">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">البرهان الحر · مثال 3</span><h2>رتّبي البرهان</h2></div></div>
+    <p class="lead"><b>البرهان</b> دليل منطقي كل عبارة فيه مبررة بعبارة سبق إثباتها أو قُبلت صحتها. وفي <b>البرهان الحر</b> نكتب فقرة تفسر لماذا التخمين صحيح. العبارة التي يُثبت صحتها تسمى <b>نظرية</b>.</p>
+    <ol class="steps5" style="margin-top:10px">
+      <li>اكتبي المعطيات.</li><li>اكتبي ما تريدين إثباته.</li><li>كوّني سلسلة استنتاجات من المعطيات إلى المطلوب.</li><li>برّري كل عبارة بتعريف أو خاصية أو مسلّمة أو نظرية.</li><li>اختمي بالعبارة المطلوب إثباتها.</li>
+    </ol>
+    <div class="chips" id="cPick" style="margin-top:12px"></div>
+    <div id="cFig" style="margin-top:10px"></div>
+    <div class="gp" id="cGP" style="margin-top:8px"></div>
+    <div class="para" id="cPara" style="margin-top:10px"></div>
+    <div class="bank" id="cBank" style="margin-top:10px"></div>
+    <p class="narr" id="cNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 4: game -->
+  <section class="card" id="s4" data-name="الورشة">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">تدرب وحل المسائل</span><h2>ثماني مهام في الورشة</h2></div></div>
+    <p class="lead">مرة تذكرين المسلّمة، ومرة تحكمين: دائمًا أم أحيانًا أم أبدًا، ومرة تختارين الخطوة التالية في برهان حر.</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <p style="text-align:center;font-weight:700;margin-top:6px" id="gAsk"></p>
+      <div id="gM" style="margin-top:8px"></div>
+      <div class="chips" id="gC" style="justify-content:center;margin-top:10px"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">ابدئي.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>المهمة التالية</button><button class="btn" id="gReset" type="button">من جديد</button></div>
+    </div>
+  </section>
+
+  <!-- 5: quiz -->
+  <section class="card" id="s5" data-name="الاختبار">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 6: summary -->
+  <section class="card" id="s6" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">آخر محطة</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>المسلّمة</h3><p>عبارة تصف علاقة أساسية، تُقبل دون برهان. مثل: يمر بنقطتين مستقيم واحد فقط، ويتقاطع مستويان في مستقيم.</p></div>
+      <div class="plate"><h3>البرهان</h3><p>سلسلة عبارات، كل واحدة مبررة بمعطى أو تعريف أو خاصية أو مسلّمة أو نظرية، تبدأ بالمعطيات وتنتهي بالمطلوب.</p></div>
+      <div class="plate"><h3>نظرية نقطة المنتصف</h3><p>إذا كانت <span class="m">M</span> نقطة منتصف <span class="m">@o{AB}</span>، فإن <span class="m">@o{AM} ≅ @o{MB}</span>.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, _x subscript, @f{a}{b} fraction, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+
+/* ---------- Matrices ----------
+   M(rows, o) draws a matrix as one table so the brackets always span the rows. Entries are numbers or tex strings.
+   o.cols: headings over the columns; o.rl: labels after the closing bracket (on the right, as in the book);
+   o.cls(i, j): extra classes for an entry; o.tap: entries are buttons-like cells; o.big: hero size. */
+const range = n => [...Array(n).keys()];
+const val = v => typeof v === "number" ? neg(String(v)) : tex(v);
+function M(rows, o = {}) {
+  const m = rows.length;
+  let h = `<table class="mx${o.big ? " big" : ""}${o.tap ? " tap" : ""}${o.sm ? " sm" : ""}">`;
+  if (o.cols) h += `<tr class="hd"><th></th>${o.cols.map((c, j) => `<th data-j="${j}" class="${o.tapHead ? "th-tap" : ""}">${c}</th>`).join("")}<th></th>${o.rl ? "<th></th>" : ""}</tr>`;
+  rows.forEach((r, i) => {
+    h += `<tr>${i === 0 ? `<td class="bl" rowspan="${m}"></td>` : ""}${r.map((v, j) => `<td class="e ${o.cls ? o.cls(i, j) : ""}" data-i="${i}" data-j="${j}"${o.tap ? ` tabindex="0" role="button" aria-label="الصف ${i + 1} العمود ${j + 1}"` : ""}>${val(v)}</td>`).join("")}${i === 0 ? `<td class="br" rowspan="${m}"></td>` : ""}${o.rl ? `<th class="rl${o.tapHead ? " th-tap" : ""}" data-i="${i}">${o.rl[i]}</th>` : ""}</tr>`;
+  });
+  return h + "</table>";
+}
+const sub = (L, i, j) => `${L.toLowerCase()}_{${i}${j}}`;
+const ordTx = (m, n) => `${m} × ${n}`;
+const cnt = (k, one, two, many) => k === 1 ? one : k === 2 ? two : `<b>${k}</b> ${many}`;
+function kinds(rows) {
+  const m = rows.length, n = rows[0].length, k = [];
+  if (m === 1) k.push("row");
+  if (n === 1) k.push("col");
+  if (m === n) k.push("sq");
+  if (rows.every(r => r.every(v => v === 0))) k.push("zero");
+  return k;
+}
+const KN = { row: "مصفوفة صف", col: "مصفوفة عمود", sq: "مصفوفة مربعة", zero: "مصفوفة صفرية" };
+function onCell(el, fn) {
+  el.addEventListener("click", e => { const td = e.target.closest("td.e"); if (td) fn(+td.dataset.i, +td.dataset.j, td); });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("td.e")) { e.preventDefault(); fn(+e.target.dataset.i, +e.target.dataset.j, e.target); } });
+}
+const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() => rnd(lo, hi)));
+
+
+/* ---------- Helpers ---------- */
+$$(".lead .m, .plate .m").forEach(m => { if (!m.children.length) m.outerHTML = tex(m.textContent); });
+const svgEl = (w, h, inner, cls = "plot") => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+const tag = ok => ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`;
+function pickOne(el, opts, onDone) {
+  let done = false;
+  el.innerHTML = opts.map((o, k) => `<button type="button" class="chip" data-k="${k}" data-ok="${!!o.ok}">${o.h}</button>`).join("");
+  el.onclick = e => {
+    const b = e.target.closest(".chip"); if (!b || done) return; done = true;
+    const k = +b.dataset.k, ok = opts[k].ok;
+    el.querySelectorAll(".chip").forEach(x => opts[+x.dataset.k].ok && x.classList.add("right"));
+    if (!ok) b.classList.add("wrong");
+    onDone(ok, k);
+  };
+}
+const P = (x, y, l, dx = 5, dy = -6) => `<circle cx="${x}" cy="${y}" r="3.2" class="pt"/>${l ? `<text x="${x + dx}" y="${y + dy}" class="lbs">${l}</text>` : ""}`;
+const L = (x1, y1, x2, y2, c = "ln") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+const PLANE = (d = "M6 64 L32 12 L114 12 L88 64Z") => `<path d="${d}" class="pl"/>`;
+function tick(x1, y1, x2, y2, n = 1) {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+  return range(n).map(k => { const o = (k - (n - 1) / 2) * 5, cx = mx + ux * o, cy = my + uy * o; return L(cx - uy * 6, cy + ux * 6, cx + uy * 6, cy - ux * 6, "tick"); }).join("");
+}
+
+/* ---------- 0. The nail board ---------- */
+const NAILS = [[60, 60, "A"], [160, 110, "B"], [260, 160, "C"], [80, 170, "D"], [240, 50, "E"], [300, 100, "F"]];
+const H = { sel: [] };
+const coll = (a, b, c) => Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 1;
+function longLine(a, b, cls) { const dx = b[0] - a[0], dy = b[1] - a[1], s = 600 / Math.hypot(dx, dy); return L(a[0] - dx * s, a[1] - dy * s, a[0] + dx * s, a[1] + dy * s, cls); }
+function hDraw() {
+  const s = H.sel.map(k => NAILS[k]);
+  let back = "", msg = "اضغطي على مسمار.";
+  if (s.length === 1) {
+    back = [0, 30, 60, 90, 120, 150].map(a => { const r = a * Math.PI / 180; return longLine(s[0], [s[0][0] + Math.cos(r), s[0][1] + Math.sin(r)], "fan"); }).join("");
+    msg = "مسمار واحد: يمر به عدد لا نهائي من الخيوط المستقيمة. اختاري مسمارًا ثانيًا.";
+  } else if (s.length === 2) {
+    back = longLine(s[0], s[1], "str");
+    msg = `<b>نقطتان: يمر بهما مستقيم واحد فقط</b> (المسلّمة 1.1). مهما شددتِ الخيط بين ${s[0][2]} و ${s[1][2]} يأخذ المسار نفسه. أضيفي مسمارًا ثالثًا.`;
+  } else if (s.length === 3) {
+    if (coll(...s)) { back = longLine(s[0], s[2], "str"); msg = `المسامير ${s.map(x => x[2]).join(" و ")} <b>على استقامة واحدة</b>: الخيط نفسه يمر بها كلها؛ المستقيم يحوي نقطتين على الأقل (المسلّمة 1.3). لكنها لا تحدد مستوى وحيدًا: لوح الزجاج يدور حول الخيط.`; }
+    else { back = `<path d="M${s.map(x => x[0] + " " + x[1]).join(" L")}Z" class="glass"/>` + L(s[0][0], s[0][1], s[1][0], s[1][1], "str") + L(s[1][0], s[1][1], s[2][0], s[2][1], "str") + L(s[2][0], s[2][1], s[0][0], s[0][1], "str");
+      msg = `<b>ثلاث نقاط ليست على استقامة واحدة: يمر بها مستوى واحد فقط</b> (المسلّمة 1.2)، مثل لوح زجاج يستقر على ثلاثة مسامير. جرّبي ثلاثة مسامير على خيط واحد.`; }
+  }
+  const nails = NAILS.map((n, k) => `<g class="nail${H.sel.includes(k) ? " on" : ""}" data-k="${k}"><circle cx="${n[0]}" cy="${n[1]}" r="20" fill="transparent"/><circle cx="${n[0]}" cy="${n[1]}" r="8" class="hd"/><text x="${n[0] + 11}" y="${n[1] - 10}" class="nl">${n[2]}</text></g>`).join("");
+  $("#hB").innerHTML = svgEl(360, 220, `<rect x="2" y="2" width="356" height="216" rx="14" class="wood"/>${range(7).map(k => `<path d="M8 ${22 + k * 30} q90 ${k % 2 ? 6 : -6} 180 0 t172 0" class="grain"/>`).join("")}${back}${nails}`, "plot nb");
+  $("#hNarr").innerHTML = msg;
+}
+$("#hB").addEventListener("click", e => {
+  const g = e.target.closest(".nail"); if (!g) return; const k = +g.dataset.k;
+  if (H.sel.includes(k)) H.sel = H.sel.filter(x => x !== k); else if (H.sel.length === 3) H.sel = [k]; else H.sel.push(k);
+  hDraw();
+});
+$("#hR").onclick = () => { H.sel = []; hDraw(); };
+hDraw();
+
+/* ---------- 1. The seven postulates ---------- */
+const POS = [
+  { n: "1.1", t: "يمر بأي نقطتين مستقيم واحد فقط.", f: L(8, 60, 112, 16) + P(35, 48.6, "P") + P(85, 27.4, "R") + `<text x="104" y="32" class="lbs">n</text>` },
+  { n: "1.2", t: "يمر بأي ثلاث نقاط ليست على استقامة واحدة مستوى واحد فقط.", f: PLANE() + P(40, 50, "A") + P(70, 26, "B") + P(92, 48, "C") + `<text x="14" y="58" class="lbs">K</text>` },
+  { n: "1.3", t: "يحوي المستقيم نقطتين على الأقل.", f: L(6, 40, 114, 40) + P(30, 40, "P") + P(60, 40, "Q") + P(90, 40, "R") + `<text x="106" y="56" class="lbs">n</text>` },
+  { n: "1.4", t: "يحوي المستوى ثلاث نقاط على الأقل ليست على استقامة واحدة.", f: PLANE() + P(34, 48, "L") + P(56, 26, "B") + P(86, 28, "C") + P(72, 54, "E") },
+  { n: "1.5", t: "إذا وقعت نقطتان في مستوى، فإن المستقيم المار بهما يقع بأكمله في ذلك المستوى.", f: PLANE() + L(22, 52, 100, 24) + P(42, 44.8, "A") + P(80, 31.2, "B") + `<text x="96" y="40" class="lbs">m</text>` },
+  { n: "1.6", t: "إذا تقاطع مستقيمان، فإنهما يتقاطعان في نقطة واحدة فقط.", f: L(10, 10, 110, 66) + L(10, 66, 110, 10) + P(60, 38, "P", 6, 4) + `<text x="102" y="58" class="lbs">s</text><text x="102" y="24" class="lbs">t</text>` },
+  { n: "1.7", t: "إذا تقاطع مستويان، فإنهما يتقاطعان في مستقيم واحد فقط.", f: `<path d="M30 4 L92 4 L92 72 L30 72Z" class="pl v"/>` + PLANE("M4 62 L26 32 L116 32 L94 62Z") + L(20, 46, 106, 46, "ln a") + `<text x="96" y="16" class="lbs">G</text><text x="10" y="58" class="lbs">F</text><text x="108" y="42" class="lbs">w</text>` },
+];
+$("#aG").innerHTML = POS.map(p => `<div class="pos" data-n="${p.n}">${svgEl(120, 76, p.f)}<b>مسلّمة ${p.n}</b><p>${p.t}</p></div>`).join("");
+const AS = [
+  { name: "مثال 1a", s: "يحتوي المستقيم $m$ على النقطتين $F$ و $G$، ويمكن أن تقع النقطة $E$ أيضًا على المستقيم $m$.", a: "1.3", why: "كل مستقيم يحوي نقطتين على الأقل، فيمكن أن يحوي $E$ و $F$ و $G$." },
+  { name: "مثال 1b", s: "يتقاطع المستقيمان $s$ و $t$ في النقطة $D$.", a: "1.6", why: "المستقيمان المتقاطعان يتقاطعان في نقطة واحدة فقط هي $D$." },
+  { name: "تحقق 1A", s: "النقاط $A$ و $B$ و $C$ (ليست على استقامة واحدة) تحدد مستوى.", a: "1.2", why: "ثلاث نقاط ليست على استقامة واحدة يمر بها مستوى واحد فقط." },
+  { name: "تحقق 1B", s: "يتقاطع المستويان $P$ و $Q$ في المستقيم $m$.", a: "1.7", why: "تقاطع مستويين مستقيم." },
+  { name: "تأكد 6", s: "المستقيم $r$ هو المستقيم الوحيد الذي يمر بالنقطتين $A$ و $D$.", a: "1.1", why: "يمر بنقطتين مستقيم واحد فقط." },
+  { name: "تأكد 4", s: "المستوى $P$ يحوي النقاط $D$ و $F$ و $A$ (ليست على استقامة واحدة).", a: "1.4", why: "المستوى يحوي ثلاث نقاط على الأقل ليست على استقامة واحدة." },
+  { name: "تأكد 5", s: "النقطتان $C$ و $E$ في المستوى $Q$، فالمستقيم $n$ المار بهما يقع في المستوى $Q$.", a: "1.5", why: "المستقيم المار بنقطتين من المستوى يقع فيه بأكمله." },
+];
+pickChips($("#aPick"), AS, d => d.name, d => {
+  $("#aAsk").innerHTML = T(d.s); $("#aNarr").textContent = "أي مسلّمة تبرر العبارة؟";
+  $$("#aG .pos").forEach(x => x.classList.remove("hit"));
+  pickOne($("#aC"), POS.map(p => ({ h: p.n, ok: p.n === d.a })), ok => {
+    $(`#aG .pos[data-n="${d.a}"]`).classList.add("hit");
+    $("#aNarr").innerHTML = `${tag(ok)} المسلّمة ${d.a}: ${T(d.why)}`;
+  });
+});
+
+/* ---------- 2. Always, sometimes, never ---------- */
+const ASN = ["صائبة دائمًا", "صائبة أحيانًا", "غير صائبة أبدًا"];
+function twoPanel(a, b, ca, cb) {
+  return svgEl(330, 130, `<rect x="4" y="4" width="156" height="100" rx="12" class="pane"/><rect x="170" y="4" width="156" height="100" rx="12" class="pane"/>${a}<g transform="translate(166 0)">${b}</g><text x="82" y="124" class="lbs" text-anchor="middle">${ca}</text><text x="248" y="124" class="lbs" text-anchor="middle">${cb}</text>`);
+}
+const BS = [
+  { name: "مثال 2a", s: "إذا تقاطع مستقيمان واقعان في مستوى واحد، فإن نقطة تقاطعهما تقع أيضًا في ذلك المستوى.", a: 0, why: "المسلّمة 1.5: المستقيم المار بنقطتين من المستوى يقع فيه بأكمله، فكل نقاط المستقيمين، ومنها نقطة التقاطع، في المستوى." },
+  { name: "مثال 2b", s: "أي أربع نقاط لا تقع على استقامة واحدة.", a: 1, why: "المسلّمة 1.3: المستقيم يحوي نقطتين على الأقل، فقد يحوي الأربع وقد لا يحويها.",
+    fig: () => twoPanel(L(14, 54, 150, 54) + P(30, 54, "A") + P(62, 54, "B") + P(98, 54, "C") + P(132, 54, "D"), P(30, 70, "A") + P(60, 30, "B") + P(110, 40, "C") + P(128, 82, "D"), "على استقامة واحدة", "ليست على استقامة واحدة") },
+  { name: "تحقق 2A", s: "المستقيمان المتقاطعان يحددان مستوى.", a: 0, why: "نقطة التقاطع (1.6) مع نقطة أخرى من كل مستقيم: ثلاث نقاط ليست على استقامة واحدة، فيمر بها مستوى واحد (1.2)." },
+  { name: "تحقق 2B", s: "تتقاطع ثلاثة مستقيمات في نقطتين.", a: 1, why: "إذا كان اثنان منها متوازيين وقطعهما الثالث تكون نقطتا تقاطع، وقد تتقاطع في نقطة واحدة أو في ثلاث نقاط.",
+    fig: () => twoPanel(L(14, 36, 150, 36) + L(14, 74, 150, 74) + L(50, 98, 116, 10) + P(96.5, 36) + P(68, 74), L(20, 90, 140, 90) + L(30, 98, 94, 10) + L(130, 98, 66, 10) + P(36, 90) + P(124, 90) + P(80, 29.7), "نقطتان", "ثلاث نقاط") },
+  { name: "تأكد 7", s: "تتقاطع ثلاثة مستويات في مستقيم.", a: 1, why: "صفحات الكتاب المفتوح تتقاطع في كعبه (مستقيم)، أما جداران وأرضية الغرفة فتتقاطع في نقطة واحدة (الركن)." },
+  { name: "تأكد 8", s: "المستقيم $r$ يحوي النقطة $P$ فقط.", a: 2, why: "المسلّمة 1.3: كل مستقيم يحوي نقطتين على الأقل." },
+  { name: "تأكد 9", s: "يمر مستقيم واحد فقط بنقطتين معلومتين.", a: 0, why: "هذه هي المسلّمة 1.1 نفسها." },
+];
+pickChips($("#bPick"), BS, d => d.name, d => {
+  $("#bAsk").innerHTML = T(d.s); $("#bFig").innerHTML = ""; $("#bNarr").textContent = "احكمي على العبارة.";
+  pickOne($("#bC"), ASN.map((h, k) => ({ h, ok: k === d.a })), ok => { if (d.fig) $("#bFig").innerHTML = d.fig(); $("#bNarr").innerHTML = `${tag(ok)} ${T(d.why)}`; });
+});
+
+/* ---------- 3. Paragraph proof ---------- */
+const SEG = (pts, ticks, extra = "") => svgEl(330, 110, pts + ticks + extra);
+const PR = [
+  { name: "مثال 3", given: "$M$ نقطة منتصف $@o{XY}$", prove: "$@o{XM} ≅ @o{MY}$",
+    fig: () => SEG(L(30, 60, 300, 60) + P(30, 60, "X", -4, -12) + P(165, 60, "M", -4, -12) + P(300, 60, "Y", -4, -12), tick(30, 60, 165, 60) + tick(165, 60, 300, 60)),
+    st: [[1, "بما أن $M$ نقطة منتصف $@o{XY}$ (معطى)،"], [2, "فبحسب تعريف نقطة المنتصف يكون $XM = MY$."], [3, "ومن تعريف التطابق: القطعتان المستقيمتان اللتان لهما الطول نفسه متطابقتان؛"], [4, "إذن $@o{XM} ≅ @o{MY}$."], [0, "ويمر بالنقطتين $X$ و $Y$ مستقيم واحد فقط (المسلّمة 1.1)."]] },
+  { name: "تحقق 3", given: "$C$ تقع على $@o{AB}$، و $@o{AC} ≅ @o{CB}$", prove: "$C$ نقطة منتصف $@o{AB}$",
+    fig: () => SEG(L(30, 60, 300, 60) + P(30, 60, "A", -4, -12) + P(165, 60, "C", -4, -12) + P(300, 60, "B", -4, -12), tick(30, 60, 165, 60, 2) + tick(165, 60, 300, 60, 2)),
+    st: [[1, "بما أن $@o{AC} ≅ @o{CB}$ (معطى)،"], [2, "فبحسب تعريف التطابق يكون $AC = CB$."], [3, "والنقطة $C$ تقع على $@o{AB}$ (معطى) وتقسمها إلى قطعتين متساويتين في الطول؛"], [4, "إذن بحسب تعريف نقطة المنتصف، $C$ نقطة منتصف $@o{AB}$."], [0, "ويحوي المستقيم $AB$ نقطتين على الأقل (المسلّمة 1.3)."]] },
+  { name: "تأكد 13", given: "$@o{AE} ≅ @o{DB}$، و $C$ نقطة منتصف كلٍّ من $@o{AE}$ و $@o{DB}$", prove: "$AC = CB$",
+    fig: () => SEG(L(70, 14, 260, 96) + L(70, 96, 260, 14) + P(70, 14, "A", -14, 4) + P(260, 96, "E", 8, 4) + P(70, 96, "D", -14, 4) + P(260, 14, "B", 8, 4) + P(165, 55, "C", -4, 20), tick(70, 14, 165, 55) + tick(165, 55, 260, 96) + tick(70, 96, 165, 55) + tick(165, 55, 260, 14)),
+    st: [[1, "بما أن $@o{AE} ≅ @o{DB}$ (معطى)، فإن $AE = DB$ (تعريف التطابق)."], [1, "وبما أن $C$ نقطة منتصف $@o{AE}$ و $@o{DB}$ (معطى)، فإن $AC = @f{1}{2}AE$ و $CB = @f{1}{2}DB$ (تعريف نقطة المنتصف)."], [3, "ومن $AE = DB$ نحصل على $@f{1}{2}AE = @f{1}{2}DB$ (خاصية الضرب في المساواة)؛"], [4, "إذن $AC = CB$ (بالتعويض)."], [0, "إذن المستقيمان $AE$ و $DB$ متوازيان."]] },
+];
+const C = { d: null, done: [], left: [], miss: 0 };
+function cDraw() {
+  const d = C.d;
+  $("#cPara").innerHTML = C.done.length ? C.done.map(k => `<span>${T(d.st[k][1])}</span>`).join(" ") : `<span class="muted">اضغطي العبارات بالترتيب لتكتبي البرهان هنا.</span>`;
+  $("#cBank").innerHTML = C.left.map(k => `<button type="button" class="bk" data-k="${k}" data-r="${d.st[k][0]}">${T(d.st[k][1])}</button>`).join("");
+}
+pickChips($("#cPick"), PR, d => d.name, d => {
+  Object.assign(C, { d, done: [], left: shuffle(range(d.st.length)), miss: 0 });
+  $("#cFig").innerHTML = d.fig();
+  $("#cGP").innerHTML = `<div><small>المعطى</small>${T(d.given)}</div><div><small>المطلوب</small>${T(d.prove)}</div>`;
+  $("#cNarr").textContent = "ابدئي بالمعطى. في البنك عبارة واحدة لا تخدم البرهان.";
+  cDraw();
+});
+$("#cBank").addEventListener("click", e => {
+  const b = e.target.closest(".bk"); if (!b) return;
+  const d = C.d, k = +b.dataset.k, r = d.st[k][0];
+  const need = Math.min(...C.left.map(j => d.st[j][0]).filter(x => x > 0));
+  if (r === 0 || r !== need) {
+    C.miss++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+    $("#cNarr").innerHTML = `${tag(false)} ${r === 0 ? "هذه العبارة لا تخدم البرهان، أو لا تنتج من المعطيات." : "ليست الخطوة التالية: ما الذي نحتاج معرفته قبلها؟"}`;
+    return;
+  }
+  C.left = C.left.filter(j => j !== k); C.done.push(k);
+  cDraw();
+  if (!C.left.some(j => d.st[j][0] > 0)) {
+    $("#cBank").innerHTML = ""; $("#cPara").classList.add("fin");
+    $("#cNarr").innerHTML = `${tag(true)} اكتمل البرهان الحر${C.miss ? ` (مع ${C.miss} محاولة خاطئة)` : " من أول مرة"}. كل عبارة مبررة، والأخيرة هي المطلوب.`;
+  } else { $("#cPara").classList.remove("fin"); $("#cNarr").innerHTML = `${tag(true)} أحسنتِ، والتالية؟`; }
+});
+
+/* ---------- 4. Game ---------- */
+const GP = [
+  { s: "يتقاطع المستقيمان $n$ و $l$ في النقطة $K$.", a: "1.6" },
+  { s: "يتقاطع المستويان $P$ و $Q$ في المستقيم $m$.", a: "1.7" },
+  { s: "النقاط $H$ و $K$ و $D$ (ليست على استقامة واحدة) تحدد مستوى.", a: "1.2" },
+  { s: "النقطة $D$ تقع على المستقيم $n$ المار بالنقطتين $K$ و $C$.", a: "1.3" },
+  { s: "النقاط $G$ و $F$ و $E$ (ليست على استقامة واحدة) تقع في المستوى نفسه.", a: "1.4" },
+  { s: "النقطتان $E$ و $F$ في المستوى $Q$، إذن المستقيم $EF$ يقع في $Q$.", a: "1.5" },
+  { s: "يمر مستقيم واحد فقط بالنقطتين $A$ و $D$.", a: "1.1" },
+];
+const GA = [
+  { s: "يتقاطع مستقيمان في نقطتين.", a: 2, why: "المسلّمة 1.6: المستقيمان المتقاطعان يتقاطعان في نقطة واحدة فقط." },
+  { s: "يتقاطع مستويان في نقطة واحدة فقط.", a: 2, why: "المسلّمة 1.7: تقاطع مستويين مستقيم، لا نقطة." },
+  { s: "يمر بثلاث نقاط مستوى واحد فقط.", a: 1, why: "إذا لم تكن على استقامة واحدة (1.2). أما إذا كانت على استقامة واحدة فيمر بها عدد لا نهائي من المستويات." },
+  { s: "يقع مستقيمان في مستوى واحد.", a: 1, why: "المتقاطعان والمتوازيان يقعان في مستوى، أما المستقيمان المتخالفان فلا." },
+  { s: "إذا وقعت النقطتان $A$ و $B$ في المستوى $P$، فإن المستقيم $AB$ يقع في $P$.", a: 0, why: "هذه هي المسلّمة 1.5." },
+  { s: "يحوي المستوى نقطتين فقط.", a: 2, why: "المسلّمة 1.4: المستوى يحوي ثلاث نقاط على الأقل ليست على استقامة واحدة." },
+];
+const GS = [
+  { h: "معطى: $B$ نقطة منتصف $@o{AC}$.<br>(1) $B$ نقطة منتصف $@o{AC}$ (معطى)<br>(2) ؟", opts: ["$AB = BC$ (تعريف نقطة المنتصف)", "$AB = AC$ (تعريف نقطة المنتصف)", "$B$ تقع خارج $@o{AC}$"], why: "نقطة المنتصف تقسم القطعة إلى جزأين متساويين: $AB = BC$." },
+  { h: "معطى: $@o{PQ} ≅ @o{QR}$.<br>(1) $@o{PQ} ≅ @o{QR}$ (معطى)<br>(2) ؟", opts: ["$PQ = QR$ (تعريف التطابق)", "$PQ = PR$ (تعريف التطابق)", "$Q$ نقطة منتصف $@o{PQ}$"], why: "القطعتان المتطابقتان لهما الطول نفسه." },
+  { h: "(1) $AB = BC$<br>(2) $B$ تقع على $@o{AC}$<br>(3) ؟", opts: ["إذن $B$ نقطة منتصف $@o{AC}$ (تعريف نقطة المنتصف)", "إذن $AB = AC$", "إذن $A$ نقطة منتصف $@o{BC}$"], why: "نقطة على القطعة تقسمها إلى جزأين متساويين هي نقطة منتصفها." },
+  { h: "$XM = MY$، إذن $@o{XM} ≅ @o{MY}$. ما المبرر؟", opts: ["تعريف التطابق", "المسلّمة 1.1", "تعريف نقطة المنتصف"], why: "القطعتان اللتان لهما الطول نفسه متطابقتان: تعريف التطابق." },
+];
+const G = { n: 0, right: 0, res: [], cur: null, done: false, bags: null };
+const ROUNDS = 8;
+const bags = () => ({ p: shuffle([...GP]), a: shuffle([...GA]), s: shuffle([...GS]) });
+function gLamps() { $("#gLamps").innerHTML = range(ROUNDS).map(k => `<i class="${G.res[k] === true ? "on" : G.res[k] === false ? "bad" : ""}"></i>`).join(""); }
+function gMake() {
+  const t = G.n % 3;
+  if (t === 0) {
+    const d = G.bags.p.pop(), others = shuffle(POS.map(p => p.n).filter(n => n !== d.a)).slice(0, 3), opts = [d.a, ...others].sort();
+    return { ask: "ما المسلّمة التي تبرر العبارة؟", html: `<p class="conj">${T(d.s)}</p>`, opts, ans: opts.indexOf(d.a), fixed: true, why: `المسلّمة ${d.a}: ${POS.find(p => p.n === d.a).t}` };
+  }
+  if (t === 1) { const d = G.bags.a.pop(); return { ask: "دائمًا أم أحيانًا أم أبدًا؟", html: `<p class="conj">${T(d.s)}</p>`, opts: ASN, ans: d.a, fixed: true, why: d.why }; }
+  const d = G.bags.s.pop();
+  return { ask: "ما الخطوة التالية في البرهان؟", html: `<p class="conj">${T(d.h)}</p>`, opts: d.opts.map(T), ans: 0, why: d.why };
+}
+function gRound() {
+  const c = G.cur = gMake(); G.done = false;
+  $("#gNo").textContent = `المهمة ${G.n + 1} من ${ROUNDS}`;
+  $("#gNext").disabled = true;
+  $("#gAsk").innerHTML = c.ask; $("#gM").innerHTML = c.html;
+  const opts = c.opts.map((o, k) => ({ o, ok: k === c.ans }));
+  $("#gC").innerHTML = (c.fixed ? opts : shuffle(opts)).map(x => `<button type="button" class="chip" data-ok="${x.ok}">${x.o}</button>`).join("");
+  $("#gNarr").textContent = "اختاري الإجابة.";
+}
+$("#gC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || G.done) return;
+  const c = G.cur, ok = b.dataset.ok === "true"; G.done = true;
+  $("#gC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  G.res[G.n] = ok; if (ok) G.right++; gLamps();
+  $("#gNarr").innerHTML = `${tag(ok)} ${T(c.why)}`;
+  if (G.n + 1 < ROUNDS) $("#gNext").disabled = false;
+  else $("#gNarr").innerHTML += `<br><b>أنجزتِ ${G.right} من ${ROUNDS} مهام${G.right === ROUNDS ? " 🔨 نجّارة هندسية ماهرة!" : ""}</b>`;
+});
+$("#gNext").onclick = () => { G.n++; gRound(); };
+$("#gReset").onclick = () => { Object.assign(G, { n: 0, right: 0, res: [], bags: bags() }); gLamps(); gRound(); };
+G.bags = bags(); gLamps(); gRound();
+
+/* ---------- 5. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const QUIZ = [
+  { q: () => "المستويان $P$ و $Q$ يتقاطعان في المستقيم $r$. ما المسلّمة التي تبرر ذلك؟", ref: "تأكد 1",
+    opts: ["1.7: إذا تقاطع مستويان فإنهما يتقاطعان في مستقيم", "1.6: إذا تقاطع مستقيمان فإنهما يتقاطعان في نقطة واحدة", "1.2: يمر بثلاث نقاط ليست على استقامة واحدة مستوى واحد", "1.5: المستقيم المار بنقطتين من مستوى يقع فيه"], why: "تقاطع المستويين مستقيم: المسلّمة 1.7." },
+  { q: () => "المستقيمان $r$ و $n$ يتقاطعان في النقطة $D$. ما المسلّمة التي تبرر ذلك؟", ref: "تأكد 2",
+    opts: ["1.6: إذا تقاطع مستقيمان فإنهما يتقاطعان في نقطة واحدة", "1.1: يمر بنقطتين مستقيم واحد فقط", "1.3: يحوي المستقيم نقطتين على الأقل", "1.7: إذا تقاطع مستويان فإنهما يتقاطعان في مستقيم"], why: "المستقيمان المتقاطعان يلتقيان في نقطة واحدة فقط: المسلّمة 1.6." },
+  { q: () => "المستقيم $n$ يحوي النقاط $C$ و $D$ و $E$. ما المسلّمة التي تبرر ذلك؟", ref: "تأكد 3",
+    opts: ["1.3: يحوي المستقيم نقطتين على الأقل", "1.4: يحوي المستوى ثلاث نقاط على الأقل", "1.1: يمر بنقطتين مستقيم واحد فقط", "1.2: يمر بثلاث نقاط ليست على استقامة واحدة مستوى واحد"], why: "المستقيم يحوي نقطتين على الأقل، فيمكن أن يحوي ثلاث نقاط أو أكثر: المسلّمة 1.3." },
+  { q: () => "«تتقاطع ثلاثة مستويات في مستقيم.» هذه العبارة:", ref: "تأكد 7",
+    opts: ["صائبة أحيانًا", "صائبة دائمًا", "غير صائبة أبدًا", "لا يمكن الحكم عليها"], why: "صفحات الكتاب تتقاطع في مستقيم، لكن جدارين والأرضية تتقاطع في نقطة." },
+  { q: () => "«المستقيم $r$ يحوي النقطة $P$ فقط.» هذه العبارة:", ref: "تأكد 8",
+    opts: ["غير صائبة أبدًا", "صائبة دائمًا", "صائبة أحيانًا", "صائبة إذا كانت $P$ نقطة منتصف"], why: "كل مستقيم يحوي نقطتين على الأقل (المسلّمة 1.3)." },
+  { q: () => "$C$ نقطة منتصف كلٍّ من $@o{AE}$ و $@o{DB}$، و $@o{AE} ≅ @o{DB}$. في البرهان الحر لإثبات $AC = CB$، ما مبرر الخطوة $AC = @f{1}{2}AE$؟", ref: "تأكد 13",
+    opts: ["تعريف نقطة المنتصف", "المسلّمة 1.1", "تعريف التطابق", "خاصية التعويض"], why: "نقطة المنتصف تقسم القطعة إلى نصفين متساويين، فكل نصف يساوي نصف طولها." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q())} <span class="muted" style="font-size:13px">(${it.ref})</span></div>
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${tag(ok)} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "🔨 أحسنتِ البناء!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("postulates-proofs", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>
