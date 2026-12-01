@@ -1,0 +1,391 @@
+// «تقرير المهارات» of an interactive exam (asked 2026-12-01, the user approved the proposal the same day): every item of
+// an exam belongs to one skill of the chapter, so the answers stored item by item give each student's mastery of each
+// skill. The teacher gets, for one class or all of them, the skills mastered and those needing remediation, the
+// students in each group, the misconceptions behind the wrong answers, and a remedial plan and an enrichment plan that
+// the AI drafts from the figures (no names leave the server) and she edits and approves before the PDF prints them.
+const Anthropic = require("@anthropic-ai/sdk");
+const crypto = require("crypto");
+const { getSettings, getTeacher } = require("./settings");
+const { Report } = require("./grades");
+
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS exam_plans (
+  exam         TEXT NOT NULL,
+  teacher_id   INTEGER NOT NULL,
+  scope        TEXT NOT NULL DEFAULT '',
+  plan         JSONB NOT NULL,
+  source       TEXT NOT NULL,
+  data_hash    TEXT,
+  approved_at  TIMESTAMPTZ,
+  updated_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (exam, teacher_id, scope)
+);`;
+
+// A student masters a skill at 90% of its items and needs reinforcing from 70% (the user's choice, 2026-12-01); under
+// 70% she has not mastered it. A skill is «متقنة من الجميع» when every student who sat the exam masters it.
+const MASTER = 90, REINFORCE = 70;
+// A wrong answer is named a misconception only when this many students chose it.
+const MIS_MIN = 2;
+const LETTER = { m: "أ", t: "ب", p: "ج" };
+
+// The skill map of each exam: its skills (one per lesson of the chapter, or a part of one), and for every model of the
+// exam (the main one and the صعوبات التعلم one) the items of each skill. Every item is in exactly one skill (checked below).
+const range = (p, a, b) => Array.from({ length: b - a + 1 }, (_, i) => `${p}${a + i}`);
+const POLY_SKILLS = [
+  { k: "imag", t: "الأعداد التخيلية وقوى i", l: "3-1", dom: "الأعداد المركبة", pre: "الجذور التربيعية وقوانين الأسس",
+    desc: "تبسيط الجذر التربيعي لعدد سالب، وإيجاد قوى i، وحل معادلات مثل x² + a = 0.",
+    methods: ["جدول دورة قوى i (i، −1، −i، 1) واستعمال باقي القسمة على 4.", "تبسيط √−a إلى i√a قبل أي ضرب، مع مثال مضاد √−4·√−9 ≠ 6.", "بطاقات سريعة: معادلة x² + a = 0 وحلها ±i√a."] },
+  { k: "cplx", t: "العمليات على الأعداد المركبة والمرافق", l: "3-1", dom: "الأعداد المركبة", pre: "جمع الحدود المتشابهة وضرب ذات الحدين",
+    desc: "جمع الأعداد المركبة وضربها، وإيجاد المرافق المركب والقيمة المطلقة.",
+    methods: ["تلوين الجزء الحقيقي والتخيلي بلونين قبل الجمع.", "ضرب ذات الحدين بالتوزيع ثم استبدال i² بـ −1 كخطوة مستقلة.", "مطابقة كل عدد بمرافقه في بطاقات ثنائية."] },
+  { k: "quad", t: "القانون العام والمميز", l: "3-2", dom: "المعادلات التربيعية", pre: "الصيغة العامة للمعادلة التربيعية",
+    desc: "حساب المميز وتحديد عدد الجذور ونوعها، وحل المعادلة بالقانون العام.",
+    methods: ["جدول: إشارة المميز ← عدد الجذور ونوعها، مع مثال لكل حالة.", "كتابة a وb وc بإشاراتها قبل التعويض.", "حل معادلتين وتحقق بالتعويض في المعادلة الأصلية."] },
+  { k: "ops", t: "العمليات على كثيرات الحدود", l: "3-3", dom: "كثيرات الحدود", pre: "قوانين الأسس",
+    desc: "تبسيط العبارات باستعمال قوانين الأسس، وضرب كثيرات الحدود.",
+    methods: ["لوحة قوانين الأسس الخمسة مع مثال ومثال مضاد لكل قانون.", "التمييز بين (xᵃ)ᵇ وxᵃ·xᵇ بمسائل متقابلة.", "فك (a + b)² بالمربع المساحي لتجنب a² + b²."] },
+  { k: "div", t: "قسمة كثيرات الحدود", l: "3-4", dom: "كثيرات الحدود", pre: "القسمة الطويلة للأعداد",
+    desc: "قسمة كثيرة حدود على ذات حدين بالقسمة الطويلة أو التركيبية.",
+    methods: ["قاعدة القسمة التركيبية: القاسم x − r يعني r، وx + r يعني −r.", "قسمة طويلة موجهة بخطوات ملونة (اقسم، اضرب، اطرح، أنزل).", "التحقق: الناتج × القاسم + الباقي = المقسوم."] },
+  { k: "func", t: "دوال كثيرات الحدود", l: "3-5", dom: "دوال كثيرات الحدود", pre: "إيجاد قيمة دالة",
+    desc: "تحديد الدرجة والمعامل الرئيس، وإيجاد قيمة الدالة، وسلوك طرفي التمثيل البياني والأصفار.",
+    methods: ["ترتيب الحدود تنازليًا قبل قراءة الدرجة والمعامل الرئيس.", "تمثيلات بيانية جاهزة لتصنيف سلوك الطرفين حسب الدرجة والإشارة.", "التعويض المنظم بجدول قيم."] },
+  { k: "factor", t: "التحليل ونظريتا الباقي والعوامل", l: "3-6 / 3-7", dom: "كثيرات الحدود", pre: "القسمة التركيبية",
+    desc: "تحليل مجموع مكعبين وثلاثيات الحدود، وإيجاد الباقي P(r)، وتحديد العوامل.",
+    methods: ["ربط الباقي بـ P(r) عمليًا: احسبي بالطريقتين وقارني.", "قاعدة: P(r) = 0 يعني أن x − r عامل (انتبهي لإشارة r).", "بطاقة قوالب مجموع المكعبين والفرق بينهما."] },
+  { k: "roots", t: "الجذور والأصفار", l: "3-8", dom: "كثيرات الحدود", pre: "درجة كثيرة الحدود",
+    desc: "عدد جذور معادلة كثيرة الحدود في الأعداد المركبة يساوي درجتها، بما فيها المكررة.",
+    methods: ["ربط الدرجة بعدد الجذور بأمثلة من الدرجة 2 و3 و4.", "التمييز بين الجذور الحقيقية والمركبة على التمثيل البياني.", "تمرين قصير: حددي الدرجة ثم عدد الجذور."] },
+];
+const POLY_MAIN = {
+  imag: ["m1", "m2", "m5", "m7", "t1", "t2", "p1", "p2", "p10"], cplx: ["m3", "m4", "m6", "t3", "p3", "p4"], quad: ["m8", "m9", "m10", "t4", "p5"],
+  ops: ["m11", "t6", "p6"], div: ["m12", "m16", "p9"], func: ["m13", "m14", "m15", "t5", "t10", "p7"], factor: ["m17", "m18", "m19", "t7", "t8", "p8"], roots: ["m20", "t9"],
+};
+const TRI_SKILLS = [
+  { k: "classify", t: "تصنيف المثلثات", l: "3-1", dom: "الهندسة والقياس", pre: "أنواع الزوايا",
+    desc: "تصنيف المثلث بحسب زواياه وبحسب أضلاعه.",
+    methods: ["جدول تصنيف مزدوج (الزوايا × الأضلاع) يملؤه الصف بمثلثات مرسومة.", "قص مثلثات ورقية وفرزها في مجموعات.", "بطاقة خروج: 4 مثلثات بقياساتها وتصنيف كل منها مرتين."] },
+  { k: "angles", t: "زوايا المثلث والزاوية الخارجية", l: "3-2", dom: "الهندسة والقياس", pre: "مجموع زوايا المثلث 180°",
+    desc: "إيجاد قياس زاوية داخلية أو خارجية باستعمال مجموع الزوايا ونظرية الزاوية الخارجية.",
+    methods: ["الزاوية المفقودة بخطوتين ثم التحقق بجمع الزوايا الثلاث.", "قص زوايا المثلث وتجميعها على خط مستقيم.", "بطاقة خروج: 3 مسائل زاوية خارجية."] },
+  { k: "corr", t: "العناصر المتناظرة في المثلثات المتطابقة", l: "3-3", dom: "التطابق", pre: "تسمية المضلعات",
+    desc: "تحديد الأضلاع والزوايا المتناظرة من عبارة التطابق.",
+    methods: ["أسهم تربط حروف عبارة التطابق حرفًا بحرف.", "تلوين العناصر المتناظرة بالألوان نفسها في الشكلين.", "كتابة كل التطابقات الست من عبارة واحدة."] },
+  { k: "sss", t: "إثبات التطابق SSS و SAS", l: "3-4", dom: "التطابق والبرهان", pre: "الزاوية المحصورة",
+    desc: "إثبات تطابق مثلثين بثلاثة أضلاع أو بضلعين والزاوية المحصورة بينهما.",
+    methods: ["مثال مضاد: مثلثان متشابهان غير متطابقين لدحض AAA.", "تظليل الزاوية المحصورة في كل شكل SAS.", "فرز بطاقات المعطيات حسب المسلّمة المناسبة."] },
+  { k: "asa", t: "إثبات التطابق ASA و AAS", l: "3-5", dom: "التطابق والبرهان", pre: "الضلع المحصور",
+    desc: "تمييز موضع الضلع المتطابق: محصور بين الزاويتين (ASA) أو غير محصور (AAS).",
+    methods: ["مخطط قرار «هل الضلع بين الزاويتين؟» قبل اختيار المسلّمة.", "تلوين الضلع والزاويتين بلونين على الرسم وتسمية الحالة.", "6 تمارين تمييز متدرجة من الرسم إلى المعطيات النصية."] },
+  { k: "iso", t: "المثلثات المتطابقة الضلعين والأضلاع", l: "3-6", dom: "التطابق والبرهان", pre: "خصائص المثلث",
+    desc: "خصائص المثلث المتطابق الضلعين والمتطابق الأضلاع وحل المعادلات عليها.",
+    methods: ["طيّ مثلث ورقي متطابق الضلعين لاكتشاف تطابق زاويتي القاعدة.", "بطاقة «إذا وفقط إذا» مع مثال في الاتجاهين.", "مسائل جبرية قصيرة: طول ضلع بدلالة x."] },
+  { k: "coord", t: "المثلثات والبرهان الإحداثي", l: "3-7", dom: "الهندسة الإحداثية", pre: "المستوى الإحداثي",
+    desc: "وضع المثلث في المستوى الإحداثي وكتابة برهان إحداثي.",
+    methods: ["وضع رأس الزاوية القائمة عند الأصل والضلعين على المحورين.", "استعمال قانون المسافة لإثبات تطابق ضلعين.", "مقارنة وضعين للمثلث نفسه واختيار الأسهل."] },
+];
+const PP_SKILLS = [
+  { k: "lines", t: "المستقيمات والقواطع", l: "2-1", dom: "الهندسة", pre: "المستقيم والمستوى",
+    desc: "تمييز المستقيمات المتوازية والمتخالفة والقاطع وأزواج الزوايا الناتجة.",
+    methods: ["نموذج غرفة الصف: حواف متوازية ومتخالفة يشير إليها الطالبات.", "رسم قاطع على مستقيمين وتسمية أزواج الزوايا بالألوان.", "بطاقات مصطلح ↔ رسم."] },
+  { k: "angles", t: "الزوايا والمستقيمات المتوازية", l: "2-2", dom: "الهندسة", pre: "الزوايا المتكاملة والمتطابقة",
+    desc: "علاقات الزوايا المتناظرة والمتبادلة والمتحالفة عند توازي المستقيمين وحل المعادلات عليها.",
+    methods: ["جدول: نوع الزاويتين ← متطابقتان أو متكاملتان.", "مسائل جبرية: كتابة المعادلة من العلاقة ثم الحل.", "شفافية تنزلق على القاطع لإظهار تطابق الزوايا المتناظرة."] },
+  { k: "slope", t: "ميل المستقيم", l: "2-3", dom: "الهندسة الإحداثية", pre: "الإحداثيات والكسور",
+    desc: "حساب الميل من نقطتين، وميل المستقيم الأفقي والرأسي، وميول المستقيمات المتوازية والمتعامدة.",
+    methods: ["الميل = التغير الرأسي ÷ التغير الأفقي على شبكة مربعات.", "الأفقي صفر والرأسي غير معرّف: بطاقة «صفر مقابل غير معرّف».", "المقلوب السالب للتعامد بأمثلة متدرجة."] },
+  { k: "eq", t: "صيغ معادلة المستقيم", l: "2-4", dom: "الهندسة الإحداثية", pre: "الميل والمقطع",
+    desc: "كتابة معادلة المستقيم بصيغة الميل والمقطع وصيغة الميل ونقطة، وقراءة الميل منها.",
+    methods: ["مطابقة الصيغتين بالرموز m وb و(x₁, y₁).", "قراءة الميل والمقطع من المعادلة ثم رسم المستقيم.", "تحويل من صيغة لأخرى بخطوتين."] },
+  { k: "prove", t: "إثبات توازي مستقيمين", l: "2-5", dom: "الهندسة", pre: "عكس النظريات",
+    desc: "استنتاج التوازي من تطابق الزوايا أو تساوي الميول.",
+    methods: ["قارني الميلين: متساويان ← متوازيان.", "عكس نظرية الزوايا المتناظرة بمثال مرسوم.", "مسألتان: هل يتقاطع المستقيمان؟"] },
+  { k: "dist", t: "الأعمدة والمسافة", l: "2-6", dom: "الهندسة الإحداثية", pre: "المستقيم العمودي",
+    desc: "المسافة بين نقطة ومستقيم وبين مستقيمين متوازيين.",
+    methods: ["المسافة هي القطعة العمودية: قياس بالمسطرة على أقصر طريق.", "مستقيمات أفقية ورأسية أولًا ثم المائلة.", "مسائل من الحياة: أقصر طريق إلى شارع."] },
+];
+const PP_MAIN = {
+  lines: ["m1", "t1", "p1", "p2", "p3"], angles: ["m2", "m3", "m4", "m5", "m6", "m8", "t2", "t3", "t10", "p4", "p5"],
+  slope: [...range("m", 9, 14), "t4", "t5", "t6", "p6", "p7"], eq: ["m15", "m16", "m17", "t9", "p8", "p9"], prove: ["m7", "t7"], dist: ["m18", "m19", "m20", "t8", "p10"],
+};
+const CATALOG = {
+  polynomials: { skills: POLY_SKILLS, maps: {
+    polynomials: POLY_MAIN,
+    "polynomials-2": { imag: ["m1", "m6", "t1", "t3"], cplx: ["m3", "m10", "t6"], quad: ["m7"], ops: ["m2", "m9", "t2", "t9", "t10"], div: ["m4"],
+      func: ["t8"], factor: ["m5", "m8", "t4", "t7"], roots: ["t5"] } },
+    enrich: [
+      { title: "تحدي القوى الكبيرة", detail: "إيجاد i^2026 ومجموع i + i² + … + i¹⁰⁰ وتبرير النمط." },
+      { title: "صمّمي كثيرة حدود", detail: "كثيرة حدود من الدرجة الرابعة لها صفران حقيقيان وصفران مركبان معطيان، ثم تحقق بالقسمة التركيبية." },
+      { title: "النمذجة بالمنحنيات", detail: "نمذجة مسار نافورة أو جسر بدالة تربيعية أو تكعيبية وتفسير الأصفار في السياق." },
+      { title: "قائدات تعلم الأقران", detail: "قيادة مجموعات المعالجة في المهارة الأضعف ببطاقة تلميحات جاهزة." },
+    ] },
+  "polynomials-b": { skills: POLY_SKILLS, maps: { "polynomials-b": POLY_MAIN }, enrich: null },
+  "congruent-triangles": { skills: TRI_SKILLS, maps: {
+    "congruent-triangles": { classify: ["m1", "m2", "m3", "m4", "t2", "t6", "p1", "p2", "p3", "p4"], angles: ["m5", "m6", "m7", "t1", "t8", "t9", "p9"],
+      corr: ["m9", "m10", "t7"], sss: ["m11", "m12", "m13", "t3", "p6", "p7"], asa: ["m14", "m15", "m20", "p5", "p8"],
+      iso: ["m8", "m16", "m17", "m18", "t4", "t5", "t10"], coord: ["m19", "p10"] },
+    "congruent-triangles-2": { classify: ["m1", "m2", "t4", "t6"], angles: ["m3", "m4", "t3", "t5"], corr: ["t1"], sss: ["m5", "m6", "t2"],
+      asa: ["m7", "t7", "t8"], iso: ["m8", "m9", "t9", "t10"], coord: ["m10"] } },
+    enrich: [
+      { title: "برهان في شكل مركّب", detail: "مثلثان متداخلان يشتركان في ضلع: برهان ذو عمودين للتطابق، ثم استنتاج بالعناصر المتناظرة." },
+      { title: "مشروع هندسة السدو", detail: "تحليل نقشة سدو وتسمية مثلثاتها المتطابقة وإثبات تطابقها إحداثيًا." },
+      { title: "البرهان الإحداثي المتقدم", detail: "إثبات أن القطعة الواصلة بين منتصفي ضلعين في مثلث توازي الضلع الثالث وطولها نصفه." },
+      { title: "قائدات تعلم الأقران", detail: "قيادة مجموعات المعالجة في المهارة الأضعف ببطاقة تلميحات جاهزة." },
+    ] },
+  "parallel-perpendicular": { skills: PP_SKILLS, maps: { "parallel-perpendicular": PP_MAIN, "parallel-perpendicular-2": PP_MAIN },
+    enrich: [
+      { title: "مدينة على الشبكة", detail: "تصميم مخطط حي بشوارع متوازية ومتعامدة وكتابة معادلة كل شارع والتحقق بالميول." },
+      { title: "أقصر طريق", detail: "إيجاد المسافة بين نقطة ومستقيم مائل بإيجاد المستقيم العمودي ونقطة التقاطع." },
+      { title: "برهان التوازي", detail: "كتابة برهان ذي عمودين لتوازي مستقيمين من معطيات زوايا." },
+      { title: "قائدات تعلم الأقران", detail: "قيادة مجموعات المعالجة في المهارة الأضعف ببطاقة تلميحات جاهزة." },
+    ] },
+};
+CATALOG["polynomials-b"].enrich = CATALOG.polynomials.enrich;
+
+// Each mapped model must put every one of its items in exactly one skill of its exam, and nothing else.
+function check(EXAMS) {
+  const byKey = Object.fromEntries(EXAMS.map(e => [e.key, e]));
+  for (const [main, c] of Object.entries(CATALOG)) {
+    if (!byKey[main]) throw new Error(`skills: no exam ${main}`);
+    const keys = new Set(c.skills.map(s => s.k));
+    for (const [model, map] of Object.entries(c.maps)) {
+      const ex = byKey[model];
+      if (!ex || (model !== main && ex.parent !== main)) throw new Error(`skills: ${model} is not a model of ${main}`);
+      const seen = new Map();
+      for (const [k, ids] of Object.entries(map)) {
+        if (!keys.has(k)) throw new Error(`skills: ${model} maps unknown skill ${k}`);
+        for (const id of ids) {
+          if (!ex.byId[id]) throw new Error(`skills: ${model} has no item ${id}`);
+          if (seen.has(id)) throw new Error(`skills: ${model} item ${id} is in ${seen.get(id)} and ${k}`);
+          seen.set(id, k);
+        }
+      }
+      const missing = ex.items.filter(i => !seen.has(i.id)).map(i => i.id);
+      if (missing.length) throw new Error(`skills: ${model} items without a skill: ${missing.join(", ")}`);
+    }
+    for (const ex of EXAMS.filter(e => e.parent === main)) if (!c.maps[ex.key]) throw new Error(`skills: ${ex.key} has no skill map`);
+  }
+}
+
+const labelOf = id => LETTER[id[0]] + id.slice(1);
+const round1 = n => Math.round(n * 10) / 10;
+const statusOf = p => (p >= MASTER ? "mastered" : p >= REINFORCE ? "reinforce" : "weak");
+// The text of an answer for the misconception lines, with the exam's own maths marks ({e:…}) kept for the page to draw.
+function answerText(ex, it, v) {
+  if (it.type === "mcq") return it.options[v];
+  if (it.type === "tf") return v ? "صح" : "خطأ";
+  const c = ex.sections.find(s => s.key === it.section).choices.find(x => x[0] === v);
+  return c ? `${c[0]}) ${c[1]}` : String(v);
+}
+
+// The report from the handed-in attempts. rows: { national_id, name, class, exam (model key), answers, score }.
+function build(c, byKey, main, rows) {
+  const students = rows.map(r => {
+    const ex = byKey[r.exam], map = c.maps[r.exam];
+    const skills = {};
+    for (const s of c.skills) {
+      const ids = map[s.k] || [];
+      if (!ids.length) continue;
+      const right = ids.filter(id => r.answers?.[id] === ex.byId[id].answer).length;
+      skills[s.k] = Math.round((100 * right) / ids.length);
+    }
+    return { id: r.national_id, name: r.name, class: r.class, score: Number(r.score), total: ex.total, pct: Math.round((100 * Number(r.score)) / ex.total), skills };
+  });
+  const skills = c.skills.map(s => {
+    const had = students.filter(st => st.skills[s.k] != null);
+    const avg = had.length ? round1(had.reduce((a, st) => a + st.skills[s.k], 0) / had.length) : null;
+    const group = g => had.filter(st => statusOf(st.skills[s.k]) === g).map(st => ({ id: st.id, name: st.name, pct: st.skills[s.k] })).sort((a, b) => a.pct - b.pct);
+    const reinforce = group("reinforce"), weak = group("weak");
+    const status = !had.length ? "none" : weak.length ? "weak" : reinforce.length ? "reinforce" : "mastered";
+    return { k: s.k, t: s.t, l: s.l, dom: s.dom, pre: s.pre, desc: s.desc, methods: s.methods, items: (c.maps[main.key][s.k] || []).map(labelOf),
+      n: (c.maps[main.key][s.k] || []).length, avg, status, mastered: had.length - reinforce.length - weak.length, reinforce, weak };
+  });
+  // The same wrong answer chosen by MIS_MIN students or more, per model and item.
+  const mis = [];
+  for (const model of Object.keys(c.maps)) {
+    const ex = byKey[model], list = rows.filter(r => r.exam === model);
+    for (const it of ex.items) {
+      const count = new Map();
+      for (const r of list) {
+        const v = r.answers?.[it.id];
+        if (v === undefined || v === it.answer) continue;
+        const key = JSON.stringify(v);
+        count.set(key, (count.get(key) || 0) + 1);
+      }
+      for (const [key, n] of count) {
+        if (n < MIS_MIN) continue;
+        const skill = Object.entries(c.maps[model]).find(([, ids]) => ids.includes(it.id))[0];
+        mis.push({ skill, item: labelOf(it.id), ld: model !== main.key, type: it.type, q: it.q, chosen: answerText(ex, it, JSON.parse(key)), right: answerText(ex, it, it.answer), count: n });
+      }
+    }
+  }
+  mis.sort((a, b) => b.count - a.count);
+  const sat = students.length;
+  const avgPct = sat ? round1(students.reduce((a, s) => a + s.pct, 0) / sat) : null;
+  const need = s => c.skills.filter(k => s.skills[k.k] != null && s.skills[k.k] < MASTER).length;
+  const enrich = students.filter(s => need(s) === 0).map(s => ({ id: s.id, name: s.name }));
+  const follow = students.filter(s => need(s) > 0).map(s => ({ id: s.id, name: s.name, class: s.class, score: s.score, total: s.total,
+    skills: c.skills.filter(k => s.skills[k.k] != null && s.skills[k.k] < MASTER).map(k => k.k) })).sort((a, b) => a.score / a.total - b.score / b.total);
+  return { sat, avgPct, avgScore: sat ? round1(students.reduce((a, s) => a + s.score, 0) / sat) : null, skills, students, misconceptions: mis.slice(0, 8), enrich, follow };
+}
+
+// The aggregates the AI sees: skills, figures and misconceptions, never a name or an ID.
+function aiInput(main, rep, cls) {
+  return {
+    exam: main.title, subject: main.subject, grade: Report.GRADES[main.grade - 1], scope: cls ? Report.classLabel(cls) : "جميع الفصول",
+    students: rep.sat, average_percent: rep.avgPct, thresholds: { mastered: MASTER, reinforce: REINFORCE },
+    skills: rep.skills.map(s => ({ key: s.k, title: s.t, lesson: s.l, prerequisite: s.pre, description: s.desc, items: s.n, average: s.avg,
+      mastered: s.mastered, needs_reinforcement: s.reinforce.length, not_mastered: s.weak.length })),
+    misconceptions: rep.misconceptions.map(m => ({ skill: m.skill, item: m.item, question: m.q, chosen_wrong_answer: m.chosen, correct_answer: m.right, students: m.count })),
+    enrichment_students: rep.enrich.length,
+  };
+}
+const hashOf = v => crypto.createHash("sha256").update(JSON.stringify(v)).digest("hex").slice(0, 16);
+
+// The plan without the AI: the catalog's methods for each skill needing work, and its enrichment ideas.
+function defaultPlan(c, rep) {
+  const need = rep.skills.filter(s => s.status === "weak" || s.status === "reinforce").sort((a, b) => a.avg - b.avg);
+  const weakest = need[0];
+  return {
+    summary: !rep.sat ? "" : `متوسط الإتقان ${rep.avgPct}٪ لـ ${rep.sat} طالبة. ${rep.enrich.length} طالبة أتقنّ جميع المهارات، و${rep.follow.length} يحتجن متابعة في ${need.length} من ${rep.skills.length} مهارات${weakest ? `، أضعفها «${weakest.t}» بمتوسط ${weakest.avg}٪` : ""}.`,
+    remedial: need.slice(0, 4).map((s, i) => ({ skill: s.k, session: `الحصة ${Math.floor(i / 2) + 1}`, minutes: 15, title: s.t, detail: s.methods.join(" ") })),
+    recheck: need.length ? "بعد أسبوع: اختبار قصير من 5 إلى 6 فقرات في المهارات نفسها للطالبات اللاتي يحتجن تعزيزًا." : "",
+    enrich: c.enrich || [],
+  };
+}
+
+const PLAN_SCHEMA = {
+  type: "object", additionalProperties: false, required: ["summary", "remedial", "recheck", "enrich"],
+  properties: {
+    summary: { type: "string" },
+    remedial: { type: "array", items: { type: "object", additionalProperties: false, required: ["skill", "session", "minutes", "title", "detail"],
+      properties: { skill: { type: "string" }, session: { type: "string" }, minutes: { type: "integer" }, title: { type: "string" }, detail: { type: "string" } } } },
+    recheck: { type: "string" },
+    enrich: { type: "array", items: { type: "object", additionalProperties: false, required: ["title", "detail"], properties: { title: { type: "string" }, detail: { type: "string" } } } },
+  },
+};
+const SYSTEM = `أنتِ مشرفة تربوية خبيرة في تدريس الرياضيات للمرحلة الثانوية في المملكة العربية السعودية (طالبات).
+تصلك نتائج اختبار مجمّعة بالمهارات (بدون أسماء)، والأخطاء الشائعة التي اختارتها الطالبات. اكتبي بالعربية الفصحى المبسطة:
+- summary: ملخص أداء من 2 إلى 3 جمل، يذكر المتوسط والمهارات المتقنة وأضعف مهارة والخطأ الشائع الأبرز إن وجد. لا تخترعي أرقامًا غير الموجودة.
+- remedial: خطة علاجية لأسبوع واحد من 2 إلى 5 خطوات، فقط للمهارات التي فيها طالبات «needs_reinforcement» أو «not_mastered»، الأضعف أولًا. لكل خطوة: skill (مفتاح المهارة كما هو)، session (مثل «الحصة 1»)، minutes (5 إلى 25)، title قصير، detail جملة أو جملتان عن نشاط عملي محدد يعالج الخطأ الشائع إن وجد.
+- recheck: جملة عن إعادة القياس بعد أسبوع (اختبار قصير للطالبات المحتاجات فقط)، أو نص فارغ إذا ما فيه مهارات تحتاج معالجة.
+- enrich: من 3 إلى 4 أنشطة إثرائية للطالبات المتقنات لجميع المهارات، مرتبطة بمحتوى الاختبار وبالبيئة السعودية عند المناسبة، وأحدها قيادة الأقران في المعالجة.
+اكتبي الرموز الرياضية كما هي (مثل ASA و x² و i). لا تذكري أي اسم طالبة.`;
+
+const LIMIT = new Map(); // teacher → generation times in the last hour
+async function generate(input) {
+  const client = new Anthropic({ timeout: 90_000, maxRetries: 1 });
+  const res = await client.beta.messages.create({
+    model: "claude-opus-5-5",
+    max_tokens: 8000,
+    betas: ["server-side-fallback-2026-07-01"],
+    fallbacks: "default",
+    output_config: { effort: "medium", format: { type: "json_schema", schema: PLAN_SCHEMA } },
+    system: SYSTEM,
+    messages: [{ role: "user", content: JSON.stringify(input) }],
+  });
+  if (res.stop_reason === "refusal") throw Object.assign(new Error("refusal"), { user: "ما قدر الذكاء الاصطناعي يكتب الخطة هالمرة. جربي مرة ثانية أو اكتبيها يدويًا." });
+  const text = res.content.filter(b => b.type === "text").map(b => b.text).join("");
+  return JSON.parse(text);
+}
+// Only what the plan may hold, and skills of this exam.
+function cleanPlan(c, p) {
+  const str = (v, n) => String(v ?? "").trim().slice(0, n);
+  const keys = new Set(c.skills.map(s => s.k));
+  return {
+    summary: str(p?.summary, 1200),
+    remedial: (Array.isArray(p?.remedial) ? p.remedial : []).slice(0, 8).map(r => ({ skill: keys.has(r?.skill) ? r.skill : "", session: str(r?.session, 40),
+      minutes: Math.max(0, Math.min(90, parseInt(r?.minutes, 10) || 0)), title: str(r?.title, 120), detail: str(r?.detail, 600) })).filter(r => r.title || r.detail),
+    recheck: str(p?.recheck, 400),
+    enrich: (Array.isArray(p?.enrich) ? p.enrich : []).slice(0, 6).map(e => ({ title: str(e?.title, 120), detail: str(e?.detail, 600) })).filter(e => e.title || e.detail),
+  };
+}
+
+function mountPanel(router, pool, { EXAMS, panelExams, closeExpired }) {
+  check(EXAMS);
+  const byKey = Object.fromEntries(EXAMS.map(e => [e.key, e]));
+  const pick = (req, res) => {
+    if (req.role !== "teacher") { res.status(403).json({ error: "forbidden", errors: ["تقرير المهارات تشوفه المعلمة صاحبة الاختبار فقط"] }); return null; }
+    const ex = panelExams(req.role, req.login, getSettingsSubject(req)).find(e => e.key === req.params.exam);
+    const main = ex && (byKey[ex.parent] || ex);
+    if (!main || !CATALOG[main.key]) { res.status(404).json({ error: "not_found" }); return null; }
+    return main;
+  };
+  const getSettingsSubject = req => getTeacher(req.tid)?.subject;
+  const scopeOf = req => String(req.query.class ?? req.body?.class ?? "").slice(0, 80);
+
+  async function reportOf(req, main) {
+    const c = CATALOG[main.key], models = Object.keys(c.maps);
+    for (const m of models) await closeExpired(pool, byKey[m]);
+    const cls = scopeOf(req);
+    const { rows } = await pool.query(
+      `SELECT a.exam, a.national_id, a.answers, a.score, s.name, s.class FROM exam_attempts a
+       JOIN students s ON s.national_id = a.national_id AND s.teacher_id = $1
+       WHERE a.exam = ANY($2) AND a.submitted_at IS NOT NULL ${cls ? "AND s.class = $3" : ""} ORDER BY s.name`,
+      cls ? [req.tid, models, cls] : [req.tid, models]);
+    // A student who sat both models (a retake after the flag changed) counts once, with her main-model attempt.
+    const seen = new Set(), list = [];
+    for (const r of rows.sort((a, b) => (a.exam === main.key ? 0 : 1) - (b.exam === main.key ? 0 : 1))) if (!seen.has(r.national_id)) { seen.add(r.national_id); list.push(r); }
+    const all = await pool.query(`SELECT DISTINCT s.class FROM exam_attempts a JOIN students s ON s.national_id = a.national_id AND s.teacher_id = $1
+      WHERE a.exam = ANY($2) AND a.submitted_at IS NOT NULL AND s.class IS NOT NULL ORDER BY 1`, [req.tid, models]);
+    const rep = build(c, byKey, main, list);
+    return { c, cls, rep, classes: all.rows.map(r => r.class) };
+  }
+
+  router.get("/exams/:exam/skills", async (req, res) => {
+    const main = pick(req, res);
+    if (!main) return;
+    const { c, cls, rep, classes } = await reportOf(req, main);
+    const hash = hashOf(aiInput(main, rep, cls));
+    const saved = (await pool.query("SELECT plan, source, data_hash, approved_at, updated_at FROM exam_plans WHERE exam = $1 AND teacher_id = $2 AND scope = $3",
+      [main.key, req.tid, cls])).rows[0];
+    const s = getSettings(req.tid);
+    res.json({
+      exam: { key: main.key, title: main.title, subject: main.subject, grade: main.grade, gradeLabel: Report.GRADES[main.grade - 1], semester: main.semester, total: main.total, count: main.items.length },
+      teacher: s.teacher_name, principal: s.principal_name, scope: cls, classes, thresholds: { master: MASTER, reinforce: REINFORCE },
+      ai: !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN),
+      ...rep,
+      plan: saved ? { ...saved.plan, source: saved.source, stale: saved.data_hash !== hash, approved: !!saved.approved_at, updatedAt: saved.updated_at }
+        : { ...defaultPlan(c, rep), source: "default", stale: false, approved: false },
+    });
+  });
+
+  router.post("/exams/:exam/plan/generate", async (req, res) => {
+    const main = pick(req, res);
+    if (!main) return;
+    if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN)
+      return res.status(400).json({ error: "no_ai", errors: ["الذكاء الاصطناعي غير مفعّل في الموقع بعد. تقدرين تستعملين الخطة الجاهزة وتعدّلينها."] });
+    const now = Date.now(), times = (LIMIT.get(req.tid) || []).filter(t => now - t < 3600_000);
+    if (times.length >= 15) return res.status(429).json({ error: "limited", errors: ["وصلتي حد التوليد لهالساعة. جربي بعد شوي."] });
+    LIMIT.set(req.tid, [...times, now]);
+    const { c, cls, rep } = await reportOf(req, main);
+    if (!rep.sat) return res.status(400).json({ error: "empty", errors: ["ما فيه طالبات سلّمن الاختبار بعد."] });
+    const input = aiInput(main, rep, cls);
+    let plan;
+    try { plan = cleanPlan(c, await generate(input)); }
+    catch (err) {
+      console.error("skills plan:", err.message);
+      return res.status(502).json({ error: "ai_failed", errors: [err.user || "تعذّر توليد الخطة الحين. جربي بعد دقيقة."] });
+    }
+    await pool.query(`INSERT INTO exam_plans (exam, teacher_id, scope, plan, source, data_hash, approved_at, updated_at) VALUES ($1, $2, $3, $4, 'ai', $5, NULL, now())
+      ON CONFLICT (exam, teacher_id, scope) DO UPDATE SET plan = EXCLUDED.plan, source = 'ai', data_hash = EXCLUDED.data_hash, approved_at = NULL, updated_at = now()`,
+      [main.key, req.tid, cls, JSON.stringify(plan), hashOf(input)]);
+    res.json({ ok: true, plan: { ...plan, source: "ai", stale: false, approved: false } });
+  });
+
+  // The teacher's own edit, approval, or both. Approving keeps the figures it was made on, so a later change shows.
+  router.put("/exams/:exam/plan", async (req, res) => {
+    const main = pick(req, res);
+    if (!main) return;
+    const { c, cls, rep } = await reportOf(req, main);
+    const plan = cleanPlan(c, req.body?.plan);
+    const prev = (await pool.query("SELECT source FROM exam_plans WHERE exam = $1 AND teacher_id = $2 AND scope = $3", [main.key, req.tid, cls])).rows[0];
+    const source = req.body?.edited ? "edited" : prev?.source || "default";
+    await pool.query(`INSERT INTO exam_plans (exam, teacher_id, scope, plan, source, data_hash, approved_at, updated_at) VALUES ($1, $2, $3, $4, $5, $6, $7, now())
+      ON CONFLICT (exam, teacher_id, scope) DO UPDATE SET plan = EXCLUDED.plan, source = EXCLUDED.source, data_hash = EXCLUDED.data_hash, approved_at = EXCLUDED.approved_at, updated_at = now()`,
+      [main.key, req.tid, cls, JSON.stringify(plan), source, hashOf(aiInput(main, rep, cls)), req.body?.approved ? new Date() : null]);
+    res.json({ ok: true, plan: { ...plan, source, stale: false, approved: !!req.body?.approved } });
+  });
+}
+
+module.exports = { SCHEMA, CATALOG, MASTER, REINFORCE, check, build, defaultPlan, aiInput, cleanPlan, mountPanel };

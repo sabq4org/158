@@ -1315,6 +1315,8 @@ module.exports = function mountAdmin(app, pool) {
     const changes = COLS.filter(c => !same(before[c], next[c])).map(c => ({ field: c, from: before[c], to: next[c] }));
     if (changes.length) await log(q, tid, "edit", id, changes);
   } });
+  // Per-exam skills report: mastered and missing skills, remedial and enrichment plans (skills.js).
+  require("./skills").mountPanel(router, pool, { EXAMS: exams.EXAMS, panelExams: exams.panelExams, closeExpired: exams.closeExpired });
 
   router.get("/school/overview", (req, res, next) => (req.role === "teacher" ? res.status(403).json({ error: "forbidden" }) : next()), async (req, res) => {
     // A teacher's other subjects show as rows of their own; her sign-in is on her first one.
