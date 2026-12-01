@@ -26,11 +26,20 @@
 .t-shop .cover { background: linear-gradient(160deg, #1f5c55, #17463f 60%, #12352f); }
 .t-airport .cover { background: radial-gradient(120% 120% at 90% 0%, #24406f, #14213d 55%, #0c1528); }
 .t-rail .cover { background: linear-gradient(160deg, #3b2a1e, #22303f 60%, #121c27); }
+.t-farm .cover { background: linear-gradient(160deg, #2f5d3a, #1e3d27 60%, #132a1b); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  farm: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M0 150 L0 40 L300 120 L300 150 Z" fill="#6fd394" fill-opacity=".25"/>
+    <line x1="0" y1="40" x2="300" y2="120" stroke="#f4d35e" stroke-width="4" stroke-dasharray="12 8"/>
+    <g fill="#e9d8a6">${Array.from({length: 7}, (_, i) => `<rect x="${12 + i * 44}" y="${40 + (12 + i * 44) * 80 / 300 - 14}" width="5" height="22" rx="1.5"/>`).join("")}</g>
+    <g><ellipse cx="70" cy="118" rx="14" ry="9" fill="#fff"/><circle cx="84" cy="112" r="6" fill="#3b3b3b"/><ellipse cx="150" cy="132" rx="12" ry="8" fill="#fff"/><circle cx="162" cy="127" r="5" fill="#3b3b3b"/></g>
+    <g><ellipse cx="230" cy="62" rx="12" ry="8" fill="#fff" fill-opacity=".85"/><circle cx="242" cy="57" r="5" fill="#3b3b3b"/></g>
+    <circle cx="255" cy="28" r="12" fill="#f4d35e" fill-opacity=".85"/>
+  </svg>`,
   rail: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g stroke="#ffffff" stroke-opacity=".08">${Array.from({length: 13}, (_, i) => `<line x1="${i * 25}" y1="0" x2="${i * 25}" y2="150"/>`).join("")}</g>
     <polyline points="20,110 90,110" fill="none" stroke="#f4b860" stroke-width="5" stroke-linecap="round"/>
