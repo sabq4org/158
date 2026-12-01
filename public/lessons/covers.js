@@ -37,11 +37,20 @@
 .t-bus .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #164e63 55%, #082f3a); }
 .t-phone .cover { background: radial-gradient(120% 120% at 85% 0%, #047857, #064e3b 55%, #022c22); }
 .t-detective .cover { background: radial-gradient(120% 120% at 85% 0%, #57534e, #292524 55%, #1c1917); }
+.t-scale .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #422006 55%, #1c0f02); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  scale: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M130 140 L170 140 L160 130 L140 130Z" fill="#ca8a04"/><line x1="150" y1="130" x2="150" y2="34" stroke="#ca8a04" stroke-width="6" stroke-linecap="round"/>
+    <line x1="62" y1="34" x2="238" y2="34" stroke="#facc15" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="34" r="7" fill="#fef08a"/>
+    <g stroke="#fde68a" stroke-width="1.5"><path d="M62 34 L30 86 M62 34 L94 86 M238 34 L206 86 M238 34 L270 86"/></g>
+    <path d="M24 86 Q62 104 100 86Z M200 86 Q238 104 276 86Z" fill="#eab308"/>
+    <text x="62" y="80" font-family="Times New Roman" font-size="18" fill="#fff" text-anchor="middle" font-style="italic">x</text>
+    <text x="238" y="80" font-family="Times New Roman" font-size="18" fill="#fff" text-anchor="middle">−18</text>
+  </svg>`,
   detective: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g transform="rotate(-4 80 70)"><rect x="40" y="30" width="80" height="90" rx="6" fill="#f5e6c8"/><circle cx="80" cy="62" r="18" fill="#3b2a14"/><rect x="56" y="88" width="48" height="6" rx="3" fill="#3b2a14" opacity=".5"/></g>
     <g transform="rotate(5 210 70)"><rect x="170" y="28" width="80" height="90" rx="6" fill="#f5e6c8"/><circle cx="210" cy="60" r="18" fill="#3b2a14"/><path d="M182 40 L238 104 M238 40 L182 104" stroke="#dc2626" stroke-width="6" stroke-linecap="round" opacity=".85"/></g>
