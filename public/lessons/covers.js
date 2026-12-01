@@ -41,11 +41,19 @@
 .t-fabric .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #500724 55%, #2a0414); }
 .t-crossroads .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
 .t-railway .cover { background: radial-gradient(120% 120% at 85% 0%, #475569, #1e293b 55%, #0f172a); }
+.t-scaffold .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #7c2d12 55%, #431407); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  scaffold: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1e293b"/>
+    <rect x="30" y="0" width="8" height="150" fill="#64748b"/><rect x="262" y="0" width="8" height="150" fill="#64748b"/>
+    <rect x="0" y="40" width="300" height="12" fill="#b45309"/><rect x="0" y="100" width="300" height="12" fill="#b45309"/>
+    <line x1="95" y1="160" x2="205" y2="-10" stroke="#ea580c" stroke-width="9" stroke-linecap="round"/>
+    <path d="M157 46 L187 46 A30 30 0 0 0 173 21 Z" fill="#fbbf24" opacity=".85"/><path d="M118 106 L148 106 A30 30 0 0 0 134 81 Z" fill="#fbbf24" opacity=".85"/>
+  </svg>`,
   railway: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#1f2937"/>
     <g fill="#78350f"><rect x="6" y="40" width="8" height="70" rx="2"/><rect x="28" y="40" width="8" height="70" rx="2"/><rect x="50" y="40" width="8" height="70" rx="2"/><rect x="72" y="40" width="8" height="70" rx="2"/><rect x="94" y="40" width="8" height="70" rx="2"/><rect x="116" y="40" width="8" height="70" rx="2"/><rect x="138" y="40" width="8" height="70" rx="2"/><rect x="160" y="40" width="8" height="70" rx="2"/><rect x="182" y="40" width="8" height="70" rx="2"/><rect x="204" y="40" width="8" height="70" rx="2"/><rect x="226" y="40" width="8" height="70" rx="2"/><rect x="248" y="40" width="8" height="70" rx="2"/><rect x="270" y="40" width="8" height="70" rx="2"/><rect x="292" y="40" width="8" height="70" rx="2"/></g>
