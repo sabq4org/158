@@ -23,11 +23,48 @@
 .t-radar .cover { background: linear-gradient(160deg, #07131e, #0d2638 65%, #0f3a4a); }
 .t-eid .cover { background: linear-gradient(170deg, #1a1f4d, #14183a 55%, #0d1029); }
 .t-fountain .cover { background: linear-gradient(180deg, #22275e 0, #7d4373 62%, #d9785e 78%, #123a5c 78%); }
+.t-shop .cover { background: linear-gradient(160deg, #1f5c55, #17463f 60%, #12352f); }
+.t-airport .cover { background: radial-gradient(120% 120% at 90% 0%, #24406f, #14213d 55%, #0c1528); }
+.t-rail .cover { background: linear-gradient(160deg, #3b2a1e, #22303f 60%, #121c27); }
+.t-farm .cover { background: linear-gradient(160deg, #2f5d3a, #1e3d27 60%, #132a1b); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  farm: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M0 150 L0 40 L300 120 L300 150 Z" fill="#6fd394" fill-opacity=".25"/>
+    <line x1="0" y1="40" x2="300" y2="120" stroke="#f4d35e" stroke-width="4" stroke-dasharray="12 8"/>
+    <g fill="#e9d8a6">${Array.from({length: 7}, (_, i) => `<rect x="${12 + i * 44}" y="${40 + (12 + i * 44) * 80 / 300 - 14}" width="5" height="22" rx="1.5"/>`).join("")}</g>
+    <g><ellipse cx="70" cy="118" rx="14" ry="9" fill="#fff"/><circle cx="84" cy="112" r="6" fill="#3b3b3b"/><ellipse cx="150" cy="132" rx="12" ry="8" fill="#fff"/><circle cx="162" cy="127" r="5" fill="#3b3b3b"/></g>
+    <g><ellipse cx="230" cy="62" rx="12" ry="8" fill="#fff" fill-opacity=".85"/><circle cx="242" cy="57" r="5" fill="#3b3b3b"/></g>
+    <circle cx="255" cy="28" r="12" fill="#f4d35e" fill-opacity=".85"/>
+  </svg>`,
+  rail: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#ffffff" stroke-opacity=".08">${Array.from({length: 13}, (_, i) => `<line x1="${i * 25}" y1="0" x2="${i * 25}" y2="150"/>`).join("")}</g>
+    <polyline points="20,110 90,110" fill="none" stroke="#f4b860" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="90" cy="110" r="5" fill="#22303f" stroke="#f4b860" stroke-width="3"/>
+    <polyline points="90,80 150,50" fill="none" stroke="#6fd3c1" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="90" cy="80" r="5" fill="#6fd3c1"/>
+    <polyline points="160,40 200,90 240,40" fill="none" stroke="#f08a8a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#e9d8a6"><rect x="40" y="96" width="34" height="12" rx="3"/><circle cx="48" cy="111" r="3"/><circle cx="66" cy="111" r="3"/></g>
+    <g stroke="#e9d8a6" stroke-opacity=".5" stroke-width="2">${Array.from({length: 12}, (_, i) => `<line x1="${15 + i * 24}" y1="132" x2="${25 + i * 24}" y2="132"/>`).join("")}</g>
+    <line x1="0" y1="128" x2="300" y2="128" stroke="#e9d8a6" stroke-opacity=".6" stroke-width="2"/>
+    <line x1="0" y1="136" x2="300" y2="136" stroke="#e9d8a6" stroke-opacity=".6" stroke-width="2"/>
+  </svg>`,
+  airport: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="18" y="18" width="150" height="114" rx="10" fill="#0b111d" stroke="#2c3d5c" stroke-width="2"/>
+    ${[0, 1, 2].map(k => `<rect x="28" y="${30 + k * 34}" width="44" height="24" rx="4" fill="#182437"/><text x="50" y="${47 + k * 34}" font-family="Courier New, monospace" font-weight="700" font-size="13" fill="#ffd166" text-anchor="middle">SV${k + 1}</text><rect x="114" y="${30 + k * 34}" width="44" height="24" rx="4" fill="#182437"/><text x="136" y="${47 + k * 34}" font-family="Courier New, monospace" font-weight="700" font-size="13" fill="#7fe0c4" text-anchor="middle">${"ABC"[k]}</text>`).join("")}
+    <path d="M72 42 C 95 42, 92 110, 114 110 M72 76 C 95 76, 92 42, 114 42 M72 110 C 95 110, 92 76, 114 76" fill="none" stroke="#ffd166" stroke-width="2.4"/>
+    <g transform="translate(232 62) rotate(-28)" fill="#e8eef9"><path d="M-40 0 C -30 -6, 30 -6, 42 0 C 30 6, -30 6, -40 0z"/><path d="M-4 -3 L -18 -34 L -8 -34 L 14 -3z M-4 3 L -18 34 L -8 34 L 14 3z M-36 -2 L -44 -14 L -38 -14 L -28 -2z"/></g>
+    ${[0, 1, 2, 3, 4, 5].map(k => `<circle cx="${190 + k * 18}" cy="128" r="3.5" fill="#ffd166"/>`).join("")}</svg>`,
+  shop: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="18" y="14" width="190" height="122" rx="12" fill="#2c6f66"/><rect x="138" y="22" width="62" height="106" rx="9" fill="#6a4f8a"/>
+    <ellipse cx="78" cy="78" rx="56" ry="52" fill="#3b8277"/><ellipse cx="84" cy="88" rx="40" ry="38" fill="#4c968a"/><ellipse cx="88" cy="98" rx="26" ry="25" fill="#62a99c"/><ellipse cx="90" cy="104" rx="14" ry="13" fill="#7dbcae"/>
+    <g font-family="Times New Roman, serif" font-weight="700" font-size="13" fill="#fff" text-anchor="middle"><text x="78" y="38">Q</text><text x="84" y="61">Z</text><text x="88" y="82">W</text><text x="90" y="108">N</text><text x="169" y="40">I</text></g>
+    <g transform="translate(236 62) rotate(-8)"><rect x="-30" y="-22" width="60" height="44" rx="6" fill="#d7b17c"/><rect x="-5" y="-22" width="10" height="44" fill="#b98f57"/><text x="0" y="7" font-family="Times New Roman, serif" font-size="18" fill="#2d1f0e" text-anchor="middle">√2</text></g>
+    <g transform="translate(252 112) rotate(6)"><rect x="-24" y="-16" width="48" height="32" rx="5" fill="#e8c38f"/><text x="0" y="6" font-family="Times New Roman, serif" font-size="15" fill="#2d1f0e" text-anchor="middle">¾</text></g>
+    <rect x="0" y="142" width="300" height="8" fill="#b9824a"/></svg>`,
   lab: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g stroke="#0f766e" stroke-opacity=".12">${Array.from({ length: 16 }, (_, k) => `<line x1="${k * 20}" y1="0" x2="${k * 20}" y2="150"/>`).join("")}${Array.from({ length: 8 }, (_, k) => `<line x1="0" y1="${k * 20}" x2="300" y2="${k * 20}"/>`).join("")}</g>
     <rect x="150" y="40" width="70" height="70" rx="6" fill="#0f766e"/><rect x="226" y="40" width="22" height="70" rx="4" fill="#14b8a6"/><rect x="150" y="116" width="70" height="20" rx="4" fill="#14b8a6"/><rect x="226" y="116" width="22" height="20" rx="4" fill="#f59e0b"/>
