@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطار الدوال</title>
+<meta name="description" content="درس تفاعلي: العلاقات والدوال، رياضيات 2، الدرس 1-2">
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «مطار الدوال»: lesson 1-2 told as an airport. A relation sends flights (the domain) to gates (the range); it is a
+   function when no flight is sent to two gates, and one-to-one when no two flights share a gate. The control tower's
+   radar is the vertical line test, the runway lights show discrete against continuous, and the boarding gate machine is
+   function notation f(x). Stations: the departures board, four ways to write one relation, the radar, discrete and
+   continuous, the gate machine, the control tower game, the quiz and the summary. */
+:root {
+  --bg: #eef1f6;
+  --panel: #fbfcfe;
+  --panel-2: #f0f3f8;
+  --ink: #18212f;
+  --muted: #586374;
+  --line: #d3dae6;
+  --navy: #1f3b73;
+  --navy-soft: #dde5f4;
+  --amber: #c27c0e;
+  --amber-soft: #f8ebcf;
+  --sky: #0e7490;
+  --sky-soft: #d4eef4;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --plum: #7044b8;
+  --plum-soft: #ebe2f9;
+  --shadow: 0 1px 1px rgba(20, 30, 50, .07), 0 14px 34px -16px rgba(20, 30, 50, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d121b; --panel: #151c28; --panel-2: #1b2433; --ink: #e8edf5; --muted: #9eabbf; --line: #2c374a;
+    --navy: #8eb0ef; --navy-soft: #1c2a47; --amber: #f2b54a; --amber-soft: #3a2d12; --sky: #5ccbe6; --sky-soft: #123844;
+    --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29; --plum: #b99cf0; --plum-soft: #2d2445;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d121b; --panel: #151c28; --panel-2: #1b2433; --ink: #e8edf5; --muted: #9eabbf; --line: #2c374a;
+  --navy: #8eb0ef; --navy-soft: #1c2a47; --amber: #f2b54a; --amber-soft: #3a2d12; --sky: #5ccbe6; --sky-soft: #123844;
+  --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29; --plum: #b99cf0; --plum-soft: #2d2445;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--navy); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.ca { color: var(--amber); font-weight: 600; } .cb { color: var(--navy); font-weight: 600; } .cg { color: var(--ok); font-weight: 600; }
+.cs { color: var(--sky); font-weight: 600; } .cr { color: var(--rose); font-weight: 600; } .cv { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--navy); border-color: var(--navy); }
+.stations a.done { color: var(--navy); border-color: var(--navy); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards are boarding passes: a perforated edge on the side */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 30px 26px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::before { content: ""; position: absolute; inset: 0 auto 0 14px; width: 2px; background: repeating-linear-gradient(180deg, var(--line) 0 8px, transparent 8px 15px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.gate { flex: none; min-width: 54px; height: 46px; border-radius: 10px; display: grid; place-items: center; font: 700 19px "Courier New", monospace; color: #ffd166; background: #101826; box-shadow: inset 0 0 0 2px #2a3a55; letter-spacing: 1px; padding: 0 8px; }
+.kicker { font-size: 13px; font-weight: 700; color: var(--sky); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--navy); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn.am { background: var(--amber); border-color: var(--amber); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .btn.am, :root[data-theme="dark"] .stations a.on { color: #0d121b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .btn.am, :root:not([data-theme="light"]) .stations a.on { color: #0d121b; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--navy); background: var(--navy-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--sky-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--sky); }
+.custom { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 15px; }
+input.num { font: 600 16px var(--font); text-align: center; padding: 4px 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--panel-2); color: var(--ink); direction: ltr; width: 6em; }
+.err { color: var(--rose); font-size: 14px; font-weight: 600; min-height: 1.3em; }
+.verdict { display: flex; gap: 8px; flex-wrap: wrap; }
+.verdict span { border-radius: 999px; padding: 2px 12px; font-size: 14px; font-weight: 700; border: 1.5px solid var(--line); }
+.verdict .yes { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.verdict .no { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+.verdict .na { color: var(--muted); }
+
+/* Hero: the departures board */
+.hero { background: radial-gradient(120% 120% at 90% 0%, #24406f, #14213d 55%, #0c1528); color: #e8eef9; border: 0; }
+.hero::before { background: repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0 8px, transparent 8px 15px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #ffd166; }
+.hero .sub { color: #9fb6dc; font-weight: 600; }
+.hero .lead { color: #cdd9ee; }
+.hero .chip { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); color: #fff; }
+.hero .chip[aria-pressed="true"] { background: rgba(255, 209, 102, .2); border-color: #ffd166; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #eef3fb; }
+.board { position: relative; background: #0b111d; border-radius: 16px; padding: 12px; box-shadow: inset 0 0 0 2px #22324d; }
+.board svg { width: 100%; display: block; }
+.board .col { font: 700 13px var(--font); fill: #8ea6cc; }
+.board .flap { cursor: pointer; }
+.board .flap rect { fill: #182437; stroke: #2c3d5c; stroke-width: 1.5; transition: fill .2s, stroke .2s; }
+.board .flap text { font: 700 17px "Courier New", monospace; fill: #ffd166; }
+.board .flap.sel rect { fill: #3a3010; stroke: #ffd166; }
+.board .flap.gt text { fill: #7fe0c4; }
+.board path.arr { fill: none; stroke-width: 2.6; marker-end: url(#ah); }
+.hero .verdict span { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .2); color: #dbe5f5; }
+.hero .verdict .yes { background: rgba(95, 211, 154, .18); border-color: #5fd39a; color: #9ef0c6; }
+.hero .verdict .no { background: rgba(242, 135, 156, .18); border-color: #f2879c; color: #ffc0cc; }
+
+/* Representations */
+.reps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.rep { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px; background: var(--panel-2); min-width: 0; }
+.rep h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--sky); }
+.rep svg { width: 100%; display: block; }
+.rep .pairs { font-size: 15px; overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 15px; text-align: center; }
+.tbl th, .tbl td { border: 1.5px solid var(--line); padding: 3px 6px; }
+.tbl th { background: var(--navy-soft); font: italic 700 15px "Times New Roman", serif; }
+.tbl td { font: 15px "Times New Roman", serif; direction: ltr; }
+.tbl tr.hl td { background: var(--amber-soft); }
+.sets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.sets div { border-radius: 12px; padding: 8px 12px; background: var(--navy-soft); font-size: 15px; overflow-x: auto; }
+.sets div:last-child { background: var(--amber-soft); }
+
+/* Radar */
+.radar { position: relative; touch-action: none; }
+.radar svg { width: 100%; display: block; border-radius: 16px; background: #0b1a17; cursor: ew-resize; }
+.radar .hint { position: absolute; bottom: 8px; inset-inline: 0; text-align: center; font-size: 12.5px; color: #8fd8c0; pointer-events: none; }
+
+/* Plot */
+.plot { width: 100%; display: block; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel-2); }
+.plot text { font-family: "Times New Roman", serif; }
+
+/* Gate machine */
+.machine { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 14px; }
+.slot { border-radius: 14px; padding: 12px; text-align: center; background: var(--panel-2); border: 2px solid var(--line); min-height: 70px; display: grid; place-items: center; font-size: 22px; }
+.box { border-radius: 16px; padding: 12px 18px; background: #101826; color: #ffd166; text-align: center; font-size: 18px; box-shadow: inset 0 0 0 2px #2a3a55; }
+.box .m { color: #fff; }
+.belt { text-align: center; color: var(--muted); font-size: 22px; }
+.slot.out { border-color: var(--amber); background: var(--amber-soft); }
+
+/* Book-style working */
+.steps { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.ln { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 210px); gap: 12px; align-items: center; padding: 6px 10px; border-radius: 10px; }
+.ln .lm { overflow-x: auto; overflow-y: hidden; padding: 2px 0; text-align: left; direction: ltr; scrollbar-width: thin; }
+.ln .lw { color: var(--sky); font-size: 13.5px; font-weight: 600; }
+.ln.cur { background: var(--amber-soft); animation: rise .4s both; }
+.ln.cur .lw { color: var(--amber); }
+@keyframes rise { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.ctrl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.ctrl .count { margin-inline-start: auto; color: var(--muted); font-size: 13px; font-weight: 600; }
+
+/* Tower game */
+.tower { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lights { display: flex; gap: 8px; justify-content: center; }
+.lights i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lights i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lights i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.gq { min-height: 170px; display: grid; place-items: center; margin-top: 10px; }
+.gq svg { width: 100%; max-width: 360px; }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 14.5px; font-weight: 600; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.qcard .fig { max-width: 300px; margin: 4px 0 10px; }
+.qcard .fig svg { width: 100%; display: block; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--navy); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--navy); }
+.plate:nth-child(2) { border-top-color: var(--amber); } .plate:nth-child(3) { border-top-color: var(--sky); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 22px 26px; border-radius: 18px; }
+  .card::before { left: 9px; }
+  .grid2, .cards3 { grid-template-columns: minmax(0, 1fr); }
+  .reps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opts { grid-template-columns: minmax(0, 1fr); }
+  .trip { grid-template-columns: minmax(0, 1fr); }
+  .machine { grid-template-columns: 1fr; } .belt { transform: rotate(90deg); }
+  .ln { grid-template-columns: 1fr; gap: 0; }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>مطار الدوال</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: departures board -->
+  <section class="card hero" id="s0" data-name="لوحة المغادرة">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>مطار <span>الدوال</span></h1>
+    <p class="sub">الدرس 1-2 · العلاقات والدوال · رياضيات 2 · الفصل الأول</p>
+    <p class="lead"><b>العلاقة</b> تربط عناصر <b>المجال</b> (الرحلات) بعناصر <b>المدى</b> (البوابات). تكون <b>دالة</b> إذا ما فيه رحلة رايحة لبوابتين، وتكون <b>متباينة</b> إذا كمان ما فيه رحلتين على نفس البوابة. اضغطي رحلة ثم بوابة لترسمي سهمًا (واضغطي السهم مرة ثانية لتمسحيه).</p>
+    <div class="grid2" style="margin-top:14px">
+      <div class="board"><svg id="bSvg" viewBox="0 0 360 300" role="img" aria-label="مخطط سهمي بين المجال والمدى"></svg></div>
+      <div class="stack">
+        <div class="chips" id="bPick"></div>
+        <div class="verdict" id="bVer"></div>
+        <div class="narr" id="bNarr" aria-live="polite"></div>
+        <div class="row"><button class="btn" id="bClear" type="button" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff">امسحي الأسهم</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1: four ways to write a relation -->
+  <section class="card" id="s1" data-name="أربع صور">
+    <div class="head"><span class="gate">A1</span><div><span class="kicker">المجال والمدى · مثال 1</span><h2>علاقة واحدة بأربع صور</h2></div></div>
+    <p class="lead">نقدر نكتب العلاقة <b>أزواجًا مرتبة</b>، أو <b>جدولًا</b>، أو <b>مخططًا سهميًّا</b>، أو <b>تمثيلًا بيانيًّا</b>. المجال = إحداثيات <span class="m"><i>x</i></span>، والمدى = إحداثيات <span class="m"><i>y</i></span>. مرّري على أي زوج وشوفيه يضيء في الصور الأربع.</p>
+    <div class="chips" id="rPick" style="margin-top:12px"></div>
+    <div class="reps" id="rReps"></div>
+    <div class="sets"><div id="rDom"></div><div id="rRng"></div></div>
+    <p class="narr" id="rNarr" style="margin-top:12px"></p>
+  </section>
+
+  <!-- 2: radar -->
+  <section class="card" id="s2" data-name="رادار الخط الرأسي">
+    <div class="head"><span class="gate">B2</span><div><span class="kicker">مفهوم أساسي · اختبار الخط الرأسي</span><h2>رادار برج المراقبة</h2></div></div>
+    <p class="lead">شعاع الرادار <b>خط رأسي</b>. اسحبيه على المنحنى: إذا قطع المنحنى في <b>نقطة واحدة على الأكثر</b> في كل مكان فالعلاقة <b>دالة</b>، وإذا قطعه في أكثر من نقطة ولو مرة وحدة فهي <b>ليست دالة</b>.</p>
+    <div class="chips" id="vPick" style="margin-top:12px"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="radar" id="vWrap"><svg id="vSvg" viewBox="0 0 360 300" role="img" aria-label="تمثيل بياني وخط رأسي متحرك"></svg><p class="hint">↔ اسحبي الشعاع</p></div>
+      <div class="stack"><div class="verdict" id="vVer"></div><p class="narr" id="vNarr"></p><button class="btn am" id="vScan" type="button">مسح تلقائي</button></div>
+    </div>
+  </section>
+
+  <!-- 3: discrete / continuous -->
+  <section class="card" id="s3" data-name="منفصلة أم متصلة">
+    <div class="head"><span class="gate">C3</span><div><span class="kicker">مثال 2 ومثال 3</span><h2>أضواء المدرج: منفصلة أم متصلة؟</h2></div></div>
+    <p class="lead">العلاقة <b>المنفصلة</b> مجالها عناصر منفردة، فتمثيلها نقاط متفرقة مثل أضواء المدرج. و<b>المتصلة</b> مجالها فترة من الأعداد الحقيقية، فتمثيلها خط أو منحنى متصل مثل المدرج نفسه.</p>
+    <div class="chips" id="dPick" style="margin-top:12px"></div>
+    <div class="grid2" style="margin-top:12px">
+      <svg class="plot" id="dSvg" viewBox="0 0 360 280" role="img" aria-label="تمثيل العلاقة"></svg>
+      <div class="stack"><div id="dTbl"></div><div class="verdict" id="dVer"></div><p class="narr" id="dNarr"></p>
+        <div class="custom" id="dSlide"><span>حرّكي <span class="m"><i>x</i></span>:</span><input type="range" id="dX" min="-4" max="8" step=".5" value="2" style="flex:1;accent-color:var(--amber)"><span class="m" id="dXV"></span></div></div>
+    </div>
+  </section>
+
+  <!-- 4: gate machine -->
+  <section class="card" id="s4" data-name="رمز الدالة">
+    <div class="head"><span class="gate">D4</span><div><span class="kicker">رمز الدالة · مثال 4</span><h2>آلة البوابة <span class="m"><i>f</i>(<i>x</i>)</span></h2></div></div>
+    <p class="lead"><span class="m"><i>x</i></span> هو <b>المتغير المستقل</b> (اللي ندخله)، و <span class="m"><i>y</i> = <i>f</i>(<i>x</i>)</span> <b>المتغير التابع</b> (اللي يطلع). نقرأ <span class="m"><i>f</i>(6)</span>: «قيمة الدالة عند 6»، ونعوّض 6 مكان كل <span class="m"><i>x</i></span>. وتقدرين تدخلين عبارة مثل <span class="m">2<i>y</i></span>.</p>
+    <div class="chips" id="fPick" style="margin-top:12px"></div>
+    <div class="custom" style="margin-top:10px"><span>المُدخل:</span><input class="num" id="fIn" value="6" aria-label="المدخل"><button class="btn am" id="fGo" type="button">أدخليه للآلة</button><span class="muted" style="font-size:13px">عدد مثل 6 أو 2.8 أو −3، أو عبارة مثل 2y أو 4a</span></div>
+    <p class="err" id="fErr"></p>
+    <div class="machine"><div class="slot" id="fA"></div><div class="belt">⟵</div><div class="box" id="fBox"></div><div class="belt" hidden></div></div>
+    <div class="slot out" id="fB" style="margin-top:10px"></div>
+    <div class="steps" id="fSteps"></div>
+    <div class="ctrl"><button class="btn" id="fPrev" type="button">السابق</button><button class="btn go" id="fNext" type="button">الخطوة التالية</button><button class="btn" id="fAll" type="button">كل الخطوات</button><span class="count" id="fCount"></span></div>
+  </section>
+
+  <!-- 5: tower game -->
+  <section class="card" id="s5" data-name="برج المراقبة">
+    <div class="head"><span class="gate">E5</span><div><span class="kicker">تدرب وحل المسائل</span><h2>برج المراقبة</h2></div></div>
+    <p class="lead">كل جولة تجيك علاقة بصورة مختلفة: أزواج، أو جدول، أو مخطط سهمي، أو تمثيل بياني. صنّفيها بسرعة، وكل إجابة صحيحة تولّع ضوء على المدرج.</p>
+    <div class="tower" style="margin-top:14px">
+      <div class="lights" id="gLights"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <div class="gq" id="gQ"></div>
+      <div class="trip" id="gOpts"><button type="button" data-k="oo">دالة متباينة</button><button type="button" data-k="f">دالة غير متباينة</button><button type="button" data-k="n">ليست دالة</button></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">اختاري التصنيف.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>الجولة التالية</button><button class="btn" id="gReset" type="button">جولة جديدة</button></div>
+    </div>
+  </section>
+
+  <!-- 6: quiz -->
+  <section class="card" id="s6" data-name="الاختبار">
+    <div class="head"><span class="gate">F6</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 7: summary -->
+  <section class="card" id="s7" data-name="الخلاصة">
+    <div class="head"><span class="gate">✓</span><div><span class="kicker">قبل الإقلاع</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>علاقة ودالة</h3><p>العلاقة مجموعة أزواج مرتبة: المجال قيم <span class="m"><i>x</i></span> والمدى قيم <span class="m"><i>y</i></span>. الدالة: كل عنصر من المجال يرتبط بعنصر <b>واحد فقط</b> من المدى. المتباينة: وكل عنصر من المدى مرتبط بعنصر واحد من المجال.</p></div>
+      <div class="plate"><h3>اختبار الخط الرأسي</h3><p>إذا ما قطع أي خط رأسي التمثيل في أكثر من نقطة فالعلاقة دالة. المنفصلة نقاط متفرقة، والمتصلة خط أو منحنى بلا انقطاع.</p></div>
+      <div class="plate"><h3>رمز الدالة</h3><p><span class="m"><i>y</i> = <i>f</i>(<i>x</i>)</span>: <span class="m"><i>x</i></span> مستقل و <span class="m"><i>y</i></span> تابع. لإيجاد <span class="m"><i>f</i>(<i>a</i>)</span> عوّضي <span class="m"><i>a</i></span> مكان كل <span class="m"><i>x</i></span> وبسّطي.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const toLatin = s => String(s ?? "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[−–]/g, "-").replace(/\s+/g, "");
+const neg = v => String(v).replace("-", "−");
+
+/* ---------- A tiny math renderer ----------
+   ^x or ^{..} power, @f{a}{b} fraction, @a @b @g @s @r @v colours, @t{..} Arabic words. */
+function tex(src) {
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const setTex = xs => tex(`\\{${[...xs].sort((a, b) => a - b).join(", ")}\\}`);
+
+/* ---------- Relations: a list of pairs [x, y] ---------- */
+function classify(pairs) {
+  const byX = new Map(), byY = new Map();
+  pairs.forEach(([x, y]) => { if (!byX.has(x)) byX.set(x, new Set()); byX.get(x).add(y); if (!byY.has(y)) byY.set(y, new Set()); byY.get(y).add(x); });
+  const fn = [...byX.values()].every(s => s.size === 1);
+  const oo = fn && [...byY.values()].every(s => s.size === 1);
+  const badX = [...byX].filter(([, s]) => s.size > 1).map(([x]) => x), badY = [...byY].filter(([, s]) => s.size > 1).map(([y]) => y);
+  return { fn, oo, dom: [...byX.keys()], rng: [...byY.keys()], badX, badY };
+}
+function verdictHTML(c) {
+  return `<span class="${c.fn ? "yes" : "no"}">${c.fn ? "✓ دالة" : "✗ ليست دالة"}</span>` +
+    (c.fn ? `<span class="${c.oo ? "yes" : "no"}">${c.oo ? "✓ متباينة" : "✗ غير متباينة"}</span>` : `<span class="na">المتباينة تُسأل عن الدوال فقط</span>`);
+}
+// A small arrow diagram (two ovals) for any list of pairs.
+function mapSVG(pairs, { w = 240, h = 170, dark = false, hl = -1 } = {}) {
+  const xs = [...new Set(pairs.map(p => p[0]))], ys = [...new Set(pairs.map(p => p[1]))];
+  const step = (h - 40) / Math.max(xs.length, ys.length, 1), yx = k => 24 + step * (k + .5) + (Math.max(xs.length, ys.length) - xs.length) * step / 2, yy = k => 24 + step * (k + .5) + (Math.max(xs.length, ys.length) - ys.length) * step / 2;
+  const ink = dark ? "#e8eef9" : "currentColor", box = dark ? "#2c3d5c" : "var(--line)";
+  let s = `<svg viewBox="0 0 ${w} ${h}"><defs><marker id="mk${w}${h}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--rose)"/></marker></defs>`;
+  s += `<rect x="16" y="16" width="56" height="${h - 28}" rx="20" fill="none" stroke="${box}" stroke-width="2"/><rect x="${w - 72}" y="16" width="56" height="${h - 28}" rx="20" fill="none" stroke="${box}" stroke-width="2"/>`;
+  s += `<text x="44" y="12" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Sans Arabic">المجال</text><text x="${w - 44}" y="12" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Sans Arabic">المدى</text>`;
+  pairs.forEach(([x, y], k) => { const y1 = yx(xs.indexOf(x)), y2 = yy(ys.indexOf(y)); s += `<line x1="58" y1="${y1}" x2="${w - 60}" y2="${y2}" stroke="var(--rose)" stroke-width="${k === hl ? 3.5 : 1.8}" opacity="${hl < 0 || k === hl ? 1 : .35}" marker-end="url(#mk${w}${h})"/>`; });
+  xs.forEach((x, k) => s += `<text x="44" y="${yx(k) + 5}" text-anchor="middle" font-size="15" fill="${ink}" font-family="Times New Roman">${neg(x)}</text>`);
+  ys.forEach((y, k) => s += `<text x="${w - 44}" y="${yy(k) + 5}" text-anchor="middle" font-size="15" fill="${ink}" font-family="Times New Roman">${neg(y)}</text>`);
+  return s + "</svg>";
+}
+// A small coordinate grid with points, optional curve(s) given as functions of t → [x, y].
+function gridSVG({ pts = [], curves = [], xr = [-5, 5], yr = [-5, 5], w = 240, h = 220, hl = -1, labels = false, dark = false, extra = "" } = {}) {
+  const X = x => 14 + (x - xr[0]) / (xr[1] - xr[0]) * (w - 28), Y = y => h - 14 - (y - yr[0]) / (yr[1] - yr[0]) * (h - 28);
+  const grid = dark ? "rgba(140,230,200,.14)" : "var(--line)", axis = dark ? "#8fd8c0" : "var(--muted)";
+  let s = `<svg viewBox="0 0 ${w} ${h}">`;
+  for (let x = Math.ceil(xr[0]); x <= xr[1]; x++) s += `<line x1="${X(x)}" y1="${Y(yr[0])}" x2="${X(x)}" y2="${Y(yr[1])}" stroke="${grid}" stroke-width="1"/>`;
+  for (let y = Math.ceil(yr[0]); y <= yr[1]; y++) s += `<line x1="${X(xr[0])}" y1="${Y(y)}" x2="${X(xr[1])}" y2="${Y(y)}" stroke="${grid}" stroke-width="1"/>`;
+  if (yr[0] <= 0 && yr[1] >= 0) s += `<line x1="${X(xr[0])}" y1="${Y(0)}" x2="${X(xr[1])}" y2="${Y(0)}" stroke="${axis}" stroke-width="1.6"/>`;
+  if (xr[0] <= 0 && xr[1] >= 0) s += `<line x1="${X(0)}" y1="${Y(yr[0])}" x2="${X(0)}" y2="${Y(yr[1])}" stroke="${axis}" stroke-width="1.6"/>`;
+  curves.forEach(c => {
+    const d = []; for (let k = 0; k <= 240; k++) { const [x, y] = c.f(c.t0 + (c.t1 - c.t0) * k / 240); if (Number.isFinite(y) && y > yr[0] - 3 && y < yr[1] + 3) d.push(`${d.length ? "L" : "M"}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`); else if (d.length) d.push(""); }
+    s += `<path d="${d.join(" ").replace(/ {2,}/g, " ").replace(/ L/g, " L")}" fill="none" stroke="${c.color || "var(--navy)"}" stroke-width="3" stroke-linecap="round"/>`;
+  });
+  s += extra.replace(/\{X:([-\d.]+)\}/g, (_, v) => X(+v)).replace(/\{Y:([-\d.]+)\}/g, (_, v) => Y(+v));
+  pts.forEach(([x, y], k) => {
+    s += `<circle cx="${X(x)}" cy="${Y(y)}" r="${k === hl ? 7 : 5}" fill="${k === hl ? "var(--amber)" : dark ? "#ffd166" : "var(--navy)"}" stroke="#fff" stroke-width="1.5"/>`;
+    if (labels) s += `<text x="${X(x) + 7}" y="${Y(y) - 7}" font-size="12" fill="${dark ? "#e8eef9" : "currentColor"}">(${neg(x)}, ${neg(y)})</text>`;
+  });
+  return s + "</svg>";
+}
+
+/* ---------- Stations ribbon and theme ---------- */
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+const clearChips = el => [...el.children].forEach(x => x.setAttribute("aria-pressed", false));
+function stepper(box, prev, next, all, count) {
+  let lines = [], i = 0;
+  function show() {
+    box.innerHTML = lines.slice(0, i + 1).map((l, k) => `<div class="ln${k === i ? " cur" : ""}"><div class="lm">${tex(l[0])}</div><div class="lw">${T(l[1] || "")}</div></div>`).join("");
+    prev.disabled = i === 0; next.disabled = all.disabled = i >= lines.length - 1;
+    count.textContent = `${i + 1} / ${lines.length}`;
+  }
+  prev.onclick = () => { if (i > 0) { i--; show(); } };
+  next.onclick = () => { if (i < lines.length - 1) { i++; show(); } };
+  all.onclick = () => { i = lines.length - 1; show(); };
+  return { load(ls, last = false) { lines = ls; i = last ? ls.length - 1 : 0; show(); } };
+}
+
+/* ---------- 0. The departures board: build a relation with arrows ---------- */
+{
+  const FL = ["SV1", "SV2", "SV3", "SV4"], GT = ["A", "B", "C", "D"];
+  const PRE = [
+    { name: "دالة متباينة", arrows: [[0, 2], [1, 0], [2, 3], [3, 1]] },
+    { name: "دالة غير متباينة", arrows: [[0, 1], [1, 1], [2, 3], [3, 0]] },
+    { name: "ليست دالة", arrows: [[0, 0], [0, 2], [1, 1], [2, 3], [3, 3]] },
+    { name: "ابدئي من الصفر", arrows: [] },
+  ];
+  let arrows = [], sel = null;
+  const yOf = k => 62 + k * 60;
+  function draw() {
+    let s = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd166"/></marker></defs>`;
+    s += `<text class="col" x="70" y="24" text-anchor="middle">الرحلات (المجال)</text><text class="col" x="290" y="24" text-anchor="middle">البوابات (المدى)</text>`;
+    const cnt = new Map(); arrows.forEach(([f]) => cnt.set(f, (cnt.get(f) || 0) + 1));
+    arrows.forEach(([f, g]) => { const bad = cnt.get(f) > 1; s += `<path class="arr" data-a="${f},${g}" d="M118 ${yOf(f)} C 190 ${yOf(f)}, 170 ${yOf(g)}, 238 ${yOf(g)}" stroke="${bad ? "#f2879c" : "#ffd166"}" style="cursor:pointer"/>`; });
+    FL.forEach((t, k) => s += `<g class="flap${sel === k ? " sel" : ""}" data-f="${k}"><rect x="22" y="${yOf(k) - 20}" width="96" height="40" rx="7"/><text x="70" y="${yOf(k) + 6}" text-anchor="middle">${t}</text></g>`);
+    GT.forEach((t, k) => s += `<g class="flap gt" data-g="${k}"><rect x="242" y="${yOf(k) - 20}" width="96" height="40" rx="7"/><text x="290" y="${yOf(k) + 6}" text-anchor="middle">${t}</text></g>`);
+    $("#bSvg").innerHTML = s;
+    const pairs = arrows.map(([f, g]) => [FL[f], GT[g]]), c = classify(pairs.map(([a, b]) => [a, b]));
+    if (!arrows.length) { $("#bVer").innerHTML = ""; $("#bNarr").innerHTML = sel === null ? "اضغطي رحلة من اليسار." : "الحين اضغطي بوابة."; return; }
+    $("#bVer").innerHTML = verdictHTML(c);
+    const missing = FL.filter((_, k) => !arrows.some(a => a[0] === k));
+    let t = `المجال {${[...new Set(arrows.map(a => FL[a[0]]))].join("، ")}} والمدى {${[...new Set(arrows.map(a => GT[a[1]]))].join("، ")}}. `;
+    if (!c.fn) t += `الرحلة <b>${c.badX.join(" و ")}</b> رايحة لأكثر من بوابة: مستحيل تكون دالة (الأسهم الوردية).`;
+    else if (!c.oo) t += `كل رحلة لها بوابة وحدة، فهي دالة. لكن البوابة <b>${c.badY.join(" و ")}</b> عليها أكثر من رحلة، فما هي متباينة.`;
+    else t += "كل رحلة لبوابة وحدة، وكل بوابة لرحلة وحدة: دالة متباينة (واحد لواحد).";
+    if (missing.length) t += ` <span style="opacity:.8">(${missing.join("، ")} ما لها سهم، فما هي من المجال.)</span>`;
+    $("#bNarr").innerHTML = t;
+  }
+  $("#bSvg").addEventListener("click", e => {
+    const a = e.target.closest("[data-a]"), f = e.target.closest("[data-f]"), g = e.target.closest("[data-g]");
+    if (a) { const [x, y] = a.dataset.a.split(",").map(Number); arrows = arrows.filter(p => !(p[0] === x && p[1] === y)); }
+    else if (f) sel = sel === +f.dataset.f ? null : +f.dataset.f;
+    else if (g && sel !== null) { const k = +g.dataset.g; if (!arrows.some(p => p[0] === sel && p[1] === k)) arrows.push([sel, k]); else arrows = arrows.filter(p => !(p[0] === sel && p[1] === k)); sel = null; }
+    clearChips($("#bPick")); draw();
+  });
+  $("#bClear").onclick = () => { arrows = []; sel = null; clearChips($("#bPick")); draw(); };
+  pickChips($("#bPick"), PRE, p => p.name, p => { arrows = p.arrows.map(a => a.slice()); sel = null; draw(); }, 0);
+}
+
+/* ---------- 1. Four ways to write one relation ---------- */
+{
+  const SETS = [
+    { ref: "مثال 1a", pairs: [[-6, -1], [-5, -9], [-3, -7], [-1, 7], [-6, -9]] },
+    { ref: "مثال 1b", pairs: [[-2, 4], [-1, -2], [2, -1], [3, 0]] },
+    { ref: "تحقق 1B", pairs: [[-3, 0], [-2, 4], [-1, 2], [0, 6], [8, 6]] },
+  ];
+  let S = SETS[0], hl = -1;
+  function draw() {
+    const p = S.pairs, xs = p.map(q => q[0]), ys = p.map(q => q[1]);
+    const xr = [Math.min(-1, ...xs) - 1, Math.max(1, ...xs) + 1], yr = [Math.min(-1, ...ys) - 1, Math.max(1, ...ys) + 1];
+    $("#rReps").innerHTML =
+      `<div class="rep"><h4>أزواج مرتبة</h4><div class="pairs" style="direction:ltr;text-align:left">${tex("\\{")}${p.map(([x, y], k) => `<span data-k="${k}" style="cursor:pointer;${k === hl ? "background:var(--amber-soft);border-radius:6px" : ""}">${tex(`(${x}, ${y})`)}</span>`).join(tex(", "))}${tex("\\}")}</div></div>` +
+      `<div class="rep"><h4>جدول</h4><table class="tbl"><tr><th>x</th><th>y</th></tr>${p.map(([x, y], k) => `<tr data-k="${k}" class="${k === hl ? "hl" : ""}" style="cursor:pointer"><td>${neg(x)}</td><td>${neg(y)}</td></tr>`).join("")}</table></div>` +
+      `<div class="rep"><h4>مخطط سهمي</h4>${mapSVG(p, { hl })}</div>` +
+      `<div class="rep"><h4>تمثيل بياني</h4>${gridSVG({ pts: p, xr, yr, hl })}</div>`;
+    const c = classify(p);
+    $("#rDom").innerHTML = `المجال = ${setTex(c.dom)}`; $("#rRng").innerHTML = `المدى = ${setTex(c.rng)}`;
+    $("#rNarr").innerHTML = `<div class="verdict" style="margin-bottom:6px">${verdictHTML(c)}</div>` + (!c.fn ? T(`العنصر $${c.badX[0]}$ في المجال مرتبط بعنصرين من المدى، فهذه العلاقة ليست دالة.`) : c.oo ? "كل عنصر من المجال مرتبط بعنصر واحد فقط من المدى، وكل عنصر من المدى مرتبط بعنصر واحد من المجال: دالة متباينة." : T(`كل عنصر من المجال مرتبط بعنصر واحد فقط، فهي دالة. لكن $${c.badY[0]}$ في المدى مرتبط بأكثر من عنصر، فما هي متباينة.`));
+  }
+  $("#rReps").addEventListener("mouseover", e => { const t = e.target.closest("[data-k]"); if (t && +t.dataset.k !== hl) { hl = +t.dataset.k; draw(); } });
+  $("#rReps").addEventListener("click", e => { const t = e.target.closest("[data-k]"); if (t) { hl = +t.dataset.k; draw(); } });
+  pickChips($("#rPick"), SETS, s => `${tex(`\\{${s.pairs.slice(0, 2).map(([x, y]) => `(${x}, ${y})`).join(", ")}, …\\}`)}<small>${s.ref}</small>`, s => { S = s; hl = -1; draw(); }, 0);
+}
+
+/* ---------- 2. The radar: vertical line test ---------- */
+{
+  const G = [
+    { name: "y = x^2", ref: "الكتاب", curves: [{ f: t => [t, t * t - 2], t0: -4, t1: 4 }], hits: x => Math.abs(x) <= 99 ? 1 : 0, fn: true },
+    { name: "x = y^2", ref: "الكتاب", curves: [{ f: t => [t * t - 2, t], t0: -4, t1: 4 }], hits: x => x > -2 ? 2 : x === -2 ? 1 : 0, fn: false },
+    { name: "y = @f{1}{2}x - 3", ref: "مثال 3", curves: [{ f: t => [t, t / 2 - 3], t0: -6, t1: 6 }], hits: () => 1, fn: true },
+    { name: "x^2 + y^2 = 9", ref: "دائرة", curves: [{ f: t => [3 * Math.cos(t), 3 * Math.sin(t)], t0: 0, t1: 2 * Math.PI }], hits: x => Math.abs(x) < 3 ? 2 : Math.abs(x) === 3 ? 1 : 0, fn: false },
+    { name: "x = 7", ref: "تأكد 8", curves: [{ f: t => [4, t], t0: -6, t1: 6 }], hits: x => Math.abs(x - 4) < .05 ? Infinity : 0, fn: false, shift: true },
+    { name: "y = x^3 - 3x", ref: "منحنى", curves: [{ f: t => [t, t * t * t - 3 * t], t0: -3, t1: 3 }], hits: () => 1, fn: true },
+  ];
+  let g = G[0], vx = 1.2, scanning = null;
+  const xr = [-6, 6], yr = [-5, 5], W = 360, H = 300;
+  const X = x => 14 + (x - xr[0]) / (xr[1] - xr[0]) * (W - 28), Y = y => H - 14 - (y - yr[0]) / (yr[1] - yr[0]) * (H - 28);
+  function crossings(x) {
+    // where the drawn curve meets x: sample the parametric curve and find sign changes of (curve.x − x)
+    const ys = [];
+    g.curves.forEach(c => {
+      let prev = null;
+      for (let k = 0; k <= 800; k++) {
+        const [cx, cy] = c.f(c.t0 + (c.t1 - c.t0) * k / 800), d = cx - x;
+        if (prev && (Math.sign(d) !== Math.sign(prev.d) || d === 0)) { const y = prev.cy + (cy - prev.cy) * (prev.d / (prev.d - d || 1)); if (y >= yr[0] && y <= yr[1] && !ys.some(v => Math.abs(v - y) < .15)) ys.push(y); }
+        prev = { d, cy };
+      }
+    });
+    return ys;
+  }
+  function draw() {
+    const ys = crossings(vx), vertical = g.shift && Math.abs(vx - 4) < .12;
+    const many = vertical || ys.length > 1;
+    let extra = `<line x1="{X:${vx}}" y1="${Y(yr[1])}" x2="{X:${vx}}" y2="${Y(yr[0])}" stroke="${many ? "#ff6b81" : "#4ff0b6"}" stroke-width="3" opacity=".9"/>
+      <rect x="{X:${vx - .35}}" y="${Y(yr[1])}" width="${(.7 / 12) * (W - 28)}" height="${H - 28}" fill="${many ? "#ff6b81" : "#4ff0b6"}" opacity=".12"/>`;
+    if (!vertical) ys.forEach(y => extra += `<circle cx="{X:${vx}}" cy="${Y(y)}" r="7" fill="${many ? "#ff6b81" : "#4ff0b6"}" stroke="#fff" stroke-width="2"/>`);
+    $("#vSvg").innerHTML = gridSVG({ curves: g.curves.map(c => ({ ...c, color: "#ffd166" })), xr, yr, w: W, h: H, dark: true, extra }).replace(/^<svg[^>]*>|<\/svg>$/g, "");
+    $("#vVer").innerHTML = `<span class="${g.fn ? "yes" : "no"}">${g.fn ? "✓ دالة" : "✗ ليست دالة"}</span>`;
+    const n = vertical ? "عدد لا نهائي من" : ys.length;
+    $("#vNarr").innerHTML = T(`الشعاع عند $x = ${(+vx.toFixed(1))}$ يقطع المنحنى في <b>${n} ${vertical || ys.length !== 1 ? "نقاط" : "نقطة"}</b>. `) +
+      (g.fn ? "جرّبي أي مكان: ما يقطع أكثر من نقطة أبدًا، فهي دالة." : g.shift ? T("كل نقاط $x = 7$ لها نفس قيمة $x$، فالخط الرأسي اللي يمر فيها يقطعها كلها. ليست دالة. (رسمناها هنا عند $x = 4$ لتطلع في الشاشة.)") : "لقينا مكان يقطع فيه الشعاع المنحنى في أكثر من نقطة: يعني قيمة x وحدة لها أكثر من y، فهي ليست دالة.");
+  }
+  const at = e => { const r = $("#vSvg").getBoundingClientRect(); vx = Math.max(-5.8, Math.min(5.8, xr[0] + ((e.clientX - r.left) / r.width * W - 14) / (W - 28) * (xr[1] - xr[0]))); draw(); };
+  let drag = false;
+  $("#vSvg").addEventListener("pointerdown", e => { drag = true; $("#vSvg").setPointerCapture(e.pointerId); stop(); at(e); });
+  $("#vSvg").addEventListener("pointermove", e => { if (drag) at(e); });
+  $("#vSvg").addEventListener("pointerup", () => drag = false);
+  const stop = () => { if (scanning) { cancelAnimationFrame(scanning); scanning = null; } };
+  $("#vScan").onclick = () => {
+    stop(); vx = -5.8; let worst = null;
+    const tick = () => { vx += .06; if (!worst && (crossings(vx).length > 1 || (g.shift && Math.abs(vx - 4) < .05))) worst = vx; draw(); if (vx < 5.8) scanning = requestAnimationFrame(tick); else { scanning = null; if (worst !== null) { vx = worst + .3; draw(); } } };
+    if (reduce) { vx = g.fn ? 1 : g.shift ? 4 : 0.5; draw(); } else tick();
+  };
+  pickChips($("#vPick"), G, gg => `${tex(gg.name)}<small>${gg.ref}</small>`, gg => { g = gg; stop(); vx = gg.shift ? 4 : 1.2; draw(); }, 0);
+}
+
+/* ---------- 3. Discrete or continuous ---------- */
+{
+  const D = [
+    { ref: "تحقق 2", name: "عدد العاملين", pts: [[1433, 33], [1434, 34], [1435, 35], [1436, 36], [1437, 37], [1438, 38]], disc: true, fn: true, oo: true,
+      why: "المجال سنوات منفردة (1433، 1434، …) وما فيه سنة 1433.5، فالتمثيل نقاط متفرقة: <b>منفصلة</b>. وكل سنة لها عدد واحد، وكل عدد لسنة وحدة: <b>دالة متباينة</b>." },
+    { ref: "مثال 3", name: "y = @f{1}{2}x - 3", f: x => x / 2 - 3, disc: false, fn: true, oo: true,
+      why: "المجال كل الأعداد الحقيقية، فنصل النقاط بخط مستقيم: <b>متصلة</b>. واختبار الخط الرأسي يقطعها في نقطة وحدة: <b>دالة</b>، وكل قيمة y لقيمة x وحدة: <b>متباينة</b>." },
+    { ref: "تحقق 3", name: "y = x^2 + 1", f: x => x * x + 1, disc: false, fn: true, oo: false,
+      why: "المجال كل الأعداد الحقيقية: <b>متصلة</b>. دالة، لكن $f(2) = f(-2) = 5$، فقيمتان لـ x لهما نفس y: <b>غير متباينة</b>." },
+  ];
+  let d = D[0];
+  function draw() {
+    const W = 360, H = 280;
+    let svg = "";
+    if (d.disc) {
+      const X = x => 40 + (x - 1432.5) / 6 * (W - 60), Y = y => H - 34 - (y - 30) / 10 * (H - 60);
+      for (let y = 30; y <= 40; y += 2) svg += `<line x1="40" x2="${W - 16}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="34" y="${Y(y) + 4}" font-size="12" text-anchor="end" fill="var(--muted)">${y}</text>`;
+      d.pts.forEach(([x, y]) => { svg += `<text x="${X(x)}" y="${H - 14}" font-size="12" text-anchor="middle" fill="var(--muted)">${x}</text><circle cx="${X(x)}" cy="${Y(y)}" r="8" fill="#ffd166" stroke="var(--amber)" stroke-width="2"><animate attributeName="opacity" values="1;.45;1" dur="${1.2 + (x % 3) * .3}s" repeatCount="indefinite"/></circle>`; });
+      svg += `<text x="${W / 2}" y="16" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Sans Arabic">عدد العاملين حسب السنة (هـ)</text>`;
+      $("#dTbl").innerHTML = `<table class="tbl"><tr><th>السنة</th>${d.pts.map(p => `<td>${p[0]}</td>`).join("")}</tr><tr><th>العاملون</th>${d.pts.map(p => `<td>${p[1]}</td>`).join("")}</tr></table>`;
+      $("#dSlide").hidden = true;
+    } else {
+      const xv = +$("#dX").value, yv = d.f(xv);
+      $("#dXV").innerHTML = tex(`x = ${xv}`);
+      const xs = [-4, -2, 0, 2, 4];
+      svg = gridSVG({ curves: [{ f: t => [t, d.f(t)], t0: -6, t1: 9, color: "var(--navy)" }], pts: xs.map(x => [x, d.f(x)]).concat([[xv, yv]]), xr: [-6, 9], yr: [-7, 8], w: W, h: H, hl: xs.length }).replace(/^<svg[^>]*>|<\/svg>$/g, "");
+      $("#dTbl").innerHTML = `<table class="tbl"><tr><th>x</th>${xs.map(x => `<td>${neg(x)}</td>`).join("")}<td style="background:var(--amber-soft)">${neg(xv)}</td></tr><tr><th>y</th>${xs.map(x => `<td>${neg(d.f(x))}</td>`).join("")}<td style="background:var(--amber-soft)">${neg(+yv.toFixed(2))}</td></tr></table>`;
+      $("#dSlide").hidden = false;
+    }
+    $("#dSvg").innerHTML = svg;
+    $("#dVer").innerHTML = `<span class="${d.disc ? "na" : "yes"}" style="${d.disc ? "border-color:var(--amber);color:var(--amber)" : ""}">${d.disc ? "منفصلة" : "متصلة"}</span><span class="yes">✓ دالة</span><span class="${d.oo ? "yes" : "no"}">${d.oo ? "✓ متباينة" : "✗ غير متباينة"}</span>`;
+    $("#dNarr").innerHTML = T(d.why);
+  }
+  $("#dX").oninput = draw;
+  pickChips($("#dPick"), D, x => `${x.disc ? x.name : tex(x.name)}<small>${x.ref}</small>`, x => { d = x; draw(); }, 0);
+}
+
+/* ---------- 4. The gate machine: f(x) = ax² + bx + c at a number or at k·v ---------- */
+{
+  const st = stepper($("#fSteps"), $("#fPrev"), $("#fNext"), $("#fAll"), $("#fCount"));
+  const FNS = [
+    { ref: "مثال 4", n: "f", a: 2, b: 0, c: -8, ins: ["6", "2y"] },
+    { ref: "تحقق 4", n: "g", a: .5, b: -5, c: 3.5, ins: ["2.8", "4a"] },
+    { ref: "تأكد 9", n: "f", a: 0, b: -4, c: -8, ins: ["-3"] },
+  ];
+  let F = FNS[0];
+  const r = v => Math.round(v * 1e6) / 1e6;
+  const fmt = v => neg(r(v));
+  function polyTex(a, b, c, v = "x") {
+    let s = "";
+    const add = (k, body) => { k = r(k); if (!k) return; const abs = Math.abs(k), t = (abs === 1 && body ? "" : String(abs)) + body; s += s ? ` ${k < 0 ? "-" : "+"} ${t}` : (k < 0 ? "-" : "") + t; };
+    add(a, `${v}^2`); add(b, v); add(c, "");
+    return s || "0";
+  }
+  const fx = () => `${F.n}(x) = ${polyTex(F.a, F.b, F.c)}`;
+  // "a·w" terms joined with their signs: [[2, "(6)^2"], [0, "(6)"], [-8, ""]] → 2(6)^2 − 8.
+  const join = ts => ts.filter(([k]) => r(k)).map(([k, w], j) => { const abs = Math.abs(r(k)), t = (abs === 1 && w ? "" : String(abs)) + w; return j ? ` ${k < 0 ? "-" : "+"} ${t}` : (k < 0 ? "-" : "") + t; }).join("") || "0";
+  function run(raw) {
+    const s = toLatin(raw), head = [fx(), "الدالة الأصلية"];
+    const m = /^(-?\d*\.?\d*)([a-z])$/i.exec(s);
+    if (m) {
+      const k = m[1] === "" ? 1 : m[1] === "-" ? -1 : Number(m[1]), v = m[2];
+      if (!Number.isFinite(k) || !k) return null;
+      const kv = (k === 1 ? "" : k === -1 ? "-" : String(k)) + v, w = `(${kv})`;
+      const lines = [head, [`${F.n}(${kv}) = ${join([[F.a, w + "^2"], [F.b, w], [F.c, ""]])}`, `عوّضي $${kv}$ مكان $x$`]];
+      if (F.a) lines.push([`= ${join([[F.a, `(${r(k * k) === 1 ? "" : r(k * k)}${v}^2)`], [F.b * k, v], [F.c, ""]])}`, `$${w}^2 = ${r(k * k) === 1 ? "" : r(k * k)}${v}^2$`]);
+      const out = join([[F.a * k * k, v + "^2"], [F.b * k, v], [F.c, ""]]);
+      lines.push([`= ${out}`, "اضربي وبسّطي"]);
+      return { lines, out, kv };
+    }
+    const x = Number(s);
+    if (s === "" || !Number.isFinite(x)) return null;
+    const w = `(${x})`;
+    const lines = [head, [`${F.n}(${x}) = ${join([[F.a, w + "^2"], [F.b, w], [F.c, ""]])}`, `عوّضي $${x}$ مكان $x$`]];
+    if (F.a) lines.push([`= ${join([[F.a, `(${r(x * x)})`], [F.b, w], [F.c, ""]])}`, `$${w}^2 = ${r(x * x)}$`]);
+    lines.push([`= ${join([[F.a * x * x, ""], [F.b * x, ""], [F.c, ""]])}`, "اضربي"]);
+    const out = String(r(F.a * x * x + F.b * x + F.c));
+    lines.push([`= ${out}`, "بسّطي"]);
+    return { lines, out, kv: String(x) };
+  }
+  function go(raw) {
+    const res = run(raw);
+    if (!res) { $("#fErr").textContent = "اكتبي عددًا (مثل 6 أو −3 أو 2.8) أو حدًّا مثل 2y أو 4a."; return; }
+    $("#fErr").textContent = "";
+    $("#fA").innerHTML = tex(res.kv);
+    $("#fBox").innerHTML = `آلة ${tex(fx())}`;
+    $("#fB").innerHTML = tex(`${F.n}(${res.kv}) = ${res.out}`);
+    st.load(res.lines);
+  }
+  $("#fGo").onclick = () => go($("#fIn").value);
+  $("#fIn").addEventListener("keydown", e => { if (e.key === "Enter") go($("#fIn").value); });
+  pickChips($("#fPick"), FNS.flatMap(f => f.ins.map(i => ({ f, i }))), o => `${tex(`${o.f.n}(${o.i})`)}<small>${o.f.ref}</small>`, o => { F = o.f; $("#fIn").value = o.i; go(o.i); }, 0);
+}
+
+/* ---------- 5. The control tower game ---------- */
+{
+  const ROUNDS = 6;
+  let i = 0, got = [], cur = null;
+  $("#gLights").innerHTML = Array.from({ length: ROUNDS }, () => "<i></i>").join("");
+  function make() {
+    const kind = ["oo", "f", "n"][rnd(0, 2)], n = rnd(3, 5);
+    const xs = shuffle([-4, -3, -2, -1, 0, 1, 2, 3, 4]).slice(0, n);
+    let ys;
+    if (kind === "oo") ys = shuffle([-4, -3, -2, -1, 0, 1, 2, 3, 4]).slice(0, n);
+    else { const pool = shuffle([-3, -1, 0, 2, 4]).slice(0, n - 1); ys = xs.map((_, k) => pool[k % pool.length]); if (new Set(ys).size === ys.length) ys[n - 1] = ys[0]; }
+    let pairs = xs.map((x, k) => [x, ys[k]]);
+    if (kind === "n") { const [x0] = pairs[rnd(0, n - 1)]; let y2 = rnd(-4, 4); while (pairs.some(p => p[0] === x0 && p[1] === y2)) y2 = rnd(-4, 4); pairs.splice(rnd(0, n), 0, [x0, y2]); }
+    const form = ["pairs", "table", "map", "graph"][rnd(0, 3)];
+    return { pairs, kind, form };
+  }
+  function show() {
+    let c; do { c = make(); } while (cur && c.form === cur.form && c.kind === cur.kind);
+    cur = c;
+    const p = cur.pairs;
+    $("#gNo").textContent = `الجولة ${i + 1} من ${ROUNDS}`;
+    $("#gQ").innerHTML = cur.form === "pairs" ? `<p style="font-size:20px">${tex(`\\{${p.map(([x, y]) => `(${x}, ${y})`).join(", ")}\\}`)}</p>`
+      : cur.form === "table" ? `<table class="tbl" style="max-width:300px"><tr><th>x</th>${p.map(q => `<td>${neg(q[0])}</td>`).join("")}</tr><tr><th>y</th>${p.map(q => `<td>${neg(q[1])}</td>`).join("")}</tr></table>`
+      : cur.form === "map" ? mapSVG(p, { w: 260, h: 190 }) : gridSVG({ pts: p, w: 260, h: 230, labels: false });
+    $$("#gOpts button").forEach(b => { b.disabled = false; b.className = ""; });
+    $("#gNarr").textContent = "اختاري التصنيف."; $("#gNext").disabled = true;
+  }
+  $("#gOpts").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    const c = classify(cur.pairs), key = c.fn ? (c.oo ? "oo" : "f") : "n", ok = b.dataset.k === key;
+    $$("#gOpts button").forEach(x => { x.disabled = true; if (x.dataset.k === key) x.classList.add("right"); });
+    if (!ok) b.classList.add("wrong");
+    got[i] = ok; $("#gLights").children[i].className = ok ? "on" : "bad";
+    $("#gNarr").innerHTML = (ok ? "🛬 هبوط آمن! " : "انتبهي: ") + (!c.fn ? T(`$x = ${c.badX[0]}$ مرتبط بأكثر من قيمة لـ y، فليست دالة.`) : c.oo ? "كل x له y واحد، وكل y له x واحد: دالة متباينة." : T(`كل x له y واحد (دالة)، لكن $y = ${c.badY[0]}$ مكرر، فهي غير متباينة.`));
+    if (i < ROUNDS - 1) $("#gNext").disabled = false;
+    else { const s = got.filter(Boolean).length; $("#gNarr").innerHTML += `<br><b>هبطت ${s} من ${ROUNDS} طائرات بسلام${s === ROUNDS ? " ✈️ مراقبة جوية محترفة!" : ""}</b>`; }
+  });
+  $("#gNext").onclick = () => { if (i < ROUNDS - 1) { i++; show(); } };
+  $("#gReset").onclick = () => { i = 0; got = []; cur = null; [...$("#gLights").children].forEach(x => x.className = ""); show(); };
+  show();
+}
+
+/* ---------- 6. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const QUIZ = [
+  { q: "حدّدي المجال والمدى، وهل العلاقة دالة؟ وهل هي متباينة؟", fig: () => mapSVG([[3, 5], [1, -2], [-8, 6]], { w: 240, h: 150 }), ref: "تأكد 1",
+    opts: ["المجال $\\{-8, 1, 3\\}$ والمدى $\\{-2, 5, 6\\}$؛ دالة متباينة", "المجال $\\{-2, 5, 6\\}$ والمدى $\\{-8, 1, 3\\}$؛ دالة متباينة", "المجال $\\{-8, 1, 3\\}$ والمدى $\\{-2, 5, 6\\}$؛ دالة غير متباينة", "المجال $\\{-8, 1, 3\\}$ والمدى $\\{-2, 5, 6\\}$؛ ليست دالة"],
+    why: "الأسهم: $3 → 5$ و $1 → -2$ و $-8 → 6$. كل عنصر في المجال له سهم واحد، وكل عنصر في المدى عليه سهم واحد: دالة متباينة." },
+  { q: "العلاقة الممثلة بالنقاط: هل هي دالة؟", fig: () => gridSVG({ pts: [[-2, 3], [1, 5], [1, 2], [4, -1]], xr: [-3, 5], yr: [-2, 6], labels: true, w: 260, h: 220 }), ref: "تأكد 2",
+    opts: ["ليست دالة، لأن $1$ في المجال مرتبط بـ $5$ و $2$", "دالة متباينة", "دالة غير متباينة", "ليست دالة، لأن المجال فيه عدد سالب"],
+    why: "المجال $\\{-2, 1, 4\\}$ والمدى $\\{-1, 2, 3, 5\\}$. النقطتان $(1, 5)$ و $(1, 2)$ على خط رأسي واحد، فـ $x = 1$ له قيمتان: ليست دالة." },
+  { q: "ما تصنيف العلاقة الممثلة في الجدول؟", ref: "تأكد 3", fig: () => `<table class="tbl" style="max-width:220px"><tr><th>x</th><th>y</th></tr>${[[-2, -4], [1, -4], [4, -2], [8, 6]].map(([x, y]) => `<tr><td>${neg(x)}</td><td>${neg(y)}</td></tr>`).join("")}</table>`,
+    opts: ["دالة غير متباينة", "دالة متباينة", "ليست دالة", "علاقة متصلة"],
+    why: "كل x له قيمة واحدة لـ y، فهي دالة. لكن $-4$ في المدى مرتبط بـ $-2$ و $1$، فهي غير متباينة." },
+  { q: "للمعادلة $y = -4x - 2$: ما المجال والمدى، وما نوعها؟", ref: "تأكد 6",
+    opts: ["المجال والمدى كل الأعداد الحقيقية؛ دالة متباينة متصلة", "المجال كل الأعداد الحقيقية والمدى $\\{-2\\}$؛ دالة غير متباينة", "المجال والمدى كل الأعداد الحقيقية؛ دالة متباينة منفصلة", "المجال كل الأعداد الحقيقية؛ ليست دالة"],
+    why: "تمثيلها مستقيم مائل: أي خط رأسي يقطعه مرة، وكل y له x واحد. ولأن المجال فترة (كل الأعداد الحقيقية) فهي متصلة." },
+  { q: "للمعادلة $x = 7$: ما المجال والمدى، وهل هي دالة؟", ref: "تأكد 8",
+    opts: ["المجال $\\{7\\}$ والمدى كل الأعداد الحقيقية؛ ليست دالة", "المجال كل الأعداد الحقيقية والمدى $\\{7\\}$؛ دالة غير متباينة", "المجال $\\{7\\}$ والمدى $\\{7\\}$؛ دالة متباينة", "المجال والمدى كل الأعداد الحقيقية؛ دالة"],
+    why: "التمثيل خط رأسي: كل نقاطه $x = 7$ ولها كل قيم y. الخط الرأسي $x = 7$ يقطعه في عدد لا نهائي من النقاط، فليست دالة." },
+  { q: "أوجدي $g(5)$ إذا كانت $g(x) = -2x^2 - 4x + 1$", ref: "تأكد 10",
+    opts: ["$-69$", "$-29$", "$71$", "$-49$"],
+    why: "$g(5) = -2(5)^2 - 4(5) + 1 = -50 - 20 + 1 = -69$." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><p class="qq">${k + 1}) ${T(it.q)} <span class="muted" style="font-size:13px">(${it.ref})</span></p>${it.fig ? `<div class="fig">${it.fig()}</div>` : ""}
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "✈️ قائدة البرج!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("relations-functions", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>

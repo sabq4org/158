@@ -24,11 +24,18 @@
 .t-eid .cover { background: linear-gradient(170deg, #1a1f4d, #14183a 55%, #0d1029); }
 .t-fountain .cover { background: linear-gradient(180deg, #22275e 0, #7d4373 62%, #d9785e 78%, #123a5c 78%); }
 .t-shop .cover { background: linear-gradient(160deg, #1f5c55, #17463f 60%, #12352f); }
+.t-airport .cover { background: radial-gradient(120% 120% at 90% 0%, #24406f, #14213d 55%, #0c1528); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  airport: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="18" y="18" width="150" height="114" rx="10" fill="#0b111d" stroke="#2c3d5c" stroke-width="2"/>
+    ${[0, 1, 2].map(k => `<rect x="28" y="${30 + k * 34}" width="44" height="24" rx="4" fill="#182437"/><text x="50" y="${47 + k * 34}" font-family="Courier New, monospace" font-weight="700" font-size="13" fill="#ffd166" text-anchor="middle">SV${k + 1}</text><rect x="114" y="${30 + k * 34}" width="44" height="24" rx="4" fill="#182437"/><text x="136" y="${47 + k * 34}" font-family="Courier New, monospace" font-weight="700" font-size="13" fill="#7fe0c4" text-anchor="middle">${"ABC"[k]}</text>`).join("")}
+    <path d="M72 42 C 95 42, 92 110, 114 110 M72 76 C 95 76, 92 42, 114 42 M72 110 C 95 110, 92 76, 114 76" fill="none" stroke="#ffd166" stroke-width="2.4"/>
+    <g transform="translate(232 62) rotate(-28)" fill="#e8eef9"><path d="M-40 0 C -30 -6, 30 -6, 42 0 C 30 6, -30 6, -40 0z"/><path d="M-4 -3 L -18 -34 L -8 -34 L 14 -3z M-4 3 L -18 34 L -8 34 L 14 3z M-36 -2 L -44 -14 L -38 -14 L -28 -2z"/></g>
+    ${[0, 1, 2, 3, 4, 5].map(k => `<circle cx="${190 + k * 18}" cy="128" r="3.5" fill="#ffd166"/>`).join("")}</svg>`,
   shop: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect x="18" y="14" width="190" height="122" rx="12" fill="#2c6f66"/><rect x="138" y="22" width="62" height="106" rx="9" fill="#6a4f8a"/>
     <ellipse cx="78" cy="78" rx="56" ry="52" fill="#3b8277"/><ellipse cx="84" cy="88" rx="40" ry="38" fill="#4c968a"/><ellipse cx="88" cy="98" rx="26" ry="25" fill="#62a99c"/><ellipse cx="90" cy="104" rx="14" ry="13" fill="#7dbcae"/>
