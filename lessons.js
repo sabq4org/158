@@ -29,6 +29,11 @@ CREATE TABLE IF NOT EXISTS lesson_visibility (
   opens_at    TIMESTAMPTZ,
   closes_at   TIMESTAMPTZ,
   updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS lesson_showcase (
+  lesson      TEXT PRIMARY KEY,
+  shown       BOOLEAN NOT NULL,
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );`;
 
 // The order here is the library's order. total is the number of points the lesson's quiz gives. owner is the id of the
@@ -80,8 +85,10 @@ const BY_KEY = Object.fromEntries(LESSONS.map(l => [l.key, l]));
 // by grade and chapter, so anyone can open a lesson and teach from it. The path is the page's address on the site.
 // A visitor opens a lesson from it with ?share=1: that opens even a lesson hidden from her students, and the quiz there
 // is practice only (nothing is saved: the server refuses a closed lesson's score anyway).
+// The teacher picks in her panel which lessons the page shows (the user asked, 2026-12-01); a lesson with no row is shown.
+// A lesson she takes off the page is off its share link too.
 const SHOWCASES = [{ path: "faiza", owner: FAIZA, name: "فائزة محمد جبوع" }];
-const inShowcase = l => SHOWCASES.some(s => s.owner === l.owner);
+const showcaseOf = l => SHOWCASES.find(s => s.owner === l.owner) || null;
 const SUBJECT = "رياضيات";
 
 // The lessons a teacher's panel shows: the ones she owns, in her math panel (not in another subject's panel she has).
@@ -164,6 +171,17 @@ function stateOf(l, map, now = Date.now()) {
 // A time in another year names its year.
 const riyadh = iso => new Date(iso).toLocaleString("ar-SA-u-nu-latn-ca-gregory", { timeZone: "Asia/Riyadh", weekday: "long", day: "numeric", month: "long",
   ...(new Date(iso).getUTCFullYear() !== new Date().getUTCFullYear() ? { year: "numeric" } : {}), hour: "numeric", minute: "2-digit" });
+// Which lessons are off the teacher's public page, read once and kept in memory like the visibility.
+let pub = null;
+async function showcased() {
+  if (!pub && POOL) {
+    const { rows } = await POOL.query("SELECT lesson, shown FROM lesson_showcase");
+    pub = new Map(rows.map(r => [r.lesson, r.shown]));
+  }
+  return pub || new Map();
+}
+const onShowcase = (l, map) => !!showcaseOf(l) && map.get(l.key) !== false;
+
 // One line on a lesson's state, for staff in the library and on its locked page.
 function stateText(s) {
   if (s.mode === "shown") return "ظاهر للطالبات";
@@ -197,9 +215,12 @@ a{display:inline-block;margin-top:14px;background:var(--accent);color:#fff;text-
 // The lesson's page, for students only while it is open. Staff always get it.
 const gatePage = (app, key) => async (req, res, next) => {
   const l = BY_KEY[key];
-  if (!l || staffOf(app, req) || (req.query.share === "1" && inShowcase(l))) return next();
+  if (!l || staffOf(app, req)) return next();
   let s;
-  try { s = stateOf(l, await visibility()); } catch (err) { console.error(err); return next(); }
+  try {
+    if (req.query.share === "1" && onShowcase(l, await showcased())) return next();
+    s = stateOf(l, await visibility());
+  } catch (err) { console.error(err); return next(); }
   if (s.open) return next();
   res.status(403).set("Cache-Control", "no-cache").type("html").send(lockedPage(l, s));
 };
@@ -227,11 +248,13 @@ function mount(app, pool) {
   });
 
   // The teacher's public page: her lessons, whether shown to her students or not, and nothing about any student.
-  app.get("/api/showcase/:path", (req, res) => {
+  app.get("/api/showcase/:path", async (req, res) => {
     const sc = SHOWCASES.find(s => s.path === req.params.path);
     if (!sc) return res.status(404).json({ error: "not_found" });
     res.set("Cache-Control", "no-cache");
-    const mine = LESSONS.filter(l => l.owner === sc.owner);
+    let map;
+    try { map = await showcased(); } catch (err) { console.error(err); return res.status(500).json({ error: "server_error" }); }
+    const mine = LESSONS.filter(l => l.owner === sc.owner && onShowcase(l, map));
     res.json({ teacher: getTeacher(sc.owner)?.name || sc.name, subject: SUBJECT,
       lessons: mine.map(({ key, name, title, ref, book, grade, pages, quiz, about, theme }) =>
         ({ key, name, title, ref, book, grade, gradeLabel: Report.GRADES[grade - 1], chapter: Number(String(ref).split("-")[0]) || null, pages, quiz, about, theme })) });
@@ -282,6 +305,8 @@ function mountPanel(router, pool) {
     const subject = String(getTeacher(req.tid)?.subject || "");
     return { subject, mine: panelLessons(req.role, req.login, subject) };
   }
+  // Whether the lesson is on her public page, and the page's address; null when she has no page.
+  const pubView = (l, map) => { const sc = showcaseOf(l); return sc ? { shown: onShowcase(l, map), path: `/${sc.path}` } : null; };
   const visView = (l, map) => { const s = stateOf(l, map); return { mode: s.mode, opens: s.opens, closes: s.closes, open: s.open, text: stateText(s) }; };
   const resultOf = (r, full) => ({ score: r.score, total: r.total, best: r.best, attempts: r.attempts, at: r.first_at,
     marks: Array.isArray(r.answers) ? r.answers.map(a => (a.ok ? 1 : 0)).join("") : null, ...(full ? { answers: r.answers || null } : {}) });
@@ -305,9 +330,9 @@ function mountPanel(router, pool) {
     // Her lessons for the grades she teaches, and any of hers her students have already taken.
     const grades = new Set(list.map(s => Report.classParts(s.class)?.grade).filter(Boolean));
     const taken = new Set(list.flatMap(s => Object.keys(s.results)));
-    const map = await visibility();
+    const map = await visibility(), pmap = await showcased();
     const lessons = mine.filter(l => taken.has(l.key) || !grades.size || grades.has(l.grade))
-      .map(l => ({ key: l.key, name: l.name, title: l.title, ref: l.ref, grade: l.grade, gradeLabel: Report.GRADES[l.grade - 1], total: l.total, vis: visView(l, map) }));
+      .map(l => ({ key: l.key, name: l.name, title: l.title, ref: l.ref, grade: l.grade, gradeLabel: Report.GRADES[l.grade - 1], total: l.total, vis: visView(l, map), pub: pubView(l, pmap) }));
     res.json({ subject, lessons, students: lessons.length ? list : [] });
   });
 
@@ -325,7 +350,7 @@ function mountPanel(router, pool) {
   router.get("/lessons/:key", async (req, res) => {
     const d = await lessonRows(req, res); if (!d) return;
     const { key, name, title, ref, grade, total } = d.l;
-    res.json({ lesson: { key, name, title, ref, grade, gradeLabel: Report.GRADES[grade - 1], total, vis: visView(d.l, await visibility()) }, students: d.students });
+    res.json({ lesson: { key, name, title, ref, grade, gradeLabel: Report.GRADES[grade - 1], total, vis: visView(d.l, await visibility()), pub: pubView(d.l, await showcased()) }, students: d.students });
   });
 
   // Show, hide or schedule one of her lessons. opens and closes are instants (ISO); a schedule needs at least one.
@@ -350,6 +375,20 @@ function mountPanel(router, pool) {
       [l.key, mode, opens, closes]);
     if (vis) vis.set(l.key, { mode, opens: opens?.toISOString() || null, closes: closes?.toISOString() || null });
     res.json({ vis: visView(l, await visibility()) });
+  });
+
+  // Put one of her lessons on her public page or take it off.
+  router.put("/lessons/:key/showcase", async (req, res) => {
+    const m = await mineOf(req, res); if (!m) return;
+    const l = m.mine.find(x => x.key === req.params.key);
+    if (!l || !showcaseOf(l)) return res.status(404).json({ error: "not_found", errors: ["الدرس غير موجود"] });
+    if (typeof req.body?.shown !== "boolean") return res.status(400).json({ error: "invalid", errors: ["اختاري: يظهر أو ما يظهر"] });
+    await showcased();
+    await pool.query(
+      `INSERT INTO lesson_showcase (lesson, shown) VALUES ($1, $2) ON CONFLICT (lesson) DO UPDATE SET shown = EXCLUDED.shown, updated_at = now()`,
+      [l.key, req.body.shown]);
+    if (pub) pub.set(l.key, req.body.shown);
+    res.json({ pub: pubView(l, await showcased()) });
   });
 
   // The lesson as a sheet: one row per student, a column per question (✓/✗), and a second sheet of each answer.
