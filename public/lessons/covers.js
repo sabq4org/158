@@ -32,11 +32,18 @@
 .t-stadium .cover { background: radial-gradient(120% 120% at 85% 0%, #2f8a4c, #14532d 55%, #0b3019); }
 .t-equip .cover { background: radial-gradient(120% 120% at 85% 0%, #334155, #1f2937 55%, #0b1220); }
 .t-pool .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #155e75 55%, #082f3a); }
+.t-reserve .cover { background: radial-gradient(120% 120% at 85% 0%, #9a3412, #431407 55%, #1c0a03); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  reserve: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#fff" stroke-opacity=".12">${[30, 60, 90, 120].map(y => `<line x1="0" y1="${y}" x2="300" y2="${y}"/>`).join("")}${[40, 80, 120, 160, 200, 240, 280].map(x => `<line x1="${x}" y1="0" x2="${x}" y2="150"/>`).join("")}</g>
+    <path d="M80 120 L200 30 L250 110 Z" fill="#f59e0b" fill-opacity=".35" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
+    <g><circle cx="80" cy="120" r="6" fill="#fbbf24"/><circle cx="200" cy="30" r="6" fill="#fb7185"/><circle cx="250" cy="110" r="6" fill="#7dd3fc"/></g>
+    <g font-family="Times New Roman" font-size="20" fill="#fde68a"><text x="18" y="50">| a  b |</text><text x="18" y="76">| c  d |</text></g>
+  </svg>`,
   pool: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g stroke-width="5" stroke-dasharray="6 6">${[40, 75, 110].map(y => `<line x1="0" y1="${y}" x2="300" y2="${y}" stroke="#fca5a5" stroke-opacity=".7"/>`).join("")}</g>
     <g font-family="Times New Roman" font-size="22" fill="#e0f2fe"><text x="30" y="64">[ 4 7 3 ]</text><text x="128" y="64">·</text><text x="146" y="64">[ 7 4 2 ]</text><text x="236" y="64" fill="#fb923c">= 62</text></g>
