@@ -205,7 +205,21 @@ app.use(express.static(path.join(__dirname, "public"), { setHeaders: res => res.
 
 // The teachers' table and the teacher on every row come last, once every table they touch exists.
 const adminReady = [SCHEMA, grades.SCHEMA, feedback.SCHEMA, lessons.SCHEMA, exams.SCHEMA, mountAdmin.SCHEMA, staff.SCHEMA, alerts.SCHEMA, plan.SCHEMA].reduce((p, sql) => p.then(() => pool.query(sql)), Promise.resolve())
-  .then(() => school.load(pool)).then(() => loadSettings(pool)).then(() => mountAdmin(app, pool));
+  .then(() => recomputeTestAvg()).then(() => school.load(pool)).then(() => loadSettings(pool)).then(() => mountAdmin(app, pool));
+
+// The stored exam average follows Report.testAvg. When that rule changes (2026-12-01: the two highest tests), every saved
+// average is brought in line once at start-up; a row already right is left alone, so later starts change nothing.
+async function recomputeTestAvg() {
+  const { rows } = await pool.query("SELECT teacher_id, national_id, test1, test2, test3, test4, test_avg FROM students WHERE test1 IS NOT NULL AND test2 IS NOT NULL");
+  let n = 0;
+  for (const r of rows) {
+    const avg = grades.Report.testAvg(r);
+    if (avg == null || (r.test_avg != null && Number(r.test_avg) === avg)) continue;
+    await pool.query("UPDATE students SET test_avg = $1 WHERE teacher_id IS NOT DISTINCT FROM $2 AND national_id = $3", [avg, r.teacher_id, r.national_id]);
+    n++;
+  }
+  if (n) console.log(`Exam average recomputed for ${n} students`);
+}
 
 const port = process.env.PORT || 3000;
 adminReady

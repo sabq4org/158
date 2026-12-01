@@ -1099,7 +1099,7 @@ body:not(.is-teacher) #rpxPdf { display: none; }
           <label class="f">الواجبات<input class="in ltr" name="max_homework" inputmode="decimal"><span class="hj">فاضية = خارج النسبة</span></label>
           <label class="f">الاختبار النهائي<input class="in ltr" name="max_final" inputmode="decimal"><span class="hj">فاضية = خارج النسبة</span></label>
         </div>
-        <p class="note" style="margin:8px 0 0">النسبة الكلية تُحسب من متوسط الاختبارين + المشاركة + المشاريع. الواجبات والاختبار النهائي يدخلون فيها ويظهرون للطالبات لما تحددين درجتهم العظمى، وينحسبون لكل طالبة من وقت ما تنرصد درجتها فيهم. ما يمكن تنزيل الحد تحت درجة محفوظة.</p>
+        <p class="note" style="margin:8px 0 0">النسبة الكلية تُحسب من متوسط أعلى درجتين في الاختبارات + المشاركة + المشاريع. الواجبات والاختبار النهائي يدخلون فيها ويظهرون للطالبات لما تحددين درجتهم العظمى، وينحسبون لكل طالبة من وقت ما تنرصد درجتها فيهم. ما يمكن تنزيل الحد تحت درجة محفوظة.</p>
       </fieldset>
       <p class="msg err" id="setErr" hidden></p>
       <div><button class="btn" type="submit" id="setSave">حفظ الإعدادات</button></div>
@@ -1636,13 +1636,13 @@ async function showHistory(s) {
   el.hidden = false;
 }
 
-// Same rule as the server (Report.testAvg): once the first two tests are in, the mean of every test entered.
+// Same rule as the server (Report.testAvg): once the first two tests are in, the mean of the two highest tests entered.
 const TEST_INPUTS = ["#e_t1", "#e_t2", "#e_t3", "#e_t4"];
 function updateAvg() {
   const v = Object.fromEntries(TEST_INPUTS.map((sel, i) => [`test${i + 1}`, $(sel).value.trim() === "" ? null : $(sel).value.trim()]));
   const ok = Object.values(v).every(x => x == null || Number.isFinite(Number(x)));
   const avg = ok ? Report.testAvg(v) : null;
-  $("#avgNote").textContent = avg != null ? `المتوسط يُحسب تلقائياً: ${fmt(avg)} من ${MAX.test}` : "المتوسط يُحسب تلقائياً من الاختبارات المرصودة (بعد رصد الأول والثاني).";
+  $("#avgNote").textContent = avg != null ? `المتوسط يُحسب تلقائياً: ${fmt(avg)} من ${MAX.test}` : "المتوسط يُحسب تلقائياً من أعلى درجتين في الاختبارات المرصودة (بعد رصد الأول والثاني).";
 }
 TEST_INPUTS.forEach(s => $(s).addEventListener("input", updateAvg));
 document.querySelectorAll("dialog [data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
