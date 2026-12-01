@@ -593,6 +593,7 @@ function pickChips(el, items, label, onPick, first = 0) {
     }
     // two linear pieces split at s
     const s = rnd(-1, 2), m1 = [1, 2, -1][rnd(0, 2)], c1 = rnd(-2, 3), c2 = rnd(-3, 3), closedLeft = Math.random() < .5;
+    if (m1 * s + c1 === c2) return make(); // the two definitions would be the same function
     const P = [{ f: x => m1 * x + c1, a: -Infinity, b: s, cb: closedLeft }, { f: () => c2, a: s, b: Infinity, ca: !closedLeft }];
     const lin = `${m1 === 1 ? "" : m1 === -1 ? "-" : m1}x${c1 ? (c1 < 0 ? " - " : " + ") + Math.abs(c1) : ""}`;
     const row = (cl) => [[lin, cl ? `x <= ${s}` : `x < ${s}`], [String(c2), cl ? `x > ${s}` : `x >= ${s}`]];

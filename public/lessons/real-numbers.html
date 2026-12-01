@@ -457,7 +457,7 @@ function parseNum(raw) {
     return { t: `${m[1] ? "-" : ""}@r{${n}}`, kind: "I", root: n, sign: sg, val: sg * Math.sqrt(n) };
   }
   m = /^(-?\d+)\/(-?\d+)$/.exec(s);
-  if (m) { if (+m[2] === 0) return null; const f = F(+m[1], +m[2]); const p = { f, t: `${f.n * +m[2] < 0 ? "-" : ""}@f{${Math.abs(+m[1])}}{${Math.abs(+m[2])}}` }; if (f.d === 1) p.note = `$${p.t} = ${f.n}$`; return withKind(p); }
+  if (m) { if (+m[2] === 0) return null; const f = F(+m[1], +m[2]); const p = { f, t: `${f.n < 0 ? "-" : ""}@f{${Math.abs(+m[1])}}{${Math.abs(+m[2])}}` }; if (f.d === 1) p.note = `$${p.t} = ${f.n}$`; return withKind(p); }
   m = /^(-?)(\d*)\.(\d+)(\.\.\.|…)$/.exec(s);
   if (m) {
     // A repeating decimal: the digits after the point repeat (0.66... = 2/3, 0.1212... spelled 0.12...).
