@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سكة الدوال</title>
+<meta name="description" content="درس تفاعلي: دوال خاصة، رياضيات 2، الدرس 1-3">
+<meta name="theme-color" content="#3b2a1e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «سكة الدوال»: lesson 1-3 told as a railway. A piecewise function is track laid in pieces, each piece with its own
+   rule; a filled circle is a station where the train stops (the end belongs to the piece) and an empty one is a station
+   it passes (the end does not). The greatest integer function is a staircase of platforms, and the absolute value
+   function is a valley the track dips into. Stations: the ride, the track plan, read the track, the staircase, the
+   valley, the signal box game, the quiz and the summary. */
+:root {
+  --bg: #f4efe8;
+  --panel: #fffcf7;
+  --panel-2: #f6f0e6;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #e0d4c3;
+  --rail: #8a5a2b;
+  --rail-soft: #f3e3cf;
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #e0a96a; --rail-soft: #3a2b1c; --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #e0a96a; --rail-soft: #3a2b1c; --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: a rail track along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: linear-gradient(170deg, #5b3b22, #3b2a1e 55%, #251a12); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#d9b38c, #d9b38c) 0 1px / 100% 2px no-repeat, linear-gradient(#d9b38c, #d9b38c) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #a07448 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #ffcf7a; }
+.hero .sub { color: #d8b896; font-weight: 600; }
+.hero .lead { color: #ecdccb; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .pw tr.on td { background: rgba(255, 207, 122, .22); }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+.hero .slider input { accent-color: #ffcf7a; }
+
+/* Plots */
+.plot { width: 100%; display: block; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel-2); }
+.plot text { font-family: "Times New Roman", serif; }
+.hero .plot { background: #1c140e; border-color: rgba(255, 255, 255, .15); }
+
+/* Read the track */
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 14px; }
+.piece .chips button { font-size: 14px; }
+.piece .chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.piece .chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.piece.done { border-color: var(--ok); }
+
+/* Staircase */
+.nline { width: 100%; display: block; margin-top: 8px; }
+.floor { text-align: center; font-size: 26px; margin-top: 6px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 15px; text-align: center; margin-top: 10px; }
+.tbl th, .tbl td { border: 1.5px solid var(--line); padding: 3px 6px; }
+.tbl th { background: var(--rail-soft); font-size: 13.5px; }
+.tbl td { font: 15px "Times New Roman", serif; direction: ltr; }
+.tbl tr.hl td { background: var(--red-soft); }
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>سكة الدوال</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the ride -->
+  <section class="card hero" id="s0" data-name="الرحلة">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>سكة <span>الدوال</span></h1>
+    <p class="sub">الدرس 1-3 · دوال خاصة · رياضيات 2 · الفصل الأول</p>
+    <p class="lead"><b>الدالة المتعددة التعريف</b> سكة مبنية قطعًا، وكل قطعة لها قاعدتها على جزء من المجال. الدائرة <b>المظللة</b> محطة يوقف فيها القطار (النقطة من التمثيل)، و<b>غير المظللة</b> محطة يمر عليها بدون ما يوقف. حرّكي القطار وشوفي أي قاعدة تشتغل.</p>
+    <div class="grid2" style="margin-top:14px">
+      <svg class="plot" id="hSvg" viewBox="0 0 360 300" role="img" aria-label="تمثيل الدالة المتعددة التعريف والقطار عليها"></svg>
+      <div class="stack">
+        <div style="font-size:19px;text-align:center" id="hF"></div>
+        <div class="slider"><span class="m"><i>x</i></span><input type="range" id="hX" min="-5" max="4" step=".25" value="-3" aria-label="قيمة x"><span class="m" id="hXV"></span></div>
+        <div class="narr" id="hNarr" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1: the track plan -->
+  <section class="card" id="s1" data-name="مخطط السكة">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">تمثيل الدالة المتعددة التعريف · مثال 1</span><h2>مخطط السكة</h2></div></div>
+    <p class="lead">نمثّل كل قطعة على فترتها فقط. عند طرف الفترة: <span class="m">≤</span> أو <span class="m">≥</span> ← دائرة مظللة، و <span class="m">&lt;</span> أو <span class="m">&gt;</span> ← دائرة غير مظللة. والمجال اتحاد الفترات، والمدى كل قيم <span class="m"><i>f</i>(<i>x</i>)</span> اللي يوصلها القطار.</p>
+    <div class="chips" id="pPick" style="margin-top:12px"></div>
+    <div class="grid2" style="margin-top:12px">
+      <svg class="plot" id="pSvg" viewBox="0 0 360 300" role="img" aria-label="تمثيل الدالة"></svg>
+      <div class="stack"><div style="font-size:18px;text-align:center" id="pF"></div>
+        <div class="dr"><div id="pDom"></div><div id="pRng"></div></div>
+        <div class="narr" id="pNarr"></div>
+        <div class="row"><button class="btn" id="pPrev" type="button">القطعة السابقة</button><button class="btn go" id="pNext" type="button">ابني القطعة التالية</button></div></div>
+    </div>
+  </section>
+
+  <!-- 2: read the track -->
+  <section class="card" id="s2" data-name="اقرئي السكة">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">كتابة الدالة المتعددة التعريف · مثال 2</span><h2>اقرئي السكة واكتبي قاعدتها</h2></div></div>
+    <p class="lead">هذي السكة من الكتاب. لكل قطعة اختاري <b>القاعدة</b> (من الميل ونقطة عليها) و<b>الفترة</b> (من الدوائر عند الأطراف).</p>
+    <div class="grid2" style="margin-top:12px">
+      <svg class="plot" id="rSvg" viewBox="0 0 360 300" role="img" aria-label="تمثيل دالة متعددة التعريف من ثلاث قطع"></svg>
+      <div class="pieces" id="rPieces"></div>
+    </div>
+    <div class="narr" id="rNarr" style="margin-top:12px">ابدئي بالقطعة الزرقاء.</div>
+  </section>
+
+  <!-- 3: staircase -->
+  <section class="card" id="s3" data-name="الدرج">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">الدالة الدرجية · دالة أكبر عدد صحيح · مثال 3</span><h2>رصيف الدرج</h2></div></div>
+    <p class="lead"><b>الدالة الدرجية</b> تمثيلها قطع أفقية مثل الدرج. أشهرها <b>دالة أكبر عدد صحيح</b> <span class="m"><i>f</i>(<i>x</i>) = [<i>x</i>]</span>: أكبر عدد صحيح أقل من أو يساوي <span class="m"><i>x</i></span>. يعني ننزل لأقرب عدد صحيح على اليسار، حتى لو كان العدد سالبًا: <span class="m">[3.25] = 3</span> لكن <span class="m">[−4.6] = −5</span>.</p>
+    <div class="grid2" style="margin-top:12px">
+      <div><svg class="plot" id="fSvg" viewBox="0 0 360 300" role="img" aria-label="تمثيل دالة أكبر عدد صحيح"></svg></div>
+      <div class="stack">
+        <div class="slider"><span class="m"><i>x</i></span><input type="range" id="fX" min="-4" max="4" step=".05" value="3.25" aria-label="قيمة x"></div>
+        <svg class="nline" id="fLine" viewBox="0 0 360 70" aria-hidden="true"></svg>
+        <p class="floor" id="fOut"></p>
+        <p class="narr" id="fNarr"></p>
+      </div>
+    </div>
+    <h3 style="margin:22px 0 0;font-size:18px">من واقع الحياة: أجرة الشقة <span class="muted" style="font-size:13px">(مثال 3)</span></h3>
+    <p class="lead" style="margin-top:4px">مجمع شقق مفروشة: 300 ريال لليوم الأول أو جزء منه، و250 ريالًا لكل يوم إضافي أو جزء منه. يعني ساعة وحدة زيادة تنحسب يوم!</p>
+    <div class="grid2" style="margin-top:10px">
+      <svg class="plot" id="tSvg" viewBox="0 0 360 260" role="img" aria-label="تمثيل أجرة الشقة"></svg>
+      <div class="stack"><div class="slider"><span>المدة</span><input type="range" id="tX" min=".1" max="5" step=".1" value="1.5" aria-label="عدد الأيام"><span id="tXV"></span></div>
+        <p class="floor" id="tOut" style="font-size:22px"></p><p class="narr" id="tNarr"></p></div>
+    </div>
+  </section>
+
+  <!-- 4: valley -->
+  <section class="card" id="s4" data-name="الوادي">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">دالة القيمة المطلقة · مثال 4</span><h2>السكة تنزل الوادي</h2></div></div>
+    <p class="lead"><span class="m"><i>f</i>(<i>x</i>) = |<i>x</i>|</span> دالة متعددة التعريف: <span class="m"><i>x</i></span> إذا <span class="m"><i>x</i> ≥ 0</span>، و <span class="m">−<i>x</i></span> إذا <span class="m"><i>x</i> &lt; 0</span>. تمثيلها حرف V. غيّري الدالة <span class="m"><i>f</i>(<i>x</i>) = <i>a</i>|<i>bx</i> + <i>h</i>| + <i>k</i></span> وشوفي الرأس والمدى.</p>
+    <div class="chips" id="aPick" style="margin-top:12px"></div>
+    <div class="grid2" style="margin-top:12px">
+      <svg class="plot" id="aSvg" viewBox="0 0 360 300" role="img" aria-label="تمثيل دالة القيمة المطلقة"></svg>
+      <div class="stack">
+        <div style="font-size:20px;text-align:center" id="aF"></div>
+        <div class="slider"><span class="m"><i>a</i></span><input type="range" id="aA" min="-3" max="3" step="1" value="1"><span class="m" id="aAV"></span></div>
+        <div class="slider"><span class="m"><i>b</i></span><input type="range" id="aB" min="1" max="3" step="1" value="2"><span class="m" id="aBV"></span></div>
+        <div class="slider"><span class="m"><i>h</i></span><input type="range" id="aH" min="-6" max="6" step="1" value="0"><span class="m" id="aHV"></span></div>
+        <div class="slider"><span class="m"><i>k</i></span><input type="range" id="aK" min="-6" max="6" step="1" value="-4"><span class="m" id="aKV"></span></div>
+        <div class="dr"><div id="aDom"></div><div id="aRng"></div></div>
+        <table class="tbl" id="aTbl"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5: signal box game -->
+  <section class="card" id="s5" data-name="غرفة الإشارات">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">تدرب وحل المسائل</span><h2>غرفة الإشارات</h2></div></div>
+    <p class="lead">تطلع لك سكة. أي قاعدة تمثّلها؟ انتبهي للدوائر المظللة وغير المظللة وللإشارات داخل القيمة المطلقة وأكبر عدد صحيح. كل إجابة صحيحة تخضّر إشارة.</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <svg class="plot" id="gSvg" viewBox="0 0 360 260" style="max-width:420px;margin:8px auto 0" role="img" aria-label="تمثيل دالة"></svg>
+      <div class="trip" id="gOpts"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">اختاري القاعدة.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>السكة التالية</button><button class="btn" id="gReset" type="button">جولة جديدة</button></div>
+    </div>
+  </section>
+
+  <!-- 6: quiz -->
+  <section class="card" id="s6" data-name="الاختبار">
+    <div class="head"><span class="sign">6</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 7: summary -->
+  <section class="card" id="s7" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">آخر محطة</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>المتعددة التعريف</h3><p>لها أكثر من قاعدة، كل قاعدة على فترة. مثّلي كل قطعة على فترتها، والدائرة المظللة لـ <span class="m">≤ , ≥</span> وغير المظللة لـ <span class="m">&lt; , &gt;</span>. وإذا كانت القطع كلها خطية تسمى الدالة المتعددة التعريف الخطية.</p></div>
+      <div class="plate"><h3>الدرجية</h3><p><span class="m"><i>f</i>(<i>x</i>) = [<i>x</i>]</span>: أكبر عدد صحيح ≤ <span class="m"><i>x</i></span>. تمثيلها قطع أفقية تبدأ بدائرة مظللة وتنتهي بغير مظللة. المجال الأعداد الحقيقية والمدى الأعداد الصحيحة.</p></div>
+      <div class="plate"><h3>القيمة المطلقة</h3><p><span class="m"><i>f</i>(<i>x</i>) = |<i>x</i>|</span> على شكل V، مجالها الأعداد الحقيقية ومداها <span class="m"><i>f</i>(<i>x</i>) ≥ 0</span>. ولـ <span class="m">|2<i>x</i>| − 4</span> المدى <span class="m"><i>f</i>(<i>x</i>) ≥ −4</span>.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, @f{a}{b} fraction, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+// A piecewise function written with a big brace: rows [rule, condition].
+const pwTex = (name, rows, on = -1) => `<span class="m pw"><span>${tex(name + " =")}</span><span class="br">{</span><table>${rows.map((r, k) => `<tr class="${k === on ? "on" : ""}"><td>${tex(`@${k}{${r[0]}}`)} ,</td><td>${tex(r[1])}</td></tr>`).join("")}</table></span>`;
+
+/* ---------- Plots ----------
+   A piece: { f, a, b, ca, cb } on [a, b] (±Infinity allowed); ca/cb = the end is closed (filled) or open. */
+const COL = ["var(--blue)", "var(--red)", "var(--green)", "var(--plum)"];
+function plot(svg, pieces, { xr = [-6, 6], yr = [-6, 6], W = 360, H = 300, dark = false, extra = "", step = 1, color = null, noY = false } = {}) {
+  const X = x => 16 + (x - xr[0]) / (xr[1] - xr[0]) * (W - 32), Y = y => H - 16 - (y - yr[0]) / (yr[1] - yr[0]) * (H - 32);
+  const grid = dark ? "rgba(255,230,200,.1)" : "var(--line)", axis = dark ? "#d9b38c" : "var(--muted)", ink = dark ? "#f5ece2" : "var(--ink)", bg = dark ? "#1c140e" : "var(--panel-2)";
+  let s = "";
+  for (let x = Math.ceil(xr[0]); x <= xr[1]; x++) s += `<line x1="${X(x)}" y1="${Y(yr[0])}" x2="${X(x)}" y2="${Y(yr[1])}" stroke="${grid}"/>`;
+  for (let y = Math.ceil(yr[0]); y <= yr[1]; y++) s += `<line x1="${X(xr[0])}" y1="${Y(y)}" x2="${X(xr[1])}" y2="${Y(y)}" stroke="${grid}"/>`;
+  s += `<line x1="${X(xr[0])}" y1="${Y(0)}" x2="${X(xr[1])}" y2="${Y(0)}" stroke="${axis}" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(yr[0])}" x2="${X(0)}" y2="${Y(yr[1])}" stroke="${axis}" stroke-width="1.6"/>`;
+  for (let x = Math.ceil(xr[0]); x <= xr[1]; x += step) if (x) s += `<text x="${X(x)}" y="${Y(0) + 14}" font-size="11" text-anchor="middle" fill="${axis}">${neg(x)}</text>`;
+  for (let y = Math.ceil(yr[0]); y <= yr[1]; y += step) if (y && !noY) s += `<text x="${X(0) - 5}" y="${Y(y) + 4}" font-size="11" text-anchor="end" fill="${axis}">${neg(y)}</text>`;
+  const dots = [];
+  pieces.forEach((p, k) => {
+    const c = color || p.color || COL[k % 4];
+    const a = Math.max(p.a, xr[0] - 1), b = Math.min(p.b, xr[1] + 1), pts = [];
+    for (let j = 0; j <= 160; j++) { const x = a + (b - a) * j / 160; pts.push(`${j ? "L" : "M"}${X(x).toFixed(1)} ${Y(p.f(x)).toFixed(1)}`); }
+    s += `<path d="${pts.join(" ")}" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round" opacity="${p.dim ? .25 : 1}"/>`;
+    if (p.a === -Infinity && !p.dim) s += arrow(X(a), Y(p.f(a)), X(a + .4), Y(p.f(a + .4)), c);
+    if (p.b === Infinity && !p.dim) s += arrow(X(b), Y(p.f(b)), X(b - .4), Y(p.f(b - .4)), c);
+    if (p.dim) return;
+    if (Number.isFinite(p.a)) dots.push([X(p.a), Y(p.f(p.a)), p.ca, c]);
+    if (Number.isFinite(p.b)) dots.push([X(p.b), Y(p.f(p.b)), p.cb, c]);
+  });
+  // open circles first, so a filled one on the same spot covers it
+  dots.sort((u, v) => u[2] - v[2]).forEach(([x, y, cl, c]) => s += `<circle cx="${x}" cy="${y}" r="5.5" fill="${cl ? c : bg}" stroke="${c}" stroke-width="2.4"/>`);
+  svg.innerHTML = `<defs></defs>` + s + extra.replace(/\{X:([-\d.e]+)\}/g, (_, v) => X(+v)).replace(/\{Y:([-\d.e]+)\}/g, (_, v) => Y(+v));
+  return { X, Y };
+}
+function arrow(x, y, x2, y2, c) {
+  const ang = Math.atan2(y - y2, x - x2), L = 9;
+  return `<path d="M${x} ${y} L${x - L * Math.cos(ang - .45)} ${y - L * Math.sin(ang - .45)} M${x} ${y} L${x - L * Math.cos(ang + .45)} ${y - L * Math.sin(ang + .45)}" stroke="${c}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+}
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+/* ---------- 0. The ride along example 1 ---------- */
+{
+  const P = [{ f: x => x - 2, a: -Infinity, b: -1, ca: false, cb: false }, { f: x => x + 3, a: -1, b: Infinity, ca: true, cb: false }];
+  const rows = [["x - 2", "x < -1"], ["x + 3", "x >= -1"]];
+  function draw() {
+    const x = +$("#hX").value, k = x < -1 ? 0 : 1, y = P[k].f(x);
+    $("#hXV").innerHTML = tex(`x = ${x}`);
+    $("#hF").innerHTML = pwTex("f(x)", rows, k);
+    // the train: a little carriage on the curve
+    const extra = `<g transform="translate({X:${x}} {Y:${y}})"><rect x="-15" y="-24" width="30" height="16" rx="4" fill="#ffcf7a" stroke="#5b3b22" stroke-width="2"/><rect x="-10" y="-21" width="8" height="7" rx="1.5" fill="#5b3b22"/><rect x="2" y="-21" width="8" height="7" rx="1.5" fill="#5b3b22"/><circle cx="-8" cy="-6" r="3.5" fill="#5b3b22"/><circle cx="8" cy="-6" r="3.5" fill="#5b3b22"/></g>`;
+    plot($("#hSvg"), P.map((p, j) => ({ ...p, color: ["#7fb3ee", "#ff9a66"][j] })), { xr: [-6, 5], yr: [-8, 8], dark: true, extra, step: 2 });
+    let t = T(`عند $x = ${x}$: ${k ? `$x >= -1$ فنستعمل القطعة الثانية $f(x) = x + 3$` : `$x < -1$ فنستعمل القطعة الأولى $f(x) = x - 2$`}، و $f(${x}) = ${r6(y)}$.`);
+    if (x === -1) t += T(" هنا محطة: $-1$ داخل الفترة الثانية فقط، فالنقطة $(-1, 2)$ مظللة، و $(-1, -3)$ غير مظللة لأن $-1 < -1$ غير صحيحة.");
+    t += T(" المدى: $\\{f(x) | f(x) < -3 @t{أو} f(x) >= 2\\}$، لاحظي الفراغ بين $-3$ و $2$ ما يوصله القطار.");
+    $("#hNarr").innerHTML = t;
+  }
+  $("#hX").oninput = draw; draw(); redraws.push(draw);
+}
+
+/* ---------- 1. Track plan: build piece by piece ---------- */
+{
+  const SETS = [
+    { ref: "مثال 1", rows: [["x - 2", "x < -1"], ["x + 3", "x >= -1"]], P: [{ f: x => x - 2, a: -Infinity, b: -1, cb: false }, { f: x => x + 3, a: -1, b: Infinity, ca: true }],
+      dom: "مجموعة الأعداد الحقيقية", rng: "\\{f(x) | f(x) < -3 @t{أو} f(x) >= 2\\}", yr: [-8, 8], xr: [-6, 6] },
+    { ref: "تحقق 1", rows: [["x + 2", "x < 0"], ["x", "x >= 0"]], P: [{ f: x => x + 2, a: -Infinity, b: 0, cb: false }, { f: x => x, a: 0, b: Infinity, ca: true }],
+      dom: "مجموعة الأعداد الحقيقية", rng: "مجموعة الأعداد الحقيقية", yr: [-6, 6], xr: [-6, 6], note: "القطعتان تغطيان كل قيم y: الأولى تعطي $f(x) < 2$ والثانية $f(x) >= 0$." },
+    { ref: "مثال 2", rows: [["2x + 3", "x < 1"], ["-x + 2", "1 <= x <= 2"], ["3", "x > 2"]], P: [{ f: x => 2 * x + 3, a: -Infinity, b: 1, cb: false }, { f: x => -x + 2, a: 1, b: 2, ca: true, cb: true }, { f: () => 3, a: 2, b: Infinity, ca: false }],
+      dom: "مجموعة الأعداد الحقيقية", rng: "\\{f(x) | f(x) < 5\\}", yr: [-6, 6], xr: [-5, 6], note: "القطعة الأولى توصل لين $5$ بدون ما تلمسها، والباقي كله تحت $5$." },
+  ];
+  let S = SETS[0], n = 1;
+  function draw() {
+    const P = S.P.map((p, k) => ({ ...p, ca: !!p.ca, cb: !!p.cb, dim: k >= n }));
+    plot($("#pSvg"), P, { xr: S.xr, yr: S.yr, step: 2 });
+    $("#pF").innerHTML = pwTex("f(x)", S.rows, n - 1);
+    const p = S.P[n - 1], row = S.rows[n - 1];
+    const ends = [];
+    if (Number.isFinite(p.a)) ends.push(`عند $x = ${p.a}$ دائرة ${p.ca ? "<b>مظللة</b> (≤)" : "<b>غير مظللة</b> (&lt;)"}، $f(${p.a}) = ${r6(p.f(p.a))}$`);
+    if (Number.isFinite(p.b)) ends.push(`عند $x = ${p.b}$ دائرة ${p.cb ? "<b>مظللة</b> (≤)" : "<b>غير مظللة</b> (&lt;)"}، $f(${p.b}) = ${r6(p.f(p.b))}$`);
+    $("#pNarr").innerHTML = T(`<b>القطعة ${n}:</b> $f(x) = ${row[0]}$ عندما $${row[1]}$. ${ends.join("، و")}${!Number.isFinite(p.a) || !Number.isFinite(p.b) ? "، والسهم يعني أن القطعة تكمل بلا نهاية." : "."}`) + (n === S.P.length && S.note ? `<br>${T(S.note)}` : "");
+    $("#pDom").innerHTML = n === S.P.length ? T(`المجال: ${S.dom}`) : "المجال: …";
+    $("#pRng").innerHTML = n === S.P.length ? T(`المدى: ${/^[\\$]|\\/.test(S.rng) ? `$${S.rng}$` : S.rng}`) : "المدى: …";
+    $("#pPrev").disabled = n === 1; $("#pNext").disabled = n === S.P.length;
+  }
+  $("#pPrev").onclick = () => { n--; draw(); };
+  $("#pNext").onclick = () => { n++; draw(); };
+  pickChips($("#pPick"), SETS, s => `${pwTex("f(x)", s.rows)}<small>${s.ref}</small>`, s => { S = s; n = 1; draw(); }, 0);
+  redraws.push(draw);
+}
+
+/* ---------- 2. Read the track (example 2): pick each piece's rule and interval ---------- */
+{
+  const P = [{ f: x => 2 * x + 3, a: -Infinity, b: 1, ca: false, cb: false }, { f: x => -x + 2, a: 1, b: 2, ca: true, cb: true }, { f: () => 3, a: 2, b: Infinity, ca: false, cb: false }];
+  const Q = [
+    { rule: ["2x + 3", "3x + 2", "-2x + 3"], int: ["x < 1", "x <= 1", "x > 1"], why: "تمر بـ $(0, 3)$ و $(-2, -1)$ فالميل $@f{-1 - 3}{-2 - 0} = 2$ والمقطع $3$. والدائرة عند $(1, 5)$ غير مظللة: $x < 1$." },
+    { rule: ["-x + 2", "x + 2", "-x + 1"], int: ["1 <= x <= 2", "1 < x < 2", "1 < x <= 2"], why: "تمر بـ $(1, 1)$ و $(2, 0)$ فالميل $-1$، و $f(x) = -x + 2$. والدائرتان مظللتان: $1 <= x <= 2$." },
+    { rule: ["3", "x + 1", "2"], int: ["x > 2", "x >= 2", "x > 3"], why: "قطعة أفقية عند $y = 3$، وتبدأ بدائرة غير مظللة عند $(2, 3)$: $x > 2$." },
+  ];
+  let done = Q.map(() => ({ rule: false, int: false }));
+  const draw = () => plot($("#rSvg"), P.map((p, k) => ({ ...p, color: COL[k] })), { xr: [-5, 6], yr: [-6, 6], step: 2 });
+  $("#rPieces").innerHTML = Q.map((q, k) => `<div class="piece" data-k="${k}" style="border-inline-start:6px solid ${COL[k]}"><h4>القطعة ${k + 1}</h4>
+    <div class="chips" data-t="rule">${shuffle(q.rule.map((r, j) => ({ r, j }))).map(o => `<button type="button" class="chip" data-j="${o.j}">${tex("f(x) = " + o.r)}</button>`).join("")}</div>
+    <div class="chips" data-t="int" style="margin-top:6px">${shuffle(q.int.map((r, j) => ({ r, j }))).map(o => `<button type="button" class="chip" data-j="${o.j}">${tex(o.r)}</button>`).join("")}</div></div>`).join("");
+  $("#rPieces").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const card = b.closest(".piece"), k = +card.dataset.k, t = b.parentElement.dataset.t;
+    if (done[k][t]) return;
+    if (+b.dataset.j === 0) { b.classList.add("right"); done[k][t] = true; } else { b.classList.add("wrong"); $("#rNarr").innerHTML = T(Q[k].why); return; }
+    if (done[k].rule && done[k].int) { card.classList.add("done"); $("#rNarr").innerHTML = "✓ " + T(Q[k].why); }
+    if (done.every(d => d.rule && d.int)) $("#rNarr").innerHTML = `🚆 كتبتِ السكة كاملة: ${pwTex("f(x)", [["2x + 3", "x < 1"], ["-x + 2", "1 <= x <= 2"], ["3", "x > 2"]])}`;
+  });
+  draw(); redraws.push(draw);
+}
+
+/* ---------- 3. Staircase: greatest integer, and the flat rental ---------- */
+{
+  const steps = [];
+  for (let n = -5; n <= 4; n++) steps.push({ f: () => n, a: n, b: n + 1, ca: true, cb: false });
+  function draw() {
+    const x = +$("#fX").value, fl = Math.floor(x + 1e-9);
+    plot($("#fSvg"), steps.map(s => ({ ...s, color: s.a === fl ? "var(--red)" : "var(--rail)" })), { xr: [-5, 5], yr: [-5, 5], extra: `<line x1="{X:${x}}" y1="{Y:-5}" x2="{X:${x}}" y2="{Y:5}" stroke="var(--red)" stroke-dasharray="4 4"/><circle cx="{X:${x}}" cy="{Y:${fl}}" r="7" fill="none" stroke="var(--red)" stroke-width="2.5"/>` });
+    // number line
+    const X = v => 20 + (v + 5) * 32;
+    let s = `<line x1="10" y1="34" x2="350" y2="34" stroke="var(--muted)" stroke-width="2"/>`;
+    for (let v = -5; v <= 5; v++) s += `<line x1="${X(v)}" y1="28" x2="${X(v)}" y2="40" stroke="var(--muted)"/><text x="${X(v)}" y="60" font-size="13" text-anchor="middle" fill="var(--muted)" font-family="Times New Roman">${neg(v)}</text>`;
+    s += `<path d="M${X(x)} 22 C ${X(x)} 6, ${X(fl)} 6, ${X(fl)} 26" fill="none" stroke="var(--red)" stroke-width="2.2"/><circle cx="${X(fl)}" cy="34" r="6" fill="var(--red)"/><circle cx="${X(x)}" cy="34" r="5" fill="var(--blue)"/>`;
+    $("#fLine").innerHTML = s;
+    $("#fOut").innerHTML = tex(`[${r6(x)}] = ${fl}`);
+    $("#fNarr").innerHTML = Number.isInteger(r6(x)) ? T(`$${r6(x)}$ عدد صحيح، فأكبر عدد صحيح أقل من أو يساوي يطلع هو نفسه. هذي بداية الدرجة (دائرة مظللة).`)
+      : T(`نمشي يسار $${r6(x)}$ لين أول عدد صحيح: $${fl}$. ${x < 0 ? "انتبهي: في السالب ننزل لعدد <b>أصغر</b>، مو نشيل الكسر بس." : ""} كل $x$ في الفترة $${fl} <= x < ${fl + 1}$ قيمتها $${fl}$.`);
+  }
+  $("#fX").oninput = draw; draw(); redraws.push(draw);
+
+  const T300 = d => 300 + 250 * Math.max(0, Math.ceil(d - 1e-9) - 1);
+  function drawT() {
+    const d = +$("#tX").value, c = T300(d), day = Math.ceil(d - 1e-9);
+    $("#tXV").textContent = `${r6(d)} يوم`;
+    const P = [0, 1, 2, 3, 4].map(n => ({ f: () => 300 + 250 * n, a: n, b: n + 1, ca: false, cb: true, color: n + 1 === day ? "var(--red)" : "var(--rail)" }));
+    plot($("#tSvg"), P.map(p => ({ ...p, f: x => p.f(x) / 250 })), { xr: [-.5, 5.5], yr: [-.6, 6], W: 360, H: 260, noY: true, extra: `<circle cx="{X:${d}}" cy="{Y:${c / 250}}" r="7" fill="none" stroke="var(--red)" stroke-width="2.5"/>`.concat([1, 2, 3, 4, 5].map(n => `<text x="{X:-.1}" y="{Y:${(300 + 250 * (n - 1)) / 250}}" font-size="11" text-anchor="end" dy="4" fill="var(--muted)">${300 + 250 * (n - 1)}</text>`).join("")) });
+    $("#tOut").innerHTML = `${tex(`T(${r6(d)}) = ${c}`)} ريال`;
+    $("#tNarr").innerHTML = T(`المدة $${r6(d)}$ يوم تقع في الفترة $${day - 1} < x <= ${day}$، فتُحسب ${day} ${day === 1 ? "يوم" : "أيام"}: $300 + 250(${day - 1}) = ${c}$. والدائرة المظللة هنا على <b>يمين</b> كل قطعة لأن الفترات $< x <=$.`);
+  }
+  $("#tX").oninput = drawT; drawT(); redraws.push(drawT);
+}
+
+/* ---------- 4. The valley: a|bx + h| + k ---------- */
+{
+  const PRE = [{ ref: "مثال 4", a: 1, b: 2, h: 0, k: -4 }, { ref: "تحقق 4A", a: 1, b: 1, h: -2, k: 0 }, { ref: "تحقق 4B", a: -1, b: 1, h: 0, k: 1 }, { ref: "الرئيسة", a: 1, b: 1, h: 0, k: 0 }];
+  const ids = ["aA", "aB", "aH", "aK"];
+  const fTex = ({ a, b, h, k }) => `f(x) = ${a === 1 ? "" : a === -1 ? "-" : a}|${b === 1 ? "" : b}x${h ? (h < 0 ? " - " : " + ") + Math.abs(h) : ""}|${k ? (k < 0 ? " - " : " + ") + Math.abs(k) : ""}`;
+  function draw() {
+    const [a, b, h, k] = ids.map(i => +$("#" + i).value);
+    ids.forEach((i, j) => $("#" + i + "V").innerHTML = tex(String([a, b, h, k][j])));
+    if (a === 0) { $("#aA").value = 1; return draw(); }
+    const f = x => a * Math.abs(b * x + h) + k, vx = -h / b;
+    plot($("#aSvg"), [{ f, a: -Infinity, b: Infinity, color: "var(--plum)" }], { xr: [-7, 7], yr: [-7, 7], step: 2, extra: `<circle cx="{X:${vx}}" cy="{Y:${k}}" r="6" fill="var(--red)"/><text x="{X:${vx}}" y="{Y:${k}}" dy="${a > 0 ? 20 : -10}" font-size="13" text-anchor="middle" fill="var(--red)">(${neg(r6(vx))}, ${neg(k)})</text>` });
+    $("#aF").innerHTML = tex(fTex({ a, b, h, k }));
+    $("#aDom").innerHTML = "المجال: الأعداد الحقيقية";
+    $("#aRng").innerHTML = T(`المدى: $\\{f(x) | f(x) ${a > 0 ? ">=" : "<="} ${k}\\}$`);
+    const xs = [-2, -1, 0, 1, 2].map(v => v + Math.round(vx));
+    $("#aTbl").innerHTML = `<tr><th>x</th>${xs.map(x => `<td>${neg(x)}</td>`).join("")}</tr><tr><th>f(x)</th>${xs.map(x => `<td>${neg(r6(f(x)))}</td>`).join("")}</tr>`;
+  }
+  ids.forEach(i => $("#" + i).oninput = () => { $$("#aPick .chip").forEach(c => c.setAttribute("aria-pressed", false)); draw(); });
+  pickChips($("#aPick"), PRE, p => `${tex(fTex(p))}<small>${p.ref}</small>`, p => { [p.a, p.b, p.h, p.k].forEach((v, j) => $("#" + ids[j]).value = v); draw(); }, 0);
+  redraws.push(draw);
+}
+
+/* ---------- 5. Signal box game ---------- */
+{
+  const ROUNDS = 6;
+  let i = 0, got = [], cur = null;
+  $("#gLamps").innerHTML = Array.from({ length: ROUNDS }, () => "<i></i>").join("");
+  const absT = (a, h, k) => `f(x) = ${a === 1 ? "" : a === -1 ? "-" : a}|x${h ? (h < 0 ? " - " : " + ") + Math.abs(h) : ""}|${k ? (k < 0 ? " - " : " + ") + Math.abs(k) : ""}`;
+  function make() {
+    const t = rnd(0, 2);
+    if (t === 0) { // absolute value: vertex (−h, k)
+      const a = [1, -1, 2][rnd(0, 2)], h = rnd(-3, 3), k = rnd(-3, 3);
+      const opts = [[a, h, k], [a, -h || 2, k], [a, h, -k || 1], [-a, h, k]].map(o => absT(...o));
+      return { P: [{ f: x => a * Math.abs(x + h) + k, a: -Infinity, b: Infinity }], opts: [...new Set(opts)].slice(0, 3), why: `الرأس $(${-h}, ${k})$ و${a > 0 ? "الفتحة لفوق" : "الفتحة لتحت"}${Math.abs(a) === 2 ? "، والميل 2 من كل جهة" : ""}.` };
+    }
+    if (t === 1) { // greatest integer, shifted
+      const c = rnd(-2, 2), m = [1, 2][rnd(0, 1)];
+      const P = []; for (let n = -6; n <= 5; n++) P.push({ f: () => m * n + c, a: n, b: n + 1, ca: true, cb: false });
+      const g = (mm, cc) => `f(x) = ${mm === 1 ? "" : mm}[x]${cc ? (cc < 0 ? " - " : " + ") + Math.abs(cc) : ""}`;
+      const opts = [g(m, c), g(m, c + 1), g(m === 1 ? 2 : 1, c)];
+      return { P, opts, why: `عند $x = 0$ القيمة $${c}$، وكل درجة ترتفع $${m}$. والدائرة المظللة على يسار كل درجة.` };
+    }
+    // two linear pieces split at s
+    const s = rnd(-1, 2), m1 = [1, 2, -1][rnd(0, 2)], c1 = rnd(-2, 3), c2 = rnd(-3, 3), closedLeft = Math.random() < .5;
+    const P = [{ f: x => m1 * x + c1, a: -Infinity, b: s, cb: closedLeft }, { f: () => c2, a: s, b: Infinity, ca: !closedLeft }];
+    const lin = `${m1 === 1 ? "" : m1 === -1 ? "-" : m1}x${c1 ? (c1 < 0 ? " - " : " + ") + Math.abs(c1) : ""}`;
+    const row = (cl) => [[lin, cl ? `x <= ${s}` : `x < ${s}`], [String(c2), cl ? `x > ${s}` : `x >= ${s}`]];
+    const flip = [[lin, `x < ${s}`], [String(c2 + (c2 === m1 * s + c1 + 1 ? 2 : 1)), `x >= ${s}`]];
+    return { P, opts: [pwTex("f(x)", row(closedLeft)), pwTex("f(x)", row(!closedLeft)), pwTex("f(x)", flip)], html: true, why: `عند $x = ${s}$ الدائرة المظللة على ${closedLeft ? "القطعة المائلة" : "القطعة الأفقية"}، فـ $${s}$ تنتمي لفترتها.` };
+  }
+  function show() {
+    cur = make();
+    $("#gNo").textContent = `السكة ${i + 1} من ${ROUNDS}`;
+    plot($("#gSvg"), cur.P.map(p => ({ ...p, ca: !!p.ca, cb: !!p.cb })), { xr: [-6, 6], yr: [-6, 6], W: 360, H: 260, step: 2, color: "var(--rail)" });
+    const opts = shuffle(cur.opts.map((o, j) => ({ o, ok: j === 0 })));
+    $("#gOpts").innerHTML = opts.map(o => `<button type="button" data-ok="${o.ok}">${cur.html ? o.o : tex(o.o)}</button>`).join("");
+    $("#gNarr").textContent = "اختاري القاعدة."; $("#gNext").disabled = true;
+  }
+  $("#gOpts").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    const ok = b.dataset.ok === "true";
+    $$("#gOpts button").forEach(x => { x.disabled = true; if (x.dataset.ok === "true") x.classList.add("right"); });
+    if (!ok) b.classList.add("wrong");
+    got[i] = ok; $("#gLamps").children[i].className = ok ? "on" : "bad";
+    $("#gNarr").innerHTML = (ok ? "🟢 الإشارة خضراء! " : "راجعيها: ") + T(cur.why);
+    if (i < ROUNDS - 1) $("#gNext").disabled = false;
+    else { const s = got.filter(Boolean).length; $("#gNarr").innerHTML += `<br><b>${s} من ${ROUNDS} إشارات خضراء${s === ROUNDS ? " 🚆 مراقبة سكة محترفة!" : ""}</b>`; }
+  });
+  $("#gNext").onclick = () => { if (i < ROUNDS - 1) { i++; show(); } };
+  $("#gReset").onclick = () => { i = 0; got = []; [...$("#gLamps").children].forEach(x => x.className = ""); show(); };
+  show();
+  redraws.push(() => cur && plot($("#gSvg"), cur.P.map(p => ({ ...p, ca: !!p.ca, cb: !!p.cb })), { xr: [-6, 6], yr: [-6, 6], W: 360, H: 260, step: 2, color: "var(--rail)" }));
+}
+
+/* ---------- 6. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const QUIZ = [
+  { q: () => `ما مجال الدالة ومداها؟ ${pwTex("f(x)", [["-3", "x <= -4"], ["x", "-4 < x < 2"], ["-x + 6", "x >= 2"]])}`, ref: "تأكد 1",
+    opts: ["المجال: الأعداد الحقيقية، والمدى: $\\{f(x) | f(x) <= 4\\}$", "المجال: الأعداد الحقيقية، والمدى: $\\{f(x) | -4 < f(x) < 2\\}$", "المجال: الأعداد الحقيقية، والمدى: $\\{f(x) | f(x) >= -3\\}$", "المجال: $\\{x | x >= 2\\}$، والمدى: $\\{f(x) | f(x) <= 4\\}$"],
+    why: "القطعة الأولى تعطي $-3$، والثانية $-4 < f(x) < 2$، والثالثة $f(x) <= 4$ (أعلى نقطة $(2, 4)$ مظللة). اتحادها كلها: $f(x) <= 4$." },
+  { q: () => `ما مدى الدالة؟ ${pwTex("f(x)", [["8", "x <= -1"], ["2x", "-1 < x < 4"], ["-4 - x", "x >= 4"]])}`, ref: "تأكد 2",
+    opts: ["$\\{f(x) | f(x) <= -8 @t{أو} -2 < f(x) <= 8\\}$", "$\\{f(x) | -2 < f(x) < 8\\}$", "$\\{f(x) | f(x) <= 8\\}$", "$\\{f(x) | f(x) < -8 @t{أو} f(x) > -2\\}$"],
+    why: "الأولى تعطي $8$، والثانية $-2 < f(x) < 8$، والثالثة تبدأ من $-4 - 4 = -8$ (مظللة) وتنزل: $f(x) <= -8$." },
+  { q: () => "ما مجال الدالة $g(x) = -2[x]$ ومداها؟", ref: "تأكد 6",
+    opts: ["المجال: الأعداد الحقيقية، والمدى: الأعداد الصحيحة الزوجية", "المجال: الأعداد الحقيقية، والمدى: الأعداد الصحيحة", "المجال: الأعداد الصحيحة، والمدى: الأعداد الصحيحة الزوجية", "المجال: الأعداد الحقيقية، والمدى: $\\{g(x) | g(x) <= 0\\}$"],
+    why: "$[x]$ يعطي أي عدد صحيح $n$، فـ $-2n$ يعطي $…, -4, -2, 0, 2, 4, …$: الأعداد الصحيحة الزوجية." },
+  { q: () => "ما مدى الدالة $h(x) = [x - 5]$ ؟", ref: "تأكد 7",
+    opts: ["الأعداد الصحيحة", "الأعداد الحقيقية", "$\\{h(x) | h(x) >= -5\\}$", "الأعداد الصحيحة الأكبر من $-5$"],
+    why: "أكبر عدد صحيح دائمًا عدد صحيح، والإزاحة بـ 5 تحرك الدرج يمين بدون ما تغيّر القيم الممكنة: المدى الأعداد الصحيحة." },
+  { q: () => "ما مدى الدالة $f(x) = 2|x|$ ؟", ref: "تأكد 9",
+    opts: ["$\\{f(x) | f(x) >= 0\\}$", "$\\{f(x) | f(x) >= 2\\}$", "الأعداد الحقيقية", "$\\{f(x) | f(x) <= 0\\}$"],
+    why: "$|x| >= 0$ دائمًا، فـ $2|x| >= 0$، وأصغر قيمة $0$ عند $x = 0$ (رأس V)." },
+  { q: () => "ما مدى الدالة $s(x) = |-2x| + 6$ ؟", ref: "تأكد 11",
+    opts: ["$\\{s(x) | s(x) >= 6\\}$", "$\\{s(x) | s(x) >= -2\\}$", "$\\{s(x) | s(x) <= 6\\}$", "الأعداد الحقيقية"],
+    why: "$|-2x| >= 0$، فإذا أضفنا 6: $s(x) >= 6$، والرأس $(0, 6)$." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q())} <span class="muted" style="font-size:13px">(${it.ref})</span></div>
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "🚆 سائقة القطار!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("special-functions", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>

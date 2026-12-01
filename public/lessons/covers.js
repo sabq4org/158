@@ -25,11 +25,24 @@
 .t-fountain .cover { background: linear-gradient(180deg, #22275e 0, #7d4373 62%, #d9785e 78%, #123a5c 78%); }
 .t-shop .cover { background: linear-gradient(160deg, #1f5c55, #17463f 60%, #12352f); }
 .t-airport .cover { background: radial-gradient(120% 120% at 90% 0%, #24406f, #14213d 55%, #0c1528); }
+.t-rail .cover { background: linear-gradient(160deg, #3b2a1e, #22303f 60%, #121c27); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  rail: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#ffffff" stroke-opacity=".08">${Array.from({length: 13}, (_, i) => `<line x1="${i * 25}" y1="0" x2="${i * 25}" y2="150"/>`).join("")}</g>
+    <polyline points="20,110 90,110" fill="none" stroke="#f4b860" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="90" cy="110" r="5" fill="#22303f" stroke="#f4b860" stroke-width="3"/>
+    <polyline points="90,80 150,50" fill="none" stroke="#6fd3c1" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="90" cy="80" r="5" fill="#6fd3c1"/>
+    <polyline points="160,40 200,90 240,40" fill="none" stroke="#f08a8a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#e9d8a6"><rect x="40" y="96" width="34" height="12" rx="3"/><circle cx="48" cy="111" r="3"/><circle cx="66" cy="111" r="3"/></g>
+    <g stroke="#e9d8a6" stroke-opacity=".5" stroke-width="2">${Array.from({length: 12}, (_, i) => `<line x1="${15 + i * 24}" y1="132" x2="${25 + i * 24}" y2="132"/>`).join("")}</g>
+    <line x1="0" y1="128" x2="300" y2="128" stroke="#e9d8a6" stroke-opacity=".6" stroke-width="2"/>
+    <line x1="0" y1="136" x2="300" y2="136" stroke="#e9d8a6" stroke-opacity=".6" stroke-width="2"/>
+  </svg>`,
   airport: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect x="18" y="18" width="150" height="114" rx="10" fill="#0b111d" stroke="#2c3d5c" stroke-width="2"/>
     ${[0, 1, 2].map(k => `<rect x="28" y="${30 + k * 34}" width="44" height="24" rx="4" fill="#182437"/><text x="50" y="${47 + k * 34}" font-family="Courier New, monospace" font-weight="700" font-size="13" fill="#ffd166" text-anchor="middle">SV${k + 1}</text><rect x="114" y="${30 + k * 34}" width="44" height="24" rx="4" fill="#182437"/><text x="136" y="${47 + k * 34}" font-family="Courier New, monospace" font-weight="700" font-size="13" fill="#7fe0c4" text-anchor="middle">${"ABC"[k]}</text>`).join("")}
