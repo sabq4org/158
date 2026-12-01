@@ -202,6 +202,8 @@ app.get(["/exams/:exam", "/exams/:exam/"], (req, res, next) => (exams.EXAMS.some
 exams.mount(app, pool);
 // The operational plan's portal: behind the panel's sign-in, linked from the panel only.
 app.get(["/plan", "/plan/"], (req, res) => res.sendFile(path.join(__dirname, "public", "plan", "index.html"), { headers: { "Cache-Control": "no-cache" } }));
+// The plan on the ministry's new 1448 template (its sidebar is the template's table of contents); same API and tables as /plan.
+app.get(["/plan1448", "/plan1448/"], (req, res) => res.sendFile(path.join(__dirname, "public", "plan1448", "index.html"), { headers: { "Cache-Control": "no-cache" } }));
 app.use("/img", express.static(path.join(__dirname, "public", "img"), { maxAge: WEEK }));
 app.use(express.static(path.join(__dirname, "public"), { setHeaders: res => res.setHeader("Cache-Control", "no-cache") }));
 

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الخطة التشغيلية 1448</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16324f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/plan1448/plan1448.css">
+</head>
+<body>
+
+<form class="login card" id="login" hidden novalidate>
+  <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+  <h1>الخطة التشغيلية 1448هـ</h1>
+  <p class="muted">بنفس دخول لوحة التحكم</p>
+  <div class="seg" role="radiogroup" aria-label="نوع الحساب">
+    <button type="button" data-as="teacher" aria-checked="true" role="radio">معلمة</button>
+    <button type="button" data-as="viewer" aria-checked="false" role="radio">المديرة</button>
+    <button type="button" data-as="admin" aria-checked="false" role="radio">إدارة المنصة</button>
+  </div>
+  <input id="user" type="email" inputmode="email" autocomplete="username" aria-label="الإيميل" placeholder="الإيميل" dir="ltr">
+  <input id="pw" type="password" autocomplete="current-password" aria-label="كلمة المرور" placeholder="كلمة المرور">
+  <button class="btn pri wide">دخول</button>
+  <p class="err" id="loginErr" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <div class="brand"><b>الخطة التشغيلية لعام <span id="yearTag">1448</span>هـ</b><span id="schoolLine">الثانوية الثامنة والخمسون بعد المائة</span></div>
+    <span class="sp"></span>
+    <a class="btn ghost hide-sm" href="/plan" title="الخطة بالنموذج السابق">النموذج السابق</a>
+    <button class="btn" type="button" id="pdfBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg><span>ملف PDF</span></button>
+    <button class="btn ghost" type="button" id="logoutBtn">خروج</button>
+  </header>
+
+  <div class="wrap">
+    <aside class="side" id="side" aria-label="محتويات الخطة">
+      <h3>المحتويات <b id="doneCount"></b></h3>
+      <ul class="idx" id="idx"></ul>
+      <button class="btn tog" type="button" id="togIdx">عرض كل المحتويات (14)</button>
+      <div class="legend">
+        <span><i class="dot ok"></i>مكتمل</span>
+        <span><i class="dot mid"></i>ناقص أو فيه نموذج من القالب</span>
+        <span><i class="dot calc"></i>يُحسب تلقائيًا</span>
+      </div>
+    </aside>
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form method="dialog" id="dlgForm" novalidate>
+    <header><h2 id="dlgTitle"></h2><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+    <div class="dlg-body" id="dlgBody"></div>
+    <p class="err" id="dlgErr" role="alert"></p>
+    <footer><button class="btn pri" id="dlgSave">حفظ</button><button type="button" class="btn ghost" data-close>إلغاء</button></footer>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print" aria-hidden="true"></div>
+
+<script src="/plan1448/plan1448.js"></script>
+</body>
+</html>
