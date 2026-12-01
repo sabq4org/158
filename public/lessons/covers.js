@@ -55,11 +55,18 @@
 .t-court .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #7c2d12 55%, #431407); }
 .t-tools .cover { background: radial-gradient(120% 120% at 85% 0%, #4338ca, #312e81 55%, #1e1b4b); }
 .t-board .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #075985 55%, #0c2a3e); }
+.t-gem .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #4c1d95 55%, #2e1065); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  gem: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#2e1065"/>
+    <polygon points="150,14 215,75 150,136 85,75" fill="#6d28d9" stroke="#ede9fe" stroke-width="5" stroke-linejoin="round"/>
+    <line x1="150" y1="14" x2="150" y2="136" stroke="#f0abfc" stroke-width="3"/><line x1="85" y1="75" x2="215" y2="75" stroke="#f0abfc" stroke-width="3"/>
+    <path d="M150 75 h10 v-10 h-10" fill="none" stroke="#fff" stroke-width="2"/>
+  </svg>`,
   board: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#0c2a3e"/>
     <line x1="150" y1="0" x2="150" y2="22" stroke="#7dd3fc" stroke-width="2"/>
