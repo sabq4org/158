@@ -100,10 +100,47 @@ async function seed(pool) {
   }
 }
 
+// ---------- The plan on the ministry's new template (/plan1448), kept in the same tables under sections named n_* ----------
+// It starts once from the template's own model text and from what the first plan (/plan) already holds: its programs with
+// their weeks (the timeline), the school card, the committees' names and the SWOT. Rows marked `sample` are the
+// template's examples, shown as such until someone edits them.
+const N = require("./plan1448-template");
+
+async function seedNew(pool) {
+  const { rowCount } = await pool.query("SELECT 1 FROM plan_meta WHERE section = '_n_seeded'");
+  if (rowCount) return;
+  const old = async sec => (await pool.query("SELECT id, data FROM plan_items WHERE section = $1 ORDER BY sort, id", [sec])).rows;
+  const oldMeta = async sec => (await pool.query("SELECT data FROM plan_meta WHERE section = $1", [sec])).rows[0]?.data || {};
+  const info = await oldMeta("info");
+  const [programs, followup, swot, cPlan, cExcel] = await Promise.all(["programs", "followup", "swot", "committee_plan", "committee_excellence"].map(old));
+  const plan = N.build({ info, programs, followup, swot, committees: { admin: cPlan.map(r => r.data), excel: cExcel.map(r => r.data) } });
+  await tx(pool, async q => {
+    for (const [section, data] of Object.entries(plan.meta))
+      await q.query("INSERT INTO plan_meta (section, data) VALUES ($1, $2) ON CONFLICT (section) DO NOTHING", [section, JSON.stringify(data)]);
+    // Detail goals first: a program points at its goal by the new row's id.
+    const goalIds = [];
+    let sort = 0;
+    for (const g of plan.details) {
+      const { rows } = await q.query("INSERT INTO plan_items (section, data, sort) VALUES ('n_detail', $1, $2) RETURNING id", [JSON.stringify(g), sort++]);
+      goalIds.push(rows[0].id);
+    }
+    for (const [section, rows] of Object.entries(plan.items)) {
+      sort = 0;
+      for (const data of rows) {
+        const d = { ...data };
+        if (d.detailIx != null) { d.detail = String(goalIds[d.detailIx] || ""); delete d.detailIx; }
+        await q.query("INSERT INTO plan_items (section, data, sort) VALUES ($1, $2, $3)", [section, JSON.stringify(d), sort++]);
+      }
+    }
+    await q.query("INSERT INTO plan_meta (section, data) VALUES ('_n_seeded', $1)", [JSON.stringify({ at: new Date().toISOString() })]);
+  });
+}
+
 // `canSee(req)` says whether this signed-in account may open the plan.
 function mount(router, pool, { canSee }) {
   const only = (req, res, next) => (canSee(req) ? next() : res.status(403).json({ error: "forbidden", errors: ["الخطة التشغيلية لإدارة المدرسة ولجنة التخطيط"] }));
-  const ready = seed(pool).catch(err => console.error("plan seed failed", err));
+  const ready = seed(pool).catch(err => console.error("plan seed failed", err))
+    .then(() => seedNew(pool)).catch(err => console.error("plan 1448 seed failed", err));
 
   router.get("/plan", only, async (req, res) => {
     await ready;
@@ -150,7 +187,7 @@ function mount(router, pool, { canSee }) {
     const out = await tx(pool, async q => {
       const { rows } = await q.query("DELETE FROM plan_items WHERE id = $1 RETURNING section", [id]);
       if (!rows.length) return null;
-      if (rows[0].section !== "programs") return [];
+      if (rows[0].section !== "programs" && rows[0].section !== "n_programs") return [];
       return (await q.query("DELETE FROM plan_items WHERE data->>'program' = $1 RETURNING id", [String(id)])).rows.map(r => r.id);
     });
     if (!out) return res.status(404).json({ error: "not_found" });
