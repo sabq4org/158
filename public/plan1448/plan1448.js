@@ -498,9 +498,13 @@
     const cover = `<div class="pp p-cover"><div class="lg"><img src="/img/moe.webp" alt=""><img src="/img/school.webp" alt=""></div><h1>الخطة التشغيلية</h1><h2>${esc(m.school || "")}</h2><h2>لعام ${esc(year)}هـ</h2>
       <p>مديرة المدرسة: <b>${esc(m.principal || "")}</b> · رئيسة لجنة التخطيط: <b>${esc(m.planHead || "")}</b></p></div>`;
     const toc = `<div class="pp">${head("المحتويات")}<div class="p-toc">${PARTS.map((p, i) => `<div><b>${i + 1}</b>${p.t}</div>`).join("")}</div></div>`;
+    // The PDF holds every program, whatever goal filter is chosen on screen.
+    const keep = filter;
+    filter = "all";
     const body = PARTS.map(p => p.key === "follow"
       ? FOLLOW_SUBS.map(([k, t]) => `<div class="pp">${head(t)}${followView(true, k)}</div>`).join("")
       : `<div class="pp">${head(p.t)}${p.render(true)}</div>`).join("");
+    filter = keep;
     const end = `<div class="pp p-sec" style="justify-content:center;padding:0"><h1>وبالله التوفيق</h1></div>`;
     $("#print").innerHTML = cover + toc + body + end;
     const imgs = $$("#print img");
