@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة الطريق</title>
+<meta name="description" content="درس تفاعلي: النظير الضربي للمصفوفة وأنظمة المعادلات الخطية، رياضيات 2، الدرس 2-5">
+<meta name="theme-color" content="#2e1065">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «رحلة الطريق»: lesson 2-5 told on a road trip from Riyadh to Jeddah. Two fuel stops at different prices; the
+   total litres and total cost give a 2x2 system solved as X = A^-1 B (example 3). Stations: the trip, identity
+   and inverse check (example 1), finding the inverse of a 2x2 (example 2), matrix equations (example 3), the
+   road-stop game, the quiz and the summary. */
+:root {
+  --bg: #eef4ef;
+  --panel: #ffffff;
+  --panel-2: #f2f7f3;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #d3e2d7;
+  --rail: #1d6b3c;
+  --rail-soft: #dcefe2;
+  --zone: rgba(31, 111, 120, .22);
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sub { font-size: .68em; vertical-align: -.32em; line-height: 0; font-style: normal; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: pitch lines along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, #6d28d9, #2e1065 55%, #1a0638); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#ddd6fe, #ddd6fe) 0 1px / 100% 2px no-repeat, linear-gradient(#ddd6fe, #ddd6fe) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #5fae78 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #fbbf24; }
+.hero .sub { color: #ddd6fe; font-weight: 600; }
+.hero .lead { color: #e3f3e8; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Matrices */
+.mxbox { direction: ltr; text-align: center; overflow-x: auto; padding: 4px 0; }
+.mxbox.pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mxbox .m.q { font-size: 26px; }
+.mx { display: inline-table; border-collapse: separate; border-spacing: 3px; direction: ltr; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.mx td.e { padding: 1px 9px; text-align: center; font-size: 1.12em; border-radius: 8px; min-width: 2em; white-space: nowrap; transition: background .2s, box-shadow .2s, opacity .2s; }
+.mx td.e .m { font-size: 1em; }
+.mx td.bl, .mx td.br { width: 7px; border: 2px solid currentColor; padding: 0; }
+.mx td.bl { border-right: 0; border-radius: 4px 0 0 4px; }
+.mx td.br { border-left: 0; border-radius: 0 4px 4px 0; }
+.mx th { font: 600 12.5px var(--font); color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.mx th.rl { text-align: left; padding-left: 8px; }
+.mx th.th-tap { cursor: pointer; color: var(--rail); text-decoration: underline dotted; }
+.mx th.th-tap:hover { color: var(--ink); }
+.mx.big td.e { font-size: 1.5em; padding: 4px 13px; }
+.mx.sm td.e { font-size: 1em; padding: 0 6px; min-width: 1.4em; }
+.mx.tap td.e { cursor: pointer; background: var(--panel-2); box-shadow: inset 0 -3px 0 var(--line); }
+.mx.tap td.e:hover { box-shadow: inset 0 0 0 2px var(--rail); }
+.mx td.e.r { background: var(--blue-soft); }
+.mx td.e.c { background: var(--red-soft); }
+.mx td.e.on { background: #fbbf24; color: #1a1a1a; font-weight: 700; box-shadow: 0 0 0 2px #e0a800; }
+.mx td.e.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); font-weight: 700; }
+.mx td.e.no { background: var(--rose-soft); box-shadow: inset 0 0 0 2px var(--rose); }
+.mx td.e.dim { opacity: .35; }
+.cb { color: var(--blue); } .cr { color: var(--red); }
+.hero .stand { background: rgba(0, 0, 0, .18); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 12px; }
+.hero .cap { font-size: 12.5px; color: #ddd6fe; text-align: center; }
+.hero .mx { color: #fff; }
+.hero .mx th { color: #ddd6fe; }
+.hero .mx.tap td.e { background: rgba(255, 255, 255, .08); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.hero .mx td.e.r { background: rgba(127, 179, 238, .32); }
+.hero .mx td.e.c { background: rgba(255, 154, 102, .32); }
+.hero .mx td.e.on { background: #fbbf24; color: #1a1a1a; }
+.hero .cb { color: #9cc8ff; } .hero .cr { color: #ffb08a; }
+.hero .ord { background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 10px 14px; }
+.big-ord { font-size: 30px; text-align: center; }
+.kind { display: inline-block; margin-top: 6px; background: #fbbf24; color: #1a1a1a; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 14px; }
+.btn.sm { padding: 3px 12px; font-size: 14px; }
+.hero .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 15px; }
+.piece.done { border-color: var(--ok); }
+.chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.chip.x { opacity: .5; }
+.btn.bad { background: var(--rose-soft); border-color: var(--rose); }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.type { border: 1.5px solid var(--line); border-top: 5px solid var(--rail); border-radius: 14px; padding: 10px; background: var(--panel-2); text-align: center; }
+.type:nth-child(2) { border-top-color: var(--red); } .type:nth-child(3) { border-top-color: var(--blue); } .type:nth-child(4) { border-top-color: var(--plum); }
+.type h4 { margin: 0; font-size: 15px; } .type p { font-size: 13.5px; }
+.mini-h { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.cardsP { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.pc { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel-2); font-size: 14px; }
+.pc b { display: block; color: var(--rail); }
+.ftbl { border-collapse: collapse; margin: 8px auto 0; font-size: 14px; text-align: center; }
+.ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
+.ftbl th { background: var(--rail-soft); }
+.qq .mx { margin: 4px 0; }
+@media (max-width: 760px) {
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
+}
+
+/* «رحلة الطريق» theme: dusk purple sky, a dashed highway line along the cards */
+:root { --rail: #6d28d9; --rail-soft: #ede4fd; --bg: #f4f2f8; --panel-2: #f8f6fc; --line: #e0daea; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rail: #a78bfa; --rail-soft: #2a1d45; } }
+:root[data-theme="dark"] { --rail: #a78bfa; --rail-soft: #2a1d45; }
+.card::after { height: 8px; inset: auto 0 8px 0; opacity: .8; background:repeating-linear-gradient(90deg, #fbbf24 0 22px, #3f3f46 22px 40px); }
+.hero::after { opacity: .95; }
+.hero .mx { color: #fff; }
+.hero .slider span, .hero .slider b { color: #fff; }
+.hero .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.hero .chip[aria-pressed="true"] { background: rgba(251, 191, 36, .25); border-color: #fbbf24; }
+.hero .stand { background: rgba(0, 0, 0, .22); border-color: rgba(255, 255, 255, .15); color: #fff; }
+.hero .wl small { color: #fcd34d; }
+.road { display: flex; flex-direction: column; gap: 8px; }
+.pump { position: relative; display: grid; grid-template-columns: 9.5em 1fr 4.5em; align-items: center; gap: 8px; font-size: 14px; }
+.pump i { display: block; height: 18px; border-radius: 9px; background: linear-gradient(90deg, #fbbf24, #f59e0b); min-width: 2px; transition: width .3s; }
+.pump.two i { background: linear-gradient(90deg, #c4b5fd, #8b5cf6); }
+.pump span { font-weight: 700; text-align: left; }
+.work { display: flex; flex-direction: column; gap: 8px; }
+.wl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; direction: ltr; padding: 4px 8px; border-radius: 12px; overflow-x: auto; }
+.wl small { direction: rtl; color: var(--rail); font-weight: 700; font-size: 13px; margin-left: auto; }
+.wl.cur { background: var(--rail-soft); }
+.hero .wl.cur { background: rgba(255, 255, 255, .08); }
+.fracm { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+.fracm > span:first-child { border-bottom: 1.6px solid currentColor; padding-bottom: 2px; }
+.mx.dt td.bl, .mx.dt td.br { width: 3px; border-top: 0; border-bottom: 0; border-radius: 0; }
+.mx.dt td.bl { border-right: 0; } .mx.dt td.br { border-left: 0; }
+.verdict { text-align: center; font-weight: 700; border-radius: 12px; padding: 6px 12px; }
+.verdict.yes { background: var(--ok-soft); color: var(--ok); } .verdict.no { background: var(--rose-soft); color: var(--rose); }
+.opt .mx { font-size: 14px; }
+@media (max-width: 520px) { .pump { grid-template-columns: 7.5em 1fr 4em; font-size: 12.5px; } }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>رحلة الطريق</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the road trip -->
+  <section class="card hero" id="s0" data-name="الرحلة">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>رحلة <span>الطريق</span></h1>
+    <p class="sub">الدرس 2-5 · النظير الضربي للمصفوفة وأنظمة المعادلات الخطية · رياضيات 2 · الفصل الأول</p>
+    <p class="lead">سلمان مسافر من الرياض إلى جدة، وعبّى سيارته مرتين: المحطة الأولى اللتر بـ <b>1.50</b> ريال، والثانية بـ <b>1.45</b>. نعرف مجموع اللترات والمبلغ الكلي، فكم لترًا من كل محطة؟ نكتب النظام <b>معادلة مصفوفية</b> <span class="m"><i>AX</i> = <i>B</i></span>، وحلها <span class="m"><i>X</i> = <i>A</i><sup>−1</sup><i>B</i></span>. حرّكي المجموعين وشوفي: <span class="m"><i>A</i><sup>−1</sup></span> ما يتغير، يتغير <span class="m"><i>B</i></span> فقط.</p>
+    <div class="slider" style="margin-top:12px"><span>مجموع اللترات</span><input type="range" id="hL" min="40" max="140" step="10" value="100" aria-label="مجموع اللترات"><b id="hLv"></b></div>
+    <div class="slider" style="margin-top:6px"><span>المبلغ الكلي</span><input type="range" id="hC" min="0" max="20" step="1" value="16" aria-label="المبلغ الكلي"><b id="hCv"></b></div>
+    <div class="road" id="hRoad" style="margin-top:12px"></div>
+    <div class="stand" style="margin-top:10px"><div class="work" id="hW"></div></div>
+  </section>
+
+  <!-- 1: identity and inverse -->
+  <section class="card" id="s1" data-name="نظير أو لا">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">مصفوفة الوحدة والنظير الضربي · مثال 1</span><h2>هل هما نظيران؟</h2></div></div>
+    <p class="lead"><b>مصفوفة الوحدة</b> <span class="m"><i>I</i></span> مربعة، عناصر قطرها الرئيسي <span class="m">1</span> والباقي أصفار، و <span class="m"><i>AI</i> = <i>IA</i> = <i>A</i></span>. وتكون <span class="m"><i>A</i></span> و <span class="m"><i>B</i></span> نظيرين ضربيين إذا كان <span class="m"><i>AB</i> = <i>BA</i> = <i>I</i></span>، ونكتب <span class="m"><i>B</i> = <i>A</i><sup>−1</sup></span>. لازم نتحقق في <b>الاتجاهين</b>.</p>
+    <div class="chips" id="aPick" style="margin-top:12px"></div>
+    <div class="work" id="aW" style="margin-top:12px"></div>
+  </section>
+
+  <!-- 2: finding the inverse -->
+  <section class="card" id="s2" data-name="إيجاد النظير">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">النظير الضربي لمصفوفة من النوع 2 × 2 · مثال 2</span><h2>بدّلي، غيّري الإشارة، اقسمي</h2></div></div>
+    <p class="lead">إذا كانت <span class="m">|<i>A</i>| ≠ 0</span>: نبدّل موضعي عنصري <b class="cb">القطر الرئيسي</b>، ونغيّر إشارتي عنصري <b class="cr">القطر الآخر</b>، ونضرب في <span class="m"><span class="fr"><span>1</span><span>|<i>A</i>|</span></span></span>. وإذا كانت <span class="m">|<i>A</i>| = 0</span> فما لها نظير ضربي.</p>
+    <div class="chips" id="bPick" style="margin-top:12px"></div>
+    <div class="work" id="bW" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="bPrev" type="button">السابقة</button><button class="btn go" id="bNext" type="button">الخطوة التالية</button></div>
+  </section>
+
+  <!-- 3: matrix equations -->
+  <section class="card" id="s3" data-name="المعادلة المصفوفية">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">المعادلات المصفوفية · مثال 3</span><h2>نحل النظام بالنظير الضربي</h2></div></div>
+    <p class="lead">النظام <span class="m"><i>ax</i> + <i>by</i> = <i>m</i></span> و <span class="m"><i>fx</i> + <i>gy</i> = <i>n</i></span> يصير <span class="m"><i>AX</i> = <i>B</i></span>: <span class="m"><i>A</i></span> مصفوفة المعاملات، و <span class="m"><i>X</i></span> مصفوفة المتغيرات، و <span class="m"><i>B</i></span> مصفوفة الثوابت. نضرب الطرفين من اليسار في <span class="m"><i>A</i><sup>−1</sup></span> مثل ما نقسم على <span class="m"><i>a</i></span> في <span class="m"><i>ax</i> = <i>b</i></span>.</p>
+    <div class="chips" id="cPick" style="margin-top:12px"></div>
+    <div class="work" id="cW" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="cPrev" type="button">السابقة</button><button class="btn go" id="cNext" type="button">الخطوة التالية</button></div>
+  </section>
+
+  <!-- 4: game -->
+  <section class="card" id="s4" data-name="محطة الاستراحة">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">تدرب وحل المسائل</span><h2>محطات الطريق</h2></div></div>
+    <p class="lead">ثماني محطات: مرة تحكمين هل المصفوفتان نظيرتان، ومرة تختارين النظير الضربي، ومرة تحلين النظام بالمعادلة المصفوفية. كل إجابة صحيحة تقرّبك من جدة.</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <p style="text-align:center;font-weight:700;margin-top:6px" id="gAsk"></p>
+      <div class="mxbox pair" id="gM" style="margin-top:8px"></div>
+      <div class="chips" id="gC" style="justify-content:center;margin-top:10px"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">ابدئي.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>المحطة التالية</button><button class="btn" id="gReset" type="button">رحلة جديدة</button></div>
+    </div>
+  </section>
+
+  <!-- 5: quiz -->
+  <section class="card" id="s5" data-name="الاختبار">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 6: summary -->
+  <section class="card" id="s6" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">آخر محطة</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>الوحدة والنظير</h3><p><span class="m"><i>I</i></span>: قطر رئيسي من <span class="m">1</span> والباقي أصفار، و <span class="m"><i>AI</i> = <i>IA</i> = <i>A</i></span>. و <span class="m"><i>A</i></span>، <span class="m"><i>B</i></span> نظيران ضربيان إذا كان <span class="m"><i>AB</i> = <i>BA</i> = <i>I</i></span>.</p></div>
+      <div class="plate"><h3>نظير المصفوفة 2 × 2</h3><p><span class="m"><i>A</i><sup>−1</sup> = <span class="fr"><span>1</span><span>|<i>A</i>|</span></span> [<i>d</i> −<i>b</i>; −<i>c</i> <i>a</i>]</span> بشرط <span class="m">|<i>A</i>| ≠ 0</span>. وإذا <span class="m">|<i>A</i>| = 0</span> فلا يوجد نظير.</p></div>
+      <div class="plate"><h3>المعادلة المصفوفية</h3><p>نكتب النظام <span class="m"><i>AX</i> = <i>B</i></span>، ثم <span class="m"><i>X</i> = <i>A</i><sup>−1</sup><i>B</i></span>. وإذا ما كان لـ <span class="m"><i>A</i></span> نظير، فالنظام ليس له حل وحيد.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, _x subscript, @f{a}{b} fraction, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+
+/* ---------- Matrices ----------
+   M(rows, o) draws a matrix as one table so the brackets always span the rows. Entries are numbers or tex strings.
+   o.cols: headings over the columns; o.rl: labels after the closing bracket (on the right, as in the book);
+   o.cls(i, j): extra classes for an entry; o.tap: entries are buttons-like cells; o.big: hero size. */
+const range = n => [...Array(n).keys()];
+const val = v => typeof v === "number" ? neg(String(v)) : tex(v);
+function M(rows, o = {}) {
+  const m = rows.length;
+  let h = `<table class="mx${o.big ? " big" : ""}${o.tap ? " tap" : ""}${o.sm ? " sm" : ""}">`;
+  if (o.cols) h += `<tr class="hd"><th></th>${o.cols.map((c, j) => `<th data-j="${j}" class="${o.tapHead ? "th-tap" : ""}">${c}</th>`).join("")}<th></th>${o.rl ? "<th></th>" : ""}</tr>`;
+  rows.forEach((r, i) => {
+    h += `<tr>${i === 0 ? `<td class="bl" rowspan="${m}"></td>` : ""}${r.map((v, j) => `<td class="e ${o.cls ? o.cls(i, j) : ""}" data-i="${i}" data-j="${j}"${o.tap ? ` tabindex="0" role="button" aria-label="الصف ${i + 1} العمود ${j + 1}"` : ""}>${val(v)}</td>`).join("")}${i === 0 ? `<td class="br" rowspan="${m}"></td>` : ""}${o.rl ? `<th class="rl${o.tapHead ? " th-tap" : ""}" data-i="${i}">${o.rl[i]}</th>` : ""}</tr>`;
+  });
+  return h + "</table>";
+}
+const sub = (L, i, j) => `${L.toLowerCase()}_{${i}${j}}`;
+const ordTx = (m, n) => `${m} × ${n}`;
+const cnt = (k, one, two, many) => k === 1 ? one : k === 2 ? two : `<b>${k}</b> ${many}`;
+function kinds(rows) {
+  const m = rows.length, n = rows[0].length, k = [];
+  if (m === 1) k.push("row");
+  if (n === 1) k.push("col");
+  if (m === n) k.push("sq");
+  if (rows.every(r => r.every(v => v === 0))) k.push("zero");
+  return k;
+}
+const KN = { row: "مصفوفة صف", col: "مصفوفة عمود", sq: "مصفوفة مربعة", zero: "مصفوفة صفرية" };
+function onCell(el, fn) {
+  el.addEventListener("click", e => { const td = e.target.closest("td.e"); if (td) fn(+td.dataset.i, +td.dataset.j, td); });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("td.e")) { e.preventDefault(); fn(+e.target.dataset.i, +e.target.dataset.j, e.target); } });
+}
+const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() => rnd(lo, hi)));
+
+
+/* ---------- Exact fractions and 2 × 2 matrices ---------- */
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+function F(n, d = 1) { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d) || 1; return { n: n / g, d: d / g }; }
+const fdec = s => { const [i, f = ""] = String(s).split("."); return F(+(i + f), 10 ** f.length); };
+const fa = (x, y) => F(x.n * y.d + y.n * x.d, x.d * y.d), fm = (x, y) => F(x.n * y.n, x.d * y.d), fneg = x => F(-x.n, x.d);
+const fz = x => x.n === 0, fone = x => x.n === 1 && x.d === 1;
+const toF = v => typeof v === "object" ? v : typeof v === "string" || !Number.isInteger(v) ? fdec(v) : F(v);
+function ftex(x, dec) {
+  if (x.d === 1) return String(x.n);
+  if (dec && 10 ** 6 % x.d === 0) return String(x.n / x.d);
+  return `${x.n < 0 ? "-" : ""}@f{${Math.abs(x.n)}}{${x.d}}`;
+}
+const FM = rows => rows.map(r => r.map(toF));
+const ftx = (A, dec) => A.map(r => r.map(x => ftex(x, dec)));
+const fmul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => fa(s, fm(v, B[k][j])), F(0))));
+const fdet = ([[a, b], [c, d]]) => fa(fm(a, d), fneg(fm(c, b)));
+const finv = A => { const [[a, b], [c, d]] = A, D = fdet(A), k = F(D.d, D.n); return [[fm(k, d), fm(k, fneg(b))], [fm(k, fneg(c)), fm(k, a)]]; };
+const isI = A => A.every((r, i) => r.every((x, j) => i === j ? fone(x) : fz(x)));
+const pnF = (x, dec) => x.n < 0 ? `(${ftex(x, dec)})` : ftex(x, dec);
+const I2 = [[1, 0], [0, 1]];
+
+/* ---------- 0. The road trip: A⁻¹ stays, B moves ---------- */
+const HA = FM([[1, 1], ["1.50", "1.45"]]);
+const mon = (A, dec) => ftx(A, dec).map(r => r.map(v => /\.\d$/.test(v) ? v + "0" : v));
+function hero() {
+  const L = +$("#hL").value, s = +$("#hC").value, x = s * L / 20, y = L - x, C = 1.45 * L + 0.05 * x;
+  $("#hLv").textContent = `${L} لتر`; $("#hCv").textContent = `${C.toFixed(2)} ريال`;
+  $("#hRoad").innerHTML = `<div class="pump"><b>المحطة الأولى · 1.50</b><i style="width:${x / L * 100}%"></i><span>${neg(x)} لتر</span></div><div class="pump two"><b>المحطة الثانية · 1.45</b><i style="width:${y / L * 100}%"></i><span>${neg(y)} لتر</span></div>`;
+  const Ai = finv(HA), B = [[F(L)], [fdec(C.toFixed(2))]], X = fmul(Ai, B);
+  $("#hW").innerHTML = `<div class="wl">${M(mon(HA, true), { sm: true })}<span class="m q">·</span>${M([["x"], ["y"]], { sm: true })}<span class="m q">=</span>${M(mon(B, true), { sm: true, cls: () => "c" })}<small>${tex("AX = B")}</small></div>
+    <div class="wl"><span class="m">${tex(`A^{-1} = @f{1}{1.45 - 1.50}`)}</span>${M(mon([[HA[1][1], fneg(HA[0][1])], [fneg(HA[1][0]), HA[0][0]]], true), { sm: true })}<span class="m">=</span>${M(mon(Ai, true), { sm: true, cls: () => "r" })}<small>ثابت لا يتغير</small></div>
+    <div class="wl"><span class="m">${tex("X = A^{-1}B =")}</span>${M(mon(Ai, true), { sm: true })}<span class="m q">·</span>${M(mon(B, true), { sm: true })}<span class="m">=</span>${M(mon(X, true), { cls: () => "ok" })}<small>${L === 100 && s === 16 ? "مثال 3: 80 لترًا و 20 لترًا" : "الحل"}</small></div>`;
+}
+$("#hL").oninput = hero; $("#hC").oninput = hero;
+hero();
+
+/* ---------- 1. Identity and inverse check (example 1, check 1) ---------- */
+const S1 = [
+  { name: "مثال 1a", La: "A", Lb: "B", A: [[-4, 2], [-2, 1]], B: [[F(1, 4), F(-1, 2)], [F(1, 2), F(-1)]] },
+  { name: "مثال 1b", La: "F", Lb: "G", A: [[3, -5], [-2, 6]], B: [[F(3, 4), F(5, 8)], [F(1, 4), F(3, 8)]] },
+  { name: "تحقق 1", La: "X", Lb: "Y", A: [[4, -1], [2, -2]], B: [[F(1, 3), F(-1, 6)], [F(1, 3), F(-2, 3)]] },
+  { name: "مصفوفة الوحدة", La: "A", Lb: "I", A: [[-1, 2], [3, -4]], B: I2 },
+];
+function s1Load(d) {
+  const A = FM(d.A), B = FM(d.B), AB = fmul(A, B), BA = fmul(B, A), ok = isI(AB) && isI(BA), unit = d.Lb === "I";
+  $("#aW").innerHTML = `<div class="wl"><span class="m">${tex(`${d.La} =`)}</span>${M(ftx(A))}<span class="m">${tex(`   ${d.Lb} =`)}</span>${M(ftx(B))}</div>
+    <div class="wl"><span class="m">${tex(`${d.La}${d.Lb} =`)}</span>${M(ftx(AB), { cls: () => isI(AB) || unit ? "ok" : "no" })}<small>${unit ? "النتيجة A نفسها" : isI(AB) ? "= I ✓" : "≠ I"}</small></div>
+    <div class="wl"><span class="m">${tex(`${d.Lb}${d.La} =`)}</span>${M(ftx(BA), { cls: () => isI(BA) || unit ? "ok" : "no" })}<small>${unit ? "النتيجة A نفسها" : isI(BA) ? "= I ✓" : "≠ I"}</small></div>
+    <p class="verdict ${ok || unit ? "yes" : "no"}">${T(unit ? "$AI = IA = A$: مصفوفة الوحدة هي المحايد في ضرب المصفوفات، مثل العدد $1$ في ضرب الأعداد." : ok ? `$${d.La}${d.Lb} = ${d.Lb}${d.La} = I$، فالمصفوفتان نظيرتان ضربيًا: $${d.Lb} = ${d.La}^{-1}$.` : `$${d.La}${d.Lb} ≠ I$، فالمصفوفتان ليستا نظيرين ضربيين.`)}</p>`;
+}
+pickChips($("#aPick"), S1, d => d.name, s1Load);
+
+/* ---------- 2. Finding the inverse (example 2, checks 2A and 2B) ---------- */
+const S2 = [
+  { name: "مثال 2a", L: "P", A: [[7, -5], [2, -1]] }, { name: "مثال 2b", L: "Q", A: [[-8, -6], [12, 9]] },
+  { name: "تحقق 2A", L: "D", A: [[3, 7], [1, -4]] }, { name: "تحقق 2B", L: "T", A: [[2, 1], [-4, 3]] }, { name: "عشوائية", rand: true },
+];
+const B2 = { d: null, st: 0 };
+function s2Draw() {
+  const d = B2.d, A = FM(d.A), [[a, b], [c, e]] = d.A, D = fdet(A), st = B2.st, L = d.L;
+  const lines = [`<div class="wl"><span class="m">${tex(`|${L}| =`)}</span>${M(d.A, { sm: true }).replace('class="mx', 'class="mx dt')}<span class="m">${tex(`= ${pnF(F(a))}(${e}) - ${pnF(F(c))}(${b}) = ${ftex(D)}`)}</span><small>احسبي المحدّدة</small></div>`];
+  if (fz(D)) lines.push(`<p class="verdict no">${T(`$|${L}| = 0$، فالمصفوفة $${L}$ <b>ليس لها نظير ضربي</b>: ما نقدر نضرب في $@f{1}{0}$.`)}</p>`);
+  else {
+    lines.push(`<div class="wl">${M([[e, b], [c, a]], { cls: (i, j) => i === j ? "r" : "" })}<small>بدّلي عنصري القطر الرئيسي: ${tex(`${a}`)} و ${tex(`${e}`)}</small></div>`);
+    lines.push(`<div class="wl">${M([[e, -b], [-c, a]], { cls: (i, j) => i !== j ? "c" : "" })}<small>غيّري إشارتي عنصري القطر الآخر</small></div>`);
+    lines.push(`<div class="wl"><span class="m">${tex(`${L}^{-1} = ${ftex(F(D.d, D.n))}`)}</span>${M([[e, -b], [-c, a]], { sm: true })}<span class="m">=</span>${M(ftx(finv(A)), { cls: () => "ok" })}<small>اضربي في ${tex(`@f{1}{|${L}|}`)}</small></div>`);
+    lines.push(`<div class="wl"><span class="m">${tex(`${L}${L}^{-1} =`)}</span>${M(d.A, { sm: true })}<span class="m q">·</span>${M(ftx(finv(A)), { sm: true })}<span class="m">=</span>${M(ftx(fmul(A, finv(A))), { cls: () => "ok" })}<small>تأكدي: الناتج ${tex("I")} ✓</small></div>`);
+  }
+  $("#bW").innerHTML = lines.slice(0, st + 1).map((l, k) => k === st ? l.replace('class="wl"', 'class="wl cur"') : l).join("");
+  $("#bPrev").disabled = st === 0; $("#bNext").disabled = st >= lines.length - 1;
+}
+$("#bPrev").onclick = () => { B2.st--; s2Draw(); };
+$("#bNext").onclick = () => { B2.st++; s2Draw(); };
+pickChips($("#bPick"), S2, d => d.name, d => { B2.d = d.rand ? { ...d, L: "A", A: randRows(2, 2, -6, 9) } : d; B2.st = 0; s2Draw(); });
+
+/* ---------- 3. Matrix equations (example 3, exercises 20 and 18) ---------- */
+const S3 = [
+  { name: "مثال 3: الوقود", v: ["x", "y"], A: [[1, 1], ["1.50", "1.45"]], k: [100, 149], dec: true },
+  { name: "نظام بحل وحيد", v: ["x", "y"], A: [[1, 1], [-4, 1]], k: [4, 9] },
+  { name: "نظام كسور", v: ["x", "y"], A: [[3, 1], [5, 3]], k: [3, 6] },
+  { name: "|A| = 0", v: ["x", "y"], A: [[-1, 1], [-1, 1]], k: [4, -4] },
+];
+const C3 = { d: null, st: 0 };
+function eqTx(row, v, k, dec) {
+  let s = "";
+  row.forEach((x, j) => { if (fz(x)) return; const ab = F(Math.abs(x.n), x.d), c = fone(ab) ? "" : ftex(ab, dec); s += s ? ` ${x.n < 0 ? "-" : "+"} ${c}${v[j]}` : `${x.n < 0 ? "-" : ""}${c}${v[j]}`; });
+  return `${s} = ${ftex(k, dec)}`;
+}
+function s3Draw() {
+  const d = C3.d, A = FM(d.A), K = d.k.map(toF), dec = d.dec, st = C3.st, D = fdet(A);
+  const lines = [`<div class="wl"><span class="m pw"><span class="br">{</span><table>${A.map((r, i) => `<tr><td>${tex(eqTx(r, d.v, K[i], dec))}</td></tr>`).join("")}</table></span><span class="m q">→</span>${M(ftx(A, dec), { sm: true, cls: () => "r" })}<span class="m q">·</span>${M(d.v.map(v => [v]), { sm: true })}<span class="m q">=</span>${M(K.map(x => [ftex(x, dec)]), { sm: true, cls: () => "c" })}<small>${tex("AX = B")}</small></div>`];
+  if (fz(D)) lines.push(`<p class="verdict no">${T("$|A| = 0$، فما لمصفوفة المعاملات نظير ضربي، والنظام ليس له حل وحيد. هنا $-x + y$ ما يقدر يساوي $4$ و $-4$ في الوقت نفسه: لا يوجد حل.")}</p>`);
+  else {
+    const Ai = finv(A), X = fmul(Ai, K.map(x => [x]));
+    lines.push(`<div class="wl"><span class="m">${tex(`|A| = ${ftex(D, dec)}    A^{-1} =`)}</span>${M(ftx(Ai, dec), { cls: () => "ok" })}<small>النظير الضربي لمصفوفة المعاملات</small></div>`);
+    lines.push(`<div class="wl"><span class="m">${tex("X = A^{-1}B =")}</span>${M(ftx(Ai, dec), { sm: true })}<span class="m q">·</span>${M(K.map(x => [ftex(x, dec)]), { sm: true })}<span class="m">=</span>${M(ftx(X, dec), { cls: () => "ok" })}<small>اضربي من اليسار</small></div>`);
+    lines.push(`<p class="verdict yes">${T(`الحل $(${X.map(r => ftex(r[0], dec)).join(", ")})$.${d.dec ? " يعني 80 لترًا من المحطة الأولى و 20 لترًا من الثانية." : ""}`)}</p>`);
+  }
+  $("#cW").innerHTML = lines.slice(0, st + 1).map((l, k) => k === st ? l.replace('class="wl"', 'class="wl cur"') : l).join("");
+  $("#cPrev").disabled = st === 0; $("#cNext").disabled = st >= lines.length - 1;
+}
+$("#cPrev").onclick = () => { C3.st--; s3Draw(); };
+$("#cNext").onclick = () => { C3.st++; s3Draw(); };
+pickChips($("#cPick"), S3, d => d.name.startsWith("|") ? tex(d.name) : d.name, d => { C3.d = d; C3.st = 0; s3Draw(); });
+
+/* ---------- 4. Road game ---------- */
+const G = { n: 0, right: 0, res: [], cur: null, done: false };
+const ROUNDS = 8;
+function gLamps() { $("#gLamps").innerHTML = range(ROUNDS).map(k => `<i class="${G.res[k] === true ? "on" : G.res[k] === false ? "bad" : ""}"></i>`).join(""); }
+function unimod() { const k = rnd(-3, 3), m = rnd(-2, 2) || 1, A = [[1 + k * m, k], [m, 1]]; return Math.random() < .5 ? A : [A[1], A[0]]; }
+function gMake() {
+  const kind = ["is", "find", "solve"][G.n % 3];
+  if (kind === "is") {
+    const A = FM(unimod()), Ai = finv(A), good = Math.random() < .5, B = good ? Ai : [[Ai[0][0], fneg(Ai[0][1])], [fneg(Ai[1][0]), Ai[1][1]]];
+    const ok = isI(fmul(A, B)) && isI(fmul(B, A));
+    return { kind, ask: `هل ${tex("B")} هي النظير الضربي لـ ${tex("A")}؟`, html: `<span class="m">${tex("A =")}</span>${M(ftx(A), { sm: true })}<span class="m">${tex("   B =")}</span>${M(ftx(B), { sm: true })}`,
+      opts: ["نعم", "لا"], ans: ok ? 0 : 1, why: `$AB =$ ${M(ftx(fmul(A, B)), { sm: true })} ${ok ? "$= I$، و $BA = I$ كذلك." : "$≠ I$."}` };
+  }
+  if (kind === "find") {
+    let A; do A = randRows(2, 2, -5, 7); while (!(A[0][0] * A[1][1] - A[1][0] * A[0][1]) || A[0][1] === 0 || A[1][0] === 0 || A[0][0] === A[1][1]);
+    const [[a, b], [c, d]] = A, D = a * d - c * b, k = F(1, D), sc = R => R.map(r => r.map(v => fm(k, F(v))));
+    const cands = [sc([[d, -b], [-c, a]]), sc([[a, -b], [-c, d]]), sc([[d, b], [c, a]]), FM([[d, -b], [-c, a]])];
+    const order = shuffle([0, 1, 2, 3]);
+    return { kind, ask: `ما النظير الضربي للمصفوفة ${tex("A")}؟`, html: `<span class="m">${tex("A =")}</span>${M(A, { sm: true })}`,
+      opts: order.map(i => M(ftx(cands[i]), { sm: true })), ans: order.indexOf(0),
+      why: `$|A| = ${a}(${d}) - ${pnF(F(c))}(${b}) = ${D}$. نبدّل $${a}$ و $${d}$، ونغيّر إشارتي $${b}$ و $${c}$، ونضرب في $${ftex(F(1, D))}$.` };
+  }
+  let A; do A = randRows(2, 2, -5, 6); while (!(A[0][0] * A[1][1] - A[1][0] * A[0][1]));
+  const x = rnd(-5, 6), y = rnd(-5, 6), k = [A[0][0] * x + A[0][1] * y, A[1][0] * x + A[1][1] * y];
+  const set = [`(${x}, ${y})`]; [`(${y}, ${x})`, `(${-x}, ${y})`, `(${x}, ${-y})`, `(${x + 1}, ${y - 1})`].forEach(s => set.length < 4 && !set.includes(s) && set.push(s));
+  const order = shuffle([0, 1, 2, 3]);
+  return { kind, ask: "حلّي النظام بالمعادلة المصفوفية", html: `<span class="m pw"><span class="br">{</span><table>${FM(A).map((r, i) => `<tr><td>${tex(eqTx(r, ["x", "y"], F(k[i])))}</td></tr>`).join("")}</table></span>`,
+    opts: order.map(i => tex(set[i])), ans: order.indexOf(0), why: `$X = A^{-1}B$ يعطي $(${x}, ${y})$. وللتحقق: $${A[0][0]}(${x}) + ${pnF(F(A[0][1]))}(${y}) = ${k[0]}$ ✓` };
+}
+function gRound() {
+  const c = G.cur = gMake(); G.done = false;
+  $("#gNo").textContent = `المحطة ${G.n + 1} من ${ROUNDS}`;
+  $("#gNext").disabled = true;
+  $("#gAsk").innerHTML = c.ask; $("#gM").innerHTML = c.html;
+  $("#gC").innerHTML = c.opts.map((o, k) => `<button type="button" class="chip" data-ok="${k === c.ans}">${o}</button>`).join("");
+  $("#gNarr").textContent = "اختاري الإجابة.";
+}
+$("#gC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || G.done) return;
+  const c = G.cur, ok = b.dataset.ok === "true"; G.done = true;
+  $("#gC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  G.res[G.n] = ok; if (ok) G.right++; gLamps();
+  $("#gNarr").innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(c.why)}`;
+  if (G.n + 1 < ROUNDS) $("#gNext").disabled = false;
+  else $("#gNarr").innerHTML += `<br><b>وصلتِ جدة: ${G.right} من ${ROUNDS}${G.right === ROUNDS ? " 🚗 رحلة موفقة!" : ""}</b>`;
+});
+$("#gNext").onclick = () => { G.n++; gRound(); };
+$("#gReset").onclick = () => { Object.assign(G, { n: 0, right: 0, res: [] }); gLamps(); gRound(); };
+gLamps(); gRound();
+
+/* ---------- 5. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const S = r => M(ftx(FM(r)), { sm: true });
+const QUIZ = [
+  { q: () => `هل المصفوفتان $A = $ ${S([[2, 1], [-1, 0]])} و $B = $ ${S([[1, 2], [2, 1]])} نظيران ضربيان؟`, ref: "تأكد 1",
+    opts: ["لا، لأن $AB ≠ I$", "نعم، لأن $AB = I$", "نعم، لأن $|A| ≠ 0$", "لا، لأن رتبتيهما مختلفتان"], why: "$AB = [4 \\ 5; -1 \\ -2] ≠ I$، فليستا نظيرين ضربيين." },
+  { q: () => `هل المصفوفتان $F = $ ${S([[-1, 1], [0, -1]])} و $G = $ ${S([[-1, -1], [0, -1]])} نظيران ضربيان؟`, ref: "تأكد 2",
+    opts: ["نعم، لأن $FG = GF = I$", "لا، لأن $FG ≠ I$", "لا، لأن فيهما أعدادًا سالبة", "نعم، لأن $F = G$"], why: "$FG = [1 \\ 0; 0 \\ 1] = I$ و $GF = I$، فهما نظيران ضربيان." },
+  { q: () => `أوجدي النظير الضربي للمصفوفة ${S([[6, -3], [-1, 0]])} إن وُجد`, ref: "تأكد 3",
+    opts: [M(ftx([[F(0), F(-1)], [F(-1, 3), F(-2)]]), { sm: true }), M(ftx([[F(0), F(1)], [F(1, 3), F(2)]]), { sm: true }), M(ftx([[F(0), F(3)], [F(1), F(6)]]), { sm: true }), "ليس لها نظير"],
+    why: "$|A| = 6(0) - (-1)(-3) = -3$. نبدّل ونغيّر الإشارات: $[0 \\ 3; 1 \\ 6]$، ثم نضرب في $-@f{1}{3}$." },
+  { q: () => `أوجدي النظير الضربي للمصفوفة ${S([[-3, 0], [5, 2]])} إن وُجد`, ref: "تأكد 4",
+    opts: [M(ftx([[F(-1, 3), F(0)], [F(5, 6), F(1, 2)]]), { sm: true }), M(ftx([[F(1, 3), F(0)], [F(-5, 6), F(-1, 2)]]), { sm: true }), M(ftx([[F(-1, 2), F(0)], [F(5, 6), F(1, 3)]]), { sm: true }), "ليس لها نظير"],
+    why: "$|A| = -3(2) - 5(0) = -6$. نبدّل ونغيّر الإشارات: $[2 \\ 0; -5 \\ -3]$، ثم نضرب في $-@f{1}{6}$: $[-@f{1}{3} \\ 0; @f{5}{6} \\ @f{1}{2}]$." },
+  { q: () => "نقود: مع أحمد 25 قطعة نقدية من فئة أرباع وأنصاف الريالات، وقيمتها 8.5 ريالات. فما عدد الأرباع والأنصاف؟", ref: "تأكد 5",
+    opts: ["16 ربعًا و 9 أنصاف", "9 أرباع و 16 نصفًا", "17 ربعًا و 8 أنصاف", "10 أرباع و 15 نصفًا"],
+    why: "$q + h = 25$ و $0.25q + 0.5h = 8.5$. بالمعادلة المصفوفية: $|A| = 0.5 - 0.25 = 0.25$، و $X = A^{-1}B$ يعطي $q = 16$، $h = 9$. تحقق: $4 + 4.5 = 8.5$ ✓" },
+  { q: () => "استعملي معادلة مصفوفية لحل النظام: $-2x + y = 9$ و $x + y = 3$", ref: "تأكد 6",
+    opts: ["$(-2, 5)$", "$(5, -2)$", "$(2, 1)$", "$(-4, 1)$"], why: "$|A| = -2(1) - 1(1) = -3$، و $A^{-1} = -@f{1}{3}[1 \\ -1; -1 \\ -2]$، فـ $X = A^{-1}B = (-2, 5)$. تحقق: $4 + 5 = 9$ ✓ و $-2 + 5 = 3$ ✓" },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q())} <span class="muted" style="font-size:13px">(${it.ref})</span></div>
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "🚗 وصلتِ!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("inverse-matrices", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>

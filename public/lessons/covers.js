@@ -33,11 +33,19 @@
 .t-equip .cover { background: radial-gradient(120% 120% at 85% 0%, #334155, #1f2937 55%, #0b1220); }
 .t-pool .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #155e75 55%, #082f3a); }
 .t-reserve .cover { background: radial-gradient(120% 120% at 85% 0%, #9a3412, #431407 55%, #1c0a03); }
+.t-road .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #2e1065 55%, #1a0638); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  road: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="230" cy="52" r="22" fill="#fbbf24" fill-opacity=".85"/>
+    <path d="M0 105 L60 80 L110 96 L170 70 L230 92 L300 78 L300 150 L0 150 Z" fill="#4c1d95" fill-opacity=".7"/>
+    <path d="M120 150 L150 100 L160 100 L200 150 Z" fill="#27272a"/>
+    <g stroke="#fbbf24" stroke-width="3"><line x1="157" y1="106" x2="158" y2="114"/><line x1="160" y1="122" x2="162" y2="134"/><line x1="165" y1="140" x2="167" y2="150"/></g>
+    <g font-family="Times New Roman" font-size="20" fill="#ede9fe"><text x="18" y="40">X = A</text><text x="70" y="30" font-size="13">−1</text><text x="88" y="40">B</text></g>
+  </svg>`,
   reserve: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g stroke="#fff" stroke-opacity=".12">${[30, 60, 90, 120].map(y => `<line x1="0" y1="${y}" x2="300" y2="${y}"/>`).join("")}${[40, 80, 120, 160, 200, 240, 280].map(x => `<line x1="${x}" y1="0" x2="${x}" y2="150"/>`).join("")}</g>
     <path d="M80 120 L200 30 L250 110 Z" fill="#f59e0b" fill-opacity=".35" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
