@@ -552,8 +552,8 @@ function stepper(box, prev, next, all, count) {
 /* ---------- 2. The radar: vertical line test ---------- */
 {
   const G = [
-    { name: "y = x^2", ref: "الكتاب", curves: [{ f: t => [t, t * t - 2], t0: -4, t1: 4 }], hits: x => Math.abs(x) <= 99 ? 1 : 0, fn: true },
-    { name: "x = y^2", ref: "الكتاب", curves: [{ f: t => [t * t - 2, t], t0: -4, t1: 4 }], hits: x => x > -2 ? 2 : x === -2 ? 1 : 0, fn: false },
+    { name: "y = x^2 - 2", ref: "الكتاب", curves: [{ f: t => [t, t * t - 2], t0: -4, t1: 4 }], hits: x => Math.abs(x) <= 99 ? 1 : 0, fn: true },
+    { name: "x = y^2 - 2", ref: "الكتاب", curves: [{ f: t => [t * t - 2, t], t0: -4, t1: 4 }], hits: x => x > -2 ? 2 : x === -2 ? 1 : 0, fn: false },
     { name: "y = @f{1}{2}x - 3", ref: "مثال 3", curves: [{ f: t => [t, t / 2 - 3], t0: -6, t1: 6 }], hits: () => 1, fn: true },
     { name: "x^2 + y^2 = 9", ref: "دائرة", curves: [{ f: t => [3 * Math.cos(t), 3 * Math.sin(t)], t0: 0, t1: 2 * Math.PI }], hits: x => Math.abs(x) < 3 ? 2 : Math.abs(x) === 3 ? 1 : 0, fn: false },
     { name: "x = 7", ref: "تأكد 8", curves: [{ f: t => [4, t], t0: -6, t1: 6 }], hits: x => Math.abs(x - 4) < .05 ? Infinity : 0, fn: false, shift: true },
