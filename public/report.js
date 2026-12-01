@@ -16,14 +16,15 @@ const Report = (() => {
   const EXTRAS = { homework: "الواجبات", final: "الاختبار النهائي" };
   const extrasOf = max => Object.keys(EXTRAS).filter(k => max[k] > 0);
 
-  // The exam average: once the first two tests are in, the mean of every test entered (the third and fourth join it when graded).
-  // Null until then, so a single test never stands for the average. Rounded to two places, as stored.
+  // The exam average (the user's rule, 2026-12-01): once the first two tests are in, the mean of the two highest tests entered,
+  // out of up to four. With only the first two in, that is their mean. Null until then, so a single test never stands for
+  // the average. Rounded to two places, as stored.
   const TESTS = ["test1", "test2", "test3", "test4"];
   function testAvg(r) {
     const t = TESTS.map(k => num(r[k]));
     if (t[0] == null || t[1] == null) return null;
-    const v = t.filter(x => x != null);
-    return Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 100) / 100;
+    const [a, b] = t.filter(x => x != null).sort((x, y) => y - x);
+    return Math.round(((a + b) / 2) * 100) / 100;
   }
 
   // The tests a card or sheet shows: the first two always, the third and fourth once one of the scores in view has them.
@@ -258,7 +259,7 @@ const Report = (() => {
     const results = sc.any ? `
     <table class="rp-grades">
       <tr><th colspan="${ts.length + 1}">الاختبارات</th><th colspan="${hw ? 3 : 2}">التقييم المستمر</th>${fin ? '<th rowspan="2">الاختبار النهائي</th>' : ""}</tr>
-      <tr class="rp-sub">${ts.map(t => `<th>${TEST_NAMES[t]}</th>`).join("")}<th>${ts.length > 2 ? "متوسط الاختبارات" : "متوسط الاختبارين"}</th><th>المشاركة</th><th>المشاريع والمهام</th>${hw ? "<th>الواجبات</th>" : ""}</tr>
+      <tr class="rp-sub">${ts.map(t => `<th>${TEST_NAMES[t]}</th>`).join("")}<th>${ts.length > 2 ? "متوسط أعلى اختبارين" : "متوسط الاختبارين"}</th><th>المشاركة</th><th>المشاريع والمهام</th>${hw ? "<th>الواجبات</th>" : ""}</tr>
       <tr>${ts.map(t => `<td>${score(sc[t], max.test)}</td>`).join("")}${scoreCell(sc.test, max.test, "rp-key")}
       ${scoreCell(sc.part, max.participation)}${scoreCell(sc.proj, max.projects)}${hw ? scoreCell(sc.homework, max.homework) : ""}${fin ? scoreCell(sc.final, max.final) : ""}</tr>
     </table>` : `<div class="rp-empty">لم تُرصد درجات هذه الفترة بعد.</div>`;
