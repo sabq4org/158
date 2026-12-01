@@ -39,11 +39,18 @@
 .t-detective .cover { background: radial-gradient(120% 120% at 85% 0%, #57534e, #292524 55%, #1c1917); }
 .t-scale .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #422006 55%, #1c0f02); }
 .t-fabric .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #500724 55%, #2a0414); }
+.t-crossroads .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  crossroads: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1e293b"/>
+    <line x1="0" y1="80" x2="300" y2="80" stroke="#64748b" stroke-width="30"/><line x1="60" y1="170" x2="240" y2="-10" stroke="#64748b" stroke-width="30"/>
+    <line x1="0" y1="80" x2="300" y2="80" stroke="#f8fafc" stroke-width="2" stroke-dasharray="10 9"/><line x1="60" y1="170" x2="240" y2="-10" stroke="#f8fafc" stroke-width="2" stroke-dasharray="10 9"/>
+    <path d="M180 80 A30 30 0 0 0 171 59" stroke="#fbbf24" stroke-width="4" fill="none"/><path d="M120 80 A30 30 0 0 0 129 101" stroke="#fbbf24" stroke-width="4" fill="none"/>
+  </svg>`,
   fabric: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><pattern id="cf" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#be185d"/><rect width="7" height="14" fill="#db2777"/></pattern></defs>
     <rect x="30" y="40" width="240" height="46" rx="4" fill="url(#cf)"/>
