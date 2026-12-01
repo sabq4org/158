@@ -28,11 +28,20 @@
 .t-rail .cover { background: linear-gradient(160deg, #3b2a1e, #22303f 60%, #121c27); }
 .t-farm .cover { background: linear-gradient(160deg, #2f5d3a, #1e3d27 60%, #132a1b); }
 .t-launch .cover { background: radial-gradient(120% 120% at 85% 0%, #2a3f73, #13203d 55%, #0a1226); }
+.t-factory .cover { background: radial-gradient(120% 120% at 85% 0%, #1d6b7a, #0f4c5c 55%, #08303a); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  factory: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M60 130 L60 60 L150 40 L230 70 L230 130 Z" fill="#6fc7cf" fill-opacity=".25" stroke="#a8d5cf" stroke-width="2"/>
+    <line x1="20" y1="150" x2="190" y2="0" stroke="#ffd166" stroke-width="3" stroke-dasharray="9 7"/>
+    <line x1="60" y1="150" x2="230" y2="0" stroke="#ffd166" stroke-opacity=".45" stroke-width="3" stroke-dasharray="9 7"/>
+    <g fill="#e0f0ee">${[[60, 60], [150, 40], [230, 70], [230, 130], [60, 130]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join("")}</g>
+    <circle cx="60" cy="130" r="8" fill="#2fbf71"/>
+    <g transform="translate(250 22)" fill="#e0f0ee" fill-opacity=".85"><path d="M0 0 L10 -6 L18 0 L18 22 L0 22 Z"/><rect x="5" y="8" width="8" height="14" fill="#0f4c5c"/></g>
+  </svg>`,
   launch: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g fill="#fff" fill-opacity=".6">${[[20, 20], [60, 40], [110, 15], [170, 30], [230, 12], [280, 45], [40, 70], [260, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4"/>`).join("")}</g>
     <path d="M120 150 L120 60 L250 60 L250 150 Z" fill="#ffb703" fill-opacity=".22"/>
