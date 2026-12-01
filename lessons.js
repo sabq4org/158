@@ -75,6 +75,13 @@ const LESSONS = [
     quiz: "6 أسئلة من «تأكد»", about: "رحلة غوص: المحور x سطح البحر وكل صفر حقيقي لؤلؤة، والتخيلية مخبّاة في الصدفة تجي توأمًا. كم لؤلؤة حسب الدرجة، وعدّاد أمواج ديكارت، وبناء الدالة من أصفارها، ورحلة غوص تجمعين فيها عقدك.", theme: "pearl", owner: FAIZA, startHidden: true },
 ];
 const BY_KEY = Object.fromEntries(LESSONS.map(l => [l.key, l]));
+
+// A teacher's public page (the user asked, 2026-12-01): one link she sends to other teachers, with every lesson she gave,
+// by grade and chapter, so anyone can open a lesson and teach from it. The path is the page's address on the site.
+// A visitor opens a lesson from it with ?share=1: that opens even a lesson hidden from her students, and the quiz there
+// is practice only (nothing is saved: the server refuses a closed lesson's score anyway).
+const SHOWCASES = [{ path: "faiza", owner: FAIZA, name: "فائزة محمد جبوع" }];
+const inShowcase = l => SHOWCASES.some(s => s.owner === l.owner);
 const SUBJECT = "رياضيات";
 
 // The lessons a teacher's panel shows: the ones she owns, in her math panel (not in another subject's panel she has).
@@ -190,7 +197,7 @@ a{display:inline-block;margin-top:14px;background:var(--accent);color:#fff;text-
 // The lesson's page, for students only while it is open. Staff always get it.
 const gatePage = (app, key) => async (req, res, next) => {
   const l = BY_KEY[key];
-  if (!l || staffOf(app, req)) return next();
+  if (!l || staffOf(app, req) || (req.query.share === "1" && inShowcase(l))) return next();
   let s;
   try { s = stateOf(l, await visibility()); } catch (err) { console.error(err); return next(); }
   if (s.open) return next();
@@ -217,6 +224,17 @@ function mount(app, pool) {
     res.json({ staff, lessons: list.map(({ l: { key, name, title, ref, book, grade, pages, total, quiz, about, theme }, s }) =>
       ({ key, name, title, ref, book, grade, gradeLabel: Report.GRADES[grade - 1], pages, total, quiz, about, theme,
         ...(staff ? { open: s.open, state: stateText(s) } : {}) })) });
+  });
+
+  // The teacher's public page: her lessons, whether shown to her students or not, and nothing about any student.
+  app.get("/api/showcase/:path", (req, res) => {
+    const sc = SHOWCASES.find(s => s.path === req.params.path);
+    if (!sc) return res.status(404).json({ error: "not_found" });
+    res.set("Cache-Control", "no-cache");
+    const mine = LESSONS.filter(l => l.owner === sc.owner);
+    res.json({ teacher: getTeacher(sc.owner)?.name || sc.name, subject: SUBJECT,
+      lessons: mine.map(({ key, name, title, ref, book, grade, pages, quiz, about, theme }) =>
+        ({ key, name, title, ref, book, grade, gradeLabel: Report.GRADES[grade - 1], chapter: Number(String(ref).split("-")[0]) || null, pages, quiz, about, theme })) });
   });
 
   // The student says who she is before the quiz; she gets her first name back and the scores she already has.
@@ -376,4 +394,4 @@ function mountPanel(router, pool) {
   });
 }
 
-module.exports = { SCHEMA, LESSONS, panelLessons, forGrade, gatePage, mount, mountPanel };
+module.exports = { SCHEMA, LESSONS, SHOWCASES, panelLessons, forGrade, gatePage, mount, mountPanel };

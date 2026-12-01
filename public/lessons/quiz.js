@@ -161,11 +161,19 @@ const LessonQuiz = (() => {
     show(true);
   }
 
+  // Opened from a teacher's public page (?share=1): a visiting teacher tries the quiz, and nothing is saved or asked.
+  function drawShare() {
+    mode = "practice"; box.classList.add("on");
+    box.innerHTML = `<p style="margin:0">👀 وضع العرض: الاختبار للتجربة، وما تنحفظ فيه أي درجة.</p>`;
+    show(true);
+  }
+
   function gate(key, el, onRestart) {
     lesson = { key }; target = el; restart = onRestart || null;
     if (!document.getElementById("lq-css")) document.head.insertAdjacentHTML("beforeend", `<style id="lq-css">${css}</style>`);
     box = document.createElement("div"); box.className = "lq"; box.setAttribute("aria-live", "polite");
     el.parentNode.insertBefore(box, el);
+    if (new URLSearchParams(location.search).get("share") === "1") return drawShare();
     who = store.get();
     if (!who) return drawAsk();
     // Her scores may have changed in another tab: read them again before the quiz opens.

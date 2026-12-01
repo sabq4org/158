@@ -1,0 +1,138 @@
+"use strict";
+// The lessons' cover art, shared by the library (/lessons) and the teacher's public page (/faiza): a small drawing of what
+// each lesson does, keyed by its theme, and the background each theme's cover sits on. A card gets class "t-<theme>"
+// and a ".cover" box holding COVERS[theme].
+(() => {
+  if (document.getElementById("covers-css")) return;
+  const css = `
+.t-lab .cover { background: linear-gradient(135deg, #e6f6f3, #c7ebe5); }
+.t-paper .cover { background: #f6eedf; }
+.t-night .cover { background: radial-gradient(120% 120% at 80% 0%, #24386e, #14244d 45%, #0b1530); }
+.t-blueprint .cover { background: #1f4f8f; }
+.t-sadu .cover { background: #f1e6d3; }
+.t-robot .cover { background: #e3ecec; }
+.t-puzzle .cover { background: #f4ead9; }
+.t-vault .cover { background: linear-gradient(160deg, #24394c, #1a2a39 55%, #142130); }
+.t-bridge .cover { background: linear-gradient(180deg, #f3efe8 0 70%, #cfe0f2 70%); }
+.t-circuit .cover { background: linear-gradient(160deg, #123a2e, #0f2f26 55%, #0b241d); }
+.t-pearl .cover { background: linear-gradient(180deg, #cfe9f5 0 42%, #0f4c6b 42%, #072a3c); }
+.t-river .cover { background: linear-gradient(180deg, #c9dca6 0 34%, #cfe8fb 34% 72%, #ead9a8 72%); }
+.t-tent .cover { background: linear-gradient(180deg, #f39a63 0, #f7c58a 70%, #e8c98e 70%); }
+.t-gps .cover { background: linear-gradient(160deg, #20242c, #2b3140); }
+.t-mosaic .cover { background: linear-gradient(145deg, #2a183b, #4c265c 58%, #d97706); }
+.t-radar .cover { background: linear-gradient(160deg, #07131e, #0d2638 65%, #0f3a4a); }
+.t-eid .cover { background: linear-gradient(170deg, #1a1f4d, #14183a 55%, #0d1029); }
+.t-fountain .cover { background: linear-gradient(180deg, #22275e 0, #7d4373 62%, #d9785e 78%, #123a5c 78%); }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
+  document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
+})();
+
+const COVERS = {
+  lab: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#0f766e" stroke-opacity=".12">${Array.from({ length: 16 }, (_, k) => `<line x1="${k * 20}" y1="0" x2="${k * 20}" y2="150"/>`).join("")}${Array.from({ length: 8 }, (_, k) => `<line x1="0" y1="${k * 20}" x2="300" y2="${k * 20}"/>`).join("")}</g>
+    <rect x="150" y="40" width="70" height="70" rx="6" fill="#0f766e"/><rect x="226" y="40" width="22" height="70" rx="4" fill="#14b8a6"/><rect x="150" y="116" width="70" height="20" rx="4" fill="#14b8a6"/><rect x="226" y="116" width="22" height="20" rx="4" fill="#f59e0b"/>
+    <text x="185" y="82" font-family="serif" font-style="italic" font-size="24" fill="#fff" text-anchor="middle">x²</text>
+    <text x="60" y="95" font-family="serif" font-size="30" fill="#0d3f3d" text-anchor="middle">(x+1)²</text></svg>`,
+  paper: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="40" y="26" width="170" height="104" fill="#fffaf0" stroke="#d6c4a1" transform="rotate(-4 125 78)"/>
+    <path d="M60 64 h120" stroke="#b45309" stroke-width="2" stroke-dasharray="7 6" transform="rotate(-4 125 78)"/>
+    <text x="118" y="104" font-family="serif" font-size="22" fill="#7c2d12" text-anchor="middle" transform="rotate(-4 125 78)">x²−6x−20 ÷ (x+2)</text>
+    <g transform="translate(232 54) rotate(25)"><circle cx="0" cy="0" r="11" fill="none" stroke="#7c2d12" stroke-width="4"/><circle cx="0" cy="30" r="11" fill="none" stroke="#7c2d12" stroke-width="4"/>
+      <path d="M8 6 L48 30 M8 24 L48 2" stroke="#57534e" stroke-width="5" stroke-linecap="round"/></g></svg>`,
+  night: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    ${Array.from({ length: 34 }, (_, k) => `<circle cx="${(k * 89) % 300}" cy="${(k * 37) % 150}" r="${k % 3 ? 0.9 : 1.6}" fill="#fff" opacity="${k % 2 ? .5 : .9}"/>`).join("")}
+    <line x1="0" y1="92" x2="300" y2="92" stroke="#9fb0d0" stroke-opacity=".4"/>
+    <path d="M10 150 C 60 -10, 110 10, 150 92 S 240 190, 290 0" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="150" cy="92" r="6" fill="#4fd1c5"/><circle cx="63" cy="92" r="6" fill="#4fd1c5"/><circle cx="246" cy="92" r="6" fill="#4fd1c5"/></svg>`,
+  blueprint: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#fff" stroke-opacity=".1">${Array.from({ length: 31 }, (_, k) => `<line x1="${k * 10}" y1="0" x2="${k * 10}" y2="150"/>`).join("")}${Array.from({ length: 16 }, (_, k) => `<line x1="0" y1="${k * 10}" x2="300" y2="${k * 10}"/>`).join("")}</g>
+    <line x1="20" y1="120" x2="280" y2="120" stroke="#7dd3fc" stroke-width="3"/>
+    <line x1="170" y1="30" x2="170" y2="120" stroke="#fb923c" stroke-width="3" stroke-dasharray="6 5"/>
+    <path d="M170 106 h14 v14" fill="none" stroke="#fff" stroke-width="2"/>
+    <path d="M120 120 A 52 52 0 0 1 220 120" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+    <circle cx="170" cy="30" r="6" fill="#fb923c"/><text x="182" y="34" font-family="serif" font-style="italic" font-size="18" fill="#fff">P</text></svg>`,
+  sadu: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    ${[0, 128].map(y => `<rect x="0" y="${y}" width="300" height="22" fill="#2b1a14"/>` + Array.from({ length: 22 }, (_, k) => `<polygon points="${k * 14 - 7},${y + 2} ${k * 14 + 7},${y + 2} ${k * 14},${y + 20}" fill="${k % 2 ? "#c27a0e" : "#b3261e"}"/>`).join("")).join("")}
+    <polygon points="40,110 110,110 75,40" fill="#b3261e" stroke="#2b1a14" stroke-width="2.5"/>
+    <polygon points="125,110 205,110 125,50" fill="#2b1a14"/><path d="M125 98 h12 v12" fill="none" stroke="#fffaf1" stroke-width="2"/>
+    <polygon points="215,110 290,110 230,75" fill="#c27a0e" stroke="#2b1a14" stroke-width="2.5"/></svg>`,
+  robot: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    ${Array.from({ length: 14 }, (_, i) => Array.from({ length: 7 }, (_, j) => `<circle cx="${i * 22 + 8}" cy="${j * 22 + 8}" r="1.4" fill="#0a7c78" fill-opacity=".35"/>`).join("")).join("")}
+    <polygon points="60,122 250,122 170,28" fill="#d2efeb" stroke="#55707a" stroke-width="3" stroke-dasharray="9 7" stroke-linejoin="round"/>
+    <path d="M60 122 L88 122 A28 28 0 0 0 81.3 103.8 Z" fill="#0a7c78"/><path d="M250 122 L222 122 A28 28 0 0 1 228.5 103.8 Z" fill="#b86e00"/>
+    <path d="M170 28 L152.6 49.4 A28 28 0 0 0 187.1 50.2 Z" fill="#c0265e"/>
+    <g transform="translate(118 74) rotate(-49)"><rect x="-17" y="-14" width="34" height="28" rx="7" fill="#b86e00" stroke="#10242c" stroke-width="2.5"/><rect x="2" y="-9" width="11" height="18" rx="3" fill="#fff"/><circle cx="8" cy="-4" r="2.4" fill="#0a7c78"/><circle cx="8" cy="4" r="2.4" fill="#0a7c78"/></g></svg>`,
+  puzzle: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    ${Array.from({ length: 12 }, (_, i) => Array.from({ length: 6 }, (_, j) => `<circle cx="${i * 26 + 10}" cy="${j * 26 + 10}" r="1.2" fill="#c99a5f" fill-opacity=".6"/>`).join("")).join("")}
+    <rect x="160" y="18" width="124" height="116" rx="16" fill="#3a2e22" fill-opacity=".14"/>
+    <polygon points="178,104 262,112 214,40" fill="#3a2e22"/>
+    <g transform="translate(92 80) rotate(-28)"><polygon points="-44,24 40,32 -8,-40" fill="#cfc8f7" stroke="#4c3fc4" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="-26" cy="14" r="5" fill="#d9480f"/><circle cx="24" cy="20" r="5" fill="#2b8a3e"/><circle cx="-4" cy="-20" r="5" fill="#ae3ec9"/></g>
+    <path d="M128 52 C 148 30, 170 34, 182 50" fill="none" stroke="#7a6650" stroke-width="2" stroke-dasharray="5 5"/></svg>`,
+  bridge: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="0" y="96" width="300" height="8" fill="#56636f"/>
+    <path d="M10 96 L40 40 L70 96 L100 40 L130 96 L160 40 L190 96 L220 40 L250 96 L280 40 L290 96 M40 40 H280" fill="none" stroke="#b23a0e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    ${[40, 100, 160, 220, 280].map(x => `<circle cx="${x}" cy="40" r="4.5" fill="#fbfaf7" stroke="#1d2125" stroke-width="2"/>`).join("")}
+    <rect x="0" y="0" width="300" height="9" fill="#f5b700"/><path d="M0 0 L9 9 M20 0 L29 9 M40 0 L49 9 M60 0 L69 9 M80 0 L89 9 M100 0 L109 9 M120 0 L129 9 M140 0 L149 9 M160 0 L169 9 M180 0 L189 9 M200 0 L209 9 M220 0 L229 9 M240 0 L249 9 M260 0 L269 9 M280 0 L289 9" stroke="#1d2125" stroke-width="7"/>
+    <text x="150" y="134" text-anchor="middle" fill="#1864ab" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="20">SSS · SAS</text></svg>`,
+  tent: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="250" cy="34" r="14" fill="#fff6d8"/><path d="M0 128 Q 80 116 150 126 T 300 122 V150 H0Z" fill="#d9ad6b"/>
+    <polygon points="90,126 210,126 150,22" fill="#f6ead2" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M100 112 L150 34 L200 112" fill="none" stroke="#a0441c" stroke-width="3" stroke-dasharray="10 6"/>
+    <path d="M136 126 L150 96 L164 126Z" fill="#2a2118"/>
+    <line x1="116" y1="70" x2="128" y2="78" stroke="#1864ab" stroke-width="3.5"/><line x1="184" y1="70" x2="172" y2="78" stroke="#1864ab" stroke-width="3.5"/>
+    <path d="M112 126 A 22 22 0 0 0 102 109" fill="none" stroke="#e67700" stroke-width="3"/><path d="M188 126 A 22 22 0 0 1 198 109" fill="none" stroke="#e67700" stroke-width="3"/></svg>`,
+  gps: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="40" y="12" width="220" height="126" rx="14" fill="#dfeee0"/>
+    <path d="M60 12V138M100 12V138M140 12V138M180 12V138M220 12V138M40 45H260M40 80H260M40 115H260" stroke="#1d2433" stroke-opacity=".12"/>
+    <polygon points="90,40 110,112 200,122" fill="rgba(91,60,196,.18)" stroke="#5b3cc4" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="#e03131"><path d="M90 40c-3-6-8-9-8-15a8 8 0 0 1 16 0c0 6-5 9-8 15z"/><path d="M110 112c-3-6-8-9-8-15a8 8 0 0 1 16 0c0 6-5 9-8 15z"/><path d="M200 122c-3-6-8-9-8-15a8 8 0 0 1 16 0c0 6-5 9-8 15z"/></g>
+    <text x="230" y="60" text-anchor="middle" fill="#5b3cc4" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="15">(x, y)</text></svg>`,
+  mosaic: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="mg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <linearGradient id="mg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
+    <rect width="300" height="150" fill="#1e102b"/>
+    <polygon points="150,16 68,132 150,132" fill="url(#mg1)" fill-opacity=".86" stroke="#fde68a" stroke-width="2.5"/>
+    <polygon points="150,16 150,132 232,132" fill="url(#mg2)" fill-opacity=".84" stroke="#fde68a" stroke-width="2.5"/>
+    <line x1="150" y1="16" x2="150" y2="132" stroke="#fef3c7" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="104" y1="74" x2="114" y2="82" stroke="#fef3c7" stroke-width="3"/><line x1="196" y1="74" x2="186" y2="82" stroke="#fef3c7" stroke-width="3"/>
+    <path d="M90 132 A 22 22 0 0 0 82 114" fill="none" stroke="#fde047" stroke-width="3"/><path d="M210 132 A 22 22 0 0 1 218 114" fill="none" stroke="#fde047" stroke-width="3"/></svg>`,
+  radar: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#071521"/>
+    <g stroke="#22d3ee" stroke-opacity=".18" fill="none"><circle cx="150" cy="75" r="24"/><circle cx="150" cy="75" r="48"/><circle cx="150" cy="75" r="72"/><line x1="40" y1="75" x2="260" y2="75"/><line x1="150" y1="5" x2="150" y2="145"/></g>
+    <polygon points="150,75 215,75 150,30" fill="rgba(34,211,238,.2)" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"/>
+    <g fill="#22d3ee"><circle cx="150" cy="75" r="4.5"/><circle cx="215" cy="75" r="4.5"/><circle cx="150" cy="30" r="4.5"/></g>
+    <text x="234" y="40" text-anchor="middle" fill="#67e8f9" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="13">(2a, 2b)</text></svg>`,
+  river: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M0 58 Q 75 50 150 58 T 300 56 M0 82 Q 75 74 150 82 T 300 80" fill="none" stroke="#4dabf7" stroke-width="2" opacity=".7"/>
+    <polygon points="70,122 230,122 150,30" fill="rgba(11,114,133,.16)" stroke="#0b7285" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M92 122 A 22 22 0 0 0 86 106" fill="none" stroke="#d97706" stroke-width="3"/><path d="M208 122 A 22 22 0 0 1 214 106 M203 122 A 27 27 0 0 1 210 102" fill="none" stroke="#c2255c" stroke-width="3"/>
+    <line x1="150" y1="30" x2="150" y2="2" stroke="#1f2328" stroke-width="3"/><path d="M150 2 l 22 7 l -22 7 z" fill="#e03131"/>
+    <text x="150" y="144" text-anchor="middle" fill="#1f2328" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="15">ASA · AAS</text></svg>`,
+  circuit: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#f0a35e" stroke-width="2.5" opacity=".7"><path d="M0 30 H80 L100 50 H190 L210 30 H300"/><path d="M0 128 H70 L90 108 H300"/></g>
+    ${[40, 85, 130, 175].map((x, k) => `<rect x="${x}" y="62" width="38" height="34" rx="7" fill="#e6efe9" fill-opacity=".14" stroke="#e6efe9" stroke-width="1.5"/><text x="${x + 19}" y="85" text-anchor="middle" fill="#e6efe9" font-family="Times New Roman, serif" font-size="16">${[3, 10, 40, 165][k]}</text>`).join("")}
+    <circle cx="245" cy="79" r="22" fill="#4ade80" fill-opacity=".25" stroke="#4ade80" stroke-width="3"/><text x="245" y="85" text-anchor="middle" fill="#4ade80" font-family="Times New Roman, serif" font-weight="700" font-size="18">0</text></svg>`,
+  eid: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M0 14 Q 150 54 300 14" fill="none" stroke="#6b6f9a" stroke-width="1.5"/>
+    ${[20, 55, 90, 125, 160, 195, 230, 265].map((x, k) => { const y = 14 + 40 * (1 - ((x - 150) / 150) ** 2) * .98; return `<circle cx="${x}" cy="${y + 5}" r="5" fill="${["#ff6b9a", "#ffd43b", "#69db7c", "#74c0fc"][k % 4]}"/>`; }).join("")}
+    <circle cx="210" cy="96" r="36" fill="none" stroke="#6b6f9a" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <line x1="210" y1="96" x2="210" y2="64" stroke="#ffd36b" stroke-width="4" stroke-linecap="round"/><circle cx="210" cy="60" r="7" fill="#fff6d8" stroke="#ffd36b" stroke-width="3"/>
+    <text x="90" y="112" text-anchor="middle" fill="#ffd36b" font-family="Times New Roman, serif" font-style="italic" font-size="26">a + bi</text>
+    <text x="252" y="102" fill="#e6e4f7" font-family="Times New Roman, serif" font-style="italic" font-size="15">i² = −1</text></svg>`,
+  fountain: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M110 117 Q 165 -70 220 117" fill="none" stroke="#9be7fb" stroke-width="4" opacity=".95"/>
+    <line x1="0" y1="62" x2="300" y2="62" stroke="#ffd43b" stroke-width="2" stroke-dasharray="6 5"/>
+    <circle cx="131" cy="62" r="5" fill="#69db7c"/><circle cx="199" cy="62" r="5" fill="#69db7c"/>
+    <text x="30" y="40" fill="#fff" font-family="Times New Roman, serif" font-style="italic" font-size="17">b² − 4ac</text></svg>`,
+  pearl: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M0 63 Q 15 59 30 63 T 60 63 T 90 63 T 120 63 T 150 63 T 180 63 T 210 63 T 240 63 T 270 63 T 300 63" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
+    <path d="M20 0 C 50 150, 90 120, 120 63 S 175 -20, 200 63 S 260 140, 290 0" fill="none" stroke="#ffd59a" stroke-width="3.5"/>
+    <defs><radialGradient id="lpg" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f1e8d8"/><stop offset="1" stop-color="#bfae92"/></radialGradient></defs>
+    ${[38, 120, 200, 268].map(x => `<circle cx="${x}" cy="63" r="8" fill="url(#lpg)"/>`).join("")}</svg>`,
+  vault: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="150" y="16" width="124" height="118" rx="18" fill="#3d5a73"/><rect x="158" y="24" width="108" height="102" rx="12" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+    <g transform="translate(212 75)"><circle r="30" fill="none" stroke="#fff" stroke-width="5"/><path d="M0 -36V36M-36 0H36M-25 -25L25 25M25 -25L-25 25" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle r="9" fill="#e6b75e"/></g>
+    <g transform="translate(40 62) rotate(-18)"><circle cx="14" cy="14" r="12" fill="none" stroke="#e6b75e" stroke-width="6"/><path d="M26 14h62M74 14v12M84 14v10" fill="none" stroke="#e6b75e" stroke-width="6" stroke-linecap="round"/></g>
+    <text x="60" y="122" fill="#e6b75e" font-family="Times New Roman, serif" font-style="italic" font-size="20">x⁴ − 5x² + 4 = 0</text></svg>`,
+};

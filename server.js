@@ -186,6 +186,8 @@ app.get("/vendor/jspdf.umd.min.js", (req, res) => res.sendFile(require.resolve("
 // Interactive lessons: separate pages, not linked from the lookup, gathered in the library at /lessons.
 const page = file => (req, res) => res.sendFile(path.join(__dirname, "public", "lessons", file), { headers: { "Cache-Control": "no-cache" } });
 app.get(["/lessons", "/lessons/"], page("index.html"));
+// A teacher's public page of her lessons, to send to other teachers (158.school/faiza).
+for (const sc of lessons.SHOWCASES) app.get([`/${sc.path}`, `/${sc.path}/`], page("showcase.html"));
 for (const name of ["complex-numbers", "quadratic-formula", "polynomials", "polynomial-functions", "polynomial-division", "polynomial-equations", "perpendicular-distance", "triangle-classification", "triangle-angles", "congruent-triangles", "congruence-sss-sas", "congruence-asa-aas", "isosceles-equilateral", "coordinate-proof", "isosceles-mosaic", "coordinate-radar", "remainder-factor", "roots-zeros"])
   app.get([`/lessons/${name}`, `/lessons/${name}/`, `/lessons/${name}.html`], lessons.gatePage(app, name), page(`${name}.html`));
 // The model lesson's attendees sign in and rate it here; the teacher reads both on the dashboard after signing in to the panel.
