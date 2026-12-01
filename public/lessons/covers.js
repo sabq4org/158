@@ -49,11 +49,19 @@
 .t-glasstable .cover { background: radial-gradient(120% 120% at 85% 0%, #4f46e5, #312e81 55%, #1e1b4b); }
 .t-lifeguard .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #0c4a6e 55%, #082f49); }
 .t-sale .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #831843 55%, #500724); }
+.t-threads .cover { background: radial-gradient(120% 120% at 85% 0%, #b45309, #78350f 55%, #451a03); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  threads: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#451a03"/>
+    <rect x="30" y="20" width="240" height="110" rx="26" fill="#78350f" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/>
+    <line x1="70" y1="112" x2="230" y2="112" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>
+    <line x1="70" y1="112" x2="130" y2="40" stroke="#f472b6" stroke-width="6" stroke-linecap="round"/><line x1="230" y1="112" x2="130" y2="40" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="130" cy="40" r="7" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+  </svg>`,
   sale: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#3b0a2a"/>
     <path d="M70 30 h90 l40 40 l-40 40 h-90 z" fill="#f472b6" stroke="#fff" stroke-width="3"/><circle cx="175" cy="70" r="7" fill="#3b0a2a"/>
