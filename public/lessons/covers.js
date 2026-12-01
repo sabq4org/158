@@ -45,11 +45,19 @@
 .t-mountainroad .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #164e63 55%, #082f3a); }
 .t-phoneplan .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #4c1d95 55%, #2e1065); }
 .t-workshop .cover { background: radial-gradient(120% 120% at 85% 0%, #15803d, #14532d 55%, #052e16); }
+.t-kitchen .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  kitchen: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#16343a"/>
+    <path d="M0 15 H300 M0 45 H300 M0 75 H300 M0 105 H300 M0 135 H300 M15 0 V150 M45 0 V150 M75 0 V150 M105 0 V150 M135 0 V150 M165 0 V150 M195 0 V150 M225 0 V150 M255 0 V150 M285 0 V150" stroke="rgba(255,255,255,.07)"/>
+    <polygon points="60,128 250,128 170,24" fill="rgba(255,255,255,.06)" stroke="#f1f5f9" stroke-width="3"/>
+    <circle cx="166" cy="92" r="31" fill="#be123c" opacity=".9"/>
+    <rect x="47" y="115" width="26" height="26" rx="5" fill="#38bdf8"/><rect x="237" y="115" width="26" height="26" rx="5" fill="#f97316"/><rect x="157" y="11" width="26" height="26" rx="5" fill="#e2e8f0"/>
+  </svg>`,
   workshop: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#7c4a24"/>
     <path d="M0 30 q75 8 150 0 t150 0 M0 75 q75 8 150 0 t150 0 M0 120 q75 8 150 0 t150 0" fill="none" stroke="#5b3418" stroke-width="3" opacity=".6"/>
