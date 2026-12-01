@@ -27,11 +27,18 @@
 .t-airport .cover { background: radial-gradient(120% 120% at 90% 0%, #24406f, #14213d 55%, #0c1528); }
 .t-rail .cover { background: linear-gradient(160deg, #3b2a1e, #22303f 60%, #121c27); }
 .t-farm .cover { background: linear-gradient(160deg, #2f5d3a, #1e3d27 60%, #132a1b); }
+.t-launch .cover { background: radial-gradient(120% 120% at 85% 0%, #2a3f73, #13203d 55%, #0a1226); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  launch: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="#fff" fill-opacity=".6">${[[20, 20], [60, 40], [110, 15], [170, 30], [230, 12], [280, 45], [40, 70], [260, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4"/>`).join("")}</g>
+    <path d="M120 150 L120 60 L250 60 L250 150 Z" fill="#ffb703" fill-opacity=".22"/>
+    <path d="M120 150 L120 60 M250 150 L250 60 M100 60 L270 60" stroke="#ffb703" stroke-width="3" fill="none"/>
+    <g transform="translate(185 112)"><path d="M0 -44 C 12 -30, 12 -10, 9 4 L -9 4 C -12 -10, -12 -30, 0 -44 Z" fill="#e9eef7"/><circle cx="0" cy="-22" r="5" fill="#3a86ff"/><path d="M-9 -4 L-18 8 L-9 4 Z M9 -4 L18 8 L9 4 Z" fill="#e8486a"/><path d="M-5 5 L0 22 L5 5 Z" fill="#ffb703"/></g>
+  </svg>`,
   farm: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path d="M0 150 L0 40 L300 120 L300 150 Z" fill="#6fd394" fill-opacity=".25"/>
     <line x1="0" y1="40" x2="300" y2="120" stroke="#f4d35e" stroke-width="4" stroke-dasharray="12 8"/>
