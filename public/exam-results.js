@@ -78,6 +78,7 @@ const ExamResults = (() => {
         ${avg != null ? `<span class="pill good">المتوسط ${fmt(avg)} من ${ex.total}</span>` : ""}
         <span class="grow"></span>
         ${classes.length > 1 ? `<select class="in" data-ex-cls aria-label="الفصل"><option value="">كل الفصول</option>${classes.map(c => `<option value="${esc(c)}"${c === cls ? " selected" : ""}>${esc(Report.classLabel(c))}</option>`).join("")}</select>` : ""}
+        ${ex.skills ? `<button class="btn sm ${view === "skills" ? "quiet" : ""}" data-ex-skills>${view === "skills" ? "رجوع للطالبات" : "📊 تقرير المهارات"}</button>` : ""}
         <select class="in" data-ex-view aria-label="العرض"><option value="students"${view === "students" ? " selected" : ""}>الطالبات</option><option value="items"${view === "items" ? " selected" : ""}>تحليل الفقرات</option>${ex.skills ? `<option value="skills"${view === "skills" ? " selected" : ""}>تقرير المهارات</option>` : ""}</select>
       </div>`;
     const approveBar = done.length && view !== "skills" ? `<div class="toolbar" style="background:var(--surface-2);border-block:1px solid var(--line)">
@@ -183,6 +184,7 @@ const ExamResults = (() => {
     };
     q("[data-ex-cls]")?.addEventListener("change", e => { cls = e.target.value; render(); });
     q("[data-ex-view]").onchange = e => { view = e.target.value; render(); };
+    q("[data-ex-skills]")?.addEventListener("click", () => { view = view === "skills" ? "students" : "skills"; render(); });
     q("[data-ex-field]")?.addEventListener("change", e => { field = e.target.value; render(); });
     const approve = async ids => {
       try {
