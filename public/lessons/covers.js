@@ -34,11 +34,19 @@
 .t-pool .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #155e75 55%, #082f3a); }
 .t-reserve .cover { background: radial-gradient(120% 120% at 85% 0%, #9a3412, #431407 55%, #1c0a03); }
 .t-road .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #2e1065 55%, #1a0638); }
+.t-bus .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #164e63 55%, #082f3a); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  bus: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="30" y="22" width="150" height="96" rx="10" fill="#0b1a1f" stroke="#22d3ee" stroke-opacity=".5"/>
+    <g font-family="IBM Plex Sans Arabic" font-size="15" fill="#fde68a"><text x="48" y="46">8:30</text><text x="48" y="66">9:10</text><text x="48" y="86">9:50</text><text x="48" y="106" fill="#fff">؟</text></g>
+    <g font-size="11" fill="#67e8f9" font-family="IBM Plex Sans Arabic"><text x="110" y="66">+40</text><text x="110" y="86">+40</text></g>
+    <rect x="195" y="70" width="90" height="42" rx="10" fill="#facc15"/><rect x="203" y="78" width="20" height="14" rx="3" fill="#0b1a1f" opacity=".7"/><rect x="229" y="78" width="20" height="14" rx="3" fill="#0b1a1f" opacity=".7"/><rect x="255" y="78" width="20" height="14" rx="3" fill="#0b1a1f" opacity=".7"/>
+    <circle cx="215" cy="114" r="7" fill="#0b1a1f"/><circle cx="265" cy="114" r="7" fill="#0b1a1f"/>
+  </svg>`,
   road: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <circle cx="230" cy="52" r="22" fill="#fbbf24" fill-opacity=".85"/>
     <path d="M0 105 L60 80 L110 96 L170 70 L230 92 L300 78 L300 150 L0 150 Z" fill="#4c1d95" fill-opacity=".7"/>
