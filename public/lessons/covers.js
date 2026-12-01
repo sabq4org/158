@@ -30,11 +30,18 @@
 .t-launch .cover { background: radial-gradient(120% 120% at 85% 0%, #2a3f73, #13203d 55%, #0a1226); }
 .t-factory .cover { background: radial-gradient(120% 120% at 85% 0%, #1d6b7a, #0f4c5c 55%, #08303a); }
 .t-stadium .cover { background: radial-gradient(120% 120% at 85% 0%, #2f8a4c, #14532d 55%, #0b3019); }
+.t-equip .cover { background: radial-gradient(120% 120% at 85% 0%, #334155, #1f2937 55%, #0b1220); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  equip: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M0 138 L300 138" stroke="#fbbf24" stroke-width="10" stroke-dasharray="14 14"/>
+    <g fill="#fbbf24"><rect x="150" y="70" width="80" height="40" rx="6"/><rect x="200" y="48" width="30" height="26" rx="4"/><circle cx="168" cy="116" r="12" fill="#111827" stroke="#fbbf24" stroke-width="4"/><circle cx="214" cy="116" r="12" fill="#111827" stroke="#fbbf24" stroke-width="4"/></g>
+    <path d="M150 80 L100 40 L70 70" stroke="#fde68a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g font-family="Times New Roman" font-size="20" fill="#fde68a"><text x="22" y="40">[ 2  5 ]</text><text x="40" y="70">+</text><text x="22" y="100">[ 1  3 ]</text></g>
+  </svg>`,
   stadium: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path d="M70 22 L62 128 M230 22 L238 128" stroke="#e3f3e8" stroke-width="3" fill="none"/>
     <path d="M70 22 L80 22 M70 128 L80 128 M230 22 L220 22 M230 128 L220 128" stroke="#e3f3e8" stroke-width="3"/>
