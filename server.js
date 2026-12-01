@@ -204,7 +204,7 @@ app.use("/img", express.static(path.join(__dirname, "public", "img"), { maxAge: 
 app.use(express.static(path.join(__dirname, "public"), { setHeaders: res => res.setHeader("Cache-Control", "no-cache") }));
 
 // The teachers' table and the teacher on every row come last, once every table they touch exists.
-const adminReady = [SCHEMA, grades.SCHEMA, feedback.SCHEMA, lessons.SCHEMA, exams.SCHEMA, mountAdmin.SCHEMA, staff.SCHEMA, alerts.SCHEMA, plan.SCHEMA].reduce((p, sql) => p.then(() => pool.query(sql)), Promise.resolve())
+const adminReady = [SCHEMA, grades.SCHEMA, feedback.SCHEMA, lessons.SCHEMA, exams.SCHEMA, mountAdmin.SCHEMA, staff.SCHEMA, alerts.SCHEMA, plan.SCHEMA, require("./skills").SCHEMA].reduce((p, sql) => p.then(() => pool.query(sql)), Promise.resolve())
   .then(() => recomputeTestAvg()).then(() => school.load(pool)).then(() => loadSettings(pool)).then(() => mountAdmin(app, pool));
 
 // The stored exam average follows Report.testAvg. When that rule changes (2026-12-01: the two highest tests), every saved

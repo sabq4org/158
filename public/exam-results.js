@@ -24,7 +24,7 @@ const ExamResults = (() => {
     // While students are taking it, the table follows them.
     clearTimeout(timer);
     if (data.exams.some(e => e.open || e.students.some(s => s.status === "in_progress")))
-      timer = setTimeout(() => { if (!host().hidden) load(); }, 30000);
+      timer = setTimeout(() => { if (!host().hidden && view !== "skills") load(); }, 30000);
   }
 
   const items = ex => ex.sections.flatMap(s => s.items.map((it, i) => ({ ...it, type: s.type, sec: s, n: i + 1 })));
@@ -36,18 +36,23 @@ const ExamResults = (() => {
     // exam that is open now, or the newest.
     const mains = data.exams.filter(e => !e.parent);
     if (!mains.some(e => e.key === pick)) pick = (mains.find(e => e.open) || mains[0]).key;
-    const shown = data.exams.filter(e => e.key === pick || e.parent === pick);
+    const main = mains.find(e => e.key === pick);
+    if (view === "skills" && !main.skills) view = "students";
+    // The skills report covers both models, so it shows under the main exam only.
+    const shown = data.exams.filter(e => e.key === pick || (view !== "skills" && e.parent === pick));
     const tabs = mains.length > 1 ? `<div class="toolbar" role="tablist" aria-label="الاختبار" style="flex-wrap:wrap;gap:8px;padding:0 0 12px">
       ${mains.map(e => `<button class="btn sm ${e.key === pick ? "" : "quiet"}" role="tab" aria-selected="${e.key === pick}" data-ex-pick="${esc(e.key)}">
         ${esc(e.title.replace(/^.+?:\s*/, ""))} <span style="opacity:.8;font-weight:400">· ${esc(e.gradeLabel)}</span>${e.open ? " 🟢" : ""}</button>`).join("")}</div>` : "";
     host().innerHTML = tabs + shown.map(examCard).join("");
     host().querySelectorAll("[data-ex-pick]").forEach(b => b.onclick = () => { pick = b.dataset.exPick; cls = ""; render(); });
     shown.forEach(bind);
+    if (view === "skills") SkillsReport.mount(host().querySelector("[data-skills]"), pick, cls);
   }
 
   function examCard(ex) {
     const url = `${location.origin}/exams/${ex.key}`;
-    const classes = [...new Set(ex.students.map(s => s.class).filter(Boolean))];
+    const pool = view === "skills" ? data.exams.filter(e => e.key === ex.key || e.parent === ex.key).flatMap(e => e.students.filter(s => s.status === "submitted")) : ex.students;
+    const classes = [...new Set(pool.map(s => s.class).filter(Boolean))].sort();
     if (cls && !classes.includes(cls)) cls = "";
     const list = ex.students.filter(s => !cls || s.class === cls);
     const done = list.filter(s => s.status === "submitted"), going = list.filter(s => s.status === "in_progress");
@@ -73,14 +78,14 @@ const ExamResults = (() => {
         ${avg != null ? `<span class="pill good">المتوسط ${fmt(avg)} من ${ex.total}</span>` : ""}
         <span class="grow"></span>
         ${classes.length > 1 ? `<select class="in" data-ex-cls aria-label="الفصل"><option value="">كل الفصول</option>${classes.map(c => `<option value="${esc(c)}"${c === cls ? " selected" : ""}>${esc(Report.classLabel(c))}</option>`).join("")}</select>` : ""}
-        <select class="in" data-ex-view aria-label="العرض"><option value="students"${view === "students" ? " selected" : ""}>الطالبات</option><option value="items"${view === "items" ? " selected" : ""}>تحليل الفقرات</option></select>
+        <select class="in" data-ex-view aria-label="العرض"><option value="students"${view === "students" ? " selected" : ""}>الطالبات</option><option value="items"${view === "items" ? " selected" : ""}>تحليل الفقرات</option>${ex.skills ? `<option value="skills"${view === "skills" ? " selected" : ""}>تقرير المهارات</option>` : ""}</select>
       </div>`;
-    const approveBar = done.length ? `<div class="toolbar" style="background:var(--surface-2);border-block:1px solid var(--line)">
+    const approveBar = done.length && view !== "skills" ? `<div class="toolbar" style="background:var(--surface-2);border-block:1px solid var(--line)">
         <div class="grow note">الاعتماد ينقل الدرجة لبطاقة النتيجة محوّلة من ${ex.total} إلى ${max} (درجة الاختبار عندك)، وينكتب في السجل وتقدرين تتراجعين عنه.</div>
         <label class="note">اعتماد في <select class="in" data-ex-field>${Object.entries(FIELD).map(([k, v]) => `<option value="${k}"${k === field ? " selected" : ""}>${v}</option>`).join("")}</select></label>
         <button class="btn sm" data-ex-approve-all ${pending.length ? "" : "disabled"}>اعتماد ${pending.length ? `${pending.length} درجة` : "الكل"}</button>
       </div>` : "";
-    const body = view === "items" ? itemsTable(ex, done) : studentsTable(ex, list, max);
+    const body = view === "skills" ? "<div data-skills></div>" : view === "items" ? itemsTable(ex, done) : studentsTable(ex, list, max);
     return `<div class="card" data-exam="${esc(ex.key)}" style="margin-bottom:16px">${head}${approveBar}${body}</div>`;
   }
 
@@ -209,6 +214,6 @@ const ExamResults = (() => {
     });
   }
 
-  const reset = () => { data = null; cls = ""; pick = ""; clearTimeout(timer); };
+  const reset = () => { data = null; cls = ""; pick = ""; clearTimeout(timer); SkillsReport.reset(); };
   return { load, reset };
 })();

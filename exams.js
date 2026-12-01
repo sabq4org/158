@@ -671,7 +671,7 @@ function mountPanel(router, pool, { applyGrade }) {
       });
       const sections = ex.sections.map(s => ({ key: s.key, type: s.type, title: s.title, marks: s.marks, choices: s.choices?.map(([sym, text]) => ({ sym, text })),
         items: s.items.map(({ id, q, options, answer }) => ({ id, q, options, answer })) }));
-      out.push({ ...meta(ex), open: await isOpen(pool, ex), published: await isPublished(pool, ex), sections, students });
+      out.push({ ...meta(ex), open: await isOpen(pool, ex), published: await isPublished(pool, ex), skills: !ex.parent && !!require("./skills").CATALOG[ex.key], sections, students });
     }
     res.json({ max: maxOf(getSettings(req.tid)).test, exams: out });
   });
@@ -739,4 +739,4 @@ function mountPanel(router, pool, { applyGrade }) {
   });
 }
 
-module.exports = { SCHEMA, EXAMS, DEMO, panelExams, grade, mount, mountPanel };
+module.exports = { SCHEMA, EXAMS, DEMO, panelExams, grade, mount, mountPanel, closeExpired };
