@@ -29,11 +29,18 @@
 .t-farm .cover { background: linear-gradient(160deg, #2f5d3a, #1e3d27 60%, #132a1b); }
 .t-launch .cover { background: radial-gradient(120% 120% at 85% 0%, #2a3f73, #13203d 55%, #0a1226); }
 .t-factory .cover { background: radial-gradient(120% 120% at 85% 0%, #1d6b7a, #0f4c5c 55%, #08303a); }
+.t-stadium .cover { background: radial-gradient(120% 120% at 85% 0%, #2f8a4c, #14532d 55%, #0b3019); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  stadium: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M70 22 L62 128 M230 22 L238 128" stroke="#e3f3e8" stroke-width="3" fill="none"/>
+    <path d="M70 22 L80 22 M70 128 L80 128 M230 22 L220 22 M230 128 L220 128" stroke="#e3f3e8" stroke-width="3"/>
+    <g>${[0, 1, 2].map(i => [0, 1, 2, 3].map(j => `<rect x="${92 + j * 32}" y="${32 + i * 32}" width="22" height="20" rx="5" fill="${i === 1 && j === 2 ? "#fcd34d" : "#e3f3e8"}" fill-opacity="${i === 1 && j === 2 ? 1 : .3}"/>`).join("")).join("")}</g>
+    <text x="255" y="60" fill="#fcd34d" font-family="Times New Roman" font-style="italic" font-size="22">a<tspan font-size="13" dy="6">23</tspan></text>
+  </svg>`,
   factory: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path d="M60 130 L60 60 L150 40 L230 70 L230 130 Z" fill="#6fc7cf" fill-opacity=".25" stroke="#a8d5cf" stroke-width="2"/>
     <line x1="20" y1="150" x2="190" y2="0" stroke="#ffd166" stroke-width="3" stroke-dasharray="9 7"/>

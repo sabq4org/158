@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدرجات الملعب</title>
+<meta name="description" content="درس تفاعلي: مقدمة في المصفوفات، رياضيات 2، الدرس 2-1">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «مدرجات الملعب»: lesson 2-1 told in a football stadium. A matrix is a stand of seats in rows and columns, an element's
+   name a_ij is its seat ticket (row first, then column), and the team's statistics board is data organized in a matrix.
+   Stations: the stands, order and address (example 1), special names and equal matrices, the statistics board
+   (examples 2 and 3), the usher game, the quiz and the summary. */
+:root {
+  --bg: #eef4ef;
+  --panel: #ffffff;
+  --panel-2: #f2f7f3;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #d3e2d7;
+  --rail: #1d6b3c;
+  --rail-soft: #dcefe2;
+  --zone: rgba(31, 111, 120, .22);
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sub { font-size: .68em; vertical-align: -.32em; line-height: 0; font-style: normal; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: pitch lines along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, #2f8a4c, #14532d 55%, #0b3019); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#b5e0c2, #b5e0c2) 0 1px / 100% 2px no-repeat, linear-gradient(#b5e0c2, #b5e0c2) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #5fae78 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #fcd34d; }
+.hero .sub { color: #b5e0c2; font-weight: 600; }
+.hero .lead { color: #e3f3e8; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Matrices */
+.mxbox { direction: ltr; text-align: center; overflow-x: auto; padding: 4px 0; }
+.mxbox.pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mxbox .m.q { font-size: 26px; }
+.mx { display: inline-table; border-collapse: separate; border-spacing: 3px; direction: ltr; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.mx td.e { padding: 1px 9px; text-align: center; font-size: 1.12em; border-radius: 8px; min-width: 2em; white-space: nowrap; transition: background .2s, box-shadow .2s, opacity .2s; }
+.mx td.e .m { font-size: 1em; }
+.mx td.bl, .mx td.br { width: 7px; border: 2px solid currentColor; padding: 0; }
+.mx td.bl { border-right: 0; border-radius: 4px 0 0 4px; }
+.mx td.br { border-left: 0; border-radius: 0 4px 4px 0; }
+.mx th { font: 600 12.5px var(--font); color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.mx th.rl { text-align: left; padding-left: 8px; }
+.mx th.th-tap { cursor: pointer; color: var(--rail); text-decoration: underline dotted; }
+.mx th.th-tap:hover { color: var(--ink); }
+.mx.big td.e { font-size: 1.5em; padding: 4px 13px; }
+.mx.sm td.e { font-size: 1em; padding: 0 6px; min-width: 1.4em; }
+.mx.tap td.e { cursor: pointer; background: var(--panel-2); box-shadow: inset 0 -3px 0 var(--line); }
+.mx.tap td.e:hover { box-shadow: inset 0 0 0 2px var(--rail); }
+.mx td.e.r { background: var(--blue-soft); }
+.mx td.e.c { background: var(--red-soft); }
+.mx td.e.on { background: #fcd34d; color: #1a1a1a; font-weight: 700; box-shadow: 0 0 0 2px #e0a800; }
+.mx td.e.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); font-weight: 700; }
+.mx td.e.no { background: var(--rose-soft); box-shadow: inset 0 0 0 2px var(--rose); }
+.mx td.e.dim { opacity: .35; }
+.cb { color: var(--blue); } .cr { color: var(--red); }
+.hero .stand { background: rgba(0, 0, 0, .18); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 12px; }
+.hero .cap { font-size: 12.5px; color: #b5e0c2; text-align: center; }
+.hero .mx { color: #fff; }
+.hero .mx th { color: #b5e0c2; }
+.hero .mx.tap td.e { background: rgba(255, 255, 255, .08); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.hero .mx td.e.r { background: rgba(127, 179, 238, .32); }
+.hero .mx td.e.c { background: rgba(255, 154, 102, .32); }
+.hero .mx td.e.on { background: #fcd34d; color: #1a1a1a; }
+.hero .cb { color: #9cc8ff; } .hero .cr { color: #ffb08a; }
+.hero .ord { background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 10px 14px; }
+.big-ord { font-size: 30px; text-align: center; }
+.kind { display: inline-block; margin-top: 6px; background: #fcd34d; color: #1a1a1a; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 14px; }
+.btn.sm { padding: 3px 12px; font-size: 14px; }
+.hero .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 15px; }
+.piece.done { border-color: var(--ok); }
+.chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.chip.x { opacity: .5; }
+.btn.bad { background: var(--rose-soft); border-color: var(--rose); }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.type { border: 1.5px solid var(--line); border-top: 5px solid var(--rail); border-radius: 14px; padding: 10px; background: var(--panel-2); text-align: center; }
+.type:nth-child(2) { border-top-color: var(--red); } .type:nth-child(3) { border-top-color: var(--blue); } .type:nth-child(4) { border-top-color: var(--plum); }
+.type h4 { margin: 0; font-size: 15px; } .type p { font-size: 13.5px; }
+.mini-h { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.cardsP { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.pc { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel-2); font-size: 14px; }
+.pc b { display: block; color: var(--rail); }
+.ftbl { border-collapse: collapse; margin: 8px auto 0; font-size: 14px; text-align: center; }
+.ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
+.ftbl th { background: var(--rail-soft); }
+.qq .mx { margin: 4px 0; }
+@media (max-width: 760px) {
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
+}
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>مدرجات الملعب</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the stands -->
+  <section class="card hero" id="s0" data-name="المدرج">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>مدرجات <span>الملعب</span></h1>
+    <p class="sub">الدرس 2-1 · مقدمة في المصفوفات · رياضيات 2 · الفصل الأول</p>
+    <p class="lead">المصفوفة مثل مدرج الملعب: <b>صفوف</b> أفقية و<b>أعمدة</b> رأسية بين قوسين، وكل عنصر له مقعد وعنوان. اضغطي على أي عنصر وشوفي عنوانه، وزيدي الصفوف والأعمدة وشوفي كيف تتغير <b>الرتبة</b>.</p>
+    <div class="grid2" style="margin-top:14px">
+      <div class="stand">
+        <p class="cap">أرقام الأعمدة فوق، وأرقام الصفوف على اليمين</p>
+        <div class="mxbox" id="hM"></div>
+        <div class="row" style="justify-content:center;margin-top:10px">
+          <button class="btn sm" type="button" data-d="r+">+ صف</button><button class="btn sm" type="button" data-d="r-">− صف</button>
+          <button class="btn sm" type="button" data-d="c+">+ عمود</button><button class="btn sm" type="button" data-d="c-">− عمود</button>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="ord" id="hO"></div>
+        <div class="narr" id="hNarr" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1: element address -->
+  <section class="card" id="s1" data-name="عنوان العنصر">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">عناصر المصفوفة · مثال 1</span><h2>الرتبة وعنوان العنصر</h2></div></div>
+    <p class="lead">المصفوفة اللي فيها <span class="m"><i>m</i></span> صفًا و <span class="m"><i>n</i></span> عمودًا رتبتها <span class="m"><i>m</i> × <i>n</i></span> (تُقرأ «<span class="m"><i>m</i></span> في <span class="m"><i>n</i></span>»). والرمز <span class="m"><i>a</i><sub><i>ij</i></sub></span> هو العنصر الواقع في الصف <span class="m"><i>i</i></span> والعمود <span class="m"><i>j</i></span> من المصفوفة <span class="m"><i>A</i></span>.</p>
+    <div class="chips" id="aPick" style="margin-top:12px"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="mxbox" id="aM"></div>
+      <div class="stack">
+        <div class="piece" id="aQ1"></div>
+        <div class="piece" id="aQ2"></div>
+        <div class="narr" id="aNarr" aria-live="polite"></div>
+        <div class="row"><button class="btn go" id="aNew" type="button">عنوان جديد</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2: special matrices and equality -->
+  <section class="card" id="s2" data-name="أسماء خاصة">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">مصفوفات لها أسماء خاصة · المصفوفات المتساوية</span><h2>صف وعمود ومربعة وصفرية</h2></div></div>
+    <div class="types" id="kTypes"></div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="box">
+        <h3 class="mini-h">صنّفيها: اختاري كل الأسماء اللي تنطبق</h3>
+        <div class="mxbox" id="kM"></div>
+        <div class="chips" id="kC" style="justify-content:center;margin-top:10px"></div>
+        <div class="row" style="justify-content:center;margin-top:10px"><button class="btn go" id="kChk" type="button">تحققي</button><button class="btn" id="kNext" type="button">مصفوفة أخرى</button></div>
+        <p class="narr" id="kNarr" style="margin-top:10px">اختاري الأسماء ثم اضغطي «تحققي».</p>
+      </div>
+      <div class="box">
+        <h3 class="mini-h">متساويتان أو لا؟</h3>
+        <p class="muted" style="font-size:14px">تكون المصفوفتان <b>متساويتين</b> إذا كانتا من الرتبة نفسها، وتساوت عناصرهما المتناظرة (اللي في الموقع نفسه).</p>
+        <div class="mxbox pair" id="eM"></div>
+        <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="eYes" type="button">متساويتان</button><button class="btn" id="eNo" type="button">غير متساويتين</button><button class="btn go" id="eNext" type="button">زوج آخر</button></div>
+        <p class="narr" id="eNarr" style="margin-top:10px">احكمي على الزوج.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3: organize and analyse data -->
+  <section class="card" id="s3" data-name="لوحة الإحصائيات">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">تنظيم البيانات في مصفوفة وتحليلها · المثالان 2 و 3</span><h2>لوحة إحصائيات الفريق</h2></div></div>
+    <p class="lead">لما ننظم البيانات في مصفوفة يسهل تحليلها. ومجموع عناصر صف أو عمود يعطي أحيانًا معلومة لها معنى، وأحيانًا ما يعطي. اضغطي على <b>عنوان عمود</b> أو <b>اسم صف</b> عشان تجمعين عناصره.</p>
+    <div class="chips" id="dPick" style="margin-top:12px"></div>
+    <div class="cardsP" id="dRaw" style="margin-top:12px"></div>
+    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn go" id="dBuild" type="button">نظّميها في مصفوفة</button></div>
+    <div class="mxbox scroll" id="dM" style="margin-top:12px"></div>
+    <div class="narr" id="dNarr" style="margin-top:12px" aria-live="polite"></div>
+    <div class="piece" id="dQ" style="margin-top:12px" hidden></div>
+  </section>
+
+  <!-- 4: game -->
+  <section class="card" id="s4" data-name="حارسة المدرج">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">تدرب وحل المسائل</span><h2>حارسة المدرج</h2></div></div>
+    <p class="lead">ثماني جولات: مرة تدلّين المشجعة على مقعدها، ومرة تحددين رتبة المدرج، ومرة تقرئين عنوان المقعد المضيء. كل إجابة صحيحة تشعل كشافًا.</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <p style="text-align:center;font-weight:700;margin-top:6px" id="gAsk"></p>
+      <div class="mxbox" id="gM" style="margin-top:8px"></div>
+      <div class="chips" id="gC" style="justify-content:center;margin-top:10px"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">ابدئي.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>الجولة التالية</button><button class="btn" id="gReset" type="button">جولة جديدة</button></div>
+    </div>
+  </section>
+
+  <!-- 5: quiz -->
+  <section class="card" id="s5" data-name="الاختبار">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 6: summary -->
+  <section class="card" id="s6" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">آخر محطة</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>المصفوفة وعناصرها</h3><p>ترتيب مستطيل لأعداد في صفوف وأعمدة بين قوسين. رتبتها <span class="m"><i>m</i> × <i>n</i></span>: الصفوف أولًا ثم الأعمدة. و <span class="m"><i>a</i><sub><i>ij</i></sub></span> عنصر الصف <span class="m"><i>i</i></span> والعمود <span class="m"><i>j</i></span>.</p></div>
+      <div class="plate"><h3>أسماء خاصة</h3><p><b>مصفوفة صف</b>: صف واحد. <b>مصفوفة عمود</b>: عمود واحد. <b>مربعة</b>: عدد الصفوف يساوي عدد الأعمدة. <b>صفرية</b>: كل عناصرها أصفار. و<b>المتساويتان</b>: رتبة واحدة وعناصر متناظرة متساوية.</p></div>
+      <div class="plate"><h3>تحليل البيانات</h3><p>ننظم البيانات في مصفوفة، ثم نجمع عناصر الصفوف أو الأعمدة. يكون للمجموع معنى إذا كانت العناصر من النوع نفسه، مثل تسديدات كل اللاعبين.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, _x subscript, @f{a}{b} fraction, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+
+/* ---------- Matrices ----------
+   M(rows, o) draws a matrix as one table so the brackets always span the rows. Entries are numbers or tex strings.
+   o.cols: headings over the columns; o.rl: labels after the closing bracket (on the right, as in the book);
+   o.cls(i, j): extra classes for an entry; o.tap: entries are buttons-like cells; o.big: hero size. */
+const range = n => [...Array(n).keys()];
+const val = v => typeof v === "number" ? neg(String(v)) : tex(v);
+function M(rows, o = {}) {
+  const m = rows.length;
+  let h = `<table class="mx${o.big ? " big" : ""}${o.tap ? " tap" : ""}${o.sm ? " sm" : ""}">`;
+  if (o.cols) h += `<tr class="hd"><th></th>${o.cols.map((c, j) => `<th data-j="${j}" class="${o.tapHead ? "th-tap" : ""}">${c}</th>`).join("")}<th></th>${o.rl ? "<th></th>" : ""}</tr>`;
+  rows.forEach((r, i) => {
+    h += `<tr>${i === 0 ? `<td class="bl" rowspan="${m}"></td>` : ""}${r.map((v, j) => `<td class="e ${o.cls ? o.cls(i, j) : ""}" data-i="${i}" data-j="${j}"${o.tap ? ` tabindex="0" role="button" aria-label="الصف ${i + 1} العمود ${j + 1}"` : ""}>${val(v)}</td>`).join("")}${i === 0 ? `<td class="br" rowspan="${m}"></td>` : ""}${o.rl ? `<th class="rl${o.tapHead ? " th-tap" : ""}" data-i="${i}">${o.rl[i]}</th>` : ""}</tr>`;
+  });
+  return h + "</table>";
+}
+const sub = (L, i, j) => `${L.toLowerCase()}_{${i}${j}}`;
+const ordTx = (m, n) => `${m} × ${n}`;
+const cnt = (k, one, two, many) => k === 1 ? one : k === 2 ? two : `<b>${k}</b> ${many}`;
+function kinds(rows) {
+  const m = rows.length, n = rows[0].length, k = [];
+  if (m === 1) k.push("row");
+  if (n === 1) k.push("col");
+  if (m === n) k.push("sq");
+  if (rows.every(r => r.every(v => v === 0))) k.push("zero");
+  return k;
+}
+const KN = { row: "مصفوفة صف", col: "مصفوفة عمود", sq: "مصفوفة مربعة", zero: "مصفوفة صفرية" };
+function onCell(el, fn) {
+  el.addEventListener("click", e => { const td = e.target.closest("td.e"); if (td) fn(+td.dataset.i, +td.dataset.j, td); });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("td.e")) { e.preventDefault(); fn(+e.target.dataset.i, +e.target.dataset.j, e.target); } });
+}
+const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() => rnd(lo, hi)));
+
+/* ---------- 0. The stands ---------- */
+const H = { rows: [[8, -2, 5, 6], [-1, 3, -3, 6], [7, -8, 1, 4]], sel: [1, 0] };
+function hero() {
+  const m = H.rows.length, n = H.rows[0].length;
+  H.sel = [Math.min(H.sel[0], m - 1), Math.min(H.sel[1], n - 1)];
+  const [i, j] = H.sel, v = H.rows[i][j];
+  $("#hM").innerHTML = M(H.rows, { big: true, tap: true, cols: range(n).map(c => c + 1), rl: range(m).map(r => r + 1),
+    cls: (a, b) => (a === i && b === j ? "on" : a === i ? "r" : b === j ? "c" : "") });
+  const k = kinds(H.rows);
+  $("#hO").innerHTML = `<div class="big-ord">${tex(`A_{${ordTx(m, n)}}`)}</div>
+    <p>الرتبة <b>${tex(ordTx(m, n))}</b> (تُقرأ «${m} في ${n}»): ${cnt(m, "صف واحد", "صفّان", "صفوف")} و ${cnt(n, "عمود واحد", "عمودان", "أعمدة")}، وفيها ${cnt(m * n, "عنصر واحد", "عنصران", m * n <= 10 ? "عناصر" : "عنصرًا")}.</p>
+    ${k.length ? `<p class="kind">${k.map(x => KN[x]).join(" · ")}</p>` : ""}`;
+  $("#hNarr").innerHTML = T(`العنصر $a_{${i + 1}${j + 1}} = ${neg(v)}$ يقع في <b class="cb">الصف ${i + 1}</b> و<b class="cr">العمود ${j + 1}</b>. في الرمز $a_{ij}$ الرقم الأول دائمًا للصف، والثاني للعمود.`);
+}
+onCell($("#hM"), (i, j) => { H.sel = [i, j]; hero(); });
+$$("#s0 [data-d]").forEach(b => b.onclick = () => {
+  const d = b.dataset.d, m = H.rows.length, n = H.rows[0].length;
+  if (d === "r+" && m < 5) H.rows.push(range(n).map(() => rnd(-9, 20)));
+  if (d === "r-" && m > 1) H.rows.pop();
+  if (d === "c+" && n < 6) H.rows.forEach(r => r.push(rnd(-9, 20)));
+  if (d === "c-" && n > 1) H.rows.forEach(r => r.pop());
+  hero();
+});
+hero();
+
+/* ---------- 1. Order and address (example 1, checks 1A and 1B) ---------- */
+const S1 = [
+  { name: "مثال 1", L: "A", rows: [[-18, 6, 38], [9, -9, 22]], ask: [2, 1] },
+  { name: "تحقق 1A و 1B", L: "B", rows: [[10, -8], [-2, 19], [6, -1]], ask: [3, 2] },
+  { name: "مصفوفة عشوائية", L: "C", rand: true },
+];
+const A1 = { d: null, ask: null, done1: false };
+function ordOpts(m, n) {
+  const s = new Set([ordTx(m, n)]);
+  [ordTx(n, m), String(m * n), ordTx(m, n + 1), ordTx(m + 1, n), ordTx(n + 1, m)].forEach(x => s.size < 4 && s.add(x));
+  return shuffle([...s]);
+}
+function s1Draw(hl) {
+  const d = A1.d;
+  $("#aM").innerHTML = `<span class="m">${tex(`${d.L} = `)}</span>${M(d.rows, { tap: true, big: true, cls: hl })}`;
+}
+function s1Load(d) {
+  if (d.rand) { const m = rnd(2, 4); let n = rnd(2, 4); if (n === m) n = m === 4 ? 3 : m + 1; d = { ...d, rows: randRows(m, n), ask: [rnd(1, m), rnd(1, n)] }; }
+  A1.d = d; A1.ask = d.ask; A1.done1 = false;
+  const m = d.rows.length, n = d.rows[0].length;
+  s1Draw();
+  $("#aQ1").className = "piece";
+  $("#aQ1").innerHTML = `<h4>1) ما رتبة المصفوفة ${tex(d.L)}؟</h4><div class="chips">${ordOpts(m, n).map(o => `<button type="button" class="chip" data-v="${o}">${tex(o)}</button>`).join("")}</div>`;
+  $("#aQ1").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    if (A1.done1) return;
+    const ok = b.dataset.v === ordTx(m, n);
+    b.classList.add(ok ? "right" : "wrong");
+    if (ok) { A1.done1 = true; $("#aQ1").classList.add("done"); }
+    $("#aNarr").innerHTML = ok ? T(`صح. فيها ${cnt(m, "صف واحد", "صفّان", "صفوف")} و ${cnt(n, "عمود واحد", "عمودان", "أعمدة")}، فرتبتها $${ordTx(m, n)}$. الصفوف أولًا.`)
+      : T(b.dataset.v === ordTx(n, m) ? `قلبتِ الترتيب: الرتبة تبدأ <b>بعدد الصفوف</b> (الأفقية) ثم الأعمدة (الرأسية).` : `الرتبة ما هي عدد العناصر، هي «عدد الصفوف × عدد الأعمدة».`);
+  });
+  s1Ask();
+}
+function s1Ask() {
+  const [i, j] = A1.ask;
+  $("#aQ2").className = "piece";
+  $("#aQ2").innerHTML = `<h4>2) اضغطي في المصفوفة على العنصر ${tex(sub(A1.d.L, i, j))}</h4>`;
+  $("#aNarr").textContent = "";
+  s1Draw();
+}
+onCell($("#aM"), (i, j) => {
+  const [ai, aj] = A1.ask, v = A1.d.rows[i][j], L = A1.d.L;
+  if (i + 1 === ai && j + 1 === aj) {
+    s1Draw((a, b) => a === i && b === j ? "ok" : a === i ? "r" : b === j ? "c" : "");
+    $("#aQ2").classList.add("done");
+    $("#aNarr").innerHTML = T(`صح. بما أن $${sub(L, ai, aj)}$ في <b class="cb">الصف ${ai}</b> و<b class="cr">العمود ${aj}</b>، فإن قيمته $${neg(v)}$.`);
+  } else {
+    s1Draw((a, b) => a === i && b === j ? "no" : a === ai - 1 ? "r" : b === aj - 1 ? "c" : "");
+    $("#aNarr").innerHTML = T(`هذا $${sub(L, i + 1, j + 1)} = ${neg(v)}$ (الصف ${i + 1}، العمود ${j + 1}). المطلوب <b class="cb">الصف ${ai}</b> أولًا، ثم <b class="cr">العمود ${aj}</b>: لونتهم لك.`);
+  }
+});
+$("#aNew").onclick = () => {
+  const m = A1.d.rows.length, n = A1.d.rows[0].length;
+  let a; do a = [rnd(1, m), rnd(1, n)]; while (a[0] === A1.ask[0] && a[1] === A1.ask[1]);
+  A1.ask = a; s1Ask();
+};
+pickChips($("#aPick"), S1, d => d.name, d => s1Load(d));
+
+/* ---------- 2. Special names and equal matrices ---------- */
+$("#kTypes").innerHTML = [
+  ["row", "تحوي صفًا واحدًا.", [[8, -5, 2, 4]]],
+  ["col", "تحوي عمودًا واحدًا.", [[8], [-1], [3]]],
+  ["sq", "عدد صفوفها يساوي عدد أعمدتها.", [[-4, 2], [-3, 9]]],
+  ["zero", "جميع عناصرها أصفار.", [[0, 0, 0], [0, 0, 0]]],
+].map(([k, t, r]) => `<div class="type"><h4>${KN[k]}</h4><p>${t}</p><div class="mxbox">${M(r, { sm: true })}</div><p class="muted" style="font-size:13px">الرتبة ${tex(ordTx(r.length, r[0].length))}</p></div>`).join("");
+const KPOOL = [[[5, -2, 7]], [[3], [0], [-6], [1]], [[2, 7], [1, -4]], [[0, 0], [0, 0]], [[0, 0, 0]], [[6]], [[1, 2, 3], [4, 5, 6]], [[0], [0]], [[4, 0, 1], [2, -3, 5], [7, 7, 0]], [[9, 1], [0, 2], [3, 3]]];
+const K = { q: shuffle(KPOOL.slice()), k: 0, pick: new Set(), checked: false };
+function kLoad() {
+  const r = K.q[K.k % K.q.length];
+  K.pick.clear(); K.checked = false;
+  $("#kM").innerHTML = M(r);
+  $("#kC").innerHTML = ["row", "col", "sq", "zero"].map(k => `<button type="button" class="chip" data-k="${k}" aria-pressed="false">${KN[k]}</button>`).join("") + `<button type="button" class="chip" data-k="none" aria-pressed="false">ولا واحدة</button>`;
+  $("#kC").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    if (K.checked) return;
+    const k = b.dataset.k;
+    if (k === "none") { K.pick.clear(); K.pick.add("none"); }
+    else { K.pick.delete("none"); K.pick.has(k) ? K.pick.delete(k) : K.pick.add(k); }
+    $("#kC").querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", K.pick.has(x.dataset.k)));
+  });
+  $("#kNarr").textContent = "اختاري الأسماء ثم اضغطي «تحققي».";
+}
+$("#kChk").onclick = () => {
+  const r = K.q[K.k % K.q.length], m = r.length, n = r[0].length, want = kinds(r);
+  const right = want.length ? want : ["none"];
+  const ok = right.length === K.pick.size && right.every(k => K.pick.has(k));
+  K.checked = true;
+  $("#kC").querySelectorAll(".chip").forEach(x => x.classList.add(right.includes(x.dataset.k) ? "right" : K.pick.has(x.dataset.k) ? "wrong" : "x"));
+  const why = [];
+  why.push(`رتبتها $${ordTx(m, n)}$`);
+  if (m === 1) why.push("فيها صف واحد"); if (n === 1) why.push("فيها عمود واحد"); if (m === n) why.push("عدد الصفوف = عدد الأعمدة");
+  if (want.includes("zero")) why.push("وكل عناصرها أصفار");
+  $("#kNarr").innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(why.join("، "))}${want.length ? `، فهي: <b>${want.map(k => KN[k]).join(" و ")}</b>.` : `. ما ينطبق عليها أي اسم خاص.`}`;
+};
+$("#kNext").onclick = () => { K.k++; kLoad(); };
+kLoad();
+
+const EPOOL = [
+  [[[5, 6, 0], [0, 7, 2], [3, 1, 4]], [[5, 6, 0], [0, 7, 2], [3, 1, 4]]],
+  [[[1, 4], [6, -5]], [[1, 6], [4, -5]]],
+  [[[4, 3, 2], [6, 3, 5]], [[4, 6], [3, 3], [2, 5]]],
+  [[[2, -1, 0]], [[2, -1, 0]]],
+  [[[7], [3]], [[7, 3]]],
+];
+const E = { k: 0, done: false, pair: null };
+function eRand() {
+  const m = rnd(1, 3), n = rnd(2, 3), a = randRows(m, n, -5, 9), b = a.map(r => r.slice());
+  if (Math.random() < .5) { const i = rnd(0, m - 1), j = rnd(0, n - 1); b[i][j] += rnd(1, 3) * (Math.random() < .5 ? -1 : 1); }
+  return [a, b];
+}
+function eLoad() {
+  E.pair = E.k < EPOOL.length ? EPOOL[E.k] : eRand(); E.done = false;
+  const [a, b] = E.pair;
+  $("#eM").innerHTML = `${M(a)}<span class="m q">≟</span>${M(b)}`;
+  $("#eNarr").textContent = "احكمي على الزوج.";
+  ["#eYes", "#eNo"].forEach(s => $(s).className = "btn");
+}
+function eAns(say) {
+  if (E.done) return; E.done = true;
+  const [a, b] = E.pair, sameOrd = a.length === b.length && a[0].length === b[0].length;
+  const diff = sameOrd ? a.flatMap((r, i) => r.map((v, j) => v !== b[i][j] ? [i, j] : null)).filter(Boolean) : [];
+  const eq = sameOrd && !diff.length, ok = say === eq;
+  $(say ? "#eYes" : "#eNo").classList.add(ok ? "go" : "bad");
+  if (sameOrd) {
+    const c = (i, j) => diff.some(([x, y]) => x === i && y === j) ? "no" : "ok";
+    $("#eM").innerHTML = `${M(a, { cls: c })}<span class="m q">${eq ? "=" : "≠"}</span>${M(b, { cls: c })}`;
+  } else $("#eM").innerHTML = `${M(a)}<span class="m q">≠</span>${M(b)}`;
+  $("#eNarr").innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ` + T(!sameOrd
+    ? `الرتبتان مختلفتان: $${ordTx(a.length, a[0].length)}$ و $${ordTx(b.length, b[0].length)}$، فما تكونان متساويتين حتى لو كانت الأعداد نفسها.`
+    : eq ? `الرتبة نفسها $${ordTx(a.length, a[0].length)}$، وكل عنصرين متناظرين متساويان، فالمصفوفتان متساويتان.`
+      : `الرتبة نفسها، لكن ${diff.length === 1 ? "فيه عنصران متناظران مختلفان" : "فيه عناصر متناظرة مختلفة"} (بالأحمر)، فما تكونان متساويتين.`);
+}
+$("#eYes").onclick = () => eAns(true);
+$("#eNo").onclick = () => eAns(false);
+$("#eNext").onclick = () => { E.k++; eLoad(); };
+eLoad();
+
+/* ---------- 3. Organize and analyse (examples 2 and 3, check 3) ---------- */
+const S3 = [
+  { name: "إحصائيات اللاعبين (مثالا 2 و 3)", unit: "اللاعب",
+    raw: [["معاذ", [12, 24, 113, 15, 4]], ["ماجد", [18, 43, 170, 40, 11]], ["ياسر", [20, 31, 20, 30, 4]]],
+    cols: ["المباريات", "التسديدات", "التمريرات", "قطع التمريرات", "الأهداف"], sortCol: 1,
+    build: "رتّبنا اللاعبين تنازليًا حسب عدد التسديدات: ماجد 43، ثم ياسر 31، ثم معاذ 24.",
+    after: (rows) => `الرتبة $3 × 5$: 3 صفوف (لاعبين) و 5 أعمدة (إحصائيات). والعنصر $a_{23}$ في الصف 2 والعمود 3 قيمته $${rows[1][2]}$: تمريرات ياسر.`,
+    colMean: ["مجموع مباريات اللاعبين الثلاثة. نحتاجه لحساب المعدل في المباراة.", "العدد الكلي لتسديدات اللاعبين خلال جميع المباريات.", "العدد الكلي لتمريرات اللاعبين خلال جميع المباريات.", "العدد الكلي لقطع التمريرات.", "العدد الكلي لأهداف اللاعبين الثلاثة."],
+    rowMean: () => "ما له معنى: الصف يجمع أشياء مختلفة (مباريات وتسديدات وتمريرات وأهداف)، ونتيجة جمعها ما تمثل شيئًا.",
+    q: { ask: "أراد المدرب معدل تسديد اللاعب في المباراة الواحدة، فجمع عمود التسديدات $98$ وقسمه على $3$ فطلع $33$ تقريبًا. هل طريقته صحيحة؟", opts: ["لا، يقسم على مجموع المباريات $50$", "نعم، لأن عدد اللاعبين $3$"],
+      why: "لا. مجموع التسديدات $98$ ما هو لثلاث مباريات، هو لكل مباريات اللاعبين، ومجموعها $18 + 20 + 12 = 50$. فالمعدل $98 ÷ 50 = 1.96$ تسديدة في المباراة تقريبًا." } },
+  { name: "محافظات المناطق (تحقق 3)", unit: "المنطقة",
+    raw: [["الرياض", [12, 8]], ["مكة المكرمة", [9, 7]], ["المدينة المنورة", [4, 4]], ["القصيم", [5, 7]]],
+    cols: ["محافظات فئة أ", "محافظات فئة ب"], sortCol: -1,
+    build: "نظمنا المناطق كما في الجدول: كل صف منطقة، وكل عمود فئة من المحافظات.",
+    after: () => "الرتبة $4 × 2$: 4 صفوف (مناطق) و عمودان (فئتان).",
+    colMean: ["عدد محافظات الفئة أ في المناطق الأربع كلها.", "عدد محافظات الفئة ب في المناطق الأربع كلها."],
+    rowMean: (name) => `له معنى هنا: عدد محافظات منطقة ${name} من الفئتين معًا، لأن العنصرين من النوع نفسه (محافظات).`,
+    q: { ask: "في هذي المصفوفة، هل مجموع عناصر كل صف يعطي معلومة لها معنى؟", opts: ["نعم، عدد محافظات المنطقة من الفئتين", "لا، لأن الصف يجمع أشياء مختلفة"],
+      why: "نعم. العنصران في كل صف كلاهما عدد محافظات، فمجموعهما عدد محافظات المنطقة. بعكس صف اللاعب في مثال 3 اللي يجمع أنواعًا مختلفة." } },
+];
+const D = { d: null, rows: null, names: null };
+function s3Load(d) {
+  D.d = d; D.rows = null;
+  $("#dRaw").innerHTML = d.raw.map(([n, v]) => `<div class="pc"><b>${n}</b><span>${v.map((x, k) => `${x} ${d.cols[k]}`).join("، ")}</span></div>`).join("");
+  $("#dRaw").hidden = false; $("#dBuild").hidden = false;
+  $("#dM").innerHTML = ""; $("#dNarr").textContent = "اضغطي «نظّميها في مصفوفة».";
+  $("#dQ").hidden = true;
+}
+function s3Draw(hl) {
+  $("#dM").innerHTML = M(D.rows, { cols: D.d.cols, rl: D.names, tapHead: true, cls: hl });
+}
+$("#dBuild").onclick = () => {
+  const d = D.d, raw = d.sortCol < 0 ? d.raw.slice() : d.raw.slice().sort((a, b) => b[1][d.sortCol] - a[1][d.sortCol]);
+  D.rows = raw.map(r => r[1]); D.names = raw.map(r => r[0]);
+  $("#dRaw").hidden = true; $("#dBuild").hidden = true;
+  s3Draw();
+  $("#dNarr").innerHTML = T(`${d.build} ${d.after(D.rows)} اضغطي الحين على عنوان عمود أو اسم ${d.unit}.`);
+  const q = d.q;
+  $("#dQ").hidden = false; $("#dQ").className = "piece";
+  $("#dQ").innerHTML = `<h4>${T(q.ask)}</h4><div class="chips">${shuffle(q.opts.map((o, k) => ({ o, k }))).map(({ o, k }) => `<button type="button" class="chip" data-ok="${k === 0}">${T(o)}</button>`).join("")}</div><p class="why" hidden></p>`;
+  $("#dQ").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    if ($("#dQ").classList.contains("done")) return;
+    const ok = b.dataset.ok === "true";
+    $("#dQ").classList.add("done");
+    $("#dQ").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+    if (!ok) b.classList.add("wrong");
+    const w = $("#dQ .why"); w.hidden = false; w.innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(q.why)}`;
+  });
+};
+$("#dM").addEventListener("click", e => {
+  const th = e.target.closest("th.th-tap"); if (!th || !D.rows) return;
+  const d = D.d;
+  if (th.dataset.j !== undefined) {
+    const j = +th.dataset.j, col = D.rows.map(r => r[j]), s = col.reduce((a, b) => a + b, 0);
+    s3Draw((a, b) => b === j ? "c" : "dim");
+    $("#dNarr").innerHTML = T(`مجموع عمود <b>${d.cols[j]}</b>: $${col.join(" + ")} = ${s}$. ${d.colMean[j]}`);
+  } else {
+    const i = +th.dataset.i, row = D.rows[i], s = row.reduce((a, b) => a + b, 0);
+    s3Draw((a) => a === i ? "r" : "dim");
+    $("#dNarr").innerHTML = T(`مجموع صف <b>${D.names[i]}</b>: $${row.join(" + ")} = ${s}$. ${d.rowMean(D.names[i])}`);
+  }
+});
+pickChips($("#dPick"), S3, d => d.name, d => s3Load(d));
+
+/* ---------- 4. Usher game: eight rounds of three kinds ---------- */
+const G = { n: 0, right: 0, res: [], cur: null, done: false };
+const ROUNDS = 8;
+function gLamps() { $("#gLamps").innerHTML = range(ROUNDS).map(k => `<i class="${G.res[k] === true ? "on" : G.res[k] === false ? "bad" : ""}"></i>`).join(""); }
+function gMake() {
+  const L = "ABC"[rnd(0, 2)], m = rnd(2, 4), n = rnd(2, 4), rows = randRows(m, n);
+  const kind = ["tap", "order", "name"][G.n % 3];
+  let i = rnd(1, m), j = rnd(1, n);
+  if (m > 1 && n > 1 && i === j) { i = i === 1 ? 2 : 1; if (i > m) i = 1; }
+  return { L, m, n, rows, kind, i, j };
+}
+function gRound() {
+  const c = G.cur = gMake(); G.done = false;
+  $("#gNo").textContent = `الجولة ${G.n + 1} من ${ROUNDS}`;
+  $("#gNext").disabled = true; $("#gC").innerHTML = "";
+  const draw = hl => $("#gM").innerHTML = `<span class="m">${tex(`${c.L} = `)}</span>${M(c.rows, { tap: c.kind === "tap", big: true, cls: hl })}`;
+  c.draw = draw;
+  if (c.kind === "tap") {
+    $("#gAsk").innerHTML = `مشجعة تذكرتها ${tex(sub(c.L, c.i, c.j))}: اضغطي على مقعدها`;
+    draw();
+  } else if (c.kind === "order") {
+    $("#gAsk").innerHTML = `ما رتبة المدرج ${tex(c.L)}؟`;
+    draw();
+    $("#gC").innerHTML = ordOpts(c.m, c.n).map(o => `<button type="button" class="chip" data-ok="${o === ordTx(c.m, c.n)}">${tex(o)}</button>`).join("");
+  } else {
+    $("#gAsk").innerHTML = "ما عنوان المقعد المضيء؟";
+    draw((a, b) => a === c.i - 1 && b === c.j - 1 ? "on" : "");
+    const s = new Set([sub(c.L, c.i, c.j)]);
+    const cand = shuffle([[c.j, c.i], [c.i, c.j === 1 ? 2 : c.j - 1], [c.i === 1 ? 2 : c.i - 1, c.j], [c.i + 1, c.j + 1]]);
+    for (const [a, b] of cand) if (s.size < 4 && !(a === c.i && b === c.j)) s.add(sub(c.L, a, b));
+    $("#gC").innerHTML = shuffle([...s]).map(o => `<button type="button" class="chip" data-ok="${o === sub(c.L, c.i, c.j)}">${tex(o)}</button>`).join("");
+  }
+  $("#gNarr").textContent = c.kind === "tap" ? "الصف أولًا، ثم العمود." : "اختاري الإجابة.";
+}
+function gEnd(ok, msg) {
+  if (G.done) return; G.done = true;
+  G.res[G.n] = ok; if (ok) G.right++;
+  gLamps();
+  $("#gNarr").innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(msg)}`;
+  if (G.n + 1 < ROUNDS) $("#gNext").disabled = false;
+  else $("#gNarr").innerHTML += `<br><b>انتهت المباراة: ${G.right} من ${ROUNDS}${G.right === ROUNDS ? " 🏟️ كل الكشافات اشتغلت!" : ""}</b>`;
+}
+onCell($("#gM"), (i, j) => {
+  const c = G.cur; if (c.kind !== "tap" || G.done) return;
+  const ok = i + 1 === c.i && j + 1 === c.j;
+  c.draw((a, b) => a === c.i - 1 && b === c.j - 1 ? "ok" : a === i && b === j ? "no" : "");
+  gEnd(ok, ok ? `المقعد $${sub(c.L, c.i, c.j)}$ في الصف ${c.i} والعمود ${c.j}.` : `ضغطتِ $${sub(c.L, i + 1, j + 1)}$. المطلوب الصف ${c.i} ثم العمود ${c.j} (بالأخضر).`);
+});
+$("#gC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || G.done) return;
+  const c = G.cur, ok = b.dataset.ok === "true";
+  $("#gC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  gEnd(ok, c.kind === "order" ? `فيه ${cnt(c.m, "صف واحد", "صفّان", "صفوف")} و ${cnt(c.n, "عمود واحد", "عمودان", "أعمدة")}، فالرتبة $${ordTx(c.m, c.n)}$.` : `المقعد المضيء في الصف ${c.i} والعمود ${c.j}، فعنوانه $${sub(c.L, c.i, c.j)}$.`);
+});
+$("#gNext").onclick = () => { G.n++; gRound(); };
+$("#gReset").onclick = () => { Object.assign(G, { n: 0, right: 0, res: [] }); gLamps(); gRound(); };
+gLamps(); gRound();
+
+/* ---------- 5. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const QA = [[1, -6, "x", -4], [-2, 3, -1, 9], [5, -8, 2, 12]];
+const farm = `<table class="ftbl"><tr><th>المزرعة</th><th>خيار</th><th>كوسة</th><th>باذنجان</th><th>طماطم</th></tr><tr><td>1</td><td>540</td><td>570</td><td>488</td><td>500</td></tr><tr><td>2</td><td>850</td><td>1015</td><td>800</td><td>820</td></tr></table>`;
+const QUIZ = [
+  { q: () => `حدّدي رتبة المصفوفة ${M([[1, 4, -4, 0], [-2, 3, 6, -8]], { sm: true })}`, ref: "تأكد 1",
+    opts: ["$2 × 4$", "$4 × 2$", "$8$", "$2 × 3$"], why: "فيها صفّان و 4 أعمدة، فرتبتها $2 × 4$." },
+  { q: () => `حدّدي رتبة المصفوفة ${M([[1], [-2], [5], [-7]], { sm: true })}`, ref: "تأكد 2",
+    opts: ["$4 × 1$", "$1 × 4$", "$4$", "$4 × 4$"], why: "فيها 4 صفوف وعمود واحد، فرتبتها $4 × 1$، وهي مصفوفة عمود." },
+  { q: () => `حدّدي رتبة المصفوفة ${M([[-1, 4], [2, 9], [17, 21]], { sm: true })}`, ref: "تأكد 3",
+    opts: ["$3 × 2$", "$2 × 3$", "$6$", "$3 × 3$"], why: "فيها 3 صفوف وعمودان، فرتبتها $3 × 2$." },
+  { q: () => `إذا كانت $A = $ ${M(QA, { sm: true })} ، فما قيمة $a_{32}$؟`, ref: "تأكد 4",
+    opts: ["$-8$", "$-1$", "$3$", "$2$"], why: "$a_{32}$ في الصف 3 والعمود 2، وقيمته $-8$. (و $-1$ هو $a_{23}$: الترتيب مقلوب.)" },
+  { q: () => `إذا كانت $A = $ ${M(QA, { sm: true })} ، فما قيمة $a_{24}$؟`, ref: "تأكد 7",
+    opts: ["$9$", "$12$", "$-4$", "ما له وجود"], why: "$a_{24}$ في الصف 2 والعمود 4، وقيمته $9$." },
+  { q: () => `يبين الجدول عدد صناديق الخضراوات المنتجة في مزرعتين في أحد المواسم. بعد تنظيمها في مصفوفة وجمع كل عمود، ما النوع الأقل إنتاجًا؟ ${farm}`, ref: "تأكد 8b",
+    opts: ["الباذنجان: $1288$ صندوقًا", "الطماطم: $1320$ صندوقًا", "الخيار: $1390$ صندوقًا", "الكوسة: $1585$ صندوقًا"],
+    why: "مجموع كل عمود: خيار $540 + 850 = 1390$، كوسة $1585$، باذنجان $488 + 800 = 1288$، طماطم $1320$. الأقل الباذنجان." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q())} <span class="muted" style="font-size:13px">(${it.ref})</span></div>
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "🏟️ هدف!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("matrices-intro", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>
