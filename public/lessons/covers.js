@@ -47,11 +47,19 @@
 .t-workshop .cover { background: radial-gradient(120% 120% at 85% 0%, #15803d, #14532d 55%, #052e16); }
 .t-kitchen .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
 .t-glasstable .cover { background: radial-gradient(120% 120% at 85% 0%, #4f46e5, #312e81 55%, #1e1b4b); }
+.t-lifeguard .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #0c4a6e 55%, #082f49); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  lifeguard: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#0c4a6e"/>
+    <path d="M0 40 q40 -8 80 0 t80 0 t80 0 t80 0 M0 80 q40 -8 80 0 t80 0 t80 0 t80 0 M0 120 q40 -8 80 0 t80 0 t80 0 t80 0" fill="none" stroke="rgba(186,230,253,.25)" stroke-width="3"/>
+    <polygon points="110,30 40,128 262,128" fill="rgba(255,255,255,.08)"/>
+    <line x1="40" y1="128" x2="262" y2="128" stroke="#fb923c" stroke-width="5"/><line x1="110" y1="30" x2="40" y2="128" stroke="#2dd4bf" stroke-width="4"/><line x1="110" y1="30" x2="262" y2="128" stroke="#c4b5fd" stroke-width="4"/>
+    <rect x="101" y="6" width="18" height="26" rx="3" fill="#ef4444" stroke="#fff" stroke-width="2"/><circle cx="40" cy="128" r="8" fill="#fde047"/><circle cx="262" cy="128" r="8" fill="#fde047"/>
+  </svg>`,
   glasstable: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#1e1b4b"/>
     <polygon points="55,110 255,110 120,18" fill="rgba(165,243,252,.25)" stroke="#a5f3fc" stroke-width="3"/>
