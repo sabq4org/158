@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دروس الرياضيات التفاعلية</title>
+<meta name="description" content="دروس رياضيات تفاعلية للمرحلة الثانوية، مصنّفة حسب الصف والفصل. افتحي أي درس واشرحي منه مباشرة.">
+<meta property="og:title" content="دروس الرياضيات التفاعلية">
+<meta property="og:description" content="دروس رياضيات تفاعلية للمرحلة الثانوية، مصنّفة حسب الصف والفصل. افتحي أي درس واشرحي منه مباشرة.">
+<meta name="theme-color" content="#0d3f3d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* A teacher's public page: every lesson she gave, by grade and chapter, for other teachers to open and teach from. */
+:root {
+  --bg: #f4f7f6; --card: #ffffff; --ink: #12302e; --muted: #5b6f6d; --line: #dbe5e3; --accent: #0f766e; --gold: #b7791f;
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0e1716; --card: #16211f; --ink: #e6f0ee; --muted: #9db1ae; --line: #26332f; --accent: #2bb3a4; --gold: #f0b45a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.75; font-size: 16px; }
+a { color: inherit; }
+
+.hero { background: linear-gradient(160deg, #0d3f3d, #145c57 60%, #1b7a72); color: #fff; padding: 18px 16px 76px; position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: auto -60px -120px auto; width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.12), transparent 70%); pointer-events: none; }
+.hero .bar { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+.hero .logo { height: 50px; width: auto; background: #fff; border-radius: 12px; padding: 4px 8px; }
+.hero .copy { max-width: 1080px; margin: 26px auto 0; position: relative; z-index: 1; }
+.hero .kicker { display: inline-block; font-size: 13.5px; font-weight: 600; background: rgba(255,255,255,.14); border-radius: 99px; padding: 2px 12px; }
+.hero h1 { margin: 10px 0 0; font-size: clamp(28px, 5.4vw, 44px); line-height: 1.25; }
+.hero p { margin: 8px 0 0; max-width: 62ch; opacity: .9; }
+.hero .by { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; }
+.hero .by b { font-weight: 700; }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.stats span { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 4px 12px; font-size: 14px; }
+.stats b { font-size: 18px; margin-inline-end: 4px; }
+
+main { max-width: 1080px; margin: -50px auto 0; padding: 0 16px 40px; position: relative; z-index: 2; }
+
+.tools { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px; box-shadow: 0 10px 30px -18px rgba(13, 63, 61, .45);
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: inherit; font-size: 15px; font-weight: 600; border: 1.5px solid var(--line); background: none; color: var(--ink); border-radius: 99px; padding: 5px 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.search { flex: 1; min-width: 180px; font: inherit; font-size: 15px; padding: 7px 14px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+.search:focus, .chip:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn { font: inherit; font-weight: 700; font-size: 15px; border: 0; border-radius: 10px; padding: 7px 16px; background: var(--accent); color: #fff; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.btn.ghost { background: none; color: var(--ink); border: 1.5px solid var(--line); }
+
+.grade { margin-top: 34px; }
+.grade > h2 { font-size: 23px; margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.grade > h2 small { color: var(--muted); font-weight: 500; font-size: 14px; }
+.chapter { margin-top: 14px; }
+.chapter > h3 { font-size: 16px; color: var(--muted); font-weight: 600; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.chapter > h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+
+.lesson { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.lesson:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -22px rgba(13, 63, 61, .5); }
+.cover { height: 150px; position: relative; overflow: hidden; display: block; }
+.cover .tag { position: absolute; top: 12px; inset-inline-start: 12px; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: rgba(255,255,255,.9); color: #12302e; }
+.cover .alt { position: absolute; top: 12px; inset-inline-end: 12px; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: #b7791f; color: #fff; }
+.body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.body .ref { color: var(--muted); font-size: 13px; }
+.body h4 { margin: 0; font-size: 21px; line-height: 1.35; }
+.body h5 { margin: 0; font-size: 15px; color: var(--accent); font-weight: 600; }
+.body p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.body p.open { -webkit-line-clamp: unset; }
+.more { font: inherit; font-size: 13.5px; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; align-self: flex-start; font-weight: 600; }
+.acts { margin-top: auto; padding-top: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.acts .q { width: 100%; font-size: 13px; color: var(--muted); }
+
+.how { margin-top: 40px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+.how h2 { margin: 0 0 8px; font-size: 18px; }
+.how ol { margin: 0; padding-inline-start: 22px; color: var(--muted); }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+.empty { color: var(--muted); padding: 24px; text-align: center; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #12302e; color: #fff; padding: 8px 18px; border-radius: 12px; font-size: 15px;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); transition: opacity .3s; z-index: 10; }
+.toast.off { opacity: 0; pointer-events: none; }
+
+@media (max-width: 600px) {
+  .hero .logo { height: 42px; }
+  .tools { border-radius: 16px; }
+  .tools .btn { width: 100%; justify-content: center; }
+  .search { width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="bar">
+    <img class="logo" src="/img/moe.webp" alt="وزارة التعليم" width="67" height="50">
+    <img class="logo" src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة" width="57" height="50">
+  </div>
+  <div class="copy">
+    <span class="kicker">دروس تفاعلية · المرحلة الثانوية</span>
+    <h1>دروس الرياضيات التفاعلية</h1>
+    <p>كل درس صفحة تفاعلية كاملة: فكرة من واقعنا، وتجارب تسحب فيها الطالبة وتكتشف، وأمثلة الكتاب خطوة بخطوة، وفي آخره اختبار قصير. افتحي أي درس واشرحي منه في فصلك مباشرة.</p>
+    <div class="by"><span>إعداد المعلمة <b id="teacher">فائزة محمد جبوع</b></span><span>الثانوية الثامنة والخمسون بعد المائة</span></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main>
+  <section class="tools">
+    <div class="chips" id="chips" role="group" aria-label="الصف"></div>
+    <input class="search" id="q" type="search" placeholder="ابحثي باسم الدرس أو موضوعه" aria-label="بحث في الدروس">
+    <button class="btn" type="button" id="share">🔗 شاركي الصفحة</button>
+  </section>
+  <div id="list"><p class="empty">جاري تحميل الدروس…</p></div>
+  <section class="how">
+    <h2>طريقة الاستخدام</h2>
+    <ol>
+      <li>افتحي الدرس على شاشة الفصل واشرحي منه، أو انسخي رابطه وأرسليه لطالباتك يتدربن عليه من الجوال.</li>
+      <li>الاختبار في آخر كل درس للتجربة هنا، وما تنحفظ فيه أي درجة.</li>
+      <li>الدروس مرتبة حسب كتاب الرياضيات، ورقم الدرس وصفحاته مكتوبة على كل بطاقة.</li>
+    </ol>
+  </section>
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · الرياضيات</p>
+</main>
+
+<script src="/lessons/covers.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const PATH = location.pathname.replace(/^\/|\/$/g, "");
+// Arabic letters that are written several ways, so a search finds «أقصر» from «اقصر».
+const fold = s => String(s ?? "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+const count = n => `${n} ${n > 2 && n < 11 ? "دروس" : n === 2 ? "درسان" : n === 1 ? "درس" : "درسًا"}`;
+let lessons = [], grade = 0, query = "";
+
+function toast(text) {
+  document.querySelector(".toast")?.remove();
+  const t = document.createElement("div"); t.className = "toast off"; t.setAttribute("role", "status"); t.textContent = text;
+  document.body.appendChild(t); requestAnimationFrame(() => t.classList.remove("off"));
+  setTimeout(() => { t.classList.add("off"); setTimeout(() => t.remove(), 400); }, 2600);
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const a = document.createElement("textarea"); a.value = text; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} a.remove(); return ok;
+  }
+}
+const linkOf = l => `${location.origin}/lessons/${encodeURIComponent(l.key)}?share=1`;
+
+// Two lessons on the same section of the book: the second is another take on it.
+function markAlternates() {
+  const seen = new Set();
+  for (const l of lessons) { const k = `${l.grade}|${l.ref}`; l.alt = seen.has(k); seen.add(k); }
+}
+
+function card(l) {
+  return `<article class="lesson t-${esc(l.theme)}">
+    <a class="cover" href="${esc(linkOf(l))}" target="_blank" rel="noopener" aria-label="افتحي درس ${esc(l.name)}">${COVERS[l.theme] || ""}<span class="tag">الدرس <bdi dir="ltr">${esc(l.ref)}</bdi></span>${l.alt ? '<span class="alt">فكرة ثانية للدرس</span>' : ""}</a>
+    <div class="body">
+      <span class="ref">${esc(l.book)}${l.pages ? ` · صفحات <bdi dir="ltr">${esc(l.pages)}</bdi>` : ""}</span>
+      <h4>${esc(l.name)}</h4>
+      ${l.name !== l.title ? `<h5>${esc(l.title)}</h5>` : ""}
+      <p>${esc(l.about)}</p>
+      <button class="more" type="button" hidden>اقرئي أكثر</button>
+      <div class="acts">
+        <span class="q">📝 ${esc(l.quiz)}</span>
+        <a class="btn" href="${esc(linkOf(l))}" target="_blank" rel="noopener">افتحي الدرس ←</a>
+        <button class="btn ghost" type="button" data-copy="${esc(l.key)}">نسخ الرابط</button>
+      </div>
+    </div></article>`;
+}
+
+function draw() {
+  const q = fold(query.trim());
+  const shown = lessons.filter(l => (!grade || l.grade === grade) && (!q || fold(`${l.name} ${l.title} ${l.about} ${l.ref}`).includes(q)));
+  if (!shown.length) { $("#list").innerHTML = `<p class="empty">${q ? "ما لقينا درسًا بهذا الاسم. جربي كلمة ثانية." : "ما فيه دروس هنا للحين."}</p>`; return; }
+  const grades = [...new Set(shown.map(l => l.grade))].sort((a, b) => a - b);
+  $("#list").innerHTML = grades.map(g => {
+    const inG = shown.filter(l => l.grade === g);
+    const chapters = [...new Set(inG.map(l => `${l.book}|${l.chapter}`))];
+    return `<section class="grade"><h2>${esc(inG[0].gradeLabel)} <small>${count(inG.length)}</small></h2>
+      ${chapters.map(c => {
+        const list = inG.filter(l => `${l.book}|${l.chapter}` === c);
+        return `<div class="chapter"><h3>${esc(list[0].book)}${list[0].chapter ? ` · الفصل ${list[0].chapter}` : ""}</h3><div class="grid">${list.map(card).join("")}</div></div>`;
+      }).join("")}</section>`;
+  }).join("");
+  // «اقرئي أكثر» only under a description the card cuts short.
+  for (const p of document.querySelectorAll(".body p")) {
+    const more = p.nextElementSibling;
+    if (p.scrollHeight > p.clientHeight + 2) { more.hidden = false; more.onclick = () => { const open = p.classList.toggle("open"); more.textContent = open ? "أقل" : "اقرئي أكثر"; }; }
+  }
+}
+
+function drawChips() {
+  const grades = [...new Set(lessons.map(l => l.grade))].sort((a, b) => a - b);
+  const opts = [[0, "كل الصفوف"], ...grades.map(g => [g, lessons.find(l => l.grade === g).gradeLabel])];
+  $("#chips").innerHTML = opts.map(([g, label]) => `<button class="chip" type="button" data-g="${g}" aria-pressed="${g === grade}">${esc(label)}</button>`).join("");
+  $("#stats").innerHTML = `<span><b>${lessons.length}</b>درسًا تفاعليًا</span>` +
+    grades.map(g => `<span><b>${lessons.filter(l => l.grade === g).length}</b>${esc(lessons.find(l => l.grade === g).gradeLabel)}</span>`).join("");
+}
+
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  grade = Number(b.dataset.g);
+  for (const c of document.querySelectorAll(".chip")) c.setAttribute("aria-pressed", String(c === b));
+  draw();
+});
+$("#q").addEventListener("input", e => { query = e.target.value; draw(); });
+$("#list").addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  const l = lessons.find(x => x.key === b.dataset.copy);
+  toast(await copy(linkOf(l)) ? `✅ نسخنا رابط «${l.name}»` : "ما قدرنا ننسخ الرابط. افتحي الدرس وانسخيه من المتصفح.");
+});
+$("#share").addEventListener("click", async () => {
+  const url = `${location.origin}/${PATH}`, title = document.title;
+  if (navigator.share) { try { await navigator.share({ title, text: `${title}: دروس تفاعلية جاهزة للشرح`, url }); return; } catch (x) { if (x.name === "AbortError") return; } }
+  toast(await copy(url) ? "✅ نسخنا رابط الصفحة" : url);
+});
+
+(async () => {
+  try {
+    const r = await fetch(`/api/showcase/${encodeURIComponent(PATH)}`);
+    if (!r.ok) throw new Error(String(r.status));
+    const d = await r.json();
+    lessons = d.lessons || [];
+    if (d.teacher) { $("#teacher").textContent = d.teacher; document.title = `دروس الرياضيات التفاعلية · ${d.teacher}`; }
+  } catch { $("#list").innerHTML = '<p class="empty">تعذّر تحميل الدروس. حدّثي الصفحة.</p>'; return; }
+  lessons.sort((a, b) => a.grade - b.grade || String(a.ref).localeCompare(String(b.ref), "en", { numeric: true }));
+  markAlternates(); drawChips(); draw();
+})();
+</script>
+</body>
+</html>
