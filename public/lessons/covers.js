@@ -48,11 +48,18 @@
 .t-kitchen .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
 .t-glasstable .cover { background: radial-gradient(120% 120% at 85% 0%, #4f46e5, #312e81 55%, #1e1b4b); }
 .t-lifeguard .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #0c4a6e 55%, #082f49); }
+.t-sale .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #831843 55%, #500724); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  sale: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#3b0a2a"/>
+    <path d="M70 30 h90 l40 40 l-40 40 h-90 z" fill="#f472b6" stroke="#fff" stroke-width="3"/><circle cx="175" cy="70" r="7" fill="#3b0a2a"/>
+    <text x="115" y="84" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="sans-serif">25%</text>
+    <line x1="215" y1="30" x2="275" y2="120" stroke="#fde047" stroke-width="6"/><line x1="275" y1="30" x2="215" y2="120" stroke="#fde047" stroke-width="6"/>
+  </svg>`,
   lifeguard: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#0c4a6e"/>
     <path d="M0 40 q40 -8 80 0 t80 0 t80 0 t80 0 M0 80 q40 -8 80 0 t80 0 t80 0 t80 0 M0 120 q40 -8 80 0 t80 0 t80 0 t80 0" fill="none" stroke="rgba(186,230,253,.25)" stroke-width="3"/>
