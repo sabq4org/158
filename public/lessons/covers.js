@@ -54,11 +54,18 @@
 .t-honey .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #713f12 55%, #422006); }
 .t-court .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #7c2d12 55%, #431407); }
 .t-tools .cover { background: radial-gradient(120% 120% at 85% 0%, #4338ca, #312e81 55%, #1e1b4b); }
+.t-board .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #075985 55%, #0c2a3e); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  board: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#0c2a3e"/>
+    <line x1="150" y1="0" x2="150" y2="22" stroke="#7dd3fc" stroke-width="2"/>
+    <rect x="85" y="22" width="130" height="95" rx="3" fill="#075985" stroke="#e0f2fe" stroke-width="6"/>
+    <line x1="88" y1="25" x2="212" y2="114" stroke="#4ade80" stroke-width="3"/><line x1="212" y1="25" x2="88" y2="114" stroke="#4ade80" stroke-width="3"/>
+  </svg>`,
   tools: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#1e1b4b"/>
     <rect x="70" y="105" width="160" height="30" rx="4" fill="#4338ca"/>
