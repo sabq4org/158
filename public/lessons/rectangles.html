@@ -817,7 +817,8 @@ function gMake() {
       opts: uniq([90 - a, a, 180 - a, 90]).map((x, j) => ({ h: tex(`${x}°`), ok: j === 0 })), why: T(`زاوية المستطيل قائمة: $90° - ${a}° = ${90 - a}°$.`) };
   }
   if (t === 2) {
-    const p = rnd(2, 5), r = rnd(1, p - 1), x = rnd(2, 12), q = rnd(1, 9), s2 = (p - r) * x - q, e1 = `${p}x − ${q}`, e2 = `${r === 1 ? "" : r}x + ${s2}`;
+    /* q < p·x keeps the common diagonal length p·x − q positive */
+    const p = rnd(2, 5), r = rnd(1, p - 1), x = rnd(2, 12), q = rnd(1, Math.min(9, p * x - 1)), s2 = (p - r) * x - q, e1 = `${p}x − ${q}`, e2 = `${r === 1 ? "" : r}x` + (s2 > 0 ? ` + ${s2}` : s2 < 0 ? ` − ${-s2}` : "");
     return { ask: T(`قطرا المستطيل $ABCD$: $AC = ${e1}$ و $BD = ${e2}$. أوجدي $x$.`), fig: () => "", opts: uniq([x, x + 1, x - 1 || x + 2, 2 * x]).map((v, j) => ({ h: tex(`x = ${v}`), ok: j === 0 })),
       why: T(`قطرا المستطيل متطابقان: $${p}x - ${q} = ${e2}$ ⇒ $x = ${x}$.`) };
   }

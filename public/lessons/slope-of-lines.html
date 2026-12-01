@@ -692,6 +692,8 @@ function gMake() {
     const p = rnd(1, 3) * (Math.random() < .5 ? -1 : 1), q = rnd(1, 3), r = rnd(0, 2);
     const v2 = r === 0 ? [q, p] : r === 1 ? [-p, q] : [q + 1, p];
     const P = [rnd(-5, -2), rnd(-2, 2)], Q = [P[0] + q, P[1] + p], Rr = [rnd(0, 2), rnd(-3, 0)], S = [Rr[0] + v2[0], Rr[1] + v2[1]];
+    /* parallel lines must not be the same line */
+    if (r === 0 && (Rr[0] - P[0]) * p - (Rr[1] - P[1]) * q === 0) { Rr[1]++; S[1]++; }
     const d = { P, Q, R: Rr, S, n: ["A", "B", "C", "D"] }, rr = relOf(slP(P, Q), slP(Rr, S));
     return { ask: `${tex(`A${pt(P)}, B${pt(Q)}, C${pt(Rr)}, D${pt(S)}`)}: ما العلاقة بين ${tex("AB")} و ${tex("CD")}؟`, html: `<div class="gridbox sm">${relFig(d)}</div>`,
       opts: REL.map((h, j) => ({ h, ok: j === rr })), fixed: true, why: relWork(P, Q, Rr, S, d.n) };
