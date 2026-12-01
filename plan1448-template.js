@@ -127,13 +127,14 @@ function build({ info = {}, programs = [], followup = [], swot = [], committees 
   };
   meta.n_officer = { name: info.planHead || "", work: "رئيسة لجنة التخطيط", phone: "", email: "", executor: "", principal: info.principal || "" };
 
-  // A program's follow-up: done when every semester row is done, otherwise the furthest-behind state recorded.
+  // A program's follow-up: done only when every semester row is done; not done wins; anything else recorded is in progress.
   const statusOf = id => {
-    const s = followup.filter(f => f.data.program === String(id)).map(f => f.data.status).filter(Boolean);
-    if (!s.length) return "";
+    // A semester not yet recorded keeps the program from counting as done.
+    const s = followup.filter(f => f.data.program === String(id)).map(f => f.data.status || "");
+    if (!s.some(Boolean)) return "";
     if (s.includes("لم يُنفّذ")) return "لم يُنفّذ";
-    if (s.includes("جارٍ التنفيذ")) return "جارٍ التنفيذ";
-    return s.every(x => x === "نُفّذ") ? "نُفّذ" : "";
+    if (s.every(x => x === "نُفّذ")) return "نُفّذ";
+    return "جارٍ التنفيذ";
   };
   const progs = programs.map(p => {
     const d = p.data, [from, to] = weeks(d.period);

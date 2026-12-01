@@ -85,7 +85,7 @@
     n_vmv: [{ k: "vision", l: "الرؤية", t: "textarea", full: true }, { k: "mission", l: "الرسالة", t: "textarea", full: true }, { k: "values", l: "القيم", t: "textarea", full: true }],
     n_moe: [{ k: "lines", l: "الأهداف (كل هدف في سطر)", t: "textarea", rows: 12, full: true }],
     n_sources: [{ k: "lines", l: "المصادر (كل مصدر في سطر)", t: "textarea", rows: 7, full: true }],
-    n_goals: [{ k: "domains", l: "مجالات الخطة (كل مجال في سطر)", t: "textarea", rows: 5, full: true }, { k: "general", l: "الأهداف العامة (كل هدف في سطر، والترتيب يحدد رقمه)", t: "textarea", rows: 6, full: true }],
+    n_goals: [{ k: "domains", l: "مجالات الخطة (كل مجال في سطر)", t: "textarea", rows: 5, full: true }],
   };
   const INFO = [["school", "اسم المدرسة"], ["office", "إدارة التعليم"], ["kind", "نوع الدراسة"], ["code", "الرقم الوزاري"], ["stage", "المرحلة الدراسية"], ["shared", "مستقلة / مشتركة"],
     ["rating", "الأداء العام في التقويم المدرسي"], ["students", "عدد الطالبات"], ["deputies", "عدد الوكيلات بالمدرسة"], ["admins", "عدد شاغلات الوظائف الإدارية"],
@@ -421,6 +421,8 @@
         const data = await dialog(`${act === "follow" ? "متابعة تنفيذ" : "بيان عدم تنفيذ"}: ${it.data.name}`, FIELDS[act], it.data);
         if (!data) return;
         await saveItem(it, { ...it.data, ...data }); toast("انحفظ");
+      } else if (act === "meta" && b.dataset.sec === "n_goals") {
+        await editGoals();
       } else if (act === "meta") {
         const sec = b.dataset.sec, data = await dialog("تعديل", META_FIELDS[sec], meta(sec));
         if (!data) return;
@@ -441,6 +443,30 @@
       renderAll();
     } catch (err) { if (err.message !== "unauthorized") toast(err.message); }
   });
+
+  // The general goals are numbered by their order, and detailed goals and programs keep that number. Each goal is its own
+  // field: emptying one removes it, and every row pointing at a later goal is renumbered so it stays on the same goal.
+  // A goal that still has detailed goals or programs cannot be removed.
+  async function editGoals() {
+    const g = general();
+    const fields = [...META_FIELDS.n_goals, ...g.map((t, i) => ({ k: `g${i + 1}`, l: `الهدف العام ${i + 1}`, full: true })), { k: "gnew", l: "إضافة هدف عام جديد (اختياري)", full: true }];
+    const data = await dialog("مجالات الخطة والأهداف العامة", fields, { domains: meta("n_goals").domains, ...Object.fromEntries(g.map((t, i) => [`g${i + 1}`, t])) });
+    if (!data) return;
+    const used = n => details().some(d => d.data.goal === n) || progs().some(p => p.data.goal === n);
+    const map = {}, next = [];
+    g.forEach((_, i) => {
+      const v = data[`g${i + 1}`], n = String(i + 1);
+      if (v) { next.push(v); map[n] = String(next.length); } else if (used(n)) throw new Error(`الهدف ${n} مرتبط بأهداف تفصيلية أو برامج: انقليها أو احذفيها أولًا`);
+    });
+    if (data.gnew) next.push(data.gnew);
+    const r = await api("/plan/meta/n_goals", json("PUT", { data: strip({ ...meta("n_goals"), domains: data.domains, general: next.join("\n") }) }));
+    S.meta.n_goals = r.data;
+    for (const it of [...details(), ...progs()]) {
+      const to = map[it.data.goal];
+      if (it.data.goal && to && to !== it.data.goal) await saveItem(it, { ...it.data, goal: to });
+    }
+    toast("انحفظ");
+  }
 
   $("#main").addEventListener("change", async e => {
     const sel = e.target.closest("select[data-status]");
