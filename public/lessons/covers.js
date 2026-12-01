@@ -36,11 +36,18 @@
 .t-road .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #2e1065 55%, #1a0638); }
 .t-bus .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #164e63 55%, #082f3a); }
 .t-phone .cover { background: radial-gradient(120% 120% at 85% 0%, #047857, #064e3b 55%, #022c22); }
+.t-detective .cover { background: radial-gradient(120% 120% at 85% 0%, #57534e, #292524 55%, #1c1917); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  detective: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g transform="rotate(-4 80 70)"><rect x="40" y="30" width="80" height="90" rx="6" fill="#f5e6c8"/><circle cx="80" cy="62" r="18" fill="#3b2a14"/><rect x="56" y="88" width="48" height="6" rx="3" fill="#3b2a14" opacity=".5"/></g>
+    <g transform="rotate(5 210 70)"><rect x="170" y="28" width="80" height="90" rx="6" fill="#f5e6c8"/><circle cx="210" cy="60" r="18" fill="#3b2a14"/><path d="M182 40 L238 104 M238 40 L182 104" stroke="#dc2626" stroke-width="6" stroke-linecap="round" opacity=".85"/></g>
+    <path d="M80 30 Q145 8 210 28" stroke="#dc2626" stroke-width="2" fill="none"/><circle cx="80" cy="30" r="5" fill="#dc2626"/><circle cx="210" cy="28" r="5" fill="#dc2626"/>
+    <circle cx="140" cy="118" r="16" fill="none" stroke="#fde68a" stroke-width="4"/><line x1="152" y1="130" x2="166" y2="144" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/>
+  </svg>`,
   phone: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect x="96" y="14" width="108" height="124" rx="16" fill="#052e22" stroke="#34d399" stroke-opacity=".5"/>
     <rect x="106" y="24" width="88" height="34" rx="8" fill="#0b3d2e"/><text x="150" y="46" font-family="Times New Roman" font-size="17" fill="#fde68a" text-anchor="middle" font-style="italic">p → q</text>
