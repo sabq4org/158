@@ -520,6 +520,7 @@ const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() 
 
 /* ---------- Statements and truth values ----------
    An expression is a short string in p q r s ~ ∧ ∨ ( ); ev() evaluates it for given values. */
+$$(".lead .m, .plate .m").forEach(m => { if (!m.children.length) m.outerHTML = tex(m.textContent); });
 const ev = (e, v) => Function("v", "return " + e.replace(/∧/g, "&&").replace(/∨/g, "||").replace(/~/g, "!").replace(/[pqrs]/g, m => "v." + m))(v);
 const TF = b => b ? "T" : "F";
 const tw = b => b ? "صائبة" : "خاطئة";

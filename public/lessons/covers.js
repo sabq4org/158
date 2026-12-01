@@ -35,11 +35,18 @@
 .t-reserve .cover { background: radial-gradient(120% 120% at 85% 0%, #9a3412, #431407 55%, #1c0a03); }
 .t-road .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #2e1065 55%, #1a0638); }
 .t-bus .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #164e63 55%, #082f3a); }
+.t-phone .cover { background: radial-gradient(120% 120% at 85% 0%, #047857, #064e3b 55%, #022c22); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  phone: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="96" y="14" width="108" height="124" rx="16" fill="#052e22" stroke="#34d399" stroke-opacity=".5"/>
+    <rect x="106" y="24" width="88" height="34" rx="8" fill="#0b3d2e"/><text x="150" y="46" font-family="Times New Roman" font-size="17" fill="#fde68a" text-anchor="middle" font-style="italic">p → q</text>
+    <g fill="#a7f3d0" fill-opacity=".8">${[0, 1, 2].map(r => [0, 1, 2].map(c => `<circle cx="${122 + c * 28}" cy="${76 + r * 20}" r="7"/>`).join("")).join("")}</g>
+    <g stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"><path d="M222 50 q12 14 0 28"/><path d="M232 42 q20 22 0 44"/></g>
+  </svg>`,
   bus: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect x="30" y="22" width="150" height="96" rx="10" fill="#0b1a1f" stroke="#22d3ee" stroke-opacity=".5"/>
     <g font-family="IBM Plex Sans Arabic" font-size="15" fill="#fde68a"><text x="48" y="46">8:30</text><text x="48" y="66">9:10</text><text x="48" y="86">9:50</text><text x="48" y="106" fill="#fff">؟</text></g>
