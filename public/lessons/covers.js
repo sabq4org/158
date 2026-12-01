@@ -40,11 +40,19 @@
 .t-scale .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #422006 55%, #1c0f02); }
 .t-fabric .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #500724 55%, #2a0414); }
 .t-crossroads .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
+.t-railway .cover { background: radial-gradient(120% 120% at 85% 0%, #475569, #1e293b 55%, #0f172a); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  railway: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1f2937"/>
+    <g fill="#78350f"><rect x="6" y="40" width="8" height="70" rx="2"/><rect x="28" y="40" width="8" height="70" rx="2"/><rect x="50" y="40" width="8" height="70" rx="2"/><rect x="72" y="40" width="8" height="70" rx="2"/><rect x="94" y="40" width="8" height="70" rx="2"/><rect x="116" y="40" width="8" height="70" rx="2"/><rect x="138" y="40" width="8" height="70" rx="2"/><rect x="160" y="40" width="8" height="70" rx="2"/><rect x="182" y="40" width="8" height="70" rx="2"/><rect x="204" y="40" width="8" height="70" rx="2"/><rect x="226" y="40" width="8" height="70" rx="2"/><rect x="248" y="40" width="8" height="70" rx="2"/><rect x="270" y="40" width="8" height="70" rx="2"/><rect x="292" y="40" width="8" height="70" rx="2"/></g>
+    <line x1="110" y1="170" x2="200" y2="-20" stroke="#64748b" stroke-width="30"/><line x1="110" y1="170" x2="200" y2="-20" stroke="#f8fafc" stroke-width="2" stroke-dasharray="10 9"/>
+    <line x1="0" y1="46" x2="300" y2="46" stroke="#e2e8f0" stroke-width="4"/><line x1="0" y1="104" x2="300" y2="104" stroke="#e2e8f0" stroke-width="4"/>
+    <path d="M166 46 L196 46 A30 30 0 0 0 179 19 Z" fill="#fbbf24" opacity=".8"/><path d="M138 104 L108 104 A30 30 0 0 0 125 131 Z" fill="#fbbf24" opacity=".8"/>
+  </svg>`,
   crossroads: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#1e293b"/>
     <line x1="0" y1="80" x2="300" y2="80" stroke="#64748b" stroke-width="30"/><line x1="60" y1="170" x2="240" y2="-10" stroke="#64748b" stroke-width="30"/>
