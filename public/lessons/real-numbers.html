@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر الأعداد</title>
+<meta name="description" content="درس تفاعلي: خصائص الأعداد الحقيقية، رياضيات 2، الدرس 1-1">
+<meta name="theme-color" content="#1f5c55">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «متجر الأعداد»: lesson 1-1 told as a sports shop. Every number arrives as a parcel and goes on the innermost shelf it
+   fits (the nested sets N ⊂ W ⊂ Z ⊂ Q ⊂ R, and I beside Q), the properties are machines at the till, the inverse is a
+   mirror, the distributive property is the shop's bill worked two ways, and algebraic expressions are simplified with
+   the properties named line by line. Stations: the shelves, the sorting game, the property machines, the inverse
+   mirror, the bill, simplifying, the quiz and the summary. */
+:root {
+  --bg: #f3f1ec;
+  --panel: #fffdf9;
+  --panel-2: #f6f2ea;
+  --ink: #1f2724;
+  --muted: #5d6762;
+  --line: #ded7c9;
+  --teal: #1f7a6f;
+  --teal-soft: #d7efea;
+  --orange: #d9631e;
+  --orange-soft: #fbe5d6;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --gold: #a87a12;
+  --gold-soft: #f6ebcd;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(40, 35, 25, .06), 0 14px 34px -16px rgba(40, 35, 25, .38);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121514; --panel: #1b201e; --panel-2: #222826; --ink: #ebefed; --muted: #a3ada8; --line: #36403c;
+    --teal: #5fcfbf; --teal-soft: #173a35; --orange: #ff9d5c; --orange-soft: #3d2517; --plum: #c99be6; --plum-soft: #33233f;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --gold: #e8c25e; --gold-soft: #3a3016; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121514; --panel: #1b201e; --panel-2: #222826; --ink: #ebefed; --muted: #a3ada8; --line: #36403c;
+  --teal: #5fcfbf; --teal-soft: #173a35; --orange: #ff9d5c; --orange-soft: #3d2517; --plum: #c99be6; --plum-soft: #33233f;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --gold: #e8c25e; --gold-soft: #3a3016; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--teal); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.sq { white-space: nowrap; }
+.sq > span { border-top: 1.4px solid currentColor; padding: 0 2px; margin-inline-start: 1px; }
+.ca { color: var(--orange); font-weight: 600; } .cb { color: var(--blue); font-weight: 600; } .cg { color: var(--teal); font-weight: 600; }
+.cv { color: var(--plum); font-weight: 600; } .cr { color: var(--rose); font-weight: 600; } .co { color: var(--gold); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--teal); border-color: var(--teal); }
+.stations a.done { color: var(--teal); border-color: var(--teal); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards are shelves: a wooden edge along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 30px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 0 0; height: 9px; background: repeating-linear-gradient(90deg, #b9824a 0 38px, #a8723e 38px 40px); opacity: .75; }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.tag { flex: none; position: relative; width: 50px; height: 42px; display: grid; place-items: center; font-weight: 700; font-size: 18px; color: #fff; background: var(--orange); border-radius: 6px 12px 12px 6px; margin-inline-start: 8px; }
+.tag::before { content: ""; position: absolute; inset-inline-start: -10px; top: 0; border: 21px solid transparent; border-inline-end: 10px solid var(--orange); border-inline-start: 0; }
+.tag::after { content: ""; position: absolute; inset-inline-start: -2px; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--panel); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--teal); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--teal); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--teal); border-color: var(--teal); color: #fff; }
+.btn.or { background: var(--orange); border-color: var(--orange); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .btn.or, :root[data-theme="dark"] .stations a.on { color: #121514; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .btn.or, :root:not([data-theme="light"]) .stations a.on { color: #121514; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--teal-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--teal); }
+.note.or { background: var(--orange-soft); border-color: var(--orange); }
+.custom { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 15px; }
+input.num { font: 600 16px var(--font); text-align: center; padding: 4px 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--panel-2); color: var(--ink); direction: ltr; width: 5.5em; }
+.err { color: var(--rose); font-size: 14px; font-weight: 600; min-height: 1.3em; }
+
+/* Hero */
+.hero { background: linear-gradient(160deg, #1f5c55, #17463f 60%, #12352f); color: #e9f4f1; border: 0; }
+.hero::after { opacity: 1; }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #ffc58f; }
+.hero .sub { color: #a8d3ca; font-weight: 600; }
+.hero .lead { color: #d3e9e4; }
+.hero .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.hero .chip[aria-pressed="true"] { background: rgba(255, 197, 143, .25); border-color: #ffc58f; }
+.hero .narr { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #eef7f5; }
+.hero input.num { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.hero .err { color: #ffb3c1; }
+
+/* The nested shelves */
+.venn { width: 100%; display: block; border-radius: 16px; }
+.venn .set { transition: fill .35s, stroke-width .35s; }
+.venn .lbl { font: 700 15px var(--font); }
+.venn .tok { transition: transform .7s cubic-bezier(.3, 1.3, .5, 1); }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.badges span { border-radius: 8px; padding: 1px 10px; font-size: 13.5px; font-weight: 700; background: rgba(255, 255, 255, .14); opacity: .35; transition: all .3s; }
+.badges span.in { opacity: 1; background: #ffc58f; color: #3a2310; }
+
+/* Sorting game */
+.belt { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; text-align: center; }
+.parcel { display: inline-grid; place-items: center; min-width: 130px; min-height: 84px; padding: 10px 20px; margin: 8px auto 4px; border-radius: 10px; background: #d7b17c; color: #2d1f0e; font-size: 28px; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .12), 0 6px 14px -6px rgba(0, 0, 0, .4); position: relative; animation: slide .5s cubic-bezier(.2, 1.3, .4, 1) both; }
+.parcel::before { content: ""; position: absolute; inset: 0 calc(50% - 7px); background: rgba(120, 80, 30, .28); }
+.parcel .m { position: relative; }
+@keyframes slide { from { transform: translateX(-120px) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.bins { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.bins button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 4px; cursor: pointer; font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+.bins button b { display: block; font: 700 20px "Times New Roman", serif; }
+.bins button.right { border-color: var(--ok); background: var(--ok-soft); }
+.bins button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.bins button:disabled { cursor: default; }
+.stars { display: flex; gap: 6px; justify-content: center; }
+.stars i { width: 22px; height: 22px; border-radius: 5px; background: var(--line); transition: all .3s; }
+.stars i.on { background: var(--orange); transform: rotate(8deg); }
+.stars i.bad { background: var(--rose-soft); border: 2px solid var(--rose); }
+
+/* Property machines */
+.machine { border: 2px solid var(--line); border-radius: 18px; padding: 14px; background: var(--panel-2); }
+.mtabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.slots { display: flex; gap: 8px; align-items: center; justify-content: center; direction: ltr; flex-wrap: wrap; margin-top: 12px; font: 26px "Times New Roman", serif; }
+.slots .tk { display: inline-grid; place-items: center; min-width: 46px; height: 46px; padding: 0 8px; border-radius: 12px; color: #fff; font-weight: 700; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
+.tk.a { background: var(--orange); } .tk.b { background: var(--blue); } .tk.c { background: var(--plum); } .tk.e { background: var(--teal); }
+.slots .op { color: var(--muted); font-size: 24px; }
+.slots .par { color: var(--muted); font-size: 34px; font-weight: 300; }
+.valrow { text-align: center; font-weight: 700; margin-top: 8px; }
+.ident { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.idq { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel); }
+.idq .eq { font-size: 18px; margin-bottom: 6px; }
+.idq .chips button { font-size: 13px; }
+.idq .chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.idq .chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.area { width: 100%; max-width: 420px; display: block; margin: 10px auto 0; }
+.area text { font-family: "Times New Roman", serif; }
+
+/* Mirror */
+.mirror { display: grid; grid-template-columns: 1fr 70px 1fr; gap: 10px; align-items: stretch; margin-top: 14px; }
+.side { border-radius: 16px; padding: 14px; text-align: center; border: 2px solid var(--line); background: var(--panel-2); }
+.side h4 { margin: 0 0 6px; font-size: 14px; }
+.side .big { font-size: 30px; min-height: 64px; display: grid; place-items: center; }
+.side .chk { font-size: 14px; color: var(--muted); }
+.side.add { border-color: var(--blue); } .side.mul { border-color: var(--plum); }
+.glass { border-radius: 16px; background: linear-gradient(90deg, transparent, rgba(150, 200, 230, .35) 30%, rgba(255, 255, 255, .7) 50%, rgba(150, 200, 230, .35) 70%, transparent); display: grid; place-items: center; font-size: 28px; }
+.orig { text-align: center; font-size: 34px; margin-top: 10px; }
+
+/* Bill */
+.bill { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-top: 14px; }
+.items { display: flex; flex-direction: column; gap: 6px; }
+.item { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 12px; padding: 6px 10px; background: var(--panel-2); cursor: pointer; }
+.item input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--teal); }
+.item span { flex: 1; font-size: 14.5px; }
+.item input.num { width: 5em; }
+.rate { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-weight: 700; }
+.rate input { flex: 1; accent-color: var(--orange); }
+.ways { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.bill > div { min-width: 0; }
+.way { min-width: 0; border-radius: 14px; padding: 10px 12px; border: 2px dashed var(--line); background: var(--panel); }
+.way h4 { margin: 0 0 4px; font-size: 14px; }
+.way .lines { font-size: 15px; display: flex; flex-direction: column; gap: 2px; overflow-x: auto; }
+.way .lines .m { white-space: nowrap; }
+.way .tot { margin-top: 6px; font-weight: 700; font-size: 17px; color: var(--orange); }
+.same { text-align: center; font-weight: 700; margin-top: 10px; }
+
+/* Book-style working */
+.steps { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.ln { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 210px); gap: 12px; align-items: center; padding: 6px 10px; border-radius: 10px; }
+.ln .lm { overflow-x: auto; overflow-y: hidden; padding: 2px 0; text-align: left; direction: ltr; scrollbar-width: thin; }
+.ln .lw { color: var(--teal); font-size: 13.5px; font-weight: 600; }
+.ln.cur { background: var(--orange-soft); animation: rise .4s both; }
+.ln.cur .lw { color: var(--orange); }
+@keyframes rise { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.ctrl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.ctrl .count { margin-inline-start: auto; color: var(--muted); font-size: 13px; font-weight: 600; }
+.builder { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; direction: ltr; justify-content: center; font: 20px "Times New Roman", serif; margin-top: 12px; }
+.builder input { width: 2.7em; font: 600 16px var(--font); text-align: center; padding: 3px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--panel-2); color: var(--ink); }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--teal); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--teal); }
+.plate:nth-child(2) { border-top-color: var(--orange); } .plate:nth-child(3) { border-top-color: var(--plum); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 24px; border-radius: 18px; }
+  .grid2, .cards3, .bill, .ways { grid-template-columns: 1fr; }
+  .opts { grid-template-columns: minmax(0, 1fr); }
+  .bins { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mirror { grid-template-columns: 1fr; } .glass { min-height: 34px; font-size: 20px; }
+  .ln { grid-template-columns: 1fr; gap: 0; }
+  .ribbon b { display: none; }
+  .slots { font-size: 21px; } .slots .tk { min-width: 38px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>متجر الأعداد</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the shelves -->
+  <section class="card hero" id="s0" data-name="الرفوف">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>متجر <span>الأعداد</span></h1>
+    <p class="sub">الدرس 1-1 · خصائص الأعداد الحقيقية · رياضيات 2 · الفصل الأول</p>
+    <p class="lead">في مستودع المتجر رفوف داخل رفوف: الطبيعية داخل الكلية، والكلية داخل الصحيحة، والصحيحة داخل النسبية، وكلها داخل <b>الأعداد الحقيقية</b>. وغير النسبية لها رفّها الخاص جنب النسبية. اختاري عددًا أو اكتبي عددك، وشوفي على أي رف ينحط.</p>
+    <div class="grid2" style="margin-top:14px">
+      <div><svg class="venn" id="venn" viewBox="0 0 420 270" role="img" aria-label="مخطط مجموعات الأعداد الحقيقية"></svg></div>
+      <div class="stack">
+        <div class="chips" id="hPick"></div>
+        <div class="custom"><span>أو اكتبي عددًا:</span><input class="num" id="hIn" value="-4/9" aria-label="عدد"><button class="btn or" id="hGo" type="button">رتّبيه</button></div>
+        <p class="err" id="hErr"></p>
+        <div class="narr" id="hNarr" aria-live="polite"></div>
+        <div class="badges" id="hBadges"></div>
+        <p style="font-size:13.5px;color:#b9dcd4">تقدرين تكتبين: <span class="m">7</span>، <span class="m">−23</span>، <span class="m">3/4</span>، <span class="m">0.125</span>، <span class="m">√50</span>، <span class="m">π</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1: sorting game -->
+  <section class="card" id="s1" data-name="لعبة الفرز">
+    <div class="head"><span class="tag">1</span><div><span class="kicker">تصنيف الأعداد · مثال 1</span><h2>سير الفرز</h2></div></div>
+    <p class="lead">وصلت طرود الأعداد على السير. ضعي كل طرد في <b>أصغر رف</b> يناسبه، والرفوف الأكبر تحتويه تلقائيًا. انتبهي: <span class="m">√49</span> مو غير نسبي، و <span class="m">15/3</span> عدد طبيعي متنكّر!</p>
+    <div class="belt" style="margin-top:14px">
+      <div class="stars" id="gStars"></div>
+      <p class="muted" style="font-size:13px;margin-top:6px" id="gNo"></p>
+      <div class="parcel" id="gParcel"></div>
+      <div class="bins" id="gBins"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">اختاري الرف.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>الطرد التالي</button><button class="btn" id="gReset" type="button">جولة جديدة</button></div>
+    </div>
+  </section>
+
+  <!-- 2: property machines -->
+  <section class="card" id="s2" data-name="آلات الخصائص">
+    <div class="head"><span class="tag">2</span><div><span class="kicker">ملخص المفهوم · مثال 2</span><h2>آلات الخصائص عند الكاشير</h2></div></div>
+    <p class="lead">كل خاصية آلة تغيّر <b>شكل</b> العملية بدون ما تغيّر <b>النتيجة</b>. اختاري الآلة والعملية، وغيّري الأعداد، وشوفي الطرفين يطلعون نفس القيمة.</p>
+    <div class="machine" style="margin-top:14px">
+      <div class="mtabs" id="pProp"></div>
+      <div class="mtabs" id="pOp" style="margin-top:8px"></div>
+      <div class="custom" style="margin-top:10px;justify-content:center;direction:ltr">
+        <span class="m"><i>a</i> =</span><input class="num" id="pa" value="5" style="width:4em" aria-label="a">
+        <span class="m"><i>b</i> =</span><input class="num" id="pb" value="4" style="width:4em" aria-label="b">
+        <span class="m"><i>c</i> =</span><input class="num" id="pc" value="13" style="width:4em" aria-label="c">
+      </div>
+      <div class="slots" id="pL"></div>
+      <div class="slots" id="pR" style="margin-top:4px"></div>
+      <p class="valrow" id="pVal"></p>
+      <p class="narr" id="pNarr" style="margin-top:8px"></p>
+      <svg class="area" id="pArea" viewBox="0 0 420 170" hidden aria-label="نموذج المساحة لخاصية التوزيع"></svg>
+    </div>
+    <h3 style="margin:18px 0 0;font-size:18px">ما الخاصية الموضّحة؟</h3>
+    <div class="ident" id="pId"></div>
+  </section>
+
+  <!-- 3: mirror -->
+  <section class="card" id="s3" data-name="مرآة النظير">
+    <div class="head"><span class="tag">3</span><div><span class="kicker">النظير الجمعي والنظير الضربي · مثال 3</span><h2>مرآة النظير</h2></div></div>
+    <p class="lead"><b>النظير الجمعي</b> لعدد هو العدد اللي مجموعه معه صفر (نفس العدد بإشارة عكسية). و<b>النظير الضربي</b> هو اللي حاصل ضربه معه <span class="m">1</span> (مقلوب العدد بنفس الإشارة). والصفر ما له نظير ضربي.</p>
+    <div class="chips" id="mPick" style="margin-top:12px"></div>
+    <div class="custom" style="margin-top:10px"><span>أو اكتبي عددًا:</span><input class="num" id="mIn" value="-5/8" aria-label="عدد"><button class="btn or" id="mGo" type="button">قدّميه للمرآة</button></div>
+    <p class="err" id="mErr"></p>
+    <p class="orig" id="mOrig"></p>
+    <div class="mirror">
+      <div class="side add"><h4 style="color:var(--blue)">النظير الجمعي</h4><div class="big" id="mAdd"></div><p class="chk" id="mAddC"></p></div>
+      <div class="glass" aria-hidden="true">⇄</div>
+      <div class="side mul"><h4 style="color:var(--plum)">النظير الضربي</h4><div class="big" id="mMul"></div><p class="chk" id="mMulC"></p></div>
+    </div>
+  </section>
+
+  <!-- 4: the bill -->
+  <section class="card" id="s4" data-name="فاتورة المتجر">
+    <div class="head"><span class="tag">4</span><div><span class="kicker">خاصية التوزيع · مثال 4 من واقع الحياة</span><h2>فاتورة المتجر بطريقتين</h2></div></div>
+    <p class="lead">زادت أسعار أجهزة الحاسوب وملحقاتها بنسبة <span class="m">6%</span>. نقدر نحسب الزيادة بطريقتين: <b>نضرب ثم نجمع</b> أو <b>نجمع ثم نضرب</b>. خاصية التوزيع تقول إن النتيجة واحدة. شغّلي وطفّي الأصناف وغيّري النسبة.</p>
+    <div class="chips" id="bPick" style="margin-top:12px"></div>
+    <div class="bill">
+      <div><div class="items" id="bItems"></div>
+        <div class="rate"><span id="bRateL">النسبة</span><input type="range" id="bRate" min="1" max="30" value="6" aria-label="النسبة"><span class="m" id="bRateV"></span></div></div>
+      <div><div class="ways"><div class="way"><h4>الطريقة 1: اضربي ثم اجمعي</h4><div class="lines" id="bW1"></div><p class="tot" id="bT1"></p></div>
+        <div class="way"><h4>الطريقة 2: اجمعي ثم اضربي</h4><div class="lines" id="bW2"></div><p class="tot" id="bT2"></p></div></div>
+        <p class="same" id="bSame"></p></div>
+    </div>
+  </section>
+
+  <!-- 5: simplify -->
+  <section class="card" id="s5" data-name="التبسيط">
+    <div class="head"><span class="tag">5</span><div><span class="kicker">تبسيط العبارات الجبرية · مثال 5</span><h2>رتّبي العبارة على الرف</h2></div></div>
+    <p class="lead">نبسّط العبارة بخصائص الأعداد الحقيقية: نوزّع، نضرب، نبدّل مكان الحدود لنجمع المتشابهة، ثم نوزّع بالعكس. كل سطر مكتوب جنبه اسم الخاصية. اختاري عبارة أو ركّبي عبارتك.</p>
+    <div class="chips" id="sPick" style="margin-top:12px"></div>
+    <div class="builder" id="sBuild"></div>
+    <p class="err" id="sErr" style="text-align:center"></p>
+    <div class="steps" id="sSteps"></div>
+    <div class="ctrl"><button class="btn" id="sPrev" type="button">السابق</button><button class="btn go" id="sNext" type="button">الخطوة التالية</button><button class="btn" id="sAll" type="button">كل الخطوات</button><span class="count" id="sCount"></span></div>
+  </section>
+
+  <!-- 6: quiz -->
+  <section class="card" id="s6" data-name="الاختبار">
+    <div class="head"><span class="tag">6</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 7: summary -->
+  <section class="card" id="s7" data-name="الخلاصة">
+    <div class="head"><span class="tag">✓</span><div><span class="kicker">قبل ما تقفلين المتجر</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>الرفوف</h3><p><span class="m"><i>N</i> ⊂ <i>W</i> ⊂ <i>Z</i> ⊂ <i>Q</i> ⊂ <i>R</i></span>، و <span class="m"><i>I</i> ⊂ <i>R</i></span>. النسبي يُكتب <span class="m"><i>a</i>/<i>b</i></span> وصورته العشرية منتهية أو دورية، وغير النسبي عشريّه غير منتهٍ وغير دوري.</p></div>
+      <div class="plate"><h3>الخصائص</h3><p>التبديل والتجميع والمحايد (<span class="m">0</span> للجمع، <span class="m">1</span> للضرب) والنظير والانغلاق، والتوزيع: <span class="m"><i>a</i>(<i>b</i> + <i>c</i>) = <i>ab</i> + <i>ac</i></span>.</p></div>
+      <div class="plate"><h3>النظيران</h3><p>الجمعي لـ <span class="m"><i>a</i></span> هو <span class="m">−<i>a</i></span>، والضربي <span class="m">1/<i>a</i></span> بشرط <span class="m"><i>a</i> ≠ 0</span>. نبسّط العبارات بالتوزيع ثم جمع الحدود المتشابهة.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- A tiny math renderer ----------
+   ^x or ^{..} power, @f{a}{b} fraction, @r{..} square root, @a @b @g @v @r @o colours, @t{..} Arabic words. */
+function tex(src) {
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "r") out += `<span class="sq">√<span>${group()}</span></span>`;
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+
+/* ---------- Exact fractions ---------- */
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+const F = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; };
+const fTex = (f, sign = true) => f.d === 1 ? String(f.n).replace("-", "−").replace(/^/, "") : `${f.n < 0 ? "-" : ""}@f{${Math.abs(f.n)}}{${f.d}}`;
+const fNum = f => f.n / f.d;
+const toLatin = s => String(s ?? "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[−–]/g, "-").replace(/\s+/g, "").replace(/،/g, ".");
+
+// A typed number: integer, decimal (0.125, or 0.66... for a repeating one), a/b, a mixed number "2 1/2", √n, −√n, π.
+// Returns { t: tex, kind: N|W|Z|Q|I, f: exact fraction when rational, root: n when it is ±√n, sign }.
+function parseNum(raw) {
+  const s0 = String(raw ?? "").trim().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[−–]/g, "-");
+  const mixed = /^(-?)(\d+)\s+(\d+)\/(\d+)$/.exec(s0);
+  if (mixed) { const [, sg, w, a, b] = mixed; if (+b === 0) return null; const f = F((+w * +b + +a) * (sg ? -1 : 1), +b); return withKind({ f, t: `${sg ? "-" : ""}${w}@f{${a}}{${b}}` }); }
+  const s = toLatin(s0);
+  if (!s) return null;
+  if (/^-?(π|pi)$/i.test(s)) return { t: s.startsWith("-") ? "-π" : "π", kind: "I", val: s.startsWith("-") ? -Math.PI : Math.PI, sign: s.startsWith("-") ? -1 : 1 };
+  let m = /^(-?)(?:√|sqrt)\(?(\d+)\)?$/i.exec(s);
+  if (m) {
+    const n = +m[2], sg = m[1] ? -1 : 1, r = Math.round(Math.sqrt(n));
+    if (r * r === n) return withKind({ f: F(sg * r), t: `${m[1] ? "-" : ""}@r{${n}}`, note: `$@r{${n}} = ${r}$` });
+    return { t: `${m[1] ? "-" : ""}@r{${n}}`, kind: "I", root: n, sign: sg, val: sg * Math.sqrt(n) };
+  }
+  m = /^(-?\d+)\/(-?\d+)$/.exec(s);
+  if (m) { if (+m[2] === 0) return null; const f = F(+m[1], +m[2]); const p = { f, t: `${f.n * +m[2] < 0 ? "-" : ""}@f{${Math.abs(+m[1])}}{${Math.abs(+m[2])}}` }; if (f.d === 1) p.note = `$${p.t} = ${f.n}$`; return withKind(p); }
+  m = /^(-?)(\d*)\.(\d+)(\.\.\.|…)$/.exec(s);
+  if (m) {
+    // A repeating decimal: the digits after the point repeat (0.66... = 2/3, 0.1212... spelled 0.12...).
+    const digits = m[3], rep = digits.length > 1 && digits.length % 2 === 0 && digits.slice(0, digits.length / 2) === digits.slice(digits.length / 2) ? digits.slice(0, digits.length / 2) : /^(\d)\1*$/.test(digits) ? digits[0] : digits;
+    const f = F(((+m[2] || 0) * (10 ** rep.length - 1) + +rep) * (m[1] ? -1 : 1), 10 ** rep.length - 1);
+    return withKind({ f, t: `${m[1]}${m[2] || 0}.${digits}…`, note: `عدد عشري دوري $= ${fTex(f)}$` });
+  }
+  m = /^(-?)(\d+)(?:\.(\d+))?$/.exec(s);
+  if (m) {
+    const dec = m[3] || "", f = F((+((m[2] || "0") + dec)) * (m[1] ? -1 : 1), 10 ** dec.length);
+    return withKind({ f, t: `${m[1]}${m[2]}${dec ? "." + dec : ""}`, note: dec ? `عدد عشري منتهٍ $= ${fTex(f)}$` : "" });
+  }
+  return null;
+}
+function withKind(p) {
+  const { n, d } = p.f;
+  p.kind = d !== 1 ? "Q" : n > 0 ? "N" : n === 0 ? "W" : "Z";
+  p.val = n / d;
+  return p;
+}
+const SETS = { N: ["N", "W", "Z", "Q", "R"], W: ["W", "Z", "Q", "R"], Z: ["Z", "Q", "R"], Q: ["Q", "R"], I: ["I", "R"] };
+const NAMES = { N: "الطبيعية", W: "الكلية", Z: "الصحيحة", Q: "النسبية", I: "غير النسبية", R: "الحقيقية" };
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+const clearChips = el => [...el.children].forEach(x => x.setAttribute("aria-pressed", false));
+
+/* ---------- 0. The nested shelves ---------- */
+{
+  // Regions: R is the whole box; Q, Z, W, N nest on the left; I is the strip on the right.
+  const REG = {
+    R: { x: 4, y: 4, w: 412, h: 262, fill: "#2c6f66" },
+    Q: { cx: 150, cy: 140, rx: 140, ry: 118, fill: "#3b8277" },
+    Z: { cx: 162, cy: 158, rx: 104, ry: 88, fill: "#4c968a" },
+    W: { cx: 172, cy: 175, rx: 70, ry: 60, fill: "#62a99c" },
+    N: { cx: 178, cy: 188, rx: 40, ry: 34, fill: "#7dbcae" },
+    I: { x: 304, y: 24, w: 100, h: 222, fill: "#6a4f8a" },
+  };
+  const SPOT = { N: [178, 192], W: [150, 156], Z: [118, 120], Q: [64, 96], I: [354, 150] };
+  let cur = null;
+  function draw() {
+    const on = cur ? SETS[cur.kind] : [];
+    const hl = k => on.includes(k);
+    const R = REG.R, I = REG.I;
+    let svg = `<rect class="set" x="${R.x}" y="${R.y}" width="${R.w}" height="${R.h}" rx="18" fill="${R.fill}" stroke="#ffc58f" stroke-width="${hl("R") ? 3 : 0}"/>`;
+    svg += `<rect class="set" x="${I.x}" y="${I.y}" width="${I.w}" height="${I.h}" rx="14" fill="${hl("I") ? "#8a5fb5" : I.fill}" stroke="#ffc58f" stroke-width="${hl("I") ? 3 : 0}"/>`;
+    ["Q", "Z", "W", "N"].forEach(k => { const e = REG[k]; svg += `<ellipse class="set" cx="${e.cx}" cy="${e.cy}" rx="${e.rx}" ry="${e.ry}" fill="${hl(k) ? "#e8a865" : e.fill}" fill-opacity="${hl(k) ? .55 : 1}" stroke="${hl(k) ? "#ffc58f" : "rgba(255,255,255,.25)"}" stroke-width="${hl(k) ? 3 : 1}"/>`; });
+    const lab = (x, y, t, k) => `<text class="lbl" x="${x}" y="${y}" fill="${hl(k) ? "#fff3e4" : "rgba(255,255,255,.8)"}" text-anchor="middle">${t}</text>`;
+    svg += lab(394, 22, "R", "R") + lab(150, 40, "Q", "Q") + lab(162, 88, "Z", "Z") + lab(172, 132, "W", "W") + lab(178, 172, "N", "N") + lab(354, 46, "I", "I");
+    if (cur) {
+      const [x, y] = SPOT[cur.kind];
+      svg += `<g class="tok" style="transform:translate(${x}px,${y}px)"><rect x="-34" y="-17" width="68" height="34" rx="8" fill="#d7b17c" stroke="#7a5426" stroke-width="1.5"/><foreignObject x="-34" y="-17" width="68" height="34"><div xmlns="http://www.w3.org/1999/xhtml" style="height:34px;display:grid;place-items:center;color:#2d1f0e;font-size:15px">${tex(cur.t)}</div></foreignObject></g>`;
+    }
+    $("#venn").innerHTML = svg;
+  }
+  function show(p) {
+    cur = p; draw();
+    const sets = SETS[p.kind];
+    $("#hNarr").innerHTML = `${tex(p.t)} ${p.note ? `(${T(p.note)}) ` : ""}ينتمي إلى: <b>${sets.map(k => `${NAMES[k]} ${tex(k)}`).join("، ")}</b>.` +
+      (p.kind === "I" ? " صورته العشرية غير منتهية وغير دورية." : p.kind === "Q" ? ` يُكتب على الصورة ${tex("@f{a}{b}")}، وما هو عدد صحيح.` : "");
+    $("#hBadges").innerHTML = ["N", "W", "Z", "Q", "I", "R"].map(k => `<span class="${sets.includes(k) ? "in" : ""}">${NAMES[k]} ${k}</span>`).join("");
+  }
+  const items = ["-23", "√50", "-4/9", "62", "0", "0.125", "π", "√36"].map(parseNum);
+  pickChips($("#hPick"), items, p => tex(p.t), p => { $("#hErr").textContent = ""; show(p); }, 0);
+  $("#hGo").onclick = () => {
+    const p = parseNum($("#hIn").value);
+    if (!p) { $("#hErr").textContent = "ما فهمت العدد. جرّبي مثل: 3/4 أو √20 أو 0.5"; return; }
+    $("#hErr").textContent = ""; clearChips($("#hPick")); show(p);
+  };
+  $("#hIn").addEventListener("keydown", e => { if (e.key === "Enter") $("#hGo").click(); });
+}
+
+/* ---------- 1. The sorting game ---------- */
+{
+  const ROUNDS = 8;
+  const POOL = ["7", "0", "-12", "3/4", "-2.5", "0.33...", "√49", "√20", "π", "-√9", "15/3", "-8/4", "1.2", "√17", "-√11", "86", "21/7", "-13/4", "0.61", "√25", "-8.13", "9/3", "-√144", "√2"].map(parseNum);
+  let deck = [], i = 0, got = [];
+  $("#gStars").innerHTML = Array.from({ length: ROUNDS }, () => "<i></i>").join("");
+  $("#gBins").innerHTML = ["N", "W", "Z", "Q", "I"].map(k => `<button type="button" data-k="${k}"><b>${k}</b>${NAMES[k]}</button>`).join("");
+  function show() {
+    const p = deck[i];
+    $("#gNo").textContent = `الطرد ${i + 1} من ${ROUNDS}`;
+    $("#gParcel").innerHTML = tex(p.t); $("#gParcel").style.animation = "none"; void $("#gParcel").offsetWidth; $("#gParcel").style.animation = "";
+    $$("#gBins button").forEach(b => { b.disabled = false; b.className = ""; });
+    $("#gNarr").textContent = "اختاري أصغر رف يناسب العدد."; $("#gNext").disabled = true;
+  }
+  $("#gBins").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    const p = deck[i], ok = b.dataset.k === p.kind;
+    $$("#gBins button").forEach(x => { x.disabled = true; if (x.dataset.k === p.kind) x.classList.add("right"); });
+    if (!ok) b.classList.add("wrong");
+    got[i] = ok; $("#gStars").children[i].className = ok ? "on" : "bad";
+    $("#gNarr").innerHTML = (ok ? "📦 في مكانه! " : "مو هذا الرف: ") + `${tex(p.t)} ${p.note ? `(${T(p.note)}) ` : ""}رفّه الأصغر <b>${NAMES[p.kind]}</b>، ويدخل كذلك في ${SETS[p.kind].slice(1).map(k => NAMES[k]).join(" و")}.`;
+    if (i < ROUNDS - 1) $("#gNext").disabled = false;
+    else { const s = got.filter(Boolean).length; $("#gNarr").innerHTML += `<br><b>رتّبتي ${s} من ${ROUNDS} طرود${s === ROUNDS ? " 🏆 أمينة مستودع ممتازة!" : ""}</b>`; }
+  });
+  function reset() {
+    // Every shelf gets at least one parcel, then the rest at random.
+    const by = k => shuffle(POOL.filter(p => p.kind === k));
+    const firsts = ["N", "W", "Z", "Q", "I"].map(k => by(k)[0]);
+    const rest = shuffle(POOL.filter(p => !firsts.includes(p))).slice(0, ROUNDS - firsts.length);
+    deck = shuffle(firsts.concat(rest)); i = 0; got = [];
+    [...$("#gStars").children].forEach(x => x.className = "");
+    show();
+  }
+  $("#gNext").onclick = () => { if (i < ROUNDS - 1) { i++; show(); } };
+  $("#gReset").onclick = reset;
+  reset();
+}
+
+/* ---------- 2. Property machines ---------- */
+{
+  const PROPS = [
+    { k: "comm", name: "التبديلية" }, { k: "assoc", name: "التجميعية" }, { k: "id", name: "المحايد" },
+    { k: "inv", name: "النظير" }, { k: "dist", name: "التوزيع" },
+  ];
+  let prop = "assoc", op = "*";
+  const tk = (cls, v) => `<span class="tk ${cls}">${String(v).replace("-", "−")}</span>`;
+  const o = s => `<span class="op">${s === "*" ? "·" : s}</span>`, P = s => `<span class="par">${s}</span>`;
+  const rd = v => Math.round(v * 1e9) / 1e9;
+  const fmt = v => { v = rd(v); return Number.isInteger(v) ? String(v).replace("-", "−") : String(+v.toFixed(4)).replace("-", "−"); };
+  function draw() {
+    const nums = ["#pa", "#pb", "#pc"].map(s => Number(toLatin($(s).value)));
+    const ok = nums.every(v => Number.isFinite(v));
+    let [a, b, c] = ok ? nums : [5, 4, 13];
+    const f = op === "*" ? (x, y) => x * y : (x, y) => x + y, on = op === "*" ? "الضرب" : "الجمع";
+    $("#pOp").hidden = prop === "dist";
+    $("#pc").disabled = !["assoc", "dist"].includes(prop);
+    $("#pb").disabled = ["id", "inv"].includes(prop);
+    let L = "", R = "", lv, rv, note = "", area = false;
+    if (prop === "comm") { L = tk("a", a) + o(op) + tk("b", b); R = tk("b", b) + o(op) + tk("a", a); lv = f(a, b); rv = f(b, a); note = `في ${on}: تبديل مكان العددين ما يغيّر الناتج. مثل لما تحطين الكرة قبل المضرب أو بعده في السلة.`; }
+    if (prop === "assoc") { L = P("(") + tk("a", a) + o(op) + tk("b", b) + P(")") + o(op) + tk("c", c); R = tk("a", a) + o(op) + P("(") + tk("b", b) + o(op) + tk("c", c) + P(")"); lv = f(f(a, b), c); rv = f(a, f(b, c)); note = `في ${on}: نغيّر <b>طريقة تجميع</b> الأعداد بالأقواس والترتيب ثابت. ${op === "*" && a === 5 && b === 4 && c === 13 ? T("هذا مثال 2 في الكتاب: $5 * (4 * 13) = (5 * 4) * 13$، وأسهل نحسب $20 * 13 = 260$.") : ""}`; }
+    if (prop === "id") { const e = op === "*" ? 1 : 0; L = tk("a", a) + o(op) + tk("e", e); R = tk("a", a); lv = f(a, e); rv = a; note = `العنصر المحايد في ${on} هو ${tex(String(e))}: ما يغيّر العدد.`; }
+    if (prop === "inv") {
+      if (op === "*" && a === 0) { L = tk("a", 0) + o(op) + "?"; R = tk("e", 1); lv = rv = null; note = "الصفر ما له نظير ضربي: ما فيه عدد إذا ضربناه في الصفر يطلع 1."; }
+      else { const inv = op === "*" ? 1 / a : -a; L = tk("a", a) + o(op) + tk("b", op === "*" ? (Number.isInteger(1 / a) ? fmt(inv) : `1/${fmt(a)}`) : fmt(inv)); R = tk("e", op === "*" ? 1 : 0); lv = f(a, inv); rv = op === "*" ? 1 : 0; note = op === "*" ? "النظير الضربي مقلوب العدد، وحاصل ضربهما 1." : "النظير الجمعي نفس العدد بإشارة عكسية، ومجموعهما 0."; }
+    }
+    if (prop === "dist") { L = tk("a", a) + P("(") + tk("b", b) + o("+") + tk("c", c) + P(")"); R = tk("a", a) + o("*") + tk("b", b) + o("+") + tk("a", a) + o("*") + tk("c", c); lv = a * (b + c); rv = a * b + a * c; note = "التوزيع يربط الضرب بالجمع: نضرب العدد في كل حد داخل القوس. شوفي المستطيل: مساحته كاملة = مجموع مساحتي الجزأين."; area = true; }
+    $("#pL").innerHTML = L; $("#pR").innerHTML = `<span class="op">=</span>` + R;
+    $("#pVal").innerHTML = lv === null ? "" : `${tex(fmt(lv))} &nbsp;=&nbsp; ${tex(fmt(rv))} ${rd(lv) === rd(rv) ? "✓" : ""}`;
+    $("#pNarr").innerHTML = (ok ? "" : "<span style='color:var(--rose)'>اكتبي أعدادًا صحيحة أو عشرية. </span>") + note;
+    $("#pArea").toggleAttribute("hidden", !area);
+    if (area) {
+      const A = Math.abs(a) || 1, B = Math.abs(b) || 1, C = Math.abs(c) || 1, W = 360, H = 110, wb = W * B / (B + C), wc = W - wb;
+      $("#pArea").innerHTML = `<rect x="40" y="30" width="${wb}" height="${H}" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+        <rect x="${40 + wb}" y="30" width="${wc}" height="${H}" fill="var(--plum-soft)" stroke="var(--plum)" stroke-width="2"/>
+        <text x="${40 + wb / 2}" y="22" text-anchor="middle" font-size="16" fill="var(--blue)">${esc(fmt(b))}</text><text x="${40 + wb + wc / 2}" y="22" text-anchor="middle" font-size="16" fill="var(--plum)">${esc(fmt(c))}</text>
+        <text x="28" y="${30 + H / 2 + 5}" text-anchor="middle" font-size="16" fill="var(--orange)">${esc(fmt(a))}</text>
+        <text x="${40 + wb / 2}" y="${30 + H / 2 + 6}" text-anchor="middle" font-size="17" fill="var(--ink)">${esc(fmt(a * b))}</text><text x="${40 + wb + wc / 2}" y="${30 + H / 2 + 6}" text-anchor="middle" font-size="17" fill="var(--ink)">${esc(fmt(a * c))}</text>`;
+    }
+  }
+  pickChips($("#pProp"), PROPS, p => p.name, p => { prop = p.k; draw(); }, 1);
+  pickChips($("#pOp"), [{ k: "*", n: "الضرب ·" }, { k: "+", n: "الجمع +" }], x => x.n, x => { op = x.k; draw(); }, 0);
+  ["#pa", "#pb", "#pc"].forEach(s => $(s).addEventListener("input", draw));
+
+  // Which property is shown? From the book: example 2, check 2 and exercises 26–29.
+  const IDQ = [
+    { eq: "5 * (4 * 13) = (5 * 4) * 13", a: "التجميعية للضرب", ref: "مثال 2" },
+    { eq: "2(x + 3) = 2x + 6", a: "التوزيع", ref: "تحقق 2" },
+    { eq: "-7y + 7y = 0", a: "النظير الجمعي", ref: "تدرّب 26" },
+    { eq: "8@r{11} + 5@r{11} = (8 + 5)@r{11}", a: "التوزيع", ref: "تدرّب 27" },
+    { eq: "(16 + 7) + 23 = 16 + (7 + 23)", a: "التجميعية للجمع", ref: "تدرّب 28" },
+    { eq: "(@f{22}{7})(@f{7}{22}) = 1", a: "النظير الضربي", ref: "تدرّب 29" },
+  ];
+  const CH = ["التبديلية للجمع", "التبديلية للضرب", "التجميعية للجمع", "التجميعية للضرب", "النظير الجمعي", "النظير الضربي", "التوزيع"];
+  $("#pId").innerHTML = IDQ.map((q, k) => `<div class="idq" data-k="${k}"><div class="eq">${tex(q.eq)} <span class="muted" style="font-size:12.5px">(${q.ref})</span></div><div class="chips">${CH.map(c => `<button type="button" class="chip">${c}</button>`).join("")}</div></div>`).join("");
+  $("#pId").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const card = b.closest(".idq"); if (card.dataset.done) return;
+    const q = IDQ[+card.dataset.k], ok = b.textContent === q.a;
+    if (ok) { card.dataset.done = 1; b.classList.add("right"); } else b.classList.add("wrong");
+  });
+}
+
+/* ---------- 3. Inverse mirror ---------- */
+{
+  function show(p) {
+    $("#mOrig").innerHTML = tex(p.t);
+    if (p.kind === "I") {
+      if (p.root) {
+        const r = p.root, s = p.sign;
+        $("#mAdd").innerHTML = tex(`${s > 0 ? "-" : ""}@r{${r}}`);
+        $("#mAddC").innerHTML = tex(`${s < 0 ? "-" : ""}@r{${r}} + ${s > 0 ? "(-@r{" + r + "})" : "@r{" + r + "}"} = 0`);
+        $("#mMul").innerHTML = tex(`${s < 0 ? "-" : ""}@f{1}{@r{${r}}} = ${s < 0 ? "-" : ""}@f{@r{${r}}}{${r}}`);
+        $("#mMulC").innerHTML = T(`$${s < 0 ? "-" : ""}@r{${r}} * ${s < 0 ? "(-" : ""}@f{1}{@r{${r}}}${s < 0 ? ")" : ""} = 1$ (ضربنا البسط والمقام في $@r{${r}}$)`);
+      } else {
+        const neg = p.sign < 0;
+        $("#mAdd").innerHTML = tex(neg ? "π" : "-π"); $("#mAddC").innerHTML = tex(`${neg ? "-π + π" : "π + (-π)"} = 0`);
+        $("#mMul").innerHTML = tex(neg ? "-@f{1}{π}" : "@f{1}{π}"); $("#mMulC").innerHTML = tex(`${neg ? "-π * (-@f{1}{π})" : "π * @f{1}{π}"} = 1`);
+      }
+      return;
+    }
+    const f = p.f, neg = F(-f.n, f.d);
+    $("#mAdd").innerHTML = tex(fTex(neg));
+    $("#mAddC").innerHTML = tex(`${fTex(f)} + ${neg.n < 0 ? `(${fTex(neg)})` : fTex(neg)} = 0`);
+    if (!f.n) { $("#mMul").innerHTML = "<span style='font-size:18px;color:var(--rose)'>ما له نظير ضربي</span>"; $("#mMulC").textContent = "أي عدد × 0 = 0، وما يطلع 1 أبدًا."; return; }
+    const inv = F(f.d, f.n);
+    const term = d => { while (d % 2 === 0) d /= 2; while (d % 5 === 0) d /= 5; return d === 1; };
+    $("#mMul").innerHTML = tex(fTex(inv)) + (inv.d !== 1 && term(inv.d) ? ` <span style="font-size:20px">${tex("= " + String(inv.n / inv.d))}</span>` : "");
+    $("#mMulC").innerHTML = tex(`${fTex(f)} * ${inv.n < 0 ? `(${fTex(inv)})` : fTex(inv)} = 1`) + (p.note ? `<br>${T(p.note)}` : "");
+  }
+  const items = [["-5/8", "مثال 3"], ["1.25", "تحقق 3A"], ["2 1/2", "تحقق 3B"], ["-7", "تأكد 9"], ["√5", "تأكد 12"], ["0", ""]].map(([s, r]) => ({ p: parseNum(s), r }));
+  pickChips($("#mPick"), items, it => `${tex(it.p.t)}${it.r ? `<small>${it.r}</small>` : ""}`, it => { $("#mErr").textContent = ""; show(it.p); }, 0);
+  $("#mGo").onclick = () => {
+    const p = parseNum($("#mIn").value);
+    if (!p) { $("#mErr").textContent = "ما فهمت العدد. جرّبي مثل: 3/4 أو 1.5 أو √7"; return; }
+    $("#mErr").textContent = ""; clearChips($("#mPick")); show(p);
+  };
+  $("#mIn").addEventListener("keydown", e => { if (e.key === "Enter") $("#mGo").click(); });
+}
+
+/* ---------- 4. The bill, two ways ---------- */
+{
+  const SETS4 = [
+    { ref: "مثال 4", label: "أجهزة الحاسوب", rateLabel: "الزيادة", unit: "%", rate: 6, items: [["حاسوب", 1000], ["شاشة", 600], ["آلة طابعة", 500], ["كاميرا رقمية", 150], ["برمجة ملحقة", 300]], pct: true },
+    { ref: "تحقق 4", label: "أجر أحمد", rateLabel: "الأجر بالساعة", unit: " ريال", rate: 20, items: [["الأحد", 4], ["الاثنين", 3], ["الثلاثاء", 2.5], ["الأربعاء", 3], ["الخميس", 4]], pct: false, hours: true },
+  ];
+  let S = SETS4[0], vals = [], on = [];
+  const fmt = v => { v = Math.round(v * 1e6) / 1e6; return Number.isInteger(v) ? String(v) : String(+v.toFixed(3)); };
+  function load(s) {
+    S = s; vals = s.items.map(i => i[1]); on = s.items.map(() => true);
+    $("#bRate").min = s.pct ? 1 : 5; $("#bRate").max = s.pct ? 30 : 60; $("#bRate").value = s.rate;
+    $("#bRateL").textContent = s.rateLabel;
+    $("#bItems").innerHTML = s.items.map(([n], k) => `<label class="item"><input type="checkbox" checked data-k="${k}"><span>${n}</span><input class="num" data-v="${k}" value="${vals[k]}" aria-label="${s.hours ? "عدد الساعات" : "السعر"} ${n}"><small class="muted">${s.hours ? "ساعة" : "ريال"}</small></label>`).join("");
+    $$("#bItems input[type=checkbox]").forEach(c => c.onchange = () => { on[+c.dataset.k] = c.checked; draw(); });
+    $$("#bItems input[data-v]").forEach(c => c.oninput = () => { const v = Number(toLatin(c.value)); vals[+c.dataset.v] = Number.isFinite(v) && v >= 0 ? v : 0; draw(); });
+    draw();
+  }
+  function draw() {
+    const r = +$("#bRate").value, k = S.pct ? r / 100 : r;
+    $("#bRateV").textContent = S.pct ? `${r}%` : `${r} ريال`;
+    const use = vals.map((v, j) => on[j] ? v : null).filter(v => v !== null);
+    if (!use.length) { $("#bW1").innerHTML = $("#bW2").innerHTML = "<span class='muted'>اختاري صنفًا واحدًا على الأقل.</span>"; $("#bT1").textContent = $("#bT2").textContent = $("#bSame").textContent = ""; return; }
+    const ks = fmt(k);
+    $("#bW1").innerHTML = [tex(use.map(v => `${ks}(${fmt(v)})`).join(" + ")), tex("= " + use.map(v => fmt(k * v)).join(" + "))].join("");
+    const sum = use.reduce((s, v) => s + v, 0), t1 = use.reduce((s, v) => s + k * v, 0), t2 = k * sum;
+    $("#bW2").innerHTML = [tex(`${ks}(${use.map(fmt).join(" + ")})`), tex(`= ${ks}(${fmt(sum)})`)].join("");
+    $("#bT1").innerHTML = `= ${fmt(t1)} ريال`; $("#bT2").innerHTML = `= ${fmt(t2)} ريال`;
+    $("#bSame").innerHTML = T(`نفس الناتج ✓ لأن $a(b + c) = ab + ac$. ${S.hours ? "حصل أحمد على" : "قيمة الزيادة"} ${fmt(t2)} ريالًا.`);
+  }
+  $("#bRate").oninput = draw;
+  pickChips($("#bPick"), SETS4, s => `${s.label}<small>${s.ref}</small>`, load, 0);
+}
+
+/* ---------- 5. Simplify p(a1·x + b1·y) + q(a2·x + b2·y), naming the property on each line ---------- */
+{
+  const st = (() => {
+    let lines = [], i = 0;
+    const box = $("#sSteps"), prev = $("#sPrev"), next = $("#sNext"), all = $("#sAll"), count = $("#sCount");
+    function show() {
+      box.innerHTML = lines.slice(0, i + 1).map((l, k) => `<div class="ln${k === i ? " cur" : ""}"><div class="lm">${tex(l[0])}</div><div class="lw">${T(l[1] || "")}</div></div>`).join("");
+      prev.disabled = i === 0; next.disabled = all.disabled = i >= lines.length - 1;
+      count.textContent = `${i + 1} / ${lines.length}`;
+    }
+    prev.onclick = () => { if (i > 0) { i--; show(); } };
+    next.onclick = () => { if (i < lines.length - 1) { i++; show(); } };
+    all.onclick = () => { i = lines.length - 1; show(); };
+    return { load(ls) { lines = ls; i = 0; show(); } };
+  })();
+  // A term "c·v" written the book's way: 6q, −35r, q, −r.
+  const term = (c, v, first) => { if (!c) return ""; const a = Math.abs(c), body = (a === 1 ? "" : a) + v; return first ? (c < 0 ? "-" : "") + body : ` ${c < 0 ? "-" : "+"} ${body}`; };
+  const inner = (a, b, x, y) => term(a, x, true) + (term(b, y, !a) || "") || "0";
+  const coef = (c, first) => first ? (c === 1 ? "" : c === -1 ? "-" : String(c)) : ` ${c < 0 ? "-" : "+"} ${Math.abs(c) === 1 ? "" : Math.abs(c)}`;
+  function steps({ p, a1, b1, q, a2, b2, x = "x", y = "y" }) {
+    const e1 = `${coef(p, true)}(${inner(a1, b1, x, y)})`, e2 = `${coef(q, false)}(${inner(a2, b2, x, y)})`;
+    const L = [[e1 + e2, "العبارة الأصلية"]];
+    // distribute: p(a1x) + p(b1y) + q(a2x) + q(b2y)
+    const pr = (c, t) => `${c}(${t})`;
+    const parts = [[p, a1, x], [p, b1, y], [q, a2, x], [q, b2, y]].filter(t => t[1]);
+    L.push([parts.map(([c, k, v], j) => (j ? (c < 0 ? " - " : " + ") + pr(Math.abs(c), term(k, v, true)) : pr(c, term(k, v, true)))).join(""), "خاصية التوزيع"]);
+    const t = parts.map(([c, k, v]) => [c * k, v]);
+    L.push([t.map(([c, v], j) => term(c, v, j === 0)).join("") || "0", "الضرب"]);
+    const xs = t.filter(u => u[1] === x), ys = t.filter(u => u[1] === y), sorted = xs.concat(ys);
+    if (sorted.map(u => u.join()).join() !== t.map(u => u.join()).join()) L.push([sorted.map(([c, v], j) => term(c, v, j === 0)).join(""), "الخاصية التبديلية للجمع"]);
+    const grp = (us, v) => us.length < 2 ? (us.length ? term(us[0][0], v, true) : "") : `(${us.map(([c], j) => j ? ` ${c < 0 ? "-" : "+"} ${Math.abs(c)}` : String(c)).join("")})${v}`;
+    const gx = grp(xs, x), gy = grp(ys, y);
+    if (xs.length > 1 || ys.length > 1) L.push([gx + (gy ? (gy.startsWith("-") ? " - " + gy.slice(1) : " + " + gy) : ""), "خاصية التوزيع"]);
+    const X = xs.reduce((s, u) => s + u[0], 0), Y = ys.reduce((s, u) => s + u[0], 0);
+    L.push([(term(X, x, true) + term(Y, y, !X)) || "0", "بسّطي"]);
+    return L;
+  }
+  const PRE = [
+    { ref: "مثال 5", p: 3, a1: 2, b1: 1, q: 5, a2: 4, b2: -7, x: "q", y: "r" },
+    { ref: "تحقق 5", p: 3, a1: 4, b1: -2, q: -2, a2: 3, b2: 1 },
+    { ref: "تأكد 14", p: 5, a1: 3, b1: 6, q: 4, a2: 2, b2: -9 },
+    { ref: "تأكد 16", p: -4, a1: 6, b1: -3, q: -5, a2: -2, b2: -4, x: "c", y: "d" },
+  ];
+  const label = e => tex(`${coef(e.p, true)}(${inner(e.a1, e.b1, e.x || "x", e.y || "y")})${coef(e.q, false)}(${inner(e.a2, e.b2, e.x || "x", e.y || "y")})`);
+  function build(e) {
+    const inp = (k, v) => `<input data-k="${k}" value="${v}" aria-label="${k}">`, X = e.x || "x", Y = e.y || "y";
+    $("#sBuild").innerHTML = `${inp("p", e.p)}(${inp("a1", e.a1)}<i>${X}</i> + ${inp("b1", e.b1)}<i>${Y}</i>) + ${inp("q", e.q)}(${inp("a2", e.a2)}<i>${X}</i> + ${inp("b2", e.b2)}<i>${Y}</i>)`;
+    $$("#sBuild input").forEach(n => n.oninput = () => {
+      const v = Object.fromEntries($$("#sBuild input").map(m => [m.dataset.k, Number(toLatin(m.value))]));
+      if (!Object.values(v).every(x => Number.isInteger(x) && Math.abs(x) <= 20) || !v.p || !v.q) { $("#sErr").textContent = "اكتبي أعدادًا صحيحة بين −20 و 20 (والعددان خارج القوسين ما يكونون صفرًا)."; return; }
+      $("#sErr").textContent = ""; clearChips($("#sPick")); st.load(steps({ ...v, x: X, y: Y }));
+    });
+  }
+  pickChips($("#sPick"), PRE, e => `${label(e)}<small>${e.ref}</small>`, e => { $("#sErr").textContent = ""; build(e); st.load(steps(e)); }, 0);
+}
+
+/* ---------- 6. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const QUIZ = [
+  { q: "حدّدي مجموعات الأعداد التي ينتمي إليها العدد $62$", ref: "تأكد 1", opts: ["$N , W , Z , Q , R$", "$W , Z , Q , R$", "$Z , Q , R$", "$Q , R$ فقط"],
+    why: "$62$ عدد طبيعي، والطبيعية داخل الكلية داخل الصحيحة داخل النسبية داخل الحقيقية، فينتمي للخمس كلها." },
+  { q: "حدّدي مجموعات الأعداد التي ينتمي إليها العدد $@r{11}$", ref: "تأكد 3", opts: ["$I , R$", "$Q , R$", "$Z , Q , R$", "$I$ فقط"],
+    why: "$11$ ليس مربعًا كاملًا، فـ $@r{11}$ عشريّه غير منتهٍ وغير دوري: غير نسبي، وكل غير نسبي حقيقي." },
+  { q: "ما الخاصية الموضّحة في: $(6 * 8) * 5 = 6 * (8 * 5)$ ؟", ref: "تأكد 5", opts: ["التجميعية للضرب", "التبديلية للضرب", "التوزيع", "التجميعية للجمع"],
+    why: "الترتيب ما تغيّر، اللي تغيّر مكان الأقواس (طريقة التجميع) في عملية الضرب." },
+  { q: "أوجدي النظير الجمعي والنظير الضربي للعدد $@f{4}{9}$", ref: "تأكد 10", opts: ["$-@f{4}{9}$ ، $@f{9}{4}$", "$@f{9}{4}$ ، $-@f{4}{9}$", "$-@f{4}{9}$ ، $-@f{9}{4}$", "$-@f{9}{4}$ ، $@f{9}{4}$"],
+    why: "الجمعي: $@f{4}{9} + (-@f{4}{9}) = 0$. والضربي: $@f{4}{9} * @f{9}{4} = 1$." },
+  { q: "تخفيضات: أسعار أربعة أصناف 40، 60، 100، 200 ريال. إذا زاد السعر الأصلي لكل منها بنسبة $8%$ فما قيمة الزيادة؟", ref: "تأكد 13", opts: ["32 ريالًا", "3.2 ريالات", "8 ريالات", "432 ريالًا"],
+    why: "بالتوزيع: $0.08(40 + 60 + 100 + 200) = 0.08(400) = 32$ ريالًا. (432 هو السعر بعد الزيادة، مو الزيادة.)" },
+  { q: "بسّطي العبارة: $6(6a + 5b) - 3(4a + 7b)$", ref: "تأكد 15", opts: ["$24a + 9b$", "$24a + 51b$", "$48a + 9b$", "$24a - 9b$"],
+    why: "$36a + 30b - 12a - 21b = (36 - 12)a + (30 - 21)b = 24a + 9b$." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><p class="qq">${k + 1}) ${T(it.q)} <span class="muted" style="font-size:13px">(${it.ref})</span></p>
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "🏆 مديرة متجر الأعداد!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("real-numbers", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>

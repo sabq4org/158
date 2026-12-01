@@ -23,11 +23,19 @@
 .t-radar .cover { background: linear-gradient(160deg, #07131e, #0d2638 65%, #0f3a4a); }
 .t-eid .cover { background: linear-gradient(170deg, #1a1f4d, #14183a 55%, #0d1029); }
 .t-fountain .cover { background: linear-gradient(180deg, #22275e 0, #7d4373 62%, #d9785e 78%, #123a5c 78%); }
+.t-shop .cover { background: linear-gradient(160deg, #1f5c55, #17463f 60%, #12352f); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  shop: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="18" y="14" width="190" height="122" rx="12" fill="#2c6f66"/><rect x="138" y="22" width="62" height="106" rx="9" fill="#6a4f8a"/>
+    <ellipse cx="78" cy="78" rx="56" ry="52" fill="#3b8277"/><ellipse cx="84" cy="88" rx="40" ry="38" fill="#4c968a"/><ellipse cx="88" cy="98" rx="26" ry="25" fill="#62a99c"/><ellipse cx="90" cy="104" rx="14" ry="13" fill="#7dbcae"/>
+    <g font-family="Times New Roman, serif" font-weight="700" font-size="13" fill="#fff" text-anchor="middle"><text x="78" y="38">Q</text><text x="84" y="61">Z</text><text x="88" y="82">W</text><text x="90" y="108">N</text><text x="169" y="40">I</text></g>
+    <g transform="translate(236 62) rotate(-8)"><rect x="-30" y="-22" width="60" height="44" rx="6" fill="#d7b17c"/><rect x="-5" y="-22" width="10" height="44" fill="#b98f57"/><text x="0" y="7" font-family="Times New Roman, serif" font-size="18" fill="#2d1f0e" text-anchor="middle">√2</text></g>
+    <g transform="translate(252 112) rotate(6)"><rect x="-24" y="-16" width="48" height="32" rx="5" fill="#e8c38f"/><text x="0" y="6" font-family="Times New Roman, serif" font-size="15" fill="#2d1f0e" text-anchor="middle">¾</text></g>
+    <rect x="0" y="142" width="300" height="8" fill="#b9824a"/></svg>`,
   lab: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g stroke="#0f766e" stroke-opacity=".12">${Array.from({ length: 16 }, (_, k) => `<line x1="${k * 20}" y1="0" x2="${k * 20}" y2="150"/>`).join("")}${Array.from({ length: 8 }, (_, k) => `<line x1="0" y1="${k * 20}" x2="300" y2="${k * 20}"/>`).join("")}</g>
     <rect x="150" y="40" width="70" height="70" rx="6" fill="#0f766e"/><rect x="226" y="40" width="22" height="70" rx="4" fill="#14b8a6"/><rect x="150" y="116" width="70" height="20" rx="4" fill="#14b8a6"/><rect x="226" y="116" width="22" height="20" rx="4" fill="#f59e0b"/>
