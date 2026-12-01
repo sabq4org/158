@@ -44,11 +44,19 @@
 .t-scaffold .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #7c2d12 55%, #431407); }
 .t-mountainroad .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #164e63 55%, #082f3a); }
 .t-phoneplan .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #4c1d95 55%, #2e1065); }
+.t-workshop .cover { background: radial-gradient(120% 120% at 85% 0%, #15803d, #14532d 55%, #052e16); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  workshop: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#7c4a24"/>
+    <path d="M0 30 q75 8 150 0 t150 0 M0 75 q75 8 150 0 t150 0 M0 120 q75 8 150 0 t150 0" fill="none" stroke="#5b3418" stroke-width="3" opacity=".6"/>
+    <line x1="0" y1="45" x2="300" y2="45" stroke="#f5deb3" stroke-width="9"/><line x1="0" y1="105" x2="300" y2="105" stroke="#f5deb3" stroke-width="9"/>
+    <line x1="100" y1="160" x2="200" y2="-10" stroke="#d6a96c" stroke-width="7"/>
+    <path d="M174 45 L204 45 A30 30 0 0 0 189 19 Z" fill="#facc15" opacity=".85"/><path d="M139 105 L169 105 A30 30 0 0 0 154 79 Z" fill="#facc15" opacity=".85"/>
+  </svg>`,
   phoneplan: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#2e1065"/>
     <rect x="112" y="14" width="76" height="130" rx="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="3"/>
