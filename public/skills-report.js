@@ -103,10 +103,11 @@ const SkillsReport = (() => {
 
   async function mount(host, examKey, scope) {
     style();
-    const same = key === examKey && cls === scope && d;
+    // Reopening the same report keeps an edit in progress; otherwise it is fetched again, for new submissions.
+    const same = key === examKey && cls === (scope || "") && d && editing;
     el = host; key = examKey; cls = scope || "";
     if (same) { render(); return; }
-    editing = null; d = null;
+    editing = null; d = null; busy = false;
     el.innerHTML = '<div class="skr-empty">جاري تحليل المهارات…</div>';
     const mine = ++seq;
     try {
@@ -247,12 +248,16 @@ const SkillsReport = (() => {
   }
   const plainPlan = p => ({ summary: p.summary, remedial: p.remedial, recheck: p.recheck, enrich: p.enrich });
 
+  // A save or generation belongs to the report it started on: after a switch of exam or class its answer is dropped.
   async function save(body, done) {
+    const mine = seq, k = key, c = cls;
     busy = true; render();
     try {
-      const r = await api(`/exams/${encodeURIComponent(key)}/plan`, { method: "PUT", body: { class: cls, ...body } });
+      const r = await api(`/exams/${encodeURIComponent(k)}/plan`, { method: "PUT", body: { class: c, basis: d.hash, ...body } });
+      if (mine !== seq) return;
       d.plan = { ...d.plan, ...r.plan }; editing = null; toast(done);
-    } catch (x) { toast((x.data?.errors || ["تعذّر الحفظ"])[0]); }
+    } catch (x) { if (mine === seq) toast((x.data?.errors || ["تعذّر الحفظ"])[0]); }
+    if (mine !== seq) return;
     busy = false; render();
   }
 
@@ -278,11 +283,14 @@ const SkillsReport = (() => {
     q("[data-skr-pdf]").onclick = () => exportPdf();
     q("[data-skr-gen]")?.addEventListener("click", async () => {
       if (d.plan.source !== "default" && !(await confirmBox("إعادة توليد الخطة؟", `تنكتب خطة جديدة مكان الحالية${d.plan.source === "edited" ? " وتروح تعديلاتك عليها" : ""}${d.plan.approved ? "، وترجع غير معتمدة" : ""}.`, "توليد"))) return;
+      const mine = seq, k = key, c = cls;
       busy = true; render();
       try {
-        const r = await api(`/exams/${encodeURIComponent(key)}/plan/generate`, { method: "POST", body: { class: cls } });
+        const r = await api(`/exams/${encodeURIComponent(k)}/plan/generate`, { method: "POST", body: { class: c } });
+        if (mine !== seq) return;
         d.plan = r.plan; toast("جهزت الخطة. راجعيها واعتمديها.");
-      } catch (x) { toast((x.data?.errors || ["تعذّر توليد الخطة"])[0]); }
+      } catch (x) { if (mine === seq) toast((x.data?.errors || ["تعذّر توليد الخطة"])[0]); }
+      if (mine !== seq) return;
       busy = false; render();
     });
   }

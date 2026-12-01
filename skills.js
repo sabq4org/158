@@ -342,7 +342,7 @@ function mountPanel(router, pool, { EXAMS, panelExams, closeExpired }) {
     const s = getSettings(req.tid);
     res.json({
       exam: { key: main.key, title: main.title, subject: main.subject, grade: main.grade, gradeLabel: Report.GRADES[main.grade - 1], semester: main.semester, total: main.total, count: main.items.length },
-      teacher: s.teacher_name, principal: s.principal_name, scope: cls, classes, thresholds: { master: MASTER, reinforce: REINFORCE },
+      teacher: s.teacher_name, principal: s.principal_name, scope: cls, hash, classes, thresholds: { master: MASTER, reinforce: REINFORCE },
       ai: !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN),
       ...rep,
       plan: saved ? { ...saved.plan, source: saved.source, stale: saved.data_hash !== hash, approved: !!saved.approved_at, updatedAt: saved.updated_at }
@@ -379,12 +379,18 @@ function mountPanel(router, pool, { EXAMS, panelExams, closeExpired }) {
     if (!main) return;
     const { c, cls, rep } = await reportOf(req, main);
     const plan = cleanPlan(c, req.body?.plan);
-    const prev = (await pool.query("SELECT source FROM exam_plans WHERE exam = $1 AND teacher_id = $2 AND scope = $3", [main.key, req.tid, cls])).rows[0];
+    const prev = (await pool.query("SELECT source, data_hash FROM exam_plans WHERE exam = $1 AND teacher_id = $2 AND scope = $3", [main.key, req.tid, cls])).rows[0];
     const source = req.body?.edited ? "edited" : prev?.source || "default";
+    // An edit is the teacher's reading of today's results. An approval alone keeps the results the plan was made on, so a
+    // plan made before newer submissions still shows as out of date. The library plan is computed from today's results.
+    const now = hashOf(aiInput(main, rep, cls));
+    // basis: the results the teacher's screen was showing (the GET's hash), when it still parses.
+    const basis = /^[0-9a-f]{16}$/.test(req.body?.basis || "") ? req.body.basis : now;
+    const hash = req.body?.edited || !prev ? basis : prev.data_hash;
     await pool.query(`INSERT INTO exam_plans (exam, teacher_id, scope, plan, source, data_hash, approved_at, updated_at) VALUES ($1, $2, $3, $4, $5, $6, $7, now())
       ON CONFLICT (exam, teacher_id, scope) DO UPDATE SET plan = EXCLUDED.plan, source = EXCLUDED.source, data_hash = EXCLUDED.data_hash, approved_at = EXCLUDED.approved_at, updated_at = now()`,
-      [main.key, req.tid, cls, JSON.stringify(plan), source, hashOf(aiInput(main, rep, cls)), req.body?.approved ? new Date() : null]);
-    res.json({ ok: true, plan: { ...plan, source, stale: false, approved: !!req.body?.approved } });
+      [main.key, req.tid, cls, JSON.stringify(plan), source, hash, req.body?.approved ? new Date() : null]);
+    res.json({ ok: true, plan: { ...plan, source, stale: hash !== now, approved: !!req.body?.approved } });
   });
 }
 
