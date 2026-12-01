@@ -51,6 +51,22 @@ const LessonResults = (() => {
     return `<div class="lr-visbox"><b>ظهوره للطالبات</b><div class="al-chips">${chip("shown", "ظاهر")}${chip("hidden", "مخفي")}${chip("scheduled", "مجدول")}</div>
       ${sched ? "" : visPill(v)}${when}</div>`;
   }
+  // Whether the lesson is on her public page for other teachers (158.school/faiza): a separate choice from her students'.
+  const pubPill = p => (p ? `<span class="lr-vis ${p.shown ? "" : "off"}">${p.shown ? "🌐 في صفحتك العامة" : "🌐 مو في صفحتك العامة"}</span>` : "");
+  function pubBox(lesson) {
+    const p = lesson.pub; if (!p) return "";
+    const chip = (v, label) => `<button type="button" data-lr-pub="${v}" aria-pressed="${p.shown === v}">${label}</button>`;
+    return `<div class="lr-visbox"><b>في صفحتك العامة للمعلمات</b><div class="al-chips">${chip(true, "يظهر")}${chip(false, "ما يظهر")}</div>
+      <a class="note" href="${esc(p.path)}" target="_blank" rel="noopener">افتحي الصفحة <bdi dir="ltr">158.school${esc(p.path)}</bdi> ↗</a></div>`;
+  }
+  async function savePub(lesson, shown) {
+    try {
+      const d = await api(`/lessons/${encodeURIComponent(lesson.key)}/showcase`, { method: "PUT", body: { shown } });
+      lesson.pub = d.pub; const dl = detail.get(lesson.key)?.lesson; if (dl) dl.pub = d.pub;
+      const ll = data.lessons.find(l => l.key === lesson.key); if (ll) ll.pub = d.pub;
+      render(); toast(d.pub.shown ? "الدرس الحين يظهر في صفحتك العامة" : "شلنا الدرس من صفحتك العامة");
+    } catch (x) { toast(x.data?.errors?.[0] || "ما قدرنا نحفظ. حاولي مرة ثانية."); }
+  }
   async function saveVis(lesson, body) {
     try {
       const d = await api(`/lessons/${encodeURIComponent(lesson.key)}/visibility`, { method: "PUT", body });
@@ -142,7 +158,7 @@ const LessonResults = (() => {
           const avg = rs.length ? Math.round(rs.reduce((a, r) => a + pct(r), 0) / rs.length) : null;
           const h = hardest(l, list), share = list.length ? Math.round((100 * rs.length) / list.length) : 0;
           return `<button type="button" class="lr-card" data-lr-open="${esc(l.key)}">
-            <span class="lr-title">${esc(l.name)}</span>${visPill(l.vis)}
+            <span class="lr-title">${esc(l.name)}</span>${visPill(l.vis)}${pubPill(l.pub)}
             <span class="note">الدرس <bdi dir="ltr">${esc(l.ref)}</bdi> · ${esc(l.title)} · ${l.total} ${l.total > 10 ? "سؤالًا" : "أسئلة"}</span>
             <span class="lr-prog"><b style="width:${share}%"></b></span>
             <span class="lr-row"><span>حلّت <b>${rs.length} من ${list.length}</b></span>${avg != null ? `<span>المتوسط ${levelPill(avg)}</span>` : ""}</span>
@@ -186,6 +202,7 @@ const LessonResults = (() => {
           <a class="btn sm quiet" href="${withT(`/api/admin/lessons/${encodeURIComponent(lesson.key)}/export${cls ? `?class=${encodeURIComponent(cls)}` : ""}`)}">تنزيل إكسل</a>
           <button type="button" class="btn sm quiet" data-lr-print>طباعة / PDF</button></div></div>
       ${visBox(lesson)}
+      ${pubBox(lesson)}
       ${strip}
       <div class="lr-split${student ? " open" : ""}">
         <div class="table-wrap"><table>
@@ -255,6 +272,7 @@ const LessonResults = (() => {
       if (m === "scheduled") { sched = sched || { opens: toLocal(lesson.vis?.opens), closes: toLocal(lesson.vis?.closes) }; return render(); }
       saveVis(lesson, { mode: m });
     });
+    h.querySelectorAll("[data-lr-pub]").forEach(b => b.onclick = () => savePub(lesson, b.dataset.lrPub === "true"));
     const keep = () => { if (sched) { sched.opens = h.querySelector("[data-lr-from]").value; sched.closes = h.querySelector("[data-lr-to]").value; } };
     h.querySelectorAll("[data-lr-from], [data-lr-to]").forEach(i => i.oninput = () => {
       if (!sched) sched = { opens: "", closes: "" };
