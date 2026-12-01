@@ -14,6 +14,7 @@
 <style>
 /* Layout: a navy top bar with the two logos, tabs (overview, students, classes, upload, log, backups, settings), and a wide working area. */
 :root {
+  --page-max: 1640px; /* the panel uses a wide screen; a narrow one still gets 16px gutters */
   --bg: #f1f5f4;
   --surface: #ffffff;
   --surface-2: #f6f9f8;
@@ -45,7 +46,7 @@ button, input, select, textarea { font: inherit; }
 [hidden] { display: none !important; }
 
 .topbar { background: var(--navy); color: #fff; }
-.topbar-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); }
+.topbar-in { max-width: var(--page-max); margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); }
 .logos { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 12px; padding: 6px 12px; }
 .logos img { height: 36px; width: auto; display: block; }
 .brand { flex: 1; min-width: 0; }
@@ -54,7 +55,7 @@ button, input, select, textarea { font: inherit; }
 .topbar .link { color: #fff; background: rgba(255,255,255,.12); border: 0; border-radius: 10px; padding: 6px 14px; cursor: pointer; text-decoration: none; font-size: 14px; }
 .topbar .link:hover { background: rgba(255,255,255,.2); }
 
-.wrap { max-width: 1200px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 16px; }
+.wrap { max-width: var(--page-max); margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 16px; }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
 .login { max-width: 400px; margin: 48px auto; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
@@ -119,6 +120,7 @@ td.mail { font-size: 13px; }
 .ends th:first-child, .ends th:last-child { background: var(--surface-2); z-index: 2; }
 .ends tr:hover td { background: var(--surface-2); }
 .ends th.num { white-space: normal; min-width: 52px; line-height: 1.35; }
+.ends th, .ends td { padding-inline: 8px; }
 /* A long note is cut to one line here; the dialog and the cell's tooltip show it whole. */
 td.notes { max-width: 240px; min-width: 110px; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; }
 td.muted { color: var(--muted); }
