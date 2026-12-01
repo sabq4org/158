@@ -42,11 +42,19 @@
 .t-crossroads .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
 .t-railway .cover { background: radial-gradient(120% 120% at 85% 0%, #475569, #1e293b 55%, #0f172a); }
 .t-scaffold .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #7c2d12 55%, #431407); }
+.t-mountainroad .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #164e63 55%, #082f3a); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  mountainroad: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#164e63"/>
+    <path d="M0 150 L70 60 L120 95 L190 30 L300 110 L300 150 Z" fill="#334155"/>
+    <path d="M20 150 L110 112 L60 88 L160 66 L120 48 L210 30" fill="none" stroke="#64748b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 150 L110 112 L60 88 L160 66 L120 48 L210 30" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="8 7"/>
+    <rect x="232" y="22" width="46" height="40" rx="5" fill="#f8fafc" stroke="#dc2626" stroke-width="4"/><text x="255" y="48" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">6%</text>
+  </svg>`,
   scaffold: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#1e293b"/>
     <rect x="30" y="0" width="8" height="150" fill="#64748b"/><rect x="262" y="0" width="8" height="150" fill="#64748b"/>

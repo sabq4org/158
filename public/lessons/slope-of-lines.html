@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طريق الهدا</title>
+<meta name="description" content="درس تفاعلي: ميل المستقيم، رياضيات 1، الدرس 2-3">
+<meta name="theme-color" content="#164e63">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «طريق الهدا»: lesson 2-3 told on a mountain road. The student moves two points on a grid and the road between them
+   shows its rise, run and grade. Stations: the road, the slope formula (example 1), rate of change (example 2), parallel or
+   perpendicular (examples 3-4), the bends game, the quiz and the summary. */
+:root {
+  --bg: #eef4ef;
+  --panel: #ffffff;
+  --panel-2: #f2f7f3;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #d3e2d7;
+  --rail: #1d6b3c;
+  --rail-soft: #dcefe2;
+  --zone: rgba(31, 111, 120, .22);
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sub { font-size: .68em; vertical-align: -.32em; line-height: 0; font-style: normal; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: pitch lines along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, #0e7490, #164e63 55%, #082f3a); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#a5f3fc, #a5f3fc) 0 1px / 100% 2px no-repeat, linear-gradient(#a5f3fc, #a5f3fc) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #5fae78 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #fcd34d; }
+.hero .sub { color: #a5f3fc; font-weight: 600; }
+.hero .lead { color: #e3f3e8; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Matrices */
+.mxbox { direction: ltr; text-align: center; overflow-x: auto; padding: 4px 0; }
+.mxbox.pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mxbox .m.q { font-size: 26px; }
+.mx { display: inline-table; border-collapse: separate; border-spacing: 3px; direction: ltr; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.mx td.e { padding: 1px 9px; text-align: center; font-size: 1.12em; border-radius: 8px; min-width: 2em; white-space: nowrap; transition: background .2s, box-shadow .2s, opacity .2s; }
+.mx td.e .m { font-size: 1em; }
+.mx td.bl, .mx td.br { width: 7px; border: 2px solid currentColor; padding: 0; }
+.mx td.bl { border-right: 0; border-radius: 4px 0 0 4px; }
+.mx td.br { border-left: 0; border-radius: 0 4px 4px 0; }
+.mx th { font: 600 12.5px var(--font); color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.mx th.rl { text-align: left; padding-left: 8px; }
+.mx th.th-tap { cursor: pointer; color: var(--rail); text-decoration: underline dotted; }
+.mx th.th-tap:hover { color: var(--ink); }
+.mx.big td.e { font-size: 1.5em; padding: 4px 13px; }
+.mx.sm td.e { font-size: 1em; padding: 0 6px; min-width: 1.4em; }
+.mx.tap td.e { cursor: pointer; background: var(--panel-2); box-shadow: inset 0 -3px 0 var(--line); }
+.mx.tap td.e:hover { box-shadow: inset 0 0 0 2px var(--rail); }
+.mx td.e.r { background: var(--blue-soft); }
+.mx td.e.c { background: var(--red-soft); }
+.mx td.e.on { background: #fcd34d; color: #1a1a1a; font-weight: 700; box-shadow: 0 0 0 2px #e0a800; }
+.mx td.e.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); font-weight: 700; }
+.mx td.e.no { background: var(--rose-soft); box-shadow: inset 0 0 0 2px var(--rose); }
+.mx td.e.dim { opacity: .35; }
+.cb { color: var(--blue); } .cr { color: var(--red); }
+.hero .stand { background: rgba(0, 0, 0, .18); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 12px; }
+.hero .cap { font-size: 12.5px; color: #a5f3fc; text-align: center; }
+.hero .mx { color: #fff; }
+.hero .mx th { color: #a5f3fc; }
+.hero .mx.tap td.e { background: rgba(255, 255, 255, .08); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.hero .mx td.e.r { background: rgba(127, 179, 238, .32); }
+.hero .mx td.e.c { background: rgba(255, 154, 102, .32); }
+.hero .mx td.e.on { background: #fcd34d; color: #1a1a1a; }
+.hero .cb { color: #9cc8ff; } .hero .cr { color: #ffb08a; }
+.hero .ord { background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 10px 14px; }
+.big-ord { font-size: 30px; text-align: center; }
+.kind { display: inline-block; margin-top: 6px; background: #fcd34d; color: #1a1a1a; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 14px; }
+.btn.sm { padding: 3px 12px; font-size: 14px; }
+.hero .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 15px; }
+.piece.done { border-color: var(--ok); }
+.chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.chip.x { opacity: .5; }
+.btn.bad { background: var(--rose-soft); border-color: var(--rose); }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.type { border: 1.5px solid var(--line); border-top: 5px solid var(--rail); border-radius: 14px; padding: 10px; background: var(--panel-2); text-align: center; }
+.type:nth-child(2) { border-top-color: var(--red); } .type:nth-child(3) { border-top-color: var(--blue); } .type:nth-child(4) { border-top-color: var(--plum); }
+.type h4 { margin: 0; font-size: 15px; } .type p { font-size: 13.5px; }
+.mini-h { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.cardsP { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.pc { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel-2); font-size: 14px; }
+.pc b { display: block; color: var(--rail); }
+.ftbl { border-collapse: collapse; margin: 8px auto 0; font-size: 14px; text-align: center; }
+.ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
+.ftbl th { background: var(--rail-soft); }
+.qq .mx { margin: 4px 0; }
+@media (max-width: 760px) {
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
+}
+
+.work { display: flex; flex-direction: column; gap: 8px; }
+.wl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; direction: ltr; padding: 6px 10px; border-radius: 12px; overflow-x: auto; }
+.wl small { direction: rtl; color: var(--rail); font-weight: 700; font-size: 13px; margin-left: auto; }
+.wl.rtl { direction: rtl; flex-wrap: nowrap; align-items: flex-start; }
+.wl.rtl small { margin-left: 0; min-width: 1.4em; height: 1.4em; display: inline-grid; place-items: center; border-radius: 50%; background: var(--rail); color: #fff; font-size: 12px; flex: none; }
+.wl.cur { background: var(--rail-soft); }
+.verdict { text-align: center; font-weight: 700; border-radius: 12px; padding: 8px 12px; }
+.verdict.yes { background: var(--ok-soft); color: var(--ok); } .verdict.no { background: var(--rose-soft); color: var(--rose); }
+.plot { width: 100%; max-width: 560px; display: block; margin: 0 auto; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel-2); }
+.plot text { font-family: "Times New Roman", serif; fill: currentColor; }
+.plot .lb { font-size: 16px; font-style: italic; font-weight: 700; }
+.plot .ax { font-family: inherit; font-size: 12px; opacity: .75; }
+.plot .gr { stroke: var(--line); }
+.plot .ln { stroke: currentColor; stroke-width: 2.2; fill: none; }
+.plot .ln.a { stroke: var(--rail); } .plot .ln.b { stroke: #f59e0b; } .plot .ln.dim { opacity: .3; stroke-dasharray: 5 5; }
+.plot .sh { fill: var(--rail-soft); stroke: currentColor; stroke-width: 2; }
+.plot .pt { fill: currentColor; }
+.plot .arc { fill: none; stroke-width: 2.5; } .plot .arc.a { stroke: var(--rail); } .plot .arc.b { stroke: #f59e0b; }
+.plot .tick line { stroke: var(--rose); stroke-width: 2.5; }
+.key { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 13px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 5px; vertical-align: -1px; }
+.conj { text-align: center; font-size: 17px; background: var(--panel-2); border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; }
+.hero .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.hero .chip.wrong { background: rgba(244, 63, 94, .3); }
+.hero .chip.right { background: rgba(16, 185, 129, .35); border-color: #34d399; }
+
+/* «طريق الهدا» theme: a mountain road with hairpin bends, granite and evening sky, a road-grade sign stripe along the cards */
+:root { --rail: #0e7490; --rail-soft: #cffafe; --bg: #f3f6f7; --panel-2: #f8fbfb; --line: #d9e5e8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rail: #67e8f9; --rail-soft: #113540; } }
+:root[data-theme="dark"] { --rail: #67e8f9; --rail-soft: #113540; }
+.card::after { height: 8px; inset: auto 0 7px 0; opacity: .8; background: repeating-linear-gradient(90deg, #facc15 0 22px, transparent 22px 40px) 0 50% / 100% 3px no-repeat, linear-gradient(#475569, #475569) 0 50% / 100% 8px no-repeat; }
+.hero::after { opacity: .95; }
+.gridbox { max-width: 380px; margin-inline: auto; } .gridbox.sm { max-width: 330px; } .gridbox.wide { max-width: 460px; }
+.plot.gr .gbg { fill: var(--panel-2); }
+.hero .plot.gr { background: rgba(255, 255, 255, .06); color: #e0f2fe; } .hero .plot.gr .gbg { fill: transparent; } .hero .plot.gr .gl { opacity: .22; }
+.plot.gr .gl { stroke: currentColor; stroke-width: .6; opacity: .16; }
+.plot.gr .ax { stroke: currentColor; stroke-width: 1.6; opacity: .7; }
+.plot.gr .axl { font: italic 13px "Times New Roman", serif; fill: currentColor; opacity: .8; }
+.plot.gr .axl.ar { font: 12px var(--font); font-style: normal; }
+.plot.gr .tk { font-size: 11px; fill: currentColor; opacity: .75; direction: ltr; unicode-bidi: embed; }
+.plot.gr .ln { stroke: #0e7490; stroke-width: 3; } .plot.gr .ln.t { stroke: #ea580c; }
+.hero .plot.gr .ln { stroke: #67e8f9; }
+.plot.gr .road { stroke: #475569; stroke-width: 14; stroke-linecap: round; }
+.plot.gr .lane { stroke: #facc15; stroke-width: 2; stroke-dasharray: 9 8; }
+.plot.gr .run { stroke: #f59e0b; stroke-width: 3; stroke-dasharray: 5 4; fill: #f59e0b; }
+.plot.gr .rise { stroke: #ec4899; stroke-width: 3; stroke-dasharray: 5 4; fill: #ec4899; }
+.plot.gr text.run, .plot.gr text.rise { stroke: none; font-size: 15px; font-weight: 700; direction: ltr; unicode-bidi: embed; paint-order: stroke; }
+.hero .plot.gr text.run { fill: #fcd34d; } .hero .plot.gr text.rise { fill: #f9a8d4; }
+.plot.gr .gp2 { fill: #0e7490; stroke: #fff; stroke-width: 2; } .plot.gr .gp2.t { fill: #ea580c; } .plot.gr .gp2.on { fill: #f59e0b; }
+.plot.gr .pl { font: italic 700 15px "Times New Roman", serif; fill: currentColor; } .plot.gr .pl.on { fill: #f59e0b; } .plot.gr .pl.t { fill: #ea580c; }
+.hero .plot.gr .pl { fill: #fff; } .hero .plot.gr .pl.on { fill: #fcd34d; }
+.plot.gr .qline { stroke: #f59e0b; stroke-width: 1.5; stroke-dasharray: 4 4; }
+#hX svg { cursor: crosshair; }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>طريق الهدا</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the mountain road -->
+  <section class="card hero" id="s0" data-name="طريق الهدا">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>طريق <span>الهدا</span></h1>
+    <p class="sub">الدرس 2-3 · ميل المستقيم · رياضيات 1 · الفصل الثاني</p>
+    <p class="lead">لوحة الطريق الجبلي تقول «انحدار 6%»: يرتفع الطريق 6 أمتار لكل 100 متر أفقيًا. هذا هو <b>الميل</b>: التغير الرأسي ÷ التغير الأفقي. اختاري نقطة ثم اضغطي على الشبكة لتنقليها.</p>
+    <div class="row" id="hW" style="margin-top:12px;justify-content:center"></div>
+    <div class="gridbox" id="hX" style="margin-top:8px"></div>
+    <p class="narr" id="hNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 1: slope from two points -->
+  <section class="card" id="s1" data-name="صيغة الميل">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">ميل المستقيم · المثال 1</span><h2>احسبي الميل</h2></div></div>
+    <p class="lead">ميل المستقيم المار بالنقطتين <span class="m">(x_1, y_1)</span> و <span class="m">(x_2, y_2)</span> هو <span class="m">m = @f{y_2 - y_1}{x_2 - x_1}</span> حيث <span class="m">x_2 ≠ x_1</span>. الميل <b>موجب</b> أو <b>سالب</b> أو <b>صفر</b> (أفقي) أو <b>غير معرّف</b> (رأسي).</p>
+    <div class="chips" id="aPick" style="margin-top:12px"></div>
+    <div class="gridbox sm" id="aFig" style="margin-top:10px"></div>
+    <p class="conj" id="aAsk" style="margin-top:6px"></p>
+    <div class="chips" id="aC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="aNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 2: rate of change -->
+  <section class="card" id="s2" data-name="معدل التغير">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">الميل معدلُ تغير · المثال 2</span><h2>من الميل إلى التوقع</h2></div></div>
+    <p class="lead">الميل هو <b>معدل التغير</b> في <span class="m">y</span> بالنسبة إلى <span class="m">x</span>. إذا عرفنا الميل ونقطة على المستقيم، نتوقع قيمة <span class="m">y</span> عند أي <span class="m">x</span>.</p>
+    <div class="chips" id="bPick" style="margin-top:12px"></div>
+    <div class="gridbox wide" id="bFig" style="margin-top:10px"></div>
+    <p class="conj" id="bAsk" style="margin-top:6px"></p>
+    <div class="chips" id="bR" style="justify-content:center;margin-top:10px"></div>
+    <div class="chips" id="bC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="bNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3: parallel or perpendicular -->
+  <section class="card" id="s3" data-name="متوازيان أم متعامدان؟">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">المسلّمتان 2.2 و 2.3 · المثالان 3 و 4</span><h2>متوازيان أم متعامدان؟</h2></div></div>
+    <p class="lead">المستقيمان غير الرأسيين <b>متوازيان</b> إذا وفقط إذا تساوى ميلاهما، و<b>متعامدان</b> إذا وفقط إذا كان حاصل ضرب ميليهما <span class="m">-1</span>، أي أن كلًّا منهما مقلوب الآخر مع تغيير الإشارة.</p>
+    <div class="chips" id="cPick" style="margin-top:12px"></div>
+    <div class="gridbox sm" id="cFig" style="margin-top:10px"></div>
+    <p class="conj" id="cAsk" style="margin-top:6px"></p>
+    <div class="chips" id="cC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="cNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 4: game -->
+  <section class="card" id="s4" data-name="المنعطفات">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">تدرب وحل المسائل</span><h2>ثمانية منعطفات</h2></div></div>
+    <p class="lead">مرة تحسبين ميلًا، ومرة تحكمين على مستقيمين، ومرة تجدين ميل المستقيم الموازي أو العمودي.</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <p style="text-align:center;font-weight:700;margin-top:6px" id="gAsk"></p>
+      <div id="gM" style="margin-top:8px"></div>
+      <div class="chips" id="gC" style="justify-content:center;margin-top:10px"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">ابدئي.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>المنعطف التالي</button><button class="btn" id="gReset" type="button">من جديد</button></div>
+    </div>
+  </section>
+
+  <!-- 5: quiz -->
+  <section class="card" id="s5" data-name="الاختبار">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">من «تأكد» و«تدرب» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 6: summary -->
+  <section class="card" id="s6" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">آخر محطة</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>صيغة الميل</h3><p><span class="m">m = @f{y_2 - y_1}{x_2 - x_1}</span>: التغير الرأسي على التغير الأفقي. الأفقي ميله صفر، والرأسي ميله غير معرّف.</p></div>
+      <div class="plate"><h3>معدل التغير</h3><p>الميل يخبرنا بمقدار تغير <span class="m">y</span> لكل وحدة من <span class="m">x</span>، فنتوقع به القيم المجهولة.</p></div>
+      <div class="plate"><h3>التوازي والتعامد</h3><p>المتوازيان ميلاهما متساويان، والمتعامدان حاصل ضرب ميليهما <span class="m">-1</span>.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, _x subscript, @f{a}{b} fraction, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+
+/* ---------- Matrices ----------
+   M(rows, o) draws a matrix as one table so the brackets always span the rows. Entries are numbers or tex strings.
+   o.cols: headings over the columns; o.rl: labels after the closing bracket (on the right, as in the book);
+   o.cls(i, j): extra classes for an entry; o.tap: entries are buttons-like cells; o.big: hero size. */
+const range = n => [...Array(n).keys()];
+const val = v => typeof v === "number" ? neg(String(v)) : tex(v);
+function M(rows, o = {}) {
+  const m = rows.length;
+  let h = `<table class="mx${o.big ? " big" : ""}${o.tap ? " tap" : ""}${o.sm ? " sm" : ""}">`;
+  if (o.cols) h += `<tr class="hd"><th></th>${o.cols.map((c, j) => `<th data-j="${j}" class="${o.tapHead ? "th-tap" : ""}">${c}</th>`).join("")}<th></th>${o.rl ? "<th></th>" : ""}</tr>`;
+  rows.forEach((r, i) => {
+    h += `<tr>${i === 0 ? `<td class="bl" rowspan="${m}"></td>` : ""}${r.map((v, j) => `<td class="e ${o.cls ? o.cls(i, j) : ""}" data-i="${i}" data-j="${j}"${o.tap ? ` tabindex="0" role="button" aria-label="الصف ${i + 1} العمود ${j + 1}"` : ""}>${val(v)}</td>`).join("")}${i === 0 ? `<td class="br" rowspan="${m}"></td>` : ""}${o.rl ? `<th class="rl${o.tapHead ? " th-tap" : ""}" data-i="${i}">${o.rl[i]}</th>` : ""}</tr>`;
+  });
+  return h + "</table>";
+}
+const sub = (L, i, j) => `${L.toLowerCase()}_{${i}${j}}`;
+const ordTx = (m, n) => `${m} × ${n}`;
+const cnt = (k, one, two, many) => k === 1 ? one : k === 2 ? two : `<b>${k}</b> ${many}`;
+function kinds(rows) {
+  const m = rows.length, n = rows[0].length, k = [];
+  if (m === 1) k.push("row");
+  if (n === 1) k.push("col");
+  if (m === n) k.push("sq");
+  if (rows.every(r => r.every(v => v === 0))) k.push("zero");
+  return k;
+}
+const KN = { row: "مصفوفة صف", col: "مصفوفة عمود", sq: "مصفوفة مربعة", zero: "مصفوفة صفرية" };
+function onCell(el, fn) {
+  el.addEventListener("click", e => { const td = e.target.closest("td.e"); if (td) fn(+td.dataset.i, +td.dataset.j, td); });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("td.e")) { e.preventDefault(); fn(+e.target.dataset.i, +e.target.dataset.j, e.target); } });
+}
+const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() => rnd(lo, hi)));
+
+
+/* ---------- Helpers ---------- */
+$$(".lead .m, .plate .m").forEach(m => { if (!m.children.length) m.outerHTML = tex(m.textContent); });
+const svgEl = (w, h, inner, cls = "plot") => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+const tag = ok => ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`;
+function pickOne(el, opts, onDone) {
+  let done = false;
+  el.innerHTML = opts.map((o, k) => `<button type="button" class="chip" data-k="${k}" data-ok="${!!o.ok}">${o.h}</button>`).join("");
+  el.onclick = e => {
+    const b = e.target.closest(".chip"); if (!b || done) return; done = true;
+    const k = +b.dataset.k, ok = opts[k].ok;
+    el.querySelectorAll(".chip").forEach(x => opts[+x.dataset.k].ok && x.classList.add("right"));
+    if (!ok) b.classList.add("wrong");
+    onDone(ok, k);
+  };
+}
+const f1 = v => Math.round(v * 10) / 10;
+const pt = P => `(${P[0]}, ${P[1]})`;
+const par = v => v < 0 ? `(${v})` : `${v}`;
+
+/* ---------- Slopes as fractions ----------
+   A slope is {u: true} when the line is vertical, otherwise {n, d} reduced with d > 0. */
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+function sl(dy, dx) { if (!dx) return { u: true }; const g = gcd(dy, dx) || 1, s = dx < 0 ? -1 : 1; return { n: s * dy / g, d: s * dx / g }; }
+const slP = (P, Q) => sl(Q[1] - P[1], Q[0] - P[0]);
+const sk = m => m.u ? "u" : `${m.n}/${m.d}`;
+const sTex = m => m.u ? "" : m.d === 1 ? `${m.n}` : `${m.n < 0 ? "-" : ""}@f{${Math.abs(m.n)}}{${m.d}}`;
+const sH = m => m.u ? "غير معرّف" : tex(sTex(m));
+const sEq = (a, b) => sk(a) === sk(b);
+const perpOf = m => m.u ? { n: 0, d: 1 } : m.n === 0 ? { u: true } : sl(-m.d, m.n);
+const kind = m => m.u ? "غير معرّف: المستقيم رأسي" : m.n === 0 ? "صفر: المستقيم أفقي" : m.n > 0 ? "موجب: يصعد من اليسار إلى اليمين" : "سالب: ينزل من اليسار إلى اليمين";
+function slOpts(m, dy, dx) {
+  const c = [m];
+  if (!m.u && m.n) { c.push(sl(-m.n, m.d)); c.push(sl(m.d, m.n)); c.push(sl(-m.d, m.n)); }
+  c.push({ n: 0, d: 1 }, { u: true }, sl(dy, 1), sl(dx, 1));
+  const out = [], seen = new Set();
+  for (const x of c) if (!seen.has(sk(x))) { seen.add(sk(x)); out.push(x); }
+  return out.slice(0, 4);
+}
+function slWork(P, Q) {
+  const m = slP(P, Q), dx = Q[0] - P[0], dy = Q[1] - P[1];
+  return tex(`m = @f{${Q[1]} - ${par(P[1])}}{${Q[0]} - ${par(P[0])}} = @f{${dy}}{${dx}}` + (m.u || (m.d === dx && m.n === dy) ? "" : ` = ${sTex(m)}`)) + (m.u ? "، والمقام صفر فالميل <b>غير معرّف</b>" : "");
+}
+
+/* ---------- Coordinate grid ----------
+   pts: [{P, l, c}], lines: [{P, Q, c}] drawn across the whole grid, tri: [P, Q] draws the run and rise. */
+let CLIP = 0;
+function gridSvg({ R = 6, pts = [], lines = [], tri = null, road = false, W = 300 }) {
+  const s = (W - 30) / (2 * R), X = x => f1(W / 2 + x * s), Y = y => f1(W / 2 - y * s), id = "gc" + (++CLIP);
+  let g = `<defs><clipPath id="${id}"><rect x="${X(-R)}" y="${Y(R)}" width="${f1(2 * R * s)}" height="${f1(2 * R * s)}"/></clipPath></defs><rect x="${X(-R)}" y="${Y(R)}" width="${f1(2 * R * s)}" height="${f1(2 * R * s)}" class="gbg"/>`;
+  const st = R > 8 ? 2 : 1;
+  for (let k = -R; k <= R; k += st) g += `<line x1="${X(k)}" y1="${Y(-R)}" x2="${X(k)}" y2="${Y(R)}" class="gl"/><line x1="${X(-R)}" y1="${Y(k)}" x2="${X(R)}" y2="${Y(k)}" class="gl"/>`;
+  g += `<line x1="${X(-R)}" y1="${Y(0)}" x2="${X(R)}" y2="${Y(0)}" class="ax"/><line x1="${X(0)}" y1="${Y(-R)}" x2="${X(0)}" y2="${Y(R)}" class="ax"/>`;
+  g += `<text x="${X(R) - 4}" y="${Y(0) - 5}" class="axl" text-anchor="end">x</text><text x="${X(0) + 6}" y="${Y(R) + 13}" class="axl">y</text><text x="${X(0) - 5}" y="${Y(0) + 14}" class="axl" text-anchor="end">O</text>`;
+  g += `<g clip-path="url(#${id})">` + lines.map(L => { const v = [L.Q[0] - L.P[0], L.Q[1] - L.P[1]], a = [L.P[0] - 60 * v[0], L.P[1] - 60 * v[1]], b = [L.P[0] + 60 * v[0], L.P[1] + 60 * v[1]];
+    return road ? `<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" class="road"/><line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" class="lane"/>`
+      : `<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" class="ln ${L.c || ""}"/>`; }).join("") + `</g>`;
+  if (tri) {
+    const [P, Q] = tri, C = [Q[0], P[1]], dx = Q[0] - P[0], dy = Q[1] - P[1];
+    if (dx) g += `<line x1="${X(P[0])}" y1="${Y(P[1])}" x2="${X(C[0])}" y2="${Y(C[1])}" class="run"/><text x="${X((P[0] + Q[0]) / 2)}" y="${Y(P[1]) + (dy > 0 ? 17 : -8)}" class="tl run" text-anchor="middle">${dx}</text>`;
+    if (dy) g += `<line x1="${X(C[0])}" y1="${Y(C[1])}" x2="${X(Q[0])}" y2="${Y(Q[1])}" class="rise"/><text x="${X(Q[0]) + (dx >= 0 ? 8 : -8)}" y="${Y((P[1] + Q[1]) / 2) + 5}" class="tl rise" text-anchor="${dx >= 0 ? "start" : "end"}">${dy}</text>`;
+  }
+  g += pts.map(p => `<circle cx="${X(p.P[0])}" cy="${Y(p.P[1])}" r="5.5" class="gp2 ${p.c || ""}"/>${p.l ? `<text x="${X(p.P[0]) + 8}" y="${Y(p.P[1]) - 7}" class="pl ${p.c || ""}">${p.l}</text>` : ""}`).join("");
+  return svgEl(W, W, g, "plot gr");
+}
+const rangeFor = ps => Math.max(6, ...ps.flat().map(v => Math.abs(v) + 1));
+
+/* ---------- 0. The mountain road ---------- */
+const HS = { A: [-3, -1], B: [2, 3], act: "B" };
+function hDraw() {
+  const { A, B } = HS, m = slP(A, B);
+  $("#hW").innerHTML = ["A", "B"].map(k => `<button type="button" class="chip" aria-pressed="${HS.act === k}" data-k="${k}">انقلي ${tex(k)} ${tex(pt(HS[k]))}</button>`).join("");
+  $("#hX").innerHTML = gridSvg({ R: 6, pts: [{ P: A, l: "A", c: HS.act === "A" ? "on" : "" }, { P: B, l: "B", c: HS.act === "B" ? "on" : "" }], lines: [{ P: A, Q: B }], tri: [A, B], road: true, W: 320 });
+  const pc = m.u ? "" : ` · انحدار الطريق ${tex(Math.round(100 * m.n / m.d) + "\\%")}`;
+  $("#hNarr").innerHTML = `${slWork(A, B)}. الميل ${kind(m)}${pc}.`;
+}
+$("#hW").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; HS.act = b.dataset.k; hDraw(); });
+$("#hX").addEventListener("click", e => {
+  const svg = $("#hX svg"), p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  const q = p.matrixTransform(svg.getScreenCTM().inverse()), s = 290 / 12;
+  const P = [Math.round((q.x - 160) / s), Math.round((160 - q.y) / s)];
+  if (Math.abs(P[0]) > 6 || Math.abs(P[1]) > 6) return;
+  const other = HS[HS.act === "A" ? "B" : "A"]; if (P[0] === other[0] && P[1] === other[1]) return;
+  HS[HS.act] = P; hDraw();
+});
+hDraw();
+
+/* ---------- 1. Slope from two points ---------- */
+const SA = [
+  { name: "مثال 1a", P: [-1, -2], Q: [3, 3], l: ["J", "K"] }, { name: "مثال 1b", P: [-2, 3], Q: [1, -3], l: ["L", "M"] },
+  { name: "مثال 1c", P: [-4, -3], Q: [3, -3], l: ["N", "P"] }, { name: "مثال 1d", P: [2, 1], Q: [2, -4], l: ["Q", "R"] },
+  { name: "تحقق 1A", P: [-3, -5], Q: [6, -2], l: ["A", "B"] }, { name: "تحقق 1B", P: [-6, -2], Q: [8, -3], l: ["A", "B"] },
+  { name: "تحقق 1C", P: [4, -3], Q: [4, 2], l: ["A", "B"] }, { name: "تحقق 1D", P: [4, 3], Q: [-3, 3], l: ["A", "B"] },
+];
+pickChips($("#aPick"), SA, d => d.name, d => {
+  const m = slP(d.P, d.Q), R = rangeFor([d.P, d.Q]);
+  $("#aFig").innerHTML = gridSvg({ R, pts: [{ P: d.P, l: d.l[0] }, { P: d.Q, l: d.l[1] }], lines: [{ P: d.P, Q: d.Q }] });
+  $("#aAsk").innerHTML = `أوجدي ميل المستقيم المار بالنقطتين ${tex(d.l[0] + pt(d.P))} و ${tex(d.l[1] + pt(d.Q))}.`;
+  $("#aNarr").textContent = "اختاري الميل.";
+  pickOne($("#aC"), shuffle(slOpts(m, d.Q[1] - d.P[1], d.Q[0] - d.P[0]).map((x, j) => ({ h: sH(x), ok: j === 0 }))), ok => {
+    $("#aFig").innerHTML = gridSvg({ R, pts: [{ P: d.P, l: d.l[0] }, { P: d.Q, l: d.l[1] }], lines: [{ P: d.P, Q: d.Q }], tri: [d.P, d.Q] });
+    $("#aNarr").innerHTML = `${tag(ok)} ${slWork(d.P, d.Q)}. الميل ${kind(m)}.`;
+  });
+});
+
+/* ---------- 2. Rate of change ---------- */
+const SB = [
+  { name: "الطائرة (مثال 2)", P: [0.5, 500], Q: [1, 152], xq: 0.75, xl: "الزمن (h)", yl: "البعد عن المدينة (km)", ru: "km/h", q: "طائرة تطير بسرعة ثابتة من الرياض نحو المدينة المنورة. بعد $0.5 h$ كان بعدها عن المدينة $500 km$، وبعد $1 h$ صار $152 km$. كم بعدها بعد $0.75 h$؟",
+    rates: [-696, 696, -348, -174], vals: [326, 674, 348, 152], vu: "km", note: "الإشارة السالبة تعني أن المسافة تتناقص: سرعة الطائرة $696 km/h$." },
+  { name: "المصنع (تحقق 2)", P: [2016, 20], Q: [2021, 200], xq: 2024, xl: "السنة", yl: "المبيعات (مليون علبة)", ru: "مليون علبة لكل سنة", q: "باع مصنع $20$ مليون علبة عام $2016$ و $200$ مليون عام $2021$. إذا بقي المعدل نفسه، فكم يبيع عام $2024$؟",
+    rates: [36, 180, 45, -36], vals: [308, 236, 284, 380], vu: "مليون علبة", note: "تزيد المبيعات $36$ مليون علبة كل سنة." },
+  { name: "النبتة (تأكد 4)", P: [0, 0.5], Q: [7, 4], xq: 15, xl: "الأيام", yl: "الارتفاع (m)", ru: "m لكل يوم", q: "نبتة متسلقة ارتفاعها $0.5 m$ يوم البداية، و $4 m$ بعد $7$ أيام. كم يكون ارتفاعها بعد $15$ يومًا بالمعدل نفسه؟",
+    rates: [0.5, 3.5, 2, -0.5], vals: [8, 7.5, 11.5, 4], vu: "m", note: "تنمو النبتة نصف متر كل يوم." },
+  { name: "الحاسوب (تمرين 21)", P: [1435, 3000], Q: [1439, 1800], xq: 1442, xl: "السنة (هـ)", yl: "الثمن (ريال)", ru: "ريال لكل سنة", q: "ثمن حاسوب محمول $3000$ ريال عام $1435$ و $1800$ ريال عام $1439$. إذا استمر الانخفاض بالمعدل نفسه، فكم يكون ثمنه عام $1442$؟",
+    rates: [-300, 300, -1200, -400], vals: [900, 2700, 1500, 600], vu: "ريال", note: "ينخفض الثمن $300$ ريال كل سنة." },
+];
+const fmtN = v => String(v).replace(/^-/, "-");
+function chartSvg(d, showQ) {
+  const W = 340, Hh = 220, x0 = Math.min(d.P[0], d.Q[0]), x1 = Math.max(d.Q[0], d.xq), pad = (x1 - x0) * 0.12, X0 = x0 - pad, X1 = x1 + pad;
+  const yv = d.vals[0], Ym = Math.max(d.P[1], d.Q[1], yv) * 1.2, L = 46, B = Hh - 34, X = x => f1(L + (x - X0) / (X1 - X0) * (W - L - 14)), Y = y => f1(B - y / Ym * (B - 16));
+  let s = `<rect x="${L}" y="16" width="${W - L - 14}" height="${B - 16}" class="gbg"/>`;
+  for (let k = 0; k <= 4; k++) { const y = Ym * k / 4; s += `<line x1="${L}" y1="${Y(y)}" x2="${W - 14}" y2="${Y(y)}" class="gl"/><text x="${L - 5}" y="${Y(y) + 4}" class="tk" text-anchor="end">${f1(y)}</text>`; }
+  [d.P[0], d.Q[0], d.xq].forEach(x => s += `<text x="${X(x)}" y="${B + 15}" class="tk" text-anchor="middle">${x}</text>`);
+  s += `<line x1="${L}" y1="${B}" x2="${W - 14}" y2="${B}" class="ax"/><line x1="${L}" y1="16" x2="${L}" y2="${B}" class="ax"/>`;
+  s += `<text x="${W - 14}" y="${Hh - 4}" class="axl ar" text-anchor="end">${d.xl}</text><text x="${L + 4}" y="12" class="axl ar">${d.yl}</text>`;
+  const m = (d.Q[1] - d.P[1]) / (d.Q[0] - d.P[0]), yAt = x => d.P[1] + m * (x - d.P[0]);
+  s += `<line x1="${X(X0)}" y1="${Y(yAt(X0))}" x2="${X(X1)}" y2="${Y(yAt(X1))}" class="ln"/>`;
+  s += [d.P, d.Q].map(P => `<circle cx="${X(P[0])}" cy="${Y(P[1])}" r="5" class="gp2"/>`).join("");
+  s += `<line x1="${X(d.xq)}" y1="${B}" x2="${X(d.xq)}" y2="${Y(yAt(d.xq))}" class="qline"/>`;
+  if (showQ) s += `<circle cx="${X(d.xq)}" cy="${Y(yv)}" r="6" class="gp2 on"/><text x="${X(d.xq) + 8}" y="${Y(yv) - 8}" class="pl on">${yv}</text>`;
+  return svgEl(W, Hh, s, "plot gr");
+}
+pickChips($("#bPick"), SB, d => d.name, d => {
+  const dx = f1(d.Q[0] - d.P[0]), dy = f1(d.Q[1] - d.P[1]);
+  $("#bFig").innerHTML = chartSvg(d, false);
+  $("#bAsk").innerHTML = T(d.q);
+  $("#bC").innerHTML = ""; $("#bNarr").textContent = "أولًا: ما معدل التغير (الميل)؟";
+  pickOne($("#bR"), shuffle(d.rates.map((r, j) => ({ h: `${tex(fmtN(r))} ${d.ru}`, ok: j === 0 }))), ok1 => {
+    $("#bNarr").innerHTML = `${tag(ok1)} ${tex(`m = @f{${d.Q[1]} - ${d.P[1]}}{${d.Q[0]} - ${d.P[0]}} = @f{${dy}}{${dx}} = ${d.rates[0]}`)}. ${T(d.note)} والآن: كم القيمة المتوقعة؟`;
+    pickOne($("#bC"), shuffle(d.vals.map((v, j) => ({ h: `${tex(String(v))} ${d.vu}`, ok: j === 0 }))), ok2 => {
+      $("#bFig").innerHTML = chartSvg(d, true);
+      $("#bNarr").innerHTML = `${tag(ok1 && ok2)} من النقطة ${tex(pt(d.Q))}: ${tex(`y = ${d.Q[1]} + ${par(d.rates[0])} · ${par(Math.round((d.xq - d.Q[0]) * 100) / 100)} = ${d.vals[0]}`)} ${d.vu}.`;
+    });
+  });
+});
+
+/* ---------- 3. Parallel or perpendicular ---------- */
+const REL = ["متوازيان", "متعامدان", "غير ذلك"];
+function relOf(m1, m2) { if (sEq(m1, m2)) return 0; if (sEq(perpOf(m1), m2)) return 1; return 2; }
+function relWork(P, Q, Rr, S, n) {
+  const m1 = slP(P, Q), m2 = slP(Rr, S), r = relOf(m1, m2);
+  const prod = !m1.u && !m2.u ? `، و ${tex(`${sTex(m1)} · ${sTex(m2)} = ${sTex(sl(m1.n * m2.n, m1.d * m2.d))}`)}` : "";
+  const eq = (nm, m) => tex(`m_{${nm}} = ${m.u ? "@t{غير معرّف}" : sTex(m)}`);
+  return `${eq(n[0] + n[1], m1)} و ${eq(n[2] + n[3], m2)}${prod}. ${r === 0 ? "الميلان متساويان: <b>متوازيان</b>." : r === 1 ? "حاصل الضرب $-1$: <b>متعامدان</b>.".replace("$-1$", tex("-1")) : "الميلان غير متساويين وحاصل ضربهما ليس " + tex("-1") + ": <b>لا متوازيان ولا متعامدان</b>."}`;
+}
+const SC = [
+  { name: "مثال 3", P: [1, 1], Q: [-1, -5], R: [3, 2], S: [6, 1], n: ["A", "B", "C", "D"] },
+  { name: "تحقق 3A", P: [14, 13], Q: [-11, 0], R: [-3, 7], S: [-4, -5], n: ["A", "B", "C", "D"] },
+  { name: "تحقق 3B", P: [3, 6], Q: [-9, 2], R: [5, 4], S: [2, 3], n: ["A", "B", "C", "D"] },
+  { name: "تأكد 5", P: [2, 4], Q: [4, 5], R: [4, 1], S: [8, -7], n: ["W", "X", "Y", "Z"] },
+  { name: "تأكد 6", P: [1, 3], Q: [-2, -5], R: [-6, -2], S: [8, 3], n: ["W", "X", "Y", "Z"] },
+  { name: "تأكد 7", P: [-7, 6], Q: [-6, 9], R: [6, 3], S: [3, -6], n: ["W", "X", "Y", "Z"] },
+  { name: "تأكد 8", P: [1, -3], Q: [0, 2], R: [-2, 0], S: [8, 2], n: ["W", "X", "Y", "Z"] },
+];
+const relFig = d => gridSvg({ R: rangeFor([d.P, d.Q, d.R, d.S]), pts: [{ P: d.P, l: d.n[0] }, { P: d.Q, l: d.n[1] }, { P: d.R, l: d.n[2], c: "t" }, { P: d.S, l: d.n[3], c: "t" }], lines: [{ P: d.P, Q: d.Q }, { P: d.R, Q: d.S, c: "t" }] });
+pickChips($("#cPick"), SC, d => d.name, d => {
+  const r = relOf(slP(d.P, d.Q), slP(d.R, d.S));
+  $("#cFig").innerHTML = relFig(d);
+  $("#cAsk").innerHTML = `${tex(`${d.n[0]}${pt(d.P)}, ${d.n[1]}${pt(d.Q)}, ${d.n[2]}${pt(d.R)}, ${d.n[3]}${pt(d.S)}`)}<br>هل ${tex(d.n[0] + d.n[1])} و ${tex(d.n[2] + d.n[3])} متوازيان أم متعامدان أم غير ذلك؟`;
+  $("#cNarr").textContent = "احسبي الميلين ثم قارني.";
+  pickOne($("#cC"), REL.map((h, j) => ({ h, ok: j === r })), ok => $("#cNarr").innerHTML = `${tag(ok)} ${relWork(d.P, d.Q, d.R, d.S, d.n)}`);
+});
+
+/* ---------- 4. Game ---------- */
+const G = { n: 0, right: 0, res: [], cur: null, done: false };
+const ROUNDS = 8;
+function gLamps() { $("#gLamps").innerHTML = range(ROUNDS).map(k => `<i class="${G.res[k] === true ? "on" : G.res[k] === false ? "bad" : ""}"></i>`).join(""); }
+function gMake() {
+  const t = G.n % 3;
+  if (t === 0) {
+    const P = [rnd(-5, 2), rnd(-5, 5)], f = Math.random();
+    const Q = f < .15 ? [P[0], P[1] + rnd(2, 5) * (P[1] > 0 ? -1 : 1)] : f < .3 ? [P[0] + rnd(2, 6), P[1]] : [P[0] + rnd(1, 4), Math.max(-6, Math.min(6, P[1] + (rnd(1, 6) * (P[1] > 0 ? -1 : 1))))];
+    const m = slP(P, Q);
+    return { ask: `ما ميل المستقيم المار بالنقطتين ${tex("A" + pt(P))} و ${tex("B" + pt(Q))}؟`, html: `<div class="gridbox sm">${gridSvg({ R: 6, pts: [{ P, l: "A" }, { P: Q, l: "B" }], lines: [{ P, Q }] })}</div>`,
+      opts: slOpts(m, Q[1] - P[1], Q[0] - P[0]).map((x, j) => ({ h: sH(x), ok: j === 0 })), why: `${slWork(P, Q)}.` };
+  }
+  if (t === 1) {
+    const p = rnd(1, 3) * (Math.random() < .5 ? -1 : 1), q = rnd(1, 3), r = rnd(0, 2);
+    const v2 = r === 0 ? [q, p] : r === 1 ? [-p, q] : [q + 1, p];
+    const P = [rnd(-5, -2), rnd(-2, 2)], Q = [P[0] + q, P[1] + p], Rr = [rnd(0, 2), rnd(-3, 0)], S = [Rr[0] + v2[0], Rr[1] + v2[1]];
+    const d = { P, Q, R: Rr, S, n: ["A", "B", "C", "D"] }, rr = relOf(slP(P, Q), slP(Rr, S));
+    return { ask: `${tex(`A${pt(P)}, B${pt(Q)}, C${pt(Rr)}, D${pt(S)}`)}: ما العلاقة بين ${tex("AB")} و ${tex("CD")}؟`, html: `<div class="gridbox sm">${relFig(d)}</div>`,
+      opts: REL.map((h, j) => ({ h, ok: j === rr })), fixed: true, why: relWork(P, Q, Rr, S, d.n) };
+  }
+  const n = rnd(-4, 4) || 1, dd = rnd(1, 4), m = sl(n, dd), perp = Math.random() < .6, ans = perp ? perpOf(m) : m;
+  const opts = [ans, perp ? m : perpOf(m), sl(-m.n, m.d), sl(m.d, m.n)].filter((x, j, a) => a.findIndex(y => sEq(x, y)) === j);
+  return { ask: `مستقيم ميله ${tex(sTex(m))}. ما ميل المستقيم ${perp ? "<b>العمودي</b> عليه" : "<b>الموازي</b> له"}؟`, html: "",
+    opts: opts.map((x, j) => ({ h: sH(x), ok: j === 0 })), why: perp ? `مقلوب الميل مع تغيير الإشارة: ${tex(`${sTex(m)} · ${sTex(ans)} = -1`)}.` : "المستقيمان المتوازيان لهما الميل نفسه." };
+}
+function gRound() {
+  const c = G.cur = gMake(); G.done = false;
+  $("#gNo").textContent = `المنعطف ${G.n + 1} من ${ROUNDS}`;
+  $("#gNext").disabled = true;
+  $("#gAsk").innerHTML = c.ask; $("#gM").innerHTML = c.html;
+  $("#gC").innerHTML = (c.fixed ? c.opts : shuffle(c.opts)).map(x => `<button type="button" class="chip" data-ok="${!!x.ok}">${x.h}</button>`).join("");
+  $("#gNarr").textContent = "اختاري الإجابة.";
+}
+$("#gC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || G.done) return;
+  const c = G.cur, ok = b.dataset.ok === "true"; G.done = true;
+  $("#gC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  G.res[G.n] = ok; if (ok) G.right++; gLamps();
+  $("#gNarr").innerHTML = `${tag(ok)} ${c.why}`;
+  if (G.n + 1 < ROUNDS) $("#gNext").disabled = false;
+  else $("#gNarr").innerHTML += `<br><b>اجتزتِ ${G.right} من ${ROUNDS} منعطفات${G.right === ROUNDS ? " ⛰️ وصلتِ إلى قمة الهدا!" : ""}</b>`;
+});
+$("#gNext").onclick = () => { G.n++; gRound(); };
+$("#gReset").onclick = () => { Object.assign(G, { n: 0, right: 0, res: [] }); gLamps(); gRound(); };
+gLamps(); gRound();
+
+/* ---------- 5. Quiz from «تأكد» and «تدرب» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const QUIZ = [
+  { q: () => "ما ميل المستقيم المار بالنقطتين $C(3, 1)$ و $D(-2, 1)$؟", ref: "تمرين 15",
+    opts: ["$0$", "غير معرّف", "$1$", "$-1$"], why: "$m = @f{1 - 1}{-2 - 3} = @f{0}{-5} = 0$: المستقيم أفقي." },
+  { q: () => "ما ميل المستقيم المار بالنقطتين $E(5, -1)$ و $F(2, -4)$؟", ref: "تمرين 16",
+    opts: ["$1$", "$-1$", "$3$", "$-@f{1}{3}$"], why: "$m = @f{-4 - (-1)}{2 - 5} = @f{-3}{-3} = 1$." },
+  { q: () => "ما ميل المستقيم المار بالنقطتين $G(-4, 3)$ و $H(-4, 7)$؟", ref: "تمرين 17",
+    opts: ["غير معرّف", "$0$", "$4$", "$-4$"], why: "$m = @f{7 - 3}{-4 - (-4)} = @f{4}{0}$: المقام صفر، فالمستقيم رأسي وميله غير معرّف." },
+  { q: () => "ارتفاع نبتة $0.5 m$ يوم البداية و $4 m$ بعد $7$ أيام. ما ميل المستقيم الذي يمثل ارتفاعها؟", ref: "تأكد 4",
+    opts: ["$0.5$ m لكل يوم", "$3.5$ m لكل يوم", "$2$ m لكل يوم", "$7$ m لكل يوم"], why: "$m = @f{4 - 0.5}{7 - 0} = @f{3.5}{7} = 0.5$: تنمو نصف متر كل يوم." },
+  { q: () => "$W(2, 4)$ و $X(4, 5)$ و $Y(4, 1)$ و $Z(8, -7)$. ما العلاقة بين $WX$ و $YZ$؟", ref: "تأكد 5",
+    opts: ["متعامدان", "متوازيان", "غير ذلك", "متطابقان"], why: "ميل $WX = @f{1}{2}$ وميل $YZ = @f{-8}{4} = -2$، و $@f{1}{2} · (-2) = -1$." },
+  { q: () => "$W(-7, 6)$ و $X(-6, 9)$ و $Y(6, 3)$ و $Z(3, -6)$. ما العلاقة بين $WX$ و $YZ$؟", ref: "تأكد 7",
+    opts: ["متوازيان", "متعامدان", "غير ذلك", "متقاطعان في $W$"], why: "ميل $WX = @f{3}{1} = 3$ وميل $YZ = @f{-9}{-3} = 3$: الميلان متساويان." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q())} <span class="muted" style="font-size:13px">(${it.ref})</span></div>
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${tag(ok)} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "⛰️ وصلتِ إلى القمة!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("slope-of-lines", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>
