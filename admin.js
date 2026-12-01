@@ -1601,7 +1601,12 @@ module.exports = function mountAdmin(app, pool) {
   });
 
   app.use("/api/admin", router);
-  app.get("/admin", (req, res) => res.sendFile(path.join(__dirname, "public", "admin.html")));
+  // The panel's own scripts and styles carry the release in their URL: Cloudflare tells browsers to keep them for
+  // hours, so a plain URL would leave a teacher on the old panel after a deploy.
+  const release = String(process.env.RENDER_GIT_COMMIT || Date.now()).slice(0, 12);
+  const adminHtml = fs.readFileSync(path.join(__dirname, "public", "admin.html"), "utf8")
+    .replace(/(src|href)="(\/[\w\-/]+\.(?:js|css))"/g, `$1="$2?v=${release}"`);
+  app.get("/admin", (req, res) => { res.setHeader("Cache-Control", "no-cache"); res.type("html").send(adminHtml); });
 
   return loadViewer();
 };
