@@ -29,11 +29,47 @@
 .t-farm .cover { background: linear-gradient(160deg, #2f5d3a, #1e3d27 60%, #132a1b); }
 .t-launch .cover { background: radial-gradient(120% 120% at 85% 0%, #2a3f73, #13203d 55%, #0a1226); }
 .t-factory .cover { background: radial-gradient(120% 120% at 85% 0%, #1d6b7a, #0f4c5c 55%, #08303a); }
+.t-stadium .cover { background: radial-gradient(120% 120% at 85% 0%, #2f8a4c, #14532d 55%, #0b3019); }
+.t-equip .cover { background: radial-gradient(120% 120% at 85% 0%, #334155, #1f2937 55%, #0b1220); }
+.t-pool .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #155e75 55%, #082f3a); }
+.t-reserve .cover { background: radial-gradient(120% 120% at 85% 0%, #9a3412, #431407 55%, #1c0a03); }
+.t-road .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #2e1065 55%, #1a0638); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  road: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="230" cy="52" r="22" fill="#fbbf24" fill-opacity=".85"/>
+    <path d="M0 105 L60 80 L110 96 L170 70 L230 92 L300 78 L300 150 L0 150 Z" fill="#4c1d95" fill-opacity=".7"/>
+    <path d="M120 150 L150 100 L160 100 L200 150 Z" fill="#27272a"/>
+    <g stroke="#fbbf24" stroke-width="3"><line x1="157" y1="106" x2="158" y2="114"/><line x1="160" y1="122" x2="162" y2="134"/><line x1="165" y1="140" x2="167" y2="150"/></g>
+    <g font-family="Times New Roman" font-size="20" fill="#ede9fe"><text x="18" y="40">X = A</text><text x="70" y="30" font-size="13">−1</text><text x="88" y="40">B</text></g>
+  </svg>`,
+  reserve: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#fff" stroke-opacity=".12">${[30, 60, 90, 120].map(y => `<line x1="0" y1="${y}" x2="300" y2="${y}"/>`).join("")}${[40, 80, 120, 160, 200, 240, 280].map(x => `<line x1="${x}" y1="0" x2="${x}" y2="150"/>`).join("")}</g>
+    <path d="M80 120 L200 30 L250 110 Z" fill="#f59e0b" fill-opacity=".35" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
+    <g><circle cx="80" cy="120" r="6" fill="#fbbf24"/><circle cx="200" cy="30" r="6" fill="#fb7185"/><circle cx="250" cy="110" r="6" fill="#7dd3fc"/></g>
+    <g font-family="Times New Roman" font-size="20" fill="#fde68a"><text x="18" y="50">| a  b |</text><text x="18" y="76">| c  d |</text></g>
+  </svg>`,
+  pool: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke-width="5" stroke-dasharray="6 6">${[40, 75, 110].map(y => `<line x1="0" y1="${y}" x2="300" y2="${y}" stroke="#fca5a5" stroke-opacity=".7"/>`).join("")}</g>
+    <g font-family="Times New Roman" font-size="22" fill="#e0f2fe"><text x="30" y="64">[ 4 7 3 ]</text><text x="128" y="64">·</text><text x="146" y="64">[ 7 4 2 ]</text><text x="236" y="64" fill="#fb923c">= 62</text></g>
+    <path d="M190 100 q10 -10 20 0 t20 0 t20 0" stroke="#fde68a" stroke-width="3" fill="none"/>
+    <circle cx="180" cy="98" r="6" fill="#fde68a"/>
+  </svg>`,
+  equip: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M0 138 L300 138" stroke="#fbbf24" stroke-width="10" stroke-dasharray="14 14"/>
+    <g fill="#fbbf24"><rect x="150" y="70" width="80" height="40" rx="6"/><rect x="200" y="48" width="30" height="26" rx="4"/><circle cx="168" cy="116" r="12" fill="#111827" stroke="#fbbf24" stroke-width="4"/><circle cx="214" cy="116" r="12" fill="#111827" stroke="#fbbf24" stroke-width="4"/></g>
+    <path d="M150 80 L100 40 L70 70" stroke="#fde68a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g font-family="Times New Roman" font-size="20" fill="#fde68a"><text x="22" y="40">[ 2  5 ]</text><text x="40" y="70">+</text><text x="22" y="100">[ 1  3 ]</text></g>
+  </svg>`,
+  stadium: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M70 22 L62 128 M230 22 L238 128" stroke="#e3f3e8" stroke-width="3" fill="none"/>
+    <path d="M70 22 L80 22 M70 128 L80 128 M230 22 L220 22 M230 128 L220 128" stroke="#e3f3e8" stroke-width="3"/>
+    <g>${[0, 1, 2].map(i => [0, 1, 2, 3].map(j => `<rect x="${92 + j * 32}" y="${32 + i * 32}" width="22" height="20" rx="5" fill="${i === 1 && j === 2 ? "#fcd34d" : "#e3f3e8"}" fill-opacity="${i === 1 && j === 2 ? 1 : .3}"/>`).join("")).join("")}</g>
+    <text x="255" y="60" fill="#fcd34d" font-family="Times New Roman" font-style="italic" font-size="22">a<tspan font-size="13" dy="6">23</tspan></text>
+  </svg>`,
   factory: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path d="M60 130 L60 60 L150 40 L230 70 L230 130 Z" fill="#6fc7cf" fill-opacity=".25" stroke="#a8d5cf" stroke-width="2"/>
     <line x1="20" y1="150" x2="190" y2="0" stroke="#ffd166" stroke-width="3" stroke-dasharray="9 7"/>
