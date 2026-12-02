@@ -68,11 +68,18 @@
 .t-gift .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #831843 55%, #22040f); }
 .t-patrol .cover { background: radial-gradient(120% 120% at 85% 0%, #1d4ed8, #1e3a8a 55%, #050d24); }
 .t-seesaw .cover { background: radial-gradient(120% 120% at 85% 0%, #4d7c0f, #365314 55%, #0d1604); }
+.t-campaign .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #4c1d95 55%, #12062b); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  campaign: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#ede9fe"/><rect y="118" width="300" height="32" fill="#86efac"/>
+    <path d="M128 70 h44 l-6 52 h-32 Z" fill="#6d28d9"/><rect x="122" y="62" width="56" height="9" rx="3" fill="#4c1d95"/>
+    <path d="M150 84 l9 15 h-18 Z" fill="none" stroke="#ede9fe" stroke-width="3"/>
+    <path d="M20 40 C 80 40, 120 30, 280 22" stroke="#16a34a" stroke-width="3" fill="none"/><line x1="0" y1="18" x2="300" y2="18" stroke="#dc2626" stroke-dasharray="6 5"/>
+  </svg>`,
   seesaw: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#ecfccb"/><rect y="120" width="300" height="30" fill="#65a30d"/>
     <polygon points="134,120 166,120 150,96" fill="#475569"/><rect x="40" y="88" width="220" height="9" rx="4" fill="#b45309" transform="rotate(-6 150 92)"/>
