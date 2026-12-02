@@ -297,6 +297,7 @@ h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
 .hero .cap { color: #fde68a; }
 
 .sgm { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin-inline-end: .12em; } .sgm .sgs { font-size: 1.5em; line-height: .95; } .sgm .sgl { font-size: .62em; }
+.ovl { border-top: 1.3px solid currentColor; padding-top: .04em; }
 
 .fg { width: 100%; max-width: 520px; display: block; margin: 0 auto; }
 .fg .pg { fill: var(--rail-soft); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
@@ -457,7 +458,8 @@ function tex(src) {
       else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
       else if (ch === "@") {
         const k = src[i + 1]; i += 2;
-        if (k === "S") { const lo = group(), hi = group(); out += `<span class="sgm"><span class="sgl">${hi}</span><span class="sgs">∑</span><span class="sgl">${lo}</span></span>`; }
+        if (k === "o") { out += `<span class="ovl">${group()}</span>`; }
+        else if (k === "S") { const lo = group(), hi = group(); out += `<span class="sgm"><span class="sgl">${hi}</span><span class="sgs">∑</span><span class="sgl">${lo}</span></span>`; }
         else if (k === "s") { const a = group(); out += `<span class="rt"><span class="rs">√</span><span class="rb">${a}</span></span>`; }
         else if (k === "n") { const n = group(), a = group(); out += `<span class="rt"><sup class="ri">${n}</sup><span class="rs">√</span><span class="rb">${a}</span></span>`; }
         else if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
@@ -744,10 +746,10 @@ const triA = (aL, aR) => { const A = aL * Math.PI / 180, B = aR * Math.PI / 180,
 
 /* ---------- Chapter 6 helpers: plot the terms of a sequence as points (n, a_n) ---------- */
 function seqplot(T, o = {}) {
-  const n = T.length, ys = T.concat(o.keep || []), lo = Math.min(0, ...ys), hi = Math.max(0, ...ys);
+  const n = T.length, ys = T.concat(o.keep || []), lo = o.zoom ? Math.min(...ys) : Math.min(0, ...ys), hi = o.zoom ? Math.max(...ys) : Math.max(0, ...ys);
   const pad = (hi - lo) * .12 || 1, nice = v => { const p = Math.pow(10, Math.floor(Math.log10(v))); return [1, 2, 5, 10].map(k => k * p).find(k => k >= v * .999); };
   const st = nice((hi - lo + 2 * pad) / 8 || 1);
-  const pts = T.map((y, i) => ({ x: i + 1, y, r: o.hi === i + 1 ? 7 : 4.5, cls: o.hi === i + 1 ? "p3 c3" : (o.cls ? o.cls(i + 1) : ""), t: o.labels ? `${r6(+y.toFixed(3))}` : "", dy: y >= 0 ? -8 : 16, dx: -6 }));
+  const pts = T.map((y, i) => ({ x: i + 1, y, r: o.hi === i + 1 ? 7 : 4.5, cls: o.hi === i + 1 ? "p3 c3" : (o.cls ? o.cls(i + 1) : ""), t: o.labels ? `${+y.toFixed(o.dig || 3)}` : "", dy: y >= 0 ? -8 : 16, dx: -6 }));
   const y0 = Math.floor((lo - pad) / st) * st, y1 = Math.ceil((hi + pad) / st) * st, len = Math.max(...[y0, y1].map(v => `${r6(v)}`.length)), need = len * 7 + 10, x1 = n + .8, x0 = Math.min(-.5, -need * x1 / (320 - need));
   const segs = o.line ? [{ a: [1, T[0]], b: [n, T[n - 1]], cls: "fit" }] : [];
   return plot({ win: [x0, x1, y0, y1], step: n > 30 ? 5 : 1, lab: n > 30 ? 10 : n > 10 ? 2 : 1, stepY: st, labY: st * 2, W: 320, H: 240, pts, segs, fns: o.fns || [], aria: o.aria || "تمثيل حدود المتتابعة بيانيًا" }).replace(/<text class="tk"[^>]*text-anchor="middle">−[^<]*<\/text>/g, "");
