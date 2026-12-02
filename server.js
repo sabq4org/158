@@ -209,7 +209,7 @@ app.get(["/plan", "/plan/"], (req, res) => res.sendFile(path.join(__dirname, "pu
 // The plan on the ministry's new 1448 template (its sidebar is the template's table of contents); same API and tables as /plan.
 app.get(["/plan1448", "/plan1448/"], (req, res) => res.sendFile(path.join(__dirname, "public", "plan1448", "index.html"), { headers: { "Cache-Control": "no-cache" } }));
 // Dedicated Lavender Haze teacher flagship page for Faiza Jabo (keeps /faiza showcase intact).
-app.get(["/teacher", "/teacher/", "/faiza-profile", "/faiza-profile/"], (req, res) =>
+app.get(["/faizah", "/faizah/", "/teacher", "/teacher/", "/faiza-profile", "/faiza-profile/"], (req, res) =>
   res.sendFile(path.join(__dirname, "public", "faiza.html"), { headers: { "Cache-Control": "no-cache" } }));
 app.use("/img", express.static(path.join(__dirname, "public", "img"), { maxAge: WEEK }));
 app.use("/fonts", express.static(path.join(__dirname, "public", "fonts"), { maxAge: WEEK }));
