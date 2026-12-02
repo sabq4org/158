@@ -365,6 +365,7 @@ h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
 .itbl tr.bad td { background: var(--rail-soft); color: var(--rail); font-weight: 800; }
 .hero .gp .pt.open { fill: var(--hero-c3, #1c1917); stroke: #fde68a; stroke-width: 2.4; } .hero .gp .pt.c2 { fill: #fff; }
 .hero .gp .pl { stroke: rgba(15, 10, 5, .7); fill: #fff; } .hero .gp .pl.c2 { fill: #bfdbfe; } .hero .gp .pl.c3 { fill: #fecaca; } .hero .gp .pl.c1 { fill: var(--hero-accent, #fde68a); }
+.hero .stand, .hero .park { min-width: 0; }
 
 .sg.wind { stroke: #d97706; stroke-width: 2.8; stroke-dasharray: none; } .hero .sg.wind { stroke: #fbbf24; }
 
@@ -386,7 +387,7 @@ h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
     <h1>قمرة <span>الطيار</span></h1>
     <p class="sub">الدرس 5-2 · المتجهات في المستوى الإحداثي · رياضيات 3 · الفصل الثاني</p>
     <p class="lead">تؤثر الرياح في سرعة الطائرة واتجاهها، لذا يحسب قائد الطائرة المحصلة بدقة. في المستوى الإحداثي نكتب المتجه بصورته الإحداثية <span class="m">⟨a, b⟩</span> ونجمع المتجهات بجمع مركباتها. غيّري سرعة الطائرة وزاوية اتجاهها وسرعة الرياح، وراقبي المحصلة وطولها وزاويتها.</p>
-    <div class="slider" style="margin-top:12px"><span>سرعة الطائرة</span><input type="range" id="hS" min="100" max="400" step="10" value="300" aria-label="سرعة الطائرة"><b id="hSv"></b></div><div class="slider"><span>زاوية الاتجاه</span><input type="range" id="hA" min="0" max="355" step="5" value="60" aria-label="زاوية الاتجاه"><b id="hAv"></b></div><div class="slider"><span>الرياح (km/h)</span><input type="range" id="hW" min="-100" max="100" step="10" value="80" aria-label="سرعة الرياح الأفقية"><b id="hWv"></b></div>
+    <div class="slider" style="margin-top:12px"><span>سرعة الطائرة</span><input type="range" id="hS" min="100" max="400" step="10" value="300" aria-label="سرعة الطائرة"><b id="hSv"></b></div><div class="slider"><span>زاوية الاتجاه</span><input type="range" id="hA" min="0" max="355" step="5" value="60" aria-label="زاوية الاتجاه"><b id="hAv"></b></div><div class="slider"><span>الرياح (km/h)</span><input type="range" id="hN" min="-100" max="100" step="10" value="80" aria-label="سرعة الرياح الأفقية"><b id="hNv"></b></div>
     <div class="grid2c" style="margin-top:10px">
       <div class="park" id="hB"></div>
       <div class="stand"><div class="work" id="hW"></div></div>
@@ -975,8 +976,8 @@ const arrow = (a, b, cls = "solid1", hd = 1.6) => { const dx = b[0] - a[0], dy =
 const dirA = (a, b) => { const t = Math.atan2(b, a) * 180 / Math.PI; return t < 0 ? t + 360 : t; };
 const vec = (a, b) => `⟨ ${nm(a)} , ${nm(b)} ⟩`;
 function hero() {
-  const s = +$("#hS").value, t = +$("#hA").value, w = +$("#hW").value, X = s * cosD(t), Y = s * sinD(t), RX = X + w, RY = Y;
-  $("#hSv").textContent = `${s} km/h`; $("#hAv").textContent = `${t}°`; $("#hWv").textContent = w === 0 ? "ساكنة" : `${Math.abs(w)} ${w > 0 ? "شرقًا" : "غربًا"}`;
+  const s = +$("#hS").value, t = +$("#hA").value, w = +$("#hN").value, X = s * cosD(t), Y = s * sinD(t), RX = X + w, RY = Y;
+  $("#hSv").textContent = `${s} km/h`; $("#hAv").textContent = `${t}°`; $("#hNv").textContent = w === 0 ? "ساكنة" : `${Math.abs(w)} ${w > 0 ? "شرقًا" : "غربًا"}`;
   const segs = [...arrow([0, 0], [X, Y], "solid1", 34)];
   if (w !== 0) segs.push(...arrow([X, Y], [RX, RY], "wind", 26), ...arrow([0, 0], [RX, RY], "hl", 30));
   $("#hB").innerHTML = plot({ win: [-520, 520, -520, 520], step: 100, lab: 200, stepY: 100, labY: 200, W: 300, H: 300,
@@ -986,7 +987,7 @@ function hero() {
     W(`|v + w| ≈ ${r1(Math.hypot(RX, RY))} ;\\ θ ≈ ${r1(dirA(RX, RY))}°`, "الطول بفيثاغورس، والزاوية مع محور x الموجب"),
     V(true, "في المستوى الإحداثي نحسب المحصلة بالجبر بدل الرسم بالمسطرة والمنقلة.")].join("");
 }
-["#hS", "#hA", "#hW"].forEach(q => $(q).oninput = hero); hero();
+["#hS", "#hA", "#hN"].forEach(q => $(q).oninput = hero); hero();
 
 /* ---------- 1. Component form and length (examples 1 and 2) ---------- */
 gstation("a", [

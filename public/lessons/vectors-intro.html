@@ -365,6 +365,7 @@ h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
 .itbl tr.bad td { background: var(--rail-soft); color: var(--rail); font-weight: 800; }
 .hero .gp .pt.open { fill: var(--hero-c3, #1c1917); stroke: #fde68a; stroke-width: 2.4; } .hero .gp .pt.c2 { fill: #fff; }
 .hero .gp .pl { stroke: rgba(15, 10, 5, .7); fill: #fff; } .hero .gp .pl.c2 { fill: #bfdbfe; } .hero .gp .pl.c3 { fill: #fecaca; } .hero .gp .pl.c1 { fill: var(--hero-accent, #fde68a); }
+.hero .stand, .hero .park { min-width: 0; }
 
 </style>
 </head>
@@ -979,7 +980,7 @@ function hero() {
     segs: [{ a: [0, 0], b: [X, 0], cls: "solid2" }, { a: [X, 0], b: [X, Y], cls: "hl" }, ...arrow([0, 0], [X, Y], "solid1", 2.6)],
     pts: [{ x: X, y: Y, cls: "c1", t: "v", dx: X < 0 ? -16 : 8 }], aria: "متجه سرعة الكرة ومركبتاه" });
   $("#hW").innerHTML = [W(`|v| = ${v} ,\\ θ = ${t}°`, "المقدار والاتجاه في الوضع القياسي"),
-    W(`|x| = ${v} cos ${t}° ≈ ${r2(Math.abs(X))}`, "المركبة الأفقية"),
+    W(`|x| = |${v} cos ${t}°| ≈ ${r2(Math.abs(X))}`, t > 90 ? "المركبة الأفقية نحو اليسار" : "المركبة الأفقية"),
     W(`|y| = ${v} sin ${t}° ≈ ${r2(Y)}`, "المركبة الرأسية"),
     W(`${tb(t)}° ;\\ ${qb(t)}`, "الاتجاه الحقيقي من الشمال مع عقارب الساعة، والاتجاه الربعي"),
     V(true, "المتجه كمية لها مقدار واتجاه، أما الكمية القياسية فلها مقدار فقط مثل الكتلة والمسافة.")].join("");
