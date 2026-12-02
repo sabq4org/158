@@ -746,18 +746,45 @@ const triA = (aL, aR) => { const A = aL * Math.PI / 180, B = aR * Math.PI / 180,
 
 /* ---------- Chapter 6 helpers: plot the terms of a sequence as points (n, a_n) ---------- */
 function seqplot(T, o = {}) {
-  const n = T.length, ys = T.concat(o.keep || []), lo = o.zoom ? Math.min(...ys) : Math.min(0, ...ys), hi = o.zoom ? Math.max(...ys) : Math.max(0, ...ys);
+  const n = T.length, s0 = o.start ?? 1, ys = T.concat(o.keep || []), lo = o.zoom ? Math.min(...ys) : Math.min(0, ...ys), hi = o.zoom ? Math.max(...ys) : Math.max(0, ...ys);
   const pad = (hi - lo) * .12 || 1, nice = v => { const p = Math.pow(10, Math.floor(Math.log10(v))); return [1, 2, 5, 10].map(k => k * p).find(k => k >= v * .999); };
   const st = nice((hi - lo + 2 * pad) / 8 || 1);
-  const pts = T.map((y, i) => ({ x: i + 1, y, r: o.hi === i + 1 ? 7 : 4.5, cls: o.hi === i + 1 ? "p3 c3" : (o.cls ? o.cls(i + 1) : ""), t: o.labels ? `${+y.toFixed(o.dig || 3)}` : "", dy: y >= 0 ? -8 : 16, dx: -6 }));
-  const y0 = Math.floor((lo - pad) / st) * st, y1 = Math.ceil((hi + pad) / st) * st, len = Math.max(...[y0, y1].map(v => `${r6(v)}`.length)), need = len * 7 + 10, x1 = n + .8, x0 = Math.min(-.5, -need * x1 / (320 - need));
-  const segs = o.line ? [{ a: [1, T[0]], b: [n, T[n - 1]], cls: "fit" }] : [];
+  const pts = T.map((y, i) => ({ x: i + s0, y, r: o.hi === i + s0 ? 7 : 4.5, cls: o.hi === i + s0 ? "p3 c3" : (o.cls ? o.cls(i + s0) : ""), t: o.labels ? `${+y.toFixed(o.dig || 3)}` : "", dy: y >= 0 ? -8 : 16, dx: -6 }));
+  const y0 = Math.floor((lo - pad) / st) * st, y1 = Math.ceil((hi + pad) / st) * st, len = Math.max(...[y0, y1].map(v => `${r6(v)}`.length)), need = len * 7 + 10, x1 = n - 1 + s0 + .8, x0 = Math.min(-.5, -need * x1 / (320 - need));
+  const segs = o.line ? [{ a: [s0, T[0]], b: [n - 1 + s0, T[n - 1]], cls: "fit" }] : [];
   return plot({ win: [x0, x1, y0, y1], step: n > 30 ? 5 : 1, lab: n > 30 ? 10 : n > 10 ? 2 : 1, stepY: st, labY: st * 2, W: 320, H: 240, pts, segs, fns: o.fns || [], aria: o.aria || "تمثيل حدود المتتابعة بيانيًا" }).replace(/<text class="tk"[^>]*text-anchor="middle">−[^<]*<\/text>/g, "");
 }
 /* chips whose rows step through the work and whose figure is drawn by d.fig() */
 function sstation(k, S) {
   const St = Stepper(`#${k}W`, `#${k}Prev`, `#${k}Next`);
   pickChips($(`#${k}Pick`), S, d => d.name, d => { $(`#${k}G`).innerHTML = d.fig ? d.fig() : ""; St.set([...d.L.map(([m, n]) => W(m, n)), V(d.ok !== false, d.v)]); });
+}
+/* Pascal's triangle rows 0..N as SVG; o.hr highlights a row, o.hk an entry of that row */
+const nCr = (n, k) => { let c = 1; for (let i = 1; i <= k; i++) c = c * (n - k + i) / i; return Math.round(c); };
+function pascal(N, o = {}) {
+  const W = 320, dx = Math.min(30, (W - 20) / (N + 1)), dy = N > 8 ? 20 : 24, H = 16 + (N + 1) * dy, fs = N > 9 ? 8.5 : N > 7 ? 9.5 : 11;
+  let s = `<svg class="pas" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria || "مثلث باسكال"}">`;
+  for (let r = 0; r <= N; r++) {
+    const on = o.hr === r;
+    if (on) s += `<rect class="hrow" x="${W / 2 - (r / 2 + .55) * dx}" y="${10 + r * dy}" width="${(r + 1.1) * dx}" height="${dy - 2}" rx="${dy / 2 - 1}"/>`;
+    for (let k = 0; k <= r; k++) {
+      const x = W / 2 + (k - r / 2) * dx, y = 9 + (r + .5) * dy, hk = on && o.hk === k;
+      if (hk) s += `<circle class="hk" cx="${x}" cy="${y}" r="${Math.min(dx, dy) / 2}"/>`;
+      s += `<text x="${x}" y="${y + fs * .36}" text-anchor="middle" font-size="${fs}" class="${hk ? "hkt" : on ? "hrt" : ""}">${nCr(r, k)}</text>`;
+    }
+  }
+  return s + "</svg>";
+}
+/* tex for the expansion of (p·u + q·v)^n; u, v are letters ("" for a constant term) */
+function binx(n, p, u, q, v, upto) {
+  const pw = (x, e) => e === 0 || !x ? "" : e === 1 ? x : `${x}^{${e}}`;
+  let out = "";
+  for (let k = 0; k <= (upto ?? n); k++) {
+    const c = nCr(n, k) * p ** (n - k) * q ** k, body = pw(u, n - k) + pw(v, k), a = Math.abs(c);
+    const coef = a === 1 && body ? "" : String(a);
+    out += (k === 0 ? (c < 0 ? "-" : "") : c < 0 ? " - " : " + ") + coef + body;
+  }
+  return out;
 }
 /* ---------- 0. The email chain: 5 emails in stage 1, each receiver forwards to 5 (example 4) ---------- */
 function hero() {

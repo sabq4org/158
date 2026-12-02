@@ -79,11 +79,18 @@
 .t-track .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #9a3412 55%, #1c0a03); }
 .t-mail .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #075985 55%, #03141f); }
 .t-swing .cover { background: radial-gradient(120% 120% at 85% 0%, #7c3aed, #5b21b6 55%, #160a2e); }
+.t-pegs .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #115e59 55%, #04201d); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  pegs: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#115e59"/>
+    <g fill="#99f6e4"><circle cx="150" cy="22" r="4"/><circle cx="135" cy="42" r="4"/><circle cx="165" cy="42" r="4"/><circle cx="120" cy="62" r="4"/><circle cx="150" cy="62" r="4"/><circle cx="180" cy="62" r="4"/><circle cx="105" cy="82" r="4"/><circle cx="135" cy="82" r="4"/><circle cx="165" cy="82" r="4"/><circle cx="195" cy="82" r="4"/></g>
+    <g fill="#5eead4"><rect x="85" y="128" width="16" height="10"/><rect x="113" y="110" width="16" height="28"/><rect x="141" y="100" width="16" height="38"/><rect x="169" y="110" width="16" height="28"/><rect x="197" y="128" width="16" height="10"/></g>
+    <circle cx="150" cy="8" r="6" fill="#fde68a"/>
+  </svg>`,
   swing: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#5b21b6"/>
     <path d="M60 140L110 10H190L240 140" fill="none" stroke="#ddd6fe" stroke-width="5"/>
