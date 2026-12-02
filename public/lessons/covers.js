@@ -82,11 +82,18 @@
 .t-pegs .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #115e59 55%, #04201d); }
 .t-dominoes .cover { background: radial-gradient(120% 120% at 85% 0%, #b45309, #78350f 55%, #1c1005); }
 .t-wheel .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #831843 55%, #1f0612); }
+.t-hoop .cover { background: radial-gradient(120% 120% at 85% 0%, #7c3aed, #5b21b6 55%, #13072b); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  hoop: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#5b21b6"/>
+    <circle cx="150" cy="75" r="60" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="8"/>
+    <polygon points="150,15 202,45 202,105 150,135 98,105 98,45" fill="none" stroke="#7c3aed" stroke-width="3"/>
+    <g stroke="#f472b6" stroke-width="3"><line x1="150" y1="35" x2="150" y2="115"/><line x1="115" y1="55" x2="185" y2="95"/><line x1="185" y1="55" x2="115" y2="95"/></g>
+  </svg>`,
   wheel: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#831843"/>
     <circle cx="150" cy="70" r="55" fill="none" stroke="#fbcfe8" stroke-width="4"/>
