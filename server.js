@@ -11,6 +11,7 @@ const staff = require("./staff");
 const alerts = require("./alerts");
 const lessons = require("./lessons");
 const exams = require("./exams");
+const protect = require("./protect");
 const plan = require("./plan");
 
 if (!process.env.DATABASE_URL) {
@@ -184,7 +185,9 @@ const WEEK = 7 * 24 * 3600 * 1000;
 app.get("/vendor/html2canvas.min.js", (req, res) => res.sendFile(require.resolve("html2canvas/dist/html2canvas.min.js"), { maxAge: WEEK }));
 app.get("/vendor/jspdf.umd.min.js", (req, res) => res.sendFile(require.resolve("jspdf/dist/jspdf.umd.min.js"), { maxAge: WEEK }));
 // Interactive lessons: separate pages, not linked from the lookup, gathered in the library at /lessons.
-const page = file => (req, res) => res.sendFile(path.join(__dirname, "public", "lessons", file), { headers: { "Cache-Control": "no-cache" } });
+// Served through protect.js: they run only on the school's hosts, their code is minified, and lessons carry a watermark.
+const page = file => protect.page(path.join(__dirname, "public", "lessons", file), { mark: !/^(index|showcase|polynomials-(attendance|feedback|dashboard))\.html$/.test(file) });
+for (const js of ["quiz.js", "covers.js"]) app.get(`/lessons/${js}`, protect.script(path.join(__dirname, "public", "lessons", js)));
 app.get(["/lessons", "/lessons/"], page("index.html"));
 // A teacher's public page of her lessons, to send to other teachers (158.school/faiza).
 for (const sc of lessons.SHOWCASES) app.get([`/${sc.path}`, `/${sc.path}/`], page("showcase.html"));
@@ -197,14 +200,20 @@ app.get(["/lessons/polynomials/dashboard", "/lessons/polynomials/feedback/result
 feedback.mount(app, pool);
 lessons.mount(app, pool);
 // Interactive exams: one page reads any exam from the API; the answer key stays on the server.
+const examPage = protect.page(path.join(__dirname, "public", "exams", "exam.html"));
 app.get(["/exams/:exam", "/exams/:exam/"], (req, res, next) => (exams.EXAMS.some(e => e.key === req.params.exam)
-  ? res.sendFile(path.join(__dirname, "public", "exams", "exam.html"), { headers: { "Cache-Control": "no-cache" } }) : next()));
+  ? examPage(req, res, next) : next()));
 exams.mount(app, pool);
 // The operational plan's portal: behind the panel's sign-in, linked from the panel only.
 app.get(["/plan", "/plan/"], (req, res) => res.sendFile(path.join(__dirname, "public", "plan", "index.html"), { headers: { "Cache-Control": "no-cache" } }));
 // The plan on the ministry's new 1448 template (its sidebar is the template's table of contents); same API and tables as /plan.
 app.get(["/plan1448", "/plan1448/"], (req, res) => res.sendFile(path.join(__dirname, "public", "plan1448", "index.html"), { headers: { "Cache-Control": "no-cache" } }));
 app.use("/img", express.static(path.join(__dirname, "public", "img"), { maxAge: WEEK }));
+// The raw page files would skip the protection, so only their routes above serve them.
+app.use(["/lessons", "/exams"], (req, res, next) => {
+  let p; try { p = decodeURIComponent(req.path); } catch { return res.status(400).end(); }
+  return /\.html?\/?$/i.test(p) ? res.status(404).end() : next();
+});
 app.use(express.static(path.join(__dirname, "public"), { setHeaders: res => res.setHeader("Cache-Control", "no-cache") }));
 
 // The teachers' table and the teacher on every row come last, once every table they touch exists.
