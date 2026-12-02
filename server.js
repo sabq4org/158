@@ -210,7 +210,10 @@ app.get(["/plan", "/plan/"], (req, res) => res.sendFile(path.join(__dirname, "pu
 app.get(["/plan1448", "/plan1448/"], (req, res) => res.sendFile(path.join(__dirname, "public", "plan1448", "index.html"), { headers: { "Cache-Control": "no-cache" } }));
 app.use("/img", express.static(path.join(__dirname, "public", "img"), { maxAge: WEEK }));
 // The raw page files would skip the protection, so only their routes above serve them.
-app.use(["/lessons", "/exams"], (req, res, next) => (/\.html$/i.test(req.path) ? res.status(404).end() : next()));
+app.use(["/lessons", "/exams"], (req, res, next) => {
+  let p; try { p = decodeURIComponent(req.path); } catch { return res.status(400).end(); }
+  return /\.html?\/?$/i.test(p) ? res.status(404).end() : next();
+});
 app.use(express.static(path.join(__dirname, "public"), { setHeaders: res => res.setHeader("Cache-Control", "no-cache") }));
 
 // The teachers' table and the teacher on every row come last, once every table they touch exists.
