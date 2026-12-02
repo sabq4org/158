@@ -127,11 +127,58 @@
 .t-giftbox .cover { background: radial-gradient(120% 120% at 85% 0%, #e11d48, #9f1239 55%, #2a0612); }
 .t-atc .cover { background: radial-gradient(120% 120% at 85% 0%, #22c55e, #15803d 55%, #031a0c); }
 .t-voltage .cover { background: radial-gradient(120% 120% at 85% 0%, #eab308, #a16207 55%, #1f1503); }
+.t-ballot .cover { background: radial-gradient(120% 120% at 85% 0%, #0d9488, #115e59 55%, #04201e); }
+.t-motocross .cover { background: radial-gradient(120% 120% at 85% 0%, #ea580c, #9a3412 55%, #1c0d04); }
+.t-drugtrial .cover { background: radial-gradient(120% 120% at 85% 0%, #7c3aed, #5b21b6 55%, #160a2e); }
+.t-prizewheel .cover { background: radial-gradient(120% 120% at 85% 0%, #db2777, #9d174d 55%, #2a0716); }
+.t-datefactory .cover { background: radial-gradient(120% 120% at 85% 0%, #b45f2b, #7c3a14 55%, #1f0f06); }
+.t-volleyball .cover { background: radial-gradient(120% 120% at 85% 0%, #2563eb, #1e3a8a 55%, #060d26); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  volleyball: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#060d26"/>
+    <rect x="20" y="70" width="260" height="34" fill="none" stroke="#93c5fd" stroke-width="2"/>
+    <path d="M20 78.5 H280 M20 87 H280 M20 95.5 H280 M46 70 V104 M72 70 V104 M98 70 V104 M124 70 V104 M150 70 V104 M176 70 V104 M202 70 V104 M228 70 V104 M254 70 V104" stroke="#93c5fd" stroke-width="1" opacity=".6"/>
+    <rect x="18" y="64" width="264" height="7" fill="#facc15"/><line x1="18" y1="64" x2="18" y2="140" stroke="#facc15" stroke-width="4"/><line x1="282" y1="64" x2="282" y2="140" stroke="#facc15" stroke-width="4"/>
+    <circle cx="190" cy="36" r="20" fill="#facc15"/><path d="M172 30 Q190 40 208 30 M178 50 Q186 30 200 18 M186 56 Q200 38 208 44" stroke="#2563eb" stroke-width="3" fill="none"/>
+  </svg>`,
+  datefactory: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1f0f06"/>
+    <path d="M20 132 C90 132 110 30 150 30 S210 132 280 132 Z" fill="#7c3a14"/>
+    <path d="M20 132 C90 132 110 30 150 30 S210 132 280 132" fill="none" stroke="#f5b98a" stroke-width="4"/>
+    <line x1="150" y1="30" x2="150" y2="132" stroke="#a3e635" stroke-width="3" stroke-dasharray="6 5"/>
+    <ellipse cx="118" cy="112" rx="9" ry="14" fill="#b45f2b"/><ellipse cx="150" cy="104" rx="9" ry="14" fill="#b45f2b"/><ellipse cx="182" cy="112" rx="9" ry="14" fill="#b45f2b"/>
+  </svg>`,
+  prizewheel: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#2a0716"/>
+    <circle cx="150" cy="80" r="58" fill="#be185d" stroke="#fde047" stroke-width="5"/>
+    <path d="M150 80 L150 22 A58 58 0 0 1 200 51 Z M150 80 L208 80 A58 58 0 0 1 179 130 Z M150 80 L121 130 A58 58 0 0 1 92 80 Z M150 80 L100 51 A58 58 0 0 1 150 22 Z" fill="#f472b6"/>
+    <path d="M150 80 L200 51 A58 58 0 0 1 208 80 Z" fill="#fde047"/>
+    <circle cx="150" cy="80" r="10" fill="#fde047"/><path d="M150 8 l-9 10 h18 Z" fill="#fde047" transform="rotate(180 150 13)"/>
+  </svg>`,
+  drugtrial: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#160a2e"/>
+    <path d="M132 18 H168 V58 L200 124 Q204 134 192 134 H108 Q96 134 100 124 L132 58 Z" fill="#5b21b6" stroke="#c4b5fd" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M118 96 H182 L196 124 Q199 130 192 130 H108 Q101 130 104 124 Z" fill="#86efac"/>
+    <rect x="44" y="70" width="44" height="20" rx="10" fill="#7c3aed" transform="rotate(-30 66 80)"/><rect x="66" y="70" width="22" height="20" rx="10" fill="#86efac" transform="rotate(-30 66 80)"/>
+    <rect x="214" y="84" width="44" height="20" rx="10" fill="#c4b5fd" transform="rotate(25 236 94)"/>
+  </svg>`,
+  motocross: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1c0d04"/>
+    <path d="M0 128 Q75 96 150 118 T300 104 V150 H0 Z" fill="#9a3412"/>
+    <circle cx="110" cy="100" r="18" fill="none" stroke="#fdba74" stroke-width="6"/><circle cx="190" cy="100" r="18" fill="none" stroke="#fdba74" stroke-width="6"/>
+    <path d="M110 100 L140 70 H170 L190 100 M140 70 L132 58 H120 M158 70 L150 52 H170" stroke="#ea580c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="232" y="22" width="40" height="28" fill="#fff"/><path d="M232 22h10v7h-10zM252 22h10v7h-10zM242 29h10v7h-10zM262 29h10v7h-10zM232 36h10v7h-10zM252 36h10v7h-10zM242 43h10v7h-10zM262 43h10v7h-10z" fill="#1c0d04"/>
+  </svg>`,
+  ballot: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#04201e"/>
+    <rect x="95" y="60" width="110" height="75" rx="8" fill="#0f766e"/><rect x="130" y="56" width="40" height="8" rx="3" fill="#04201e"/>
+    <rect x="132" y="18" width="36" height="46" rx="3" fill="#fdba74" transform="rotate(-8 150 40)"/>
+    <path d="M139 38 l7 7 l14 -16" stroke="#04201e" stroke-width="4" fill="none" transform="rotate(-8 150 40)"/>
+  </svg>`,
   voltage: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#1f1503"/>
     <path d="M150 20 L235 140 H65 Z" fill="#eab308" stroke="#1f1503" stroke-width="6" stroke-linejoin="round"/>
