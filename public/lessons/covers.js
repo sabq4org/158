@@ -93,11 +93,76 @@
 .t-spinner .cover { background: radial-gradient(120% 120% at 85% 0%, #be123c, #881337 55%, #2a0610); }
 .t-slips .cover { background: radial-gradient(120% 120% at 85% 0%, #1d4ed8, #1e3a8a 55%, #0a1230); }
 .t-camels .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #7c2d12 55%, #1f0a03); }
+.t-parasail .cover { background: radial-gradient(120% 120% at 85% 0%, #0284c7, #075985 55%, #082f49); }
+.t-sundial .cover { background: radial-gradient(120% 120% at 85% 0%, #ca8a04, #854d0e 55%, #2a1a04); }
+.t-mars .cover { background: radial-gradient(120% 120% at 85% 0%, #dc2626, #7f1d1d 55%, #1f0606); }
+.t-bubbles .cover { background: radial-gradient(120% 120% at 85% 0%, #0d9488, #134e4a 55%, #042f2e); }
+.t-bicycle .cover { background: radial-gradient(120% 120% at 85% 0%, #65a30d, #365314 55%, #1a2e05); }
+.t-waves .cover { background: radial-gradient(120% 120% at 85% 0%, #6366f1, #312e81 55%, #1e1b4b); }
+.t-books .cover { background: radial-gradient(120% 120% at 85% 0%, #0891b2, #164e63 55%, #083344); }
+.t-ferris .cover { background: radial-gradient(120% 120% at 85% 0%, #c026d3, #701a75 55%, #2e0531); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  ferris: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#701a75"/>
+    <g stroke="#f5d0fe" stroke-width="2" fill="none"><circle cx="150" cy="68" r="52"/><path d="M150 16L150 120M98 68L202 68M113 31L187 105M187 31L113 105"/></g>
+    <path d="M150 68L118 150M150 68L182 150" stroke="#fde68a" stroke-width="4"/>
+    <g fill="#fde68a"><circle cx="150" cy="16" r="6"/><circle cx="202" cy="68" r="6"/><circle cx="98" cy="68" r="6"/><circle cx="187" cy="31" r="6"/><circle cx="113" cy="31" r="6"/><circle cx="187" cy="105" r="6"/><circle cx="113" cy="105" r="6"/></g>
+  </svg>`,
+  books: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#164e63"/>
+    <rect x="215" y="0" width="14" height="150" fill="#0e7490"/>
+    <rect x="0" y="132" width="300" height="18" fill="#083344"/>
+    <path d="M150 132L215 22" stroke="#fde68a" stroke-width="8" stroke-linecap="round"/>
+    <g><rect x="160" y="96" width="9" height="22" fill="#f59e0b" transform="rotate(30 165 107)"/><rect x="172" y="76" width="9" height="22" fill="#be123c" transform="rotate(30 177 87)"/><rect x="184" y="56" width="9" height="22" fill="#cffafe" transform="rotate(30 189 67)"/></g>
+    <path d="M215 22A40 40 0 0 0 198 52" fill="none" stroke="#fff" stroke-width="2"/>
+  </svg>`,
+  waves: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#312e81"/>
+    <path d="M0 75Q18 20 37 75T75 75T112 75T150 75T187 75T225 75T262 75T300 75" fill="none" stroke="#fde68a" stroke-width="4"/>
+    <path d="M0 75Q37 45 75 75T150 75T225 75T300 75" fill="none" stroke="#a5b4fc" stroke-width="3" opacity=".8"/>
+    <path d="M0 75L300 75" stroke="#e0e7ff" stroke-width="1" opacity=".4"/>
+  </svg>`,
+  bicycle: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#365314"/>
+    <g fill="none" stroke="#ecfccb" stroke-width="4"><circle cx="80" cy="100" r="34"/><circle cx="220" cy="100" r="34"/><path d="M80 100L135 100L190 55L220 100M135 100L115 55L190 55M110 50L125 50M190 55L185 40L200 40"/></g>
+    <circle cx="135" cy="100" r="12" fill="none" stroke="#fde68a" stroke-width="3"/><path d="M135 100L143 86" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>
+  </svg>`,
+  bubbles: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#134e4a"/>
+    <rect width="300" height="22" fill="#5eead4" opacity=".35"/>
+    <path d="M40 22L60 14L90 14L100 22Z" fill="#e2e8f0"/>
+    <ellipse cx="150" cy="95" rx="30" ry="11" fill="#fde68a"/><rect x="146" y="80" width="10" height="8" fill="#fde68a"/>
+    <path d="M70 22L150 95L240 128" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+    <path d="M220 132L262 120L270 132Z" fill="#042f2e"/>
+    <g fill="none" stroke="#ccfbf1" stroke-width="1.5"><circle cx="120" cy="60" r="4"/><circle cx="128" cy="48" r="3"/><circle cx="122" cy="38" r="2"/></g>
+  </svg>`,
+  mars: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#7f1d1d"/>
+    <circle cx="150" cy="200" r="150" fill="#b45309" opacity=".55"/>
+    <g fill="#451a03" opacity=".55"><ellipse cx="70" cy="110" rx="18" ry="7"/><ellipse cx="230" cy="105" rx="22" ry="8"/><ellipse cx="160" cy="70" rx="14" ry="5"/></g>
+    <path d="M70 110L230 105L160 70Z" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <circle cx="250" cy="28" r="10" fill="#fdba74"/>
+  </svg>`,
+  sundial: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#854d0e"/>
+    <circle cx="250" cy="30" r="16" fill="#fde047"/>
+    <ellipse cx="140" cy="100" rx="95" ry="32" fill="#fef9c3" opacity=".9"/>
+    <g stroke="#854d0e" stroke-width="2" opacity=".6"><path d="M140 100L60 100M140 100L70 84M140 100L90 74M140 100L115 69M140 100L165 69M140 100L190 74M140 100L210 84M140 100L220 100"/></g>
+    <path d="M140 100L140 55L168 100Z" fill="#a16207"/>
+    <path d="M140 100L92 120" stroke="#2a1a04" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  </svg>`,
+  parasail: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#075985"/>
+    <path d="M0 118Q25 110 50 118T100 118T150 118T200 118T250 118T300 118L300 150L0 150Z" fill="#38bdf8" opacity=".5"/>
+    <path d="M58 112L96 112L90 122L62 122Z" fill="#e2e8f0"/>
+    <path d="M92 110L215 52" stroke="#fde68a" stroke-width="2.5"/>
+    <path d="M190 40A30 30 0 0 1 250 40Z" fill="#f97316"/><path d="M190 40L215 62L250 40" stroke="#fff" stroke-width="1.5" fill="none"/>
+    <path d="M215 52L215 112" stroke="#fde68a" stroke-width="2" stroke-dasharray="5 4"/>
+  </svg>`,
   camels: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#7c2d12"/>
     <path d="M0 125Q75 105 150 125T300 120L300 150L0 150Z" fill="#fed7aa" opacity=".35"/>
