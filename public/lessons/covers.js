@@ -64,11 +64,41 @@
 .t-studio .cover { background: radial-gradient(120% 120% at 85% 0%, #7e22ce, #581c87 55%, #1e0a30); }
 .t-park .cover { background: radial-gradient(120% 120% at 85% 0%, #ea580c, #9a3412 55%, #2a0f05); }
 .t-oasis .cover { background: radial-gradient(120% 120% at 85% 0%, #15803d, #14532d 55%, #05160b); }
+.t-highway .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #041615); }
+.t-gift .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #831843 55%, #22040f); }
+.t-patrol .cover { background: radial-gradient(120% 120% at 85% 0%, #1d4ed8, #1e3a8a 55%, #050d24); }
+.t-seesaw .cover { background: radial-gradient(120% 120% at 85% 0%, #4d7c0f, #365314 55%, #0d1604); }
+.t-campaign .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #4c1d95 55%, #12062b); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  campaign: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#ede9fe"/><rect y="118" width="300" height="32" fill="#86efac"/>
+    <path d="M128 70 h44 l-6 52 h-32 Z" fill="#6d28d9"/><rect x="122" y="62" width="56" height="9" rx="3" fill="#4c1d95"/>
+    <path d="M150 84 l9 15 h-18 Z" fill="none" stroke="#ede9fe" stroke-width="3"/>
+    <path d="M20 40 C 80 40, 120 30, 280 22" stroke="#16a34a" stroke-width="3" fill="none"/><line x1="0" y1="18" x2="300" y2="18" stroke="#dc2626" stroke-dasharray="6 5"/>
+  </svg>`,
+  seesaw: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#ecfccb"/><rect y="120" width="300" height="30" fill="#65a30d"/>
+    <polygon points="134,120 166,120 150,96" fill="#475569"/><rect x="40" y="88" width="220" height="9" rx="4" fill="#b45309" transform="rotate(-6 150 92)"/>
+    <circle cx="66" cy="70" r="16" fill="#3b82f6"/><circle cx="226" cy="64" r="12" fill="#f97316"/>
+  </svg>`,
+  patrol: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1e3a8a"/><path d="M0 100 Q 25 88 50 100 T 100 100 T 150 100 T 200 100 T 250 100 T 300 100 V150 H0 Z" fill="#2563eb"/>
+    <path d="M120 96 L190 96 L180 110 L128 110 Z" fill="#f8fafc"/><rect x="146" y="80" width="22" height="16" fill="#fb7185"/>
+    <path d="M10 130 C 80 40, 200 30, 290 28" stroke="#fde68a" stroke-width="3" fill="none"/><line x1="0" y1="24" x2="300" y2="24" stroke="#fde68a" stroke-dasharray="6 5"/>
+  </svg>`,
+  gift: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#fce7f3"/><path d="M20 20 C 40 120, 120 135, 290 138" stroke="#be185d" stroke-width="5" fill="none"/>
+    <rect x="170" y="40" width="70" height="56" fill="#be185d"/><rect x="200" y="40" width="10" height="56" fill="#fbbf24"/><rect x="164" y="30" width="82" height="16" fill="#db2777"/><rect x="200" y="30" width="10" height="16" fill="#fbbf24"/>
+  </svg>`,
+  highway: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#fcd9a0"/><path d="M-10 120 C 80 60, 200 140, 310 40" stroke="#334155" stroke-width="18" fill="none"/>
+    <path d="M-10 120 C 80 60, 200 140, 310 40" stroke="#fde68a" stroke-width="2" stroke-dasharray="10 8" fill="none"/>
+    <circle cx="40" cy="30" r="14" fill="#f97316"/><rect x="120" y="88" width="26" height="12" rx="4" fill="#0f766e"/>
+  </svg>`,
   oasis: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="120" fill="#bbf7d0"/><rect y="120" width="300" height="30" fill="#fcd9a0"/>
     <rect x="30" y="56" width="56" height="48" rx="7" fill="#334155"/><circle cx="86" cy="80" r="9" fill="#93c5fd"/>
