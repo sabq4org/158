@@ -125,11 +125,24 @@
 .t-trolley .cover { background: radial-gradient(120% 120% at 85% 0%, #f97316, #c2410c 55%, #3b1405); }
 .t-cablecar .cover { background: radial-gradient(120% 120% at 85% 0%, #14b8a6, #0f766e 55%, #062a2a); }
 .t-giftbox .cover { background: radial-gradient(120% 120% at 85% 0%, #e11d48, #9f1239 55%, #2a0612); }
+.t-atc .cover { background: radial-gradient(120% 120% at 85% 0%, #22c55e, #15803d 55%, #031a0c); }
+.t-voltage .cover { background: radial-gradient(120% 120% at 85% 0%, #eab308, #a16207 55%, #1f1503); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  voltage: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1f1503"/>
+    <path d="M150 20 L235 140 H65 Z" fill="#eab308" stroke="#1f1503" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M158 55 L135 100 H155 L142 130 L172 85 H152 L166 55 Z" fill="#1f1503"/>
+  </svg>`,
+  atc: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#031a0c"/>
+    <g fill="none" stroke="#15803d" stroke-width="1.5"><circle cx="150" cy="75" r="25"/><circle cx="150" cy="75" r="50"/><circle cx="150" cy="75" r="75"/><path d="M60 75 H240 M150 0 V150"/></g>
+    <path d="M150 75 L210 25 A75 75 0 0 1 225 75 Z" fill="#22c55e" opacity=".35"/>
+    <circle cx="196" cy="45" r="5" fill="#bef264"/><circle cx="110" cy="105" r="5" fill="#bef264"/>
+  </svg>`,
   giftbox: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#2a0612"/>
     <path d="M95 60 L185 60 L215 40 L125 40 Z" fill="#fda4af"/><path d="M95 60 L185 60 L185 130 L95 130 Z" fill="#e11d48"/><path d="M185 60 L215 40 L215 110 L185 130 Z" fill="#9f1239"/>
