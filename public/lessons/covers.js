@@ -84,11 +84,18 @@
 .t-wheel .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #831843 55%, #1f0612); }
 .t-hoop .cover { background: radial-gradient(120% 120% at 85% 0%, #7c3aed, #5b21b6 55%, #13072b); }
 .t-arch .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #9a3412 55%, #1f0b03); }
+.t-chain .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #155e75 55%, #04161c); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  chain: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#155e75"/>
+    <circle cx="105" cy="75" r="45" fill="#ecfeff" stroke="#a5f3fc" stroke-width="6"/>
+    <circle cx="215" cy="75" r="20" fill="#ecfeff" stroke="#a5f3fc" stroke-width="6"/>
+    <g stroke="#fbbf24" stroke-width="5"><line x1="113" y1="31" x2="219" y2="55"/><line x1="113" y1="119" x2="219" y2="95"/></g>
+  </svg>`,
   arch: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#9a3412"/>
     <path d="M60 140A90 90 0 0 1 240 140" fill="#fff7ed" stroke="#fed7aa" stroke-width="8"/>
