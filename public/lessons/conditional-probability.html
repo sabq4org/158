@@ -1038,7 +1038,7 @@ Game({
     if (kind === 1) { const v = [rnd(4, 19) * 10, rnd(4, 19) * 10, rnd(4, 19) * 10, rnd(4, 19) * 10], c1 = v[0] + v[2], tot = v[0] + v[1] + v[2] + v[3];
       return { ask: "اختير شخص عشوائيًا. ما احتمال أن يكون ناجحًا علمًا بأنه أخذ حصصًا تدريبية؟", html: itbl(["", "أخذ حصصًا", "لم يأخذ"], [["ناجح", String(v[0]), String(v[1])], ["راسب", String(v[2]), String(v[3])]]),
         ...frOpts([v[0], c1], [[v[0], tot], [v[0], v[0] + v[1]], [c1, tot], [v[2], c1], [v[1], v[1] + v[3]]]), why: `نقسم الخلية على مجموع عمود «أخذ حصصًا»: $@f{${v[0]}}{${v[0]} + ${v[2]}} = ${fr(v[0], c1)}$.` }; }
-    if (kind === 2) { const PA = [0.4, 0.5, 0.8][rnd(0, 2)], r = [0.25, 0.5, 0.75][rnd(0, 2)], PAB = Math.round(PA * r * 100) / 100;
+    if (kind === 2) { const PA = [0.2, 0.4, 0.8][rnd(0, 2)], r = [0.25, 0.5, 0.75][rnd(0, 2)], PAB = Math.round(PA * r * 100) / 100;
       return { ask: `إذا كان $P(A) = ${PA}$ و $P(A ∩ B) = ${PAB}$، فإن $P(B | A)$ يساوي:`, ...frOpts([Math.round(r * 100), 100], [[Math.round(PAB * 100), 100], [Math.round(PA * 100), 100], [Math.round(PAB * PA * 100), 100], [Math.round(100 - r * 100), 100], [Math.round(PAB * 200), 100]]),
         why: `$P(B | A) = @f{${PAB}}{${PA}} = ${r}$.` }; }
     const i = rnd(0, BALL.length - 1); let j = rnd(0, BALL.length - 2); if (j >= i) j++;
