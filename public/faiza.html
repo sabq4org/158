@@ -891,6 +891,186 @@
     gap: 6px;
   }
 
+  /* Search & Chapter Grouping (merged with live showcase API) */
+  .catalog-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-end: 26px;
+  }
+  .catalog-search {
+    flex: 1 1 260px;
+    max-inline-size: 380px;
+    min-block-size: 46px;
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--lav-300);
+    background: #fff;
+    color: var(--ink);
+    font-size: 15px;
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .catalog-search::placeholder {
+    color: var(--ink-soft);
+    opacity: .8;
+  }
+  .catalog-search:focus {
+    outline: none;
+    border-color: var(--lav-700);
+    box-shadow: 0 0 0 4px var(--lav-200);
+  }
+  .grade-block {
+    margin-block-start: 36px;
+  }
+  .grade-block:first-child {
+    margin-block-start: 0;
+  }
+  .grade-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-block-end: 14px;
+  }
+  .grade-head h3 {
+    font-size: clamp(24px, 2.8vw, 30px);
+    font-weight: 800;
+    color: var(--lav-900);
+  }
+  .grade-head small {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .chapter-block {
+    margin-block-start: 20px;
+  }
+  .chapter-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--lav-800);
+    margin: 0 0 12px;
+  }
+  .chapter-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--lav-200);
+  }
+  .lesson-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 22px;
+    border-radius: var(--radius-md);
+    background: #fff;
+    border: 1px solid var(--line);
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .lesson-card:hover {
+    border-color: var(--lav-600);
+    box-shadow: var(--shadow-soft);
+  }
+  .lesson-card h4 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+    margin: 0;
+  }
+  .lesson-card .book-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--lav-700);
+  }
+  .lesson-card p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .lesson-card-acts {
+    margin-block-start: auto;
+    padding-block-start: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-block-start: 1px solid var(--lav-100);
+  }
+  .lesson-open-btn {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 36px;
+    padding: 4px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--lav-800);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background-color .16s ease;
+  }
+  .lesson-open-btn:hover {
+    background: var(--lav-900);
+  }
+  .lesson-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 36px;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--lav-300);
+    background: var(--lav-50);
+    color: var(--lav-900);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .16s ease, border-color .16s ease;
+  }
+  .lesson-copy-btn:hover {
+    background: var(--lav-200);
+    border-color: var(--lav-500);
+  }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: var(--radius-md);
+    background: var(--lav-100);
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+  .toast {
+    position: fixed;
+    inset-block-end: 22px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    background: var(--lav-900);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    font-size: 14.5px;
+    font-weight: 600;
+    box-shadow: 0 14px 36px -12px rgba(34, 17, 77, 0.55);
+    transition: opacity .25s ease;
+  }
+  .toast.off {
+    opacity: 0;
+    pointer-events: none;
+  }
+
   /* Gateway Cards */
   .gw-link {
     display: flex;
@@ -1024,22 +1204,22 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/lessons">استكشفي مكتبة الدروس التفاعلية</a>
-          <a class="btn btn-soft" href="#lessons">تصفّحي الدروس الستة عشر</a>
+          <a class="btn btn-primary" href="#lessons">استكشفي الدروس التفاعلية</a>
+          <button type="button" class="btn btn-soft" id="share-page">مشاركة الصفحة</button>
         </div>
 
         <div class="hero-facts" aria-label="أرقام المبادرة">
           <div>
-            <span class="fact-num">16</span>
+            <span class="fact-num" id="stat-total">16</span>
             <span class="fact-label">درسًا تفاعليًا بمختبرات حيّة</span>
           </div>
           <div>
-            <span class="fact-num">1 و 2</span>
-            <span class="fact-label">الصف الأول والثاني الثانوي</span>
+            <span class="fact-num" id="stat-grades">1 و 2</span>
+            <span class="fact-label">الصفوف الثانوية المشمولة</span>
           </div>
           <div>
             <span class="fact-num">100%</span>
-            <span class="fact-label">تعلّم بالتجربة والاختبار الفوري</span>
+            <span class="fact-label">مفتوحة للتجربة والشرح الفوري</span>
           </div>
         </div>
       </div>
@@ -1223,21 +1403,24 @@
       <div class="sec-head">
         <div>
           <h2 class="sec-title">مكتبـةُ الدروس التفاعليـة</h2>
-          <p class="sec-desc">ستة عشر درسًا تفاعليًا صُمّمت بعناية لمقررات رياضيات المرحلة الثانوية، يجمع كل درس بين المحاكاة البصرية والتدريب المباشر.</p>
+          <p class="sec-desc">جميع الدروس التفاعلية لمقررات رياضيات المرحلة الثانوية، مرتّبة حسب الصف والكتاب والفصل — مفتوحة للشرح المباشر في الفصل أو للتدريب من الجوال.</p>
         </div>
+      </div>
 
-        <div class="filter-bar" role="group" aria-label="تصفية الدروس حسب الصف">
-          <button type="button" class="filter-btn" data-grade="all" aria-pressed="true">الكل (16)</button>
-          <button type="button" class="filter-btn" data-grade="1" aria-pressed="false">أول ثانوي (10)</button>
-          <button type="button" class="filter-btn" data-grade="2" aria-pressed="false">ثاني ثانوي (6)</button>
+      <div class="catalog-tools">
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="تصفية الدروس حسب الصف">
+          <button type="button" class="filter-btn" data-grade="all" aria-pressed="true">كل الصفوف</button>
         </div>
+        <input class="catalog-search" id="lesson-search" type="search" placeholder="ابحثي باسم الدرس أو موضوعه أو رقمه…" aria-label="البحث في الدروس التفاعلية">
       </div>
 
       <!-- Featured 2-up spotlights -->
       <div class="featured-row" id="featured-row"></div>
 
-      <!-- Full scannable directory -->
-      <div class="lesson-grid" id="lesson-grid" aria-live="polite"></div>
+      <!-- Full scannable directory grouped by grade & chapter -->
+      <div id="lesson-catalog" aria-live="polite">
+        <p class="empty-state">جاري تحميل الدروس التفاعلية…</p>
+      </div>
     </div>
   </section>
 
@@ -1289,73 +1472,198 @@
 <script>
 "use strict";
 
-/* ─── Real 16 Interactive Lessons from lessons.js ─── */
-const LESSONS = [
-  { key: "polynomials", featured: true, badge: "الدرس التطبيقي النموذجي", name: "العمليات على كثيرات الحدود", title: "العمليات على كثيرات الحدود", ref: "3-3", book: "رياضيات 2", grade: 2, pages: "125–130", about: "تبسيط وحيدات الحد، وجمع كثيرات الحدود وطرحها وضربها، بمختبرات تفاعلية خطوة بخطوة مع 12 سؤال تدريب." },
-  { key: "triangle-classification", featured: true, badge: "تراث سعودي × هندسة", name: "سدو المثلثات", title: "تصنيف المثلثات", ref: "3-1", book: "رياضيات 1-2", grade: 1, pages: "12–18", about: "تسحبين رؤوس المثلث على نول السدو فيصنّف نفسه حسب الزوايا والأضلاع، ثم تكملين لوحة الأنواع السبعة." },
-  { key: "polynomial-division", name: "ورشة القسمة", title: "قسمة كثيرات الحدود", ref: "3-4", book: "رياضيات 2", grade: 2, pages: "131–135", about: "القسمة الطويلة والقسمة التركيبية في ورشة ورقية تفاعلية: مقص وصندوق مساحة وآلة قسمة." },
-  { key: "polynomial-functions", name: "مرصد المنحنيات", title: "دوال كثيرات الحدود", ref: "3-5", book: "رياضيات 2", grade: 2, pages: "138–141", about: "رحلة تحت سماء الليل لاستكشاف الدرجة وسلوك الطرفين والأصفار الحقيقية بمنحنيات حية." },
-  { key: "polynomial-equations", name: "خزانة المفاتيح", title: "حل معادلات كثيرات الحدود", ref: "3-6", book: "رياضيات 2", grade: 2, pages: "145–152", about: "كل كثيرة حدود قفل وكل طريقة تحليل مفتاح: التجميع، والصورة التربيعية، وآلة حل بمنحنى حي." },
-  { key: "remainder-factor", name: "دائرة الباقي", title: "نظريتا الباقي والعوامل", ref: "3-7", book: "رياضيات 2", grade: 2, pages: "154–159", about: "لوحة إلكترونيات تفاعلية للتعويض التركيبي وكاشف العوامل وورشة صيانة الدوائر." },
-  { key: "roots-zeros", name: "غوص اللؤلؤ", title: "الجذور والأصفار", ref: "3-8", book: "رياضيات 2", grade: 2, pages: "160–166", about: "المحور x سطح البحر وكل صفر حقيقي لؤلؤة، مع عدّاد ديكارت وبناء الدالة من أصفارها." },
-  { key: "perpendicular-distance", name: "أقصر طريق", title: "الأعمدة والمسافة", ref: "2-6", book: "رياضيات 1", grade: 1, pages: "127–134", about: "البعد بين نقطة ومستقيم وبين مستقيمين متوازيين بفرجار متحرك ومستوى إحداثي." },
-  { key: "triangle-angles", name: "روبوت الزوايا", title: "زوايا المثلثات", ref: "3-2", book: "رياضيات 1-2", grade: 1, pages: "20–27", about: "تشغيل روبوت على مسار مثلث، وقص الزوايا ورصّها على خط مستقيم لاكتشاف مجموعها والزاوية الخارجية." },
-  { key: "congruent-triangles", name: "المثلثات المتطابقة", title: "المثلثات المتطابقة", ref: "3-3", book: "رياضيات 1-2", grade: 1, pages: "28–35", about: "تركيب القطع بالسحب واللف والقلب، ومطابقة العناصر المتناظرة ونظرية الزاوية الثالثة." },
-  { key: "congruence-sss-sas", name: "ورشة الجسور SSS، SAS", title: "إثبات تطابق المثلثات SSS، SAS", ref: "3-4", book: "رياضيات 1-2", grade: 1, pages: "36–43", about: "إطار مثلث لا ينطوي، وتجربة الأضلاع والزوايا المحصورة، والبراهين ولعبة بناء الجسر." },
-  { key: "congruence-asa-aas", name: "مسّاحة النهر ASA، AAS", title: "إثبات تطابق المثلثات ASA، AAS", ref: "3-5", book: "رياضيات 1-2", grade: 1, pages: "45–51", about: "توجيه منظارين نحو الضفة الأخرى لقياس عرض النهر بمثلثين متطابقين وتحويل AAS إلى ASA." },
-  { key: "isosceles-equilateral", name: "مخيّم المثلثات", title: "المتطابقة الضلعين والمتطابقة الأضلاع", ref: "3-6", book: "رياضيات 1-2", grade: 1, pages: "54–60", about: "سحب عمود الخيمة حتى يتطابق الحبلان فتتطابق زاويتا القاعدة، والزوايا الستينية ولعبة نصب المخيّم." },
-  { key: "isosceles-mosaic", name: "مرسم الزجاج المعشّق", title: "المتطابقة الضلعين والمتطابقة الأضلاع", ref: "3-6", book: "رياضيات 1-2", grade: 1, pages: "54–60", about: "شريحة القصّ الذهبية وطيّ اللوح الزجاجي على منصف الرأس وتحدي لوحات الفسيفساء." },
-  { key: "coordinate-proof", name: "ملاحة البرهان الإحداثي", title: "المثلثات والبرهان الإحداثي", ref: "3-7", book: "رياضيات 1-2", grade: 1, pages: "62–66", about: "حساب المسافات بين الرياض وينبع وتبوك، ووضع المثلث في أسهل موضع على المستوى الإحداثي." },
-  { key: "coordinate-radar", name: "برج الرادار الإحداثي", title: "المثلثات والبرهان الإحداثي", ref: "3-7", book: "رياضيات 1-2", grade: 1, pages: "62–66", about: "تحديد إشارات الطائرات على شبكة الرادار وإثبات نوع المثلث بقانون المسافة وقيادة البرهان." },
+/* ─── Live Lessons Catalog (merged with /api/showcase/faiza + fallback) ─── */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fold = s => String(s ?? "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+const countLabel = n => `${n} ${n > 2 && n < 11 ? "دروس" : n === 2 ? "درسان" : n === 1 ? "درس" : "درسًا"}`;
+const gradeNameOf = g => ({ 1: "الصف الأول الثانوي", 2: "الصف الثاني الثانوي", 3: "الصف الثالث الثانوي" }[g] || `الصف ${g}`);
+const linkOf = l => `${location.origin}/lessons/${encodeURIComponent(l.key)}?share=1`;
+
+const FALLBACK_LESSONS = [
+  { key: "polynomials", name: "العمليات على كثيرات الحدود", title: "العمليات على كثيرات الحدود", ref: "3-3", book: "رياضيات 2", chapter: 3, grade: 2, gradeLabel: "الصف الثاني الثانوي", pages: "125–130", about: "تبسيط وحيدات الحد، وجمع كثيرات الحدود وطرحها وضربها، بمختبرات تفاعلية خطوة بخطوة مع 12 سؤال تدريب." },
+  { key: "triangle-classification", name: "سدو المثلثات", title: "تصنيف المثلثات", ref: "3-1", book: "رياضيات 1-2", chapter: 3, grade: 1, gradeLabel: "الصف الأول الثانوي", pages: "12–18", about: "تسحبين رؤوس المثلث على نول السدو فيصنّف نفسه حسب الزوايا والأضلاع، ثم تكملين لوحة الأنواع السبعة." },
+  { key: "polynomial-division", name: "ورشة القسمة", title: "قسمة كثيرات الحدود", ref: "3-4", book: "رياضيات 2", chapter: 3, grade: 2, gradeLabel: "الصف الثاني الثانوي", pages: "131–135", about: "القسمة الطويلة والقسمة التركيبية في ورشة ورقية تفاعلية: مقص وصندوق مساحة وآلة قسمة." },
+  { key: "polynomial-functions", name: "مرصد المنحنيات", title: "دوال كثيرات الحدود", ref: "3-5", book: "رياضيات 2", chapter: 3, grade: 2, gradeLabel: "الصف الثاني الثانوي", pages: "138–141", about: "رحلة تحت سماء الليل لاستكشاف الدرجة وسلوك الطرفين والأصفار الحقيقية بمنحنيات حية." },
+  { key: "polynomial-equations", name: "خزانة المفاتيح", title: "حل معادلات كثيرات الحدود", ref: "3-6", book: "رياضيات 2", chapter: 3, grade: 2, gradeLabel: "الصف الثاني الثانوي", pages: "145–152", about: "كل كثيرة حدود قفل وكل طريقة تحليل مفتاح: التجميع، والصورة التربيعية، وآلة حل بمنحنى حي." },
+  { key: "remainder-factor", name: "دائرة الباقي", title: "نظريتا الباقي والعوامل", ref: "3-7", book: "رياضيات 2", chapter: 3, grade: 2, gradeLabel: "الصف الثاني الثانوي", pages: "154–159", about: "لوحة إلكترونيات تفاعلية للتعويض التركيبي وكاشف العوامل وورشة صيانة الدوائر." },
+  { key: "roots-zeros", name: "غوص اللؤلؤ", title: "الجذور والأصفار", ref: "3-8", book: "رياضيات 2", chapter: 3, grade: 2, gradeLabel: "الصف الثاني الثانوي", pages: "160–166", about: "المحور x سطح البحر وكل صفر حقيقي لؤلؤة، مع عدّاد ديكارت وبناء الدالة من أصفارها." },
+  { key: "perpendicular-distance", name: "أقصر طريق", title: "الأعمدة والمسافة", ref: "2-6", book: "رياضيات 1", chapter: 2, grade: 1, gradeLabel: "الصف الأول الثانوي", pages: "127–134", about: "البعد بين نقطة ومستقيم وبين مستقيمين متوازيين بفرجار متحرك ومستوى إحداثي." },
+  { key: "triangle-angles", name: "روبوت الزوايا", title: "زوايا المثلثات", ref: "3-2", book: "رياضيات 1-2", chapter: 3, grade: 1, gradeLabel: "الصف الأول الثانوي", pages: "20–27", about: "تشغيل روبوت على مسار مثلث، وقص الزوايا ورصّها على خط مستقيم لاكتشاف مجموعها والزاوية الخارجية." },
+  { key: "congruent-triangles", name: "المثلثات المتطابقة", title: "المثلثات المتطابقة", ref: "3-3", book: "رياضيات 1-2", chapter: 3, grade: 1, gradeLabel: "الصف الأول الثانوي", pages: "28–35", about: "تركيب القطع بالسحب واللف والقلب، ومطابقة العناصر المتناظرة ونظرية الزاوية الثالثة." },
+  { key: "congruence-sss-sas", name: "ورشة الجسور SSS، SAS", title: "إثبات تطابق المثلثات SSS، SAS", ref: "3-4", book: "رياضيات 1-2", chapter: 3, grade: 1, gradeLabel: "الصف الأول الثانوي", pages: "36–43", about: "إطار مثلث لا ينطوي، وتجربة الأضلاع والزوايا المحصورة، والبراهين ولعبة بناء الجسر." },
+  { key: "congruence-asa-aas", name: "مسّاحة النهر ASA، AAS", title: "إثبات تطابق المثلثات ASA، AAS", ref: "3-5", book: "رياضيات 1-2", chapter: 3, grade: 1, gradeLabel: "الصف الأول الثانوي", pages: "45–51", about: "توجيه منظارين نحو الضفة الأخرى لقياس عرض النهر بمثلثين متطابقين وتحويل AAS إلى ASA." },
+  { key: "isosceles-equilateral", name: "مخيّم المثلثات", title: "المتطابقة الضلعين والمتطابقة الأضلاع", ref: "3-6", book: "رياضيات 1-2", chapter: 3, grade: 1, gradeLabel: "الصف الأول الثانوي", pages: "54–60", about: "سحب عمود الخيمة حتى يتطابق الحبلان فتتطابق زاويتا القاعدة، والزوايا الستينية ولعبة نصب المخيّم." },
+  { key: "isosceles-mosaic", name: "مرسم الزجاج المعشّق", title: "المتطابقة الضلعين والمتطابقة الأضلاع", ref: "3-6", book: "رياضيات 1-2", chapter: 3, grade: 1, gradeLabel: "الصف الأول الثانوي", pages: "54–60", about: "شريحة القصّ الذهبية وطيّ اللوح الزجاجي على منصف الرأس وتحدي لوحات الفسيفساء." },
+  { key: "coordinate-proof", name: "ملاحة البرهان الإحداثي", title: "المثلثات والبرهان الإحداثي", ref: "3-7", book: "رياضيات 1-2", chapter: 3, grade: 1, gradeLabel: "الصف الأول الثانوي", pages: "62–66", about: "حساب المسافات بين الرياض وينبع وتبوك، ووضع المثلث في أسهل موضع على المستوى الإحداثي." },
+  { key: "coordinate-radar", name: "برج الرادار الإحداثي", title: "المثلثات والبرهان الإحداثي", ref: "3-7", book: "رياضيات 1-2", chapter: 3, grade: 1, gradeLabel: "الصف الأول الثانوي", pages: "62–66", about: "تحديد إشارات الطائرات على شبكة الرادار وإثبات نوع المثلث بقانون المسافة وقيادة البرهان." },
 ];
 
-/* ─── Render Lessons Catalog with Filter ─── */
+const SPOTLIGHTS = {
+  "polynomials": "الدرس التطبيقي النموذجي",
+  "triangle-classification": "تراث سعودي × هندسة",
+};
+
+let allLessons = [];
+let activeGrade = "all";
+let searchQuery = "";
+
 const featuredRow = document.getElementById("featured-row");
-const lessonGrid = document.getElementById("lesson-grid");
-const filterBtns = [...document.querySelectorAll(".filter-btn")];
+const lessonCatalog = document.getElementById("lesson-catalog");
+const filterBar = document.getElementById("filter-bar");
+const searchInput = document.getElementById("lesson-search");
 
-function renderLessons(gradeFilter) {
-  const list = gradeFilter === "all" ? LESSONS : LESSONS.filter(l => String(l.grade) === gradeFilter);
-  const featured = list.filter(l => l.featured);
-  const regular = list.filter(l => !l.featured);
+function toast(text) {
+  document.querySelector(".toast")?.remove();
+  const t = document.createElement("div");
+  t.className = "toast off";
+  t.setAttribute("role", "status");
+  t.textContent = text;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.remove("off"));
+  setTimeout(() => { t.classList.add("off"); setTimeout(() => t.remove(), 300); }, 2500);
+}
 
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const a = document.createElement("textarea");
+    a.value = text; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch {}
+    a.remove(); return ok;
+  }
+}
+
+function renderFilters() {
+  const grades = [...new Set(allLessons.map(l => l.grade))].sort((a, b) => a - b);
+  const items = [["all", `كل الصفوف (${allLessons.length})`], ...grades.map(g => {
+    const n = allLessons.filter(l => l.grade === g).length;
+    const label = allLessons.find(l => l.grade === g)?.gradeLabel || gradeNameOf(g);
+    return [String(g), `${label} (${n})`];
+  })];
+
+  filterBar.innerHTML = items.map(([val, label]) =>
+    `<button type="button" class="filter-btn" data-grade="${esc(val)}" aria-pressed="${String(activeGrade === val)}">${esc(label)}</button>`
+  ).join("");
+
+  document.getElementById("stat-total").textContent = String(allLessons.length);
+  document.getElementById("stat-grades").textContent = grades.join(" و ");
+}
+
+function renderCatalog() {
+  const q = fold(searchQuery.trim());
+  const list = allLessons.filter(l =>
+    (activeGrade === "all" || String(l.grade) === activeGrade) &&
+    (!q || fold(`${l.name} ${l.title} ${l.about} ${l.book} ${l.ref}`).includes(q))
+  );
+
+  // Spotlights only when not searching
+  const featured = q ? [] : list.filter(l => SPOTLIGHTS[l.key]);
   featuredRow.hidden = featured.length === 0;
   featuredRow.innerHTML = featured.map(l => `
-    <a class="feature-lesson" href="/lessons/${l.key}">
+    <a class="feature-lesson" href="${esc(linkOf(l))}" target="_blank" rel="noopener">
       <div>
-        <span class="feature-badge">${l.badge}</span>
-        <h3 style="margin-block-start:12px;">${l.name}</h3>
-        <div class="feature-sub">${l.book} · درس ${l.ref} · الصفحات ${l.pages}</div>
-        <p class="feature-about" style="margin-block-start:10px;">${l.about}</p>
+        <span class="feature-badge">${esc(SPOTLIGHTS[l.key])}</span>
+        <h3 style="margin-block-start:12px;">${esc(l.name)}</h3>
+        <div class="feature-sub">${esc(l.book)} · درس <bdi dir="ltr">${esc(l.ref)}</bdi>${l.pages ? ` · الصفحات <bdi dir="ltr">${esc(l.pages)}</bdi>` : ""}</div>
+        <p class="feature-about" style="margin-block-start:10px;">${esc(l.about)}</p>
       </div>
       <div class="feature-foot">
-        <span>${l.grade === 1 ? "الصف الأول الثانوي" : "الصف الثاني الثانوي"}</span>
+        <span>${esc(l.gradeLabel || gradeNameOf(l.grade))}</span>
         <span>افتحي الدرس التفاعلي</span>
       </div>
     </a>
   `).join("");
 
-  lessonGrid.innerHTML = regular.map(l => `
-    <a class="lesson-row" href="/lessons/${l.key}">
-      <div class="lesson-meta">
-        <span class="grade-chip">${l.grade === 1 ? "أول ثانوي" : "ثاني ثانوي"}</span>
-        <span>${l.book} · درس ${l.ref}</span>
-      </div>
-      <h3>${l.name}</h3>
-      <div class="book-title">${l.title}</div>
-      <p>${l.about}</p>
-      <span class="lesson-open">جرّبي الدرس الآن</span>
-    </a>
-  `).join("");
+  if (!list.length) {
+    lessonCatalog.innerHTML = `<p class="empty-state">${q ? "لم نجد درسًا بهذا الاسم أو الموضوع. جرّبي كلمة بحث أخرى." : "لا توجد دروس متاحة حاليًا."}</p>`;
+    return;
+  }
+
+  const grades = [...new Set(list.map(l => l.grade))].sort((a, b) => a - b);
+  lessonCatalog.innerHTML = grades.map(g => {
+    const inGrade = list.filter(l => l.grade === g);
+    const chapters = [...new Set(inGrade.map(l => `${l.book || ""}|${l.chapter || ""}`))];
+    return `
+      <section class="grade-block">
+        <div class="grade-head">
+          <h3>${esc(inGrade[0].gradeLabel || gradeNameOf(g))}</h3>
+          <small>${countLabel(inGrade.length)}</small>
+        </div>
+        ${chapters.map(ch => {
+          const items = inGrade.filter(l => `${l.book || ""}|${l.chapter || ""}` === ch);
+          const head = `${items[0].book || ""}${items[0].chapter ? ` · الفصل ${items[0].chapter}` : ""}`;
+          return `
+            <div class="chapter-block">
+              ${head ? `<h4 class="chapter-title">${esc(head)}</h4>` : ""}
+              <div class="lesson-grid">
+                ${items.map(l => `
+                  <article class="lesson-card">
+                    <div class="lesson-meta">
+                      <span class="grade-chip">الدرس <bdi dir="ltr">${esc(l.ref)}</bdi></span>
+                      <span>${esc(l.book)}${l.pages ? ` · ص <bdi dir="ltr">${esc(l.pages)}</bdi>` : ""}</span>
+                    </div>
+                    <h4>${esc(l.name)}</h4>
+                    ${l.title && l.title !== l.name ? `<div class="book-title">${esc(l.title)}</div>` : ""}
+                    <p>${esc(l.about)}</p>
+                    <div class="lesson-card-acts">
+                      <a class="lesson-open-btn" href="${esc(linkOf(l))}" target="_blank" rel="noopener">افتحي الدرس</a>
+                      <button type="button" class="lesson-copy-btn" data-copy="${esc(l.key)}">نسخ الرابط</button>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </section>
+    `;
+  }).join("");
 }
 
-filterBtns.forEach(btn => {
-  btn.addEventListener("click", () => {
-    filterBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-    renderLessons(btn.dataset.grade);
-  });
+filterBar.addEventListener("click", e => {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+  activeGrade = btn.dataset.grade;
+  filterBar.querySelectorAll(".filter-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  renderCatalog();
 });
-renderLessons("all");
+
+searchInput.addEventListener("input", e => {
+  searchQuery = e.target.value;
+  renderCatalog();
+});
+
+lessonCatalog.addEventListener("click", async e => {
+  const btn = e.target.closest("[data-copy]");
+  if (!btn) return;
+  const l = allLessons.find(x => x.key === btn.dataset.copy);
+  if (!l) return;
+  toast(await copyText(linkOf(l)) ? `تم نسخ رابط درس «${l.name}»` : "تعذّر نسخ الرابط، افتحي الدرس وانسخيه من المتصفح.");
+});
+
+document.getElementById("share-page").addEventListener("click", async () => {
+  const url = `${location.origin}/faizah`, title = document.title;
+  if (navigator.share) {
+    try { await navigator.share({ title, text: "الدروس التفاعلية لمادة الرياضيات — أ. فايزه محمد جبوع", url }); return; }
+    catch (err) { if (err.name === "AbortError") return; }
+  }
+  toast(await copyText(url) ? "تم نسخ رابط الصفحة للمشاركة" : url);
+});
+
+(async () => {
+  try {
+    const r = await fetch("/api/showcase/faiza");
+    if (!r.ok) throw new Error(String(r.status));
+    const d = await r.json();
+    allLessons = Array.isArray(d.lessons) && d.lessons.length ? d.lessons : FALLBACK_LESSONS;
+  } catch {
+    allLessons = FALLBACK_LESSONS;
+  }
+  allLessons.sort((a, b) => a.grade - b.grade || String(a.ref).localeCompare(String(b.ref), "en", { numeric: true }));
+  renderFilters();
+  renderCatalog();
+})();
 
 /* ─── Interactive Math Atelier: Mode Switch ─── */
 const btnTri = document.getElementById("mode-tri");
