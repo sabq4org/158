@@ -133,11 +133,56 @@
 .t-prizewheel .cover { background: radial-gradient(120% 120% at 85% 0%, #db2777, #9d174d 55%, #2a0716); }
 .t-datefactory .cover { background: radial-gradient(120% 120% at 85% 0%, #b45f2b, #7c3a14 55%, #1f0f06); }
 .t-volleyball .cover { background: radial-gradient(120% 120% at 85% 0%, #2563eb, #1e3a8a 55%, #060d26); }
+.t-polevault .cover { background: radial-gradient(120% 120% at 85% 0%, #0891b2, #155e75 55%, #041b22); }
+.t-cateye .cover { background: radial-gradient(120% 120% at 85% 0%, #65a30d, #3f6212 55%, #0d1a03); }
+.t-skydive .cover { background: radial-gradient(120% 120% at 85% 0%, #0284c7, #075985 55%, #03131f); }
+.t-coaster .cover { background: radial-gradient(120% 120% at 85% 0%, #e11d48, #9f1239 55%, #22040c); }
+.t-granite .cover { background: radial-gradient(120% 120% at 85% 0%, #78716c, #44403c 55%, #120f0e); }
+.t-balloon .cover { background: radial-gradient(120% 120% at 85% 0%, #ea580c, #9a3412 55%, #1c0a03); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  balloon: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1c0a03"/>
+    <path d="M150 14 C112 14 96 44 104 70 C110 88 132 100 140 112 H160 C168 100 190 88 196 70 C204 44 188 14 150 14 Z" fill="#ea580c"/>
+    <path d="M150 14 C138 30 134 70 140 112 H160 C166 70 162 30 150 14 Z" fill="#facc15"/>
+    <path d="M140 112 L142 124 M160 112 L158 124" stroke="#fdba74" stroke-width="2"/><rect x="140" y="124" width="20" height="14" rx="2" fill="#9a3412"/>
+    <path d="M226 60 V130" stroke="#fdba74" stroke-width="2" stroke-dasharray="4 5"/><rect x="221" y="128" width="10" height="4" fill="#fdba74"/>
+  </svg>`,
+  granite: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#120f0e"/>
+    <path d="M40 130 V40 H80 V48 H120 V64 H160 V88 H200 V120 H240 V130 Z" fill="#f59e0b" fill-opacity=".35" stroke="#fcd34d" stroke-width="2"/>
+    <path d="M80 48 V130 M120 64 V130 M160 88 V130 M200 120 V130" stroke="#fcd34d" stroke-width="2"/>
+    <path d="M40 40 Q140 40 240 130" fill="none" stroke="#d6d3d1" stroke-width="4"/>
+    <line x1="30" y1="130" x2="270" y2="130" stroke="#d6d3d1" stroke-width="2"/>
+  </svg>`,
+  coaster: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#22040c"/>
+    <path d="M0 130 Q40 130 70 70 T140 40 Q180 40 200 100 T300 60" fill="none" stroke="#e11d48" stroke-width="6"/>
+    <path d="M70 70 V150 M140 40 V150 M200 100 V150 M260 70 V150" stroke="#9f1239" stroke-width="3"/>
+    <line x1="110" y1="48" x2="170" y2="36" stroke="#38bdf8" stroke-width="3"/><rect x="128" y="30" width="22" height="12" rx="3" fill="#38bdf8" transform="rotate(-8 139 36)"/>
+  </svg>`,
+  skydive: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#03131f"/>
+    <path d="M90 60 Q150 0 210 60 Z" fill="#f472b6"/><path d="M110 60 Q130 22 150 60 Z M150 60 Q170 22 190 60 Z" fill="#fde047"/>
+    <path d="M92 60 L146 112 M208 60 L154 112 M130 60 L148 112 M170 60 L152 112" stroke="#7dd3fc" stroke-width="1.5"/>
+    <circle cx="150" cy="112" r="6" fill="#7dd3fc"/><path d="M150 118 V134 M150 124 L140 130 M150 124 L160 130" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+  </svg>`,
+  cateye: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#0d1a03"/>
+    <path d="M40 75 Q100 20 140 75 Q100 130 40 75 Z" fill="#a3e635"/><ellipse cx="90" cy="75" rx="7" ry="40" fill="#0d1a03"/>
+    <path d="M160 75 Q200 20 260 75 Q200 130 160 75 Z" fill="#a3e635"/><ellipse cx="210" cy="75" rx="7" ry="40" fill="#0d1a03"/>
+    <circle cx="96" cy="60" r="4" fill="#fff"/><circle cx="216" cy="60" r="4" fill="#fff"/>
+  </svg>`,
+  polevault: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#041b22"/>
+    <rect x="60" y="40" width="6" height="100" fill="#67e8f9"/><rect x="234" y="40" width="6" height="100" fill="#67e8f9"/>
+    <rect x="60" y="40" width="180" height="6" fill="#fb923c"/><rect x="96" y="40" width="18" height="6" fill="#fff"/><rect x="150" y="40" width="18" height="6" fill="#fff"/><rect x="204" y="40" width="18" height="6" fill="#fff"/>
+    <path d="M40 140 Q120 120 150 28" stroke="#fde68a" stroke-width="4" fill="none"/>
+    <circle cx="160" cy="22" r="7" fill="#fb923c"/><path d="M158 28 L178 34 L196 30" stroke="#fb923c" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>`,
   volleyball: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#060d26"/>
     <rect x="20" y="70" width="260" height="34" fill="none" stroke="#93c5fd" stroke-width="2"/>
