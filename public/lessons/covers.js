@@ -114,11 +114,27 @@
 .t-ph .cover { background: radial-gradient(120% 120% at 85% 0%, #7c3aed, #4c1d95 55%, #1e0b3d); }
 .t-tornado .cover { background: radial-gradient(120% 120% at 85% 0%, #475569, #1e293b 55%, #020617); }
 .t-radio .cover { background: radial-gradient(120% 120% at 85% 0%, #be123c, #881337 55%, #2a0612); }
+.t-lamp .cover { background: radial-gradient(120% 120% at 85% 0%, #ca8a04, #713f12 55%, #1f1405); }
+.t-sprinkler .cover { background: radial-gradient(120% 120% at 85% 0%, #16a34a, #14532d 55%, #05200f); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  sprinkler: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#14532d"/>
+    <rect y="125" width="300" height="25" fill="#16a34a"/>
+    <path d="M60 122 Q130 10 230 122" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <path d="M60 122 Q110 50 170 122" fill="none" stroke="#bbf7d0" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <rect x="52" y="112" width="16" height="14" rx="3" fill="#bbf7d0"/>
+  </svg>`,
+  lamp: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1f1405"/>
+    <path d="M90 20 L140 20 L160 60 L70 60 Z" fill="#ca8a04"/>
+    <path d="M70 60 L160 60 L230 140 L10 140 Z" fill="#fef08a" opacity=".35"/>
+    <rect x="40" y="128" width="170" height="10" fill="#fde047"/>
+    <path d="M115 20 v-14 M115 6 h60 v120" fill="none" stroke="#a16207" stroke-width="5"/>
+  </svg>`,
   radio: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#881337"/>
     <rect x="70" y="22" width="40" height="66" rx="20" fill="#fecdd3"/>
