@@ -56,11 +56,43 @@
 .t-tools .cover { background: radial-gradient(120% 120% at 85% 0%, #4338ca, #312e81 55%, #1e1b4b); }
 .t-board .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #075985 55%, #0c2a3e); }
 .t-gem .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #4c1d95 55%, #2e1065); }
+.t-juice .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
+.t-exchange .cover { background: radial-gradient(120% 120% at 85% 0%, #1e40af, #1e3a8a 55%, #0b1640); }
+.t-clock .cover { background: radial-gradient(120% 120% at 85% 0%, #92400e, #78350f 55%, #2a1306); }
+.t-blocks .cover { background: radial-gradient(120% 120% at 85% 0%, #4338ca, #312e81 55%, #110f33); }
+.t-golden .cover { background: radial-gradient(120% 120% at 85% 0%, #047857, #064e3b 55%, #021c15); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  golden: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="40" y="20" width="178" height="110" fill="none" stroke="#fcd34d" stroke-width="4"/><rect x="40" y="20" width="110" height="110" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+    <rect x="150" y="20" width="68" height="68" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="176" y="88" width="42" height="42" fill="#fcd34d" stroke="#78350f" stroke-width="2"/>
+    <path d="M40 130 A110 110 0 0 1 150 20 A68 68 0 0 1 218 88 A42 42 0 0 1 176 130" fill="none" stroke="#064e3b" stroke-width="4"/>
+  </svg>`,
+  blocks: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#1e1b4b" stroke-width="2"><rect x="30" y="80" width="30" height="30" fill="#2dd4bf"/><rect x="60" y="80" width="30" height="30" fill="#f59e0b"/><rect x="30" y="50" width="30" height="30" fill="#f59e0b"/><rect x="60" y="50" width="30" height="30" fill="#2dd4bf"/>
+    <rect x="120" y="20" width="30" height="30" fill="#a5b4fc"/><rect x="120" y="50" width="30" height="30" fill="#2dd4bf"/><rect x="120" y="80" width="30" height="30" fill="#f59e0b"/><rect x="150" y="50" width="30" height="30" fill="#f59e0b"/><rect x="150" y="80" width="30" height="30" fill="#a5b4fc"/>
+    <polygon points="210,60 240,45 270,60 240,75" fill="#fcd34d"/><polygon points="210,60 240,75 240,110 210,95" fill="#0d9488"/><polygon points="240,75 270,60 270,95 240,110" fill="#14b8a6"/></g>
+  </svg>`,
+  clock: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="110" y="6" width="80" height="150" rx="12" fill="#5b3418" stroke="#fbbf77" stroke-width="3"/><circle cx="150" cy="36" r="20" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+    <line x1="150" y1="60" x2="172" y2="128" stroke="#fbbf24" stroke-width="3"/><circle cx="172" cy="128" r="10" fill="#fbbf24"/>
+    <path d="M20 130 Q30 70 60 60 T100 40" fill="none" stroke="#fde68a" stroke-width="3" opacity=".7"/><path d="M200 130 C215 80 240 70 290 62" fill="none" stroke="#fde68a" stroke-width="3" opacity=".7"/>
+  </svg>`,
+  exchange: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <line x1="40" y1="140" x2="260" y2="10" stroke="#fde68a" stroke-width="2" stroke-dasharray="6 5"/>
+    <rect x="40" y="60" width="90" height="46" rx="6" fill="#16a34a" transform="rotate(-12 85 83)"/><rect x="170" y="40" width="90" height="46" rx="6" fill="#2563eb" transform="rotate(10 215 63)"/>
+    <g font-family="Times New Roman" font-size="24" fill="#fff" font-weight="700"><text x="72" y="92" transform="rotate(-12 85 83)">SR</text><text x="206" y="72" transform="rotate(10 215 63)">$</text></g>
+    <path d="M140 60 q15 -18 30 0" fill="none" stroke="#fde68a" stroke-width="3"/><path d="M170 100 q-15 18 -30 0" fill="none" stroke="#fde68a" stroke-width="3"/>
+  </svg>`,
+  juice: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect y="104" width="300" height="12" fill="#334155"/>
+    <rect x="60" y="56" width="56" height="44" rx="8" fill="#f97316"/><rect x="176" y="56" width="56" height="44" rx="8" fill="#a855f7"/>
+    <g fill="#fde68a" stroke="#fff" stroke-width="2"><rect x="18" y="74" width="22" height="30" rx="5"/><rect x="134" y="74" width="22" height="30" rx="5"/><rect x="252" y="74" width="22" height="30" rx="5"/></g>
+    <g font-family="Times New Roman" font-size="20" fill="#fff" font-style="italic"><text x="80" y="84">g</text><text x="197" y="84">f</text></g>
+  </svg>`,
   gem: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#2e1065"/>
     <polygon points="150,14 215,75 150,136 85,75" fill="#6d28d9" stroke="#ede9fe" stroke-width="5" stroke-linejoin="round"/>
