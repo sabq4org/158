@@ -1022,7 +1022,7 @@ Game({
     if (kind === 2) { const [e, r] = HALF[rnd(0, HALF.length - 1)];
       return { ask: `القيمة الدقيقة لـ $${e}$:`, ...mix(`$${r}$`, shuffle(HALL.filter(x => x !== r)).slice(0, 3).map(x => `$${x}$`)), why: `نكتب الزاوية نصف زاوية خاصة ونستعمل متطابقة نصف الزاوية: $${e} = ${r}$.` }; }
     const t = [15, 22.5, 30, 60, 75][rnd(0, 4)], v = 2 * sinD(t) * cosD(t);
-    return { ask: `قيمة $2 sin ${t}° cos ${t}°$ تساوي:`, ...mix(`$sin ${2 * t}°$`, [`$cos ${2 * t}°$`, `$2 sin ${t}°$`, `$sin ${t / 2}°$`]), why: `$2 sin θ cos θ = sin 2θ$، فالقيمة $sin ${2 * t}° ≈ ${r3(v)}$.` };
+    return { ask: `قيمة $2 sin ${t}° cos ${t}°$ تساوي:`, ...mix(`$sin ${2 * t}°$`, [2 * t === 45 ? `$cos ${t}°$` : `$cos ${2 * t}°$`, `$2 sin ${t}°$`, `$sin ${t / 2}°$`]), why: `$2 sin θ cos θ = sin 2θ$، فالقيمة $sin ${2 * t}° ≈ ${r3(v)}$.` };
   },
 });
 

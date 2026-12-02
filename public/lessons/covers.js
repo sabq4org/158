@@ -116,11 +116,42 @@
 .t-radio .cover { background: radial-gradient(120% 120% at 85% 0%, #be123c, #881337 55%, #2a0612); }
 .t-lamp .cover { background: radial-gradient(120% 120% at 85% 0%, #ca8a04, #713f12 55%, #1f1405); }
 .t-sprinkler .cover { background: radial-gradient(120% 120% at 85% 0%, #16a34a, #14532d 55%, #05200f); }
+.t-dish .cover { background: radial-gradient(120% 120% at 85% 0%, #4f46e5, #312e81 55%, #0d0b2a); }
+.t-orbit .cover { background: radial-gradient(120% 120% at 85% 0%, #7c3aed, #3b0764 55%, #12031f); }
+.t-lightning .cover { background: radial-gradient(120% 120% at 85% 0%, #0284c7, #1e293b 55%, #020617); }
+.t-comet .cover { background: radial-gradient(120% 120% at 85% 0%, #0d9488, #134e4a 55%, #021412); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  comet: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#021412"/>
+    <circle cx="150" cy="80" r="14" fill="#fbbf24"/>
+    <ellipse cx="135" cy="80" rx="60" ry="34" fill="none" stroke="#5eead4" stroke-width="2.5"/>
+    <path d="M300 10 Q120 80 300 150" fill="none" stroke="#99f6e4" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <path d="M40 30 L80 52" stroke="#99f6e4" stroke-width="6" stroke-linecap="round" opacity=".5"/><circle cx="84" cy="54" r="6" fill="#fff"/>
+  </svg>`,
+  lightning: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#020617"/>
+    <path d="M60 20 Q150 95 240 20 M60 130 Q150 55 240 130" fill="none" stroke="#7dd3fc" stroke-width="4"/>
+    <path d="M168 10 L150 62 L166 62 L146 112" fill="none" stroke="#fde047" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="150" cy="22" r="6" fill="#0284c7"/><circle cx="150" cy="128" r="6" fill="#0284c7"/>
+  </svg>`,
+  orbit: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#12031f"/>
+    <ellipse cx="150" cy="75" rx="110" ry="52" fill="none" stroke="#ddd6fe" stroke-width="3"/>
+    <circle cx="190" cy="75" r="16" fill="#fbbf24"/>
+    <circle cx="70" cy="40" r="9" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+    <g fill="#fff"><circle cx="30" cy="20" r="1.5"/><circle cx="260" cy="130" r="1.5"/><circle cx="240" cy="18" r="1.2"/><circle cx="50" cy="128" r="1.2"/></g>
+  </svg>`,
+  dish: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#0d0b2a"/>
+    <path d="M70 30 Q150 190 230 30" fill="none" stroke="#c7d2fe" stroke-width="6"/>
+    <g stroke="#a5b4fc" stroke-width="2" stroke-dasharray="4 5"><path d="M100 0 V62 L150 70"/><path d="M200 0 V62 L150 70"/><path d="M150 0 V70"/></g>
+    <circle cx="150" cy="70" r="7" fill="#4f46e5" stroke="#fff" stroke-width="2"/>
+    <path d="M150 110 V145 M130 145 H170" stroke="#c7d2fe" stroke-width="5"/>
+  </svg>`,
   sprinkler: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#14532d"/>
     <rect y="125" width="300" height="25" fill="#16a34a"/>
