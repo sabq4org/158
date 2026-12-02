@@ -77,11 +77,17 @@
 .t-darkroom .cover { background: radial-gradient(120% 120% at 85% 0%, #b91c1c, #7f1d1d 55%, #1a0505); }
 .t-scouts .cover { background: radial-gradient(120% 120% at 85% 0%, #3f6212, #365314 55%, #111a05); }
 .t-track .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #9a3412 55%, #1c0a03); }
+.t-mail .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #075985 55%, #03141f); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  mail: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#075985"/>
+    <g fill="#e0f2fe" stroke="#075985" stroke-width="1.5"><rect x="130" y="12" width="40" height="26" rx="3"/><rect x="40" y="62" width="30" height="20" rx="2"/><rect x="95" y="62" width="30" height="20" rx="2"/><rect x="150" y="62" width="30" height="20" rx="2"/><rect x="205" y="62" width="30" height="20" rx="2"/><rect x="250" y="62" width="30" height="20" rx="2"/></g>
+    <g fill="#bae6fd" opacity=".7"><circle cx="20" cy="120" r="4"/><circle cx="40" cy="120" r="4"/><circle cx="60" cy="120" r="4"/><circle cx="80" cy="120" r="4"/><circle cx="100" cy="120" r="4"/><circle cx="120" cy="120" r="4"/><circle cx="140" cy="120" r="4"/><circle cx="160" cy="120" r="4"/><circle cx="180" cy="120" r="4"/><circle cx="200" cy="120" r="4"/><circle cx="220" cy="120" r="4"/><circle cx="240" cy="120" r="4"/><circle cx="260" cy="120" r="4"/><circle cx="280" cy="120" r="4"/></g>
+  </svg>`,
   track: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#9a3412"/>
     <g fill="none" stroke="#fed7aa" stroke-width="2"><rect x="30" y="25" width="240" height="100" rx="50"/><rect x="45" y="40" width="210" height="70" rx="35"/><rect x="60" y="55" width="180" height="40" rx="20"/></g>
