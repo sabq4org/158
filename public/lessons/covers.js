@@ -75,11 +75,50 @@
 .t-beach .cover { background: radial-gradient(120% 120% at 85% 0%, #b45309, #78350f 55%, #1c0d02); }
 .t-mashrabiya .cover { background: radial-gradient(120% 120% at 85% 0%, #7e22ce, #4c1d95 55%, #13062a); }
 .t-darkroom .cover { background: radial-gradient(120% 120% at 85% 0%, #b91c1c, #7f1d1d 55%, #1a0505); }
+.t-scouts .cover { background: radial-gradient(120% 120% at 85% 0%, #3f6212, #365314 55%, #111a05); }
+.t-track .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #9a3412 55%, #1c0a03); }
+.t-mail .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #075985 55%, #03141f); }
+.t-swing .cover { background: radial-gradient(120% 120% at 85% 0%, #7c3aed, #5b21b6 55%, #160a2e); }
+.t-pegs .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #115e59 55%, #04201d); }
+.t-dominoes .cover { background: radial-gradient(120% 120% at 85% 0%, #b45309, #78350f 55%, #1c1005); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  dominoes: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#78350f"/>
+    <g fill="#1f2937" stroke="#fde68a" stroke-width="2"><rect x="30" y="50" width="22" height="80" rx="3" transform="rotate(-60 41 130)"/><rect x="80" y="50" width="22" height="80" rx="3" transform="rotate(-35 91 130)"/><rect x="130" y="50" width="22" height="80" rx="3" transform="rotate(-12 141 130)"/><rect x="180" y="50" width="22" height="80" rx="3"/><rect x="230" y="50" width="22" height="80" rx="3"/></g>
+    <g fill="#fde68a"><circle cx="191" cy="70" r="3"/><circle cx="191" cy="110" r="3"/><circle cx="241" cy="70" r="3"/><circle cx="241" cy="100" r="3"/><circle cx="241" cy="115" r="3"/></g>
+  </svg>`,
+  pegs: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#115e59"/>
+    <g fill="#99f6e4"><circle cx="150" cy="22" r="4"/><circle cx="135" cy="42" r="4"/><circle cx="165" cy="42" r="4"/><circle cx="120" cy="62" r="4"/><circle cx="150" cy="62" r="4"/><circle cx="180" cy="62" r="4"/><circle cx="105" cy="82" r="4"/><circle cx="135" cy="82" r="4"/><circle cx="165" cy="82" r="4"/><circle cx="195" cy="82" r="4"/></g>
+    <g fill="#5eead4"><rect x="85" y="128" width="16" height="10"/><rect x="113" y="110" width="16" height="28"/><rect x="141" y="100" width="16" height="38"/><rect x="169" y="110" width="16" height="28"/><rect x="197" y="128" width="16" height="10"/></g>
+    <circle cx="150" cy="8" r="6" fill="#fde68a"/>
+  </svg>`,
+  swing: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#5b21b6"/>
+    <path d="M60 140L110 10H190L240 140" fill="none" stroke="#ddd6fe" stroke-width="5"/>
+    <g stroke="#c4b5fd" stroke-width="2"><line x1="140" y1="12" x2="118" y2="100"/><line x1="160" y1="12" x2="182" y2="100"/></g>
+    <rect x="112" y="98" width="76" height="8" rx="3" fill="#fde68a"/>
+    <path d="M70 120Q150 150 230 120" fill="none" stroke="#fde68a" stroke-dasharray="5 5" stroke-width="2"/>
+  </svg>`,
+  mail: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#075985"/>
+    <g fill="#e0f2fe" stroke="#075985" stroke-width="1.5"><rect x="130" y="12" width="40" height="26" rx="3"/><rect x="40" y="62" width="30" height="20" rx="2"/><rect x="95" y="62" width="30" height="20" rx="2"/><rect x="150" y="62" width="30" height="20" rx="2"/><rect x="205" y="62" width="30" height="20" rx="2"/><rect x="250" y="62" width="30" height="20" rx="2"/></g>
+    <g fill="#bae6fd" opacity=".7"><circle cx="20" cy="120" r="4"/><circle cx="40" cy="120" r="4"/><circle cx="60" cy="120" r="4"/><circle cx="80" cy="120" r="4"/><circle cx="100" cy="120" r="4"/><circle cx="120" cy="120" r="4"/><circle cx="140" cy="120" r="4"/><circle cx="160" cy="120" r="4"/><circle cx="180" cy="120" r="4"/><circle cx="200" cy="120" r="4"/><circle cx="220" cy="120" r="4"/><circle cx="240" cy="120" r="4"/><circle cx="260" cy="120" r="4"/><circle cx="280" cy="120" r="4"/></g>
+  </svg>`,
+  track: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#9a3412"/>
+    <g fill="none" stroke="#fed7aa" stroke-width="2"><rect x="30" y="25" width="240" height="100" rx="50"/><rect x="45" y="40" width="210" height="70" rx="35"/><rect x="60" y="55" width="180" height="40" rx="20"/></g>
+    <g fill="#fde68a"><circle cx="90" cy="125" r="5"/><circle cx="150" cy="125" r="5"/><circle cx="210" cy="125" r="5"/></g>
+  </svg>`,
+  scouts: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#365314"/>
+    <g fill="#d9f99d"><path d="M150 30l10 16h-20z"/><path d="M130 62l10 16h-20zM170 62l10 16h-20z"/><path d="M110 94l10 16h-20zM150 94l10 16h-20zM190 94l10 16h-20z"/><path d="M90 126l10 16h-20zM130 126l10 16h-20zM170 126l10 16h-20zM210 126l10 16h-20z"/></g>
+    <line x1="150" y1="6" x2="150" y2="30" stroke="#fde68a" stroke-width="2"/><path d="M150 6h16l-4 5 4 5h-16z" fill="#fbbf24"/>
+  </svg>`,
   darkroom: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#7f1d1d"/><circle cx="150" cy="18" r="9" fill="#facc15"/>
     <g stroke="#fecaca" stroke-width="2" stroke-dasharray="6 4"><line x1="150" y1="18" x2="60" y2="135"/><line x1="150" y1="18" x2="240" y2="135"/></g>
