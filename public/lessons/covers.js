@@ -81,11 +81,19 @@
 .t-swing .cover { background: radial-gradient(120% 120% at 85% 0%, #7c3aed, #5b21b6 55%, #160a2e); }
 .t-pegs .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #115e59 55%, #04201d); }
 .t-dominoes .cover { background: radial-gradient(120% 120% at 85% 0%, #b45309, #78350f 55%, #1c1005); }
+.t-wheel .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #831843 55%, #1f0612); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  wheel: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#831843"/>
+    <circle cx="150" cy="70" r="55" fill="none" stroke="#fbcfe8" stroke-width="4"/>
+    <g stroke="#fbcfe8" stroke-width="1.5"><line x1="95" y1="70" x2="205" y2="70"/><line x1="150" y1="15" x2="150" y2="125"/><line x1="111" y1="31" x2="189" y2="109"/><line x1="189" y1="31" x2="111" y2="109"/></g>
+    <g fill="#fbbf24"><circle cx="95" cy="70" r="7"/><circle cx="205" cy="70" r="7"/><circle cx="150" cy="15" r="7"/><circle cx="150" cy="125" r="7"/><circle cx="111" cy="31" r="7"/><circle cx="189" cy="109" r="7"/><circle cx="189" cy="31" r="7"/><circle cx="111" cy="109" r="7"/></g>
+    <path d="M150 70L120 150M150 70L180 150" stroke="#fde68a" stroke-width="4"/>
+  </svg>`,
   dominoes: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#78350f"/>
     <g fill="#1f2937" stroke="#fde68a" stroke-width="2"><rect x="30" y="50" width="22" height="80" rx="3" transform="rotate(-60 41 130)"/><rect x="80" y="50" width="22" height="80" rx="3" transform="rotate(-35 91 130)"/><rect x="130" y="50" width="22" height="80" rx="3" transform="rotate(-12 141 130)"/><rect x="180" y="50" width="22" height="80" rx="3"/><rect x="230" y="50" width="22" height="80" rx="3"/></g>
