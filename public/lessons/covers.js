@@ -120,11 +120,51 @@
 .t-orbit .cover { background: radial-gradient(120% 120% at 85% 0%, #7c3aed, #3b0764 55%, #12031f); }
 .t-lightning .cover { background: radial-gradient(120% 120% at 85% 0%, #0284c7, #1e293b 55%, #020617); }
 .t-comet .cover { background: radial-gradient(120% 120% at 85% 0%, #0d9488, #134e4a 55%, #021412); }
+.t-pitch .cover { background: radial-gradient(120% 120% at 85% 0%, #16a34a, #166534 55%, #052e16); }
+.t-cockpit .cover { background: radial-gradient(120% 120% at 85% 0%, #0ea5e9, #0369a1 55%, #0c1e3a); }
+.t-trolley .cover { background: radial-gradient(120% 120% at 85% 0%, #f97316, #c2410c 55%, #3b1405); }
+.t-cablecar .cover { background: radial-gradient(120% 120% at 85% 0%, #14b8a6, #0f766e 55%, #062a2a); }
+.t-giftbox .cover { background: radial-gradient(120% 120% at 85% 0%, #e11d48, #9f1239 55%, #2a0612); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  giftbox: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#2a0612"/>
+    <path d="M95 60 L185 60 L215 40 L125 40 Z" fill="#fda4af"/><path d="M95 60 L185 60 L185 130 L95 130 Z" fill="#e11d48"/><path d="M185 60 L215 40 L215 110 L185 130 Z" fill="#9f1239"/>
+    <path d="M140 60 V130 M155 40 L140 60" stroke="#fde047" stroke-width="8"/><path d="M200 50 V120" stroke="#fde047" stroke-width="7"/>
+    <path d="M155 40 q-22 -26 -6 -30 q12 2 6 30 q8 -26 22 -22 q10 8 -22 22" fill="#fde047"/>
+  </svg>`,
+  cablecar: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#062a2a"/>
+    <path d="M0 150 L70 70 L120 110 L190 40 L300 150 Z" fill="#0f766e"/>
+    <path d="M10 30 L290 95" stroke="#ccfbf1" stroke-width="3"/>
+    <path d="M150 62 V74" stroke="#ccfbf1" stroke-width="2"/><rect x="134" y="74" width="32" height="24" rx="5" fill="#fca5a5"/>
+    <rect x="139" y="79" width="9" height="8" fill="#062a2a"/><rect x="152" y="79" width="9" height="8" fill="#062a2a"/>
+  </svg>`,
+  trolley: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#3b1405"/>
+    <path d="M60 40 H90 L110 105 H220 L238 55 H98" fill="none" stroke="#fdba74" stroke-width="6" stroke-linejoin="round"/>
+    <g stroke="#fdba74" stroke-width="2" opacity=".6"><path d="M130 55 V105 M160 55 V105 M190 55 V105 M104 80 H229"/></g>
+    <circle cx="125" cy="122" r="9" fill="#fde68a"/><circle cx="205" cy="122" r="9" fill="#fde68a"/>
+    <path d="M20 10 L70 38" stroke="#f87171" stroke-width="5"/><path d="M70 38 L55 36 M70 38 L62 25" stroke="#f87171" stroke-width="5" stroke-linecap="round"/>
+  </svg>`,
+  cockpit: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#0c1e3a"/>
+    <g stroke="#1e3a5f" stroke-width="1"><path d="M0 30 H300 M0 60 H300 M0 90 H300 M0 120 H300 M60 0 V150 M120 0 V150 M180 0 V150 M240 0 V150"/></g>
+    <path d="M40 120 L190 50" stroke="#38bdf8" stroke-width="5"/><path d="M190 50 L250 50" stroke="#fbbf24" stroke-width="5"/>
+    <path d="M40 120 L250 50" stroke="#f87171" stroke-width="4" stroke-dasharray="9 6"/>
+    <path d="M250 50 L233 44 M250 50 L236 60" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+    <path d="M178 40 l18 10 l-18 10 l4 -10 z" fill="#e0f2fe"/>
+  </svg>`,
+  pitch: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#166534"/>
+    <g fill="#15803d"><rect x="0" width="40" height="150"/><rect x="80" width="40" height="150"/><rect x="160" width="40" height="150"/><rect x="240" width="40" height="150"/></g>
+    <path d="M200 30 H285 V95 H200" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M50 125 L190 55" stroke="#fef08a" stroke-width="5"/><path d="M190 55 L172 56 M190 55 L180 70" stroke="#fef08a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="44" cy="128" r="9" fill="#fff" stroke="#052e16" stroke-width="2"/>
+  </svg>`,
   comet: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#021412"/>
     <circle cx="150" cy="80" r="14" fill="#fbbf24"/>
