@@ -73,11 +73,17 @@
 .t-parade .cover { background: radial-gradient(120% 120% at 85% 0%, #15803d, #14532d 55%, #04140a); }
 .t-windfarm .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #0c4a6e 55%, #03131f); }
 .t-beach .cover { background: radial-gradient(120% 120% at 85% 0%, #b45309, #78350f 55%, #1c0d02); }
+.t-mashrabiya .cover { background: radial-gradient(120% 120% at 85% 0%, #7e22ce, #4c1d95 55%, #13062a); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  mashrabiya: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#f3e8ff"/>
+    <g fill="#7e22ce" opacity=".9"><polygon points="150,25 163,57 196,49 178,78 205,100 171,104 168,138 150,110 132,138 129,104 95,100 122,78 104,49 137,57"/></g>
+    <g stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"><line x1="150" y1="10" x2="150" y2="145"/><line x1="80" y1="80" x2="220" y2="80"/></g>
+  </svg>`,
   beach: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#fde68a"/><path d="M0 0 H300 V30 Q 225 44 150 30 T 0 30 Z" fill="#38bdf8"/>
     <g fill="#b45309"><ellipse cx="50" cy="70" rx="12" ry="7"/><ellipse cx="110" cy="100" rx="12" ry="7"/><ellipse cx="170" cy="70" rx="12" ry="7"/><ellipse cx="230" cy="100" rx="12" ry="7"/></g>
