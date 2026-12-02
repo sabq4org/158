@@ -70,11 +70,18 @@
 .t-seesaw .cover { background: radial-gradient(120% 120% at 85% 0%, #4d7c0f, #365314 55%, #0d1604); }
 .t-campaign .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #4c1d95 55%, #12062b); }
 .t-carpark .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #164e63 55%, #04161c); }
+.t-parade .cover { background: radial-gradient(120% 120% at 85% 0%, #15803d, #14532d 55%, #04140a); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  parade: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#16a34a"/><g stroke="#f8fafc" stroke-width="2" opacity=".6"><line x1="0" y1="40" x2="300" y2="40"/><line x1="0" y1="110" x2="300" y2="110"/></g>
+    <g fill="#14532d"><circle cx="50" cy="60" r="7"/><circle cx="70" cy="60" r="7"/><circle cx="60" cy="80" r="7"/></g>
+    <g fill="#fef08a"><circle cx="200" cy="50" r="7"/><circle cx="220" cy="50" r="7"/><circle cx="210" cy="70" r="7"/></g>
+    <g stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4"><line x1="50" y1="60" x2="200" y2="50"/><line x1="60" y1="80" x2="210" y2="70"/></g>
+  </svg>`,
   carpark: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#cffafe"/><rect y="92" width="300" height="20" fill="#475569"/><line x1="0" y1="102" x2="300" y2="102" stroke="#f8fafc" stroke-dasharray="12 8" stroke-width="2"/>
     <rect x="40" y="30" width="60" height="44" rx="4" fill="#0e7490"/><rect x="200" y="36" width="60" height="38" rx="4" fill="#f59e0b"/>
