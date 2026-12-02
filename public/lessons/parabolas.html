@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصحن اللاقط</title>
+<meta name="description" content="درس تفاعلي: القطوع المكافئة، رياضيات 3، الدرس 4-1">
+<meta name="theme-color" content="#312e81">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «الصحن اللاقط»: lesson 4-1 of grade 3 told with a satellite dish. Stations: a point on the parabola equally far from focus and directrix, features and the solar mirror (examples 1 and 2), standard form and writing equations (examples 3 and 4), tangent lines (example 5), the dish game, the quiz and the summary. */
+:root {
+  --bg: #eef4ef;
+  --panel: #ffffff;
+  --panel-2: #f2f7f3;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #d3e2d7;
+  --rail: #1d6b3c;
+  --rail-soft: #dcefe2;
+  --zone: rgba(31, 111, 120, .22);
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sub { font-size: .68em; vertical-align: -.32em; line-height: 0; font-style: normal; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: pitch lines along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, #4f46e5, #312e81 55%, #0d0b2a); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#c7d2fe, #c7d2fe) 0 1px / 100% 2px no-repeat, linear-gradient(#c7d2fe, #c7d2fe) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #5fae78 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #a5b4fc; }
+.hero .sub { color: #c7d2fe; font-weight: 600; }
+.hero .lead { color: #e3f3e8; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Matrices */
+.mxbox { direction: ltr; text-align: center; overflow-x: auto; padding: 4px 0; }
+.mxbox.pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mxbox .m.q { font-size: 26px; }
+.mx { display: inline-table; border-collapse: separate; border-spacing: 3px; direction: ltr; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.mx td.e { padding: 1px 9px; text-align: center; font-size: 1.12em; border-radius: 8px; min-width: 2em; white-space: nowrap; transition: background .2s, box-shadow .2s, opacity .2s; }
+.mx td.e .m { font-size: 1em; }
+.mx td.bl, .mx td.br { width: 7px; border: 2px solid currentColor; padding: 0; }
+.mx td.bl { border-right: 0; border-radius: 4px 0 0 4px; }
+.mx td.br { border-left: 0; border-radius: 0 4px 4px 0; }
+.mx th { font: 600 12.5px var(--font); color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.mx th.rl { text-align: left; padding-left: 8px; }
+.mx th.th-tap { cursor: pointer; color: var(--rail); text-decoration: underline dotted; }
+.mx th.th-tap:hover { color: var(--ink); }
+.mx.big td.e { font-size: 1.5em; padding: 4px 13px; }
+.mx.sm td.e { font-size: 1em; padding: 0 6px; min-width: 1.4em; }
+.mx.tap td.e { cursor: pointer; background: var(--panel-2); box-shadow: inset 0 -3px 0 var(--line); }
+.mx.tap td.e:hover { box-shadow: inset 0 0 0 2px var(--rail); }
+.mx td.e.r { background: var(--blue-soft); }
+.mx td.e.c { background: var(--red-soft); }
+.mx td.e.on { background: #a5b4fc; color: #1a1a1a; font-weight: 700; box-shadow: 0 0 0 2px #e0a800; }
+.mx td.e.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); font-weight: 700; }
+.mx td.e.no { background: var(--rose-soft); box-shadow: inset 0 0 0 2px var(--rose); }
+.mx td.e.dim { opacity: .35; }
+.cb { color: var(--blue); } .cr { color: var(--red); }
+.hero .stand { background: rgba(0, 0, 0, .18); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 12px; }
+.hero .cap { font-size: 12.5px; color: #c7d2fe; text-align: center; }
+.hero .mx { color: #fff; }
+.hero .mx th { color: #c7d2fe; }
+.hero .mx.tap td.e { background: rgba(255, 255, 255, .08); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.hero .mx td.e.r { background: rgba(127, 179, 238, .32); }
+.hero .mx td.e.c { background: rgba(255, 154, 102, .32); }
+.hero .mx td.e.on { background: #a5b4fc; color: #1a1a1a; }
+.hero .cb { color: #9cc8ff; } .hero .cr { color: #ffb08a; }
+.hero .ord { background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 10px 14px; }
+.big-ord { font-size: 30px; text-align: center; }
+.kind { display: inline-block; margin-top: 6px; background: #a5b4fc; color: #1a1a1a; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 14px; }
+.btn.sm { padding: 3px 12px; font-size: 14px; }
+.hero .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 15px; }
+.piece.done { border-color: var(--ok); }
+.chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.chip.x { opacity: .5; }
+.btn.bad { background: var(--rose-soft); border-color: var(--rose); }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.type { border: 1.5px solid var(--line); border-top: 5px solid var(--rail); border-radius: 14px; padding: 10px; background: var(--panel-2); text-align: center; }
+.type:nth-child(2) { border-top-color: var(--red); } .type:nth-child(3) { border-top-color: var(--blue); } .type:nth-child(4) { border-top-color: var(--plum); }
+.type h4 { margin: 0; font-size: 15px; } .type p { font-size: 13.5px; }
+.mini-h { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.cardsP { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.pc { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel-2); font-size: 14px; }
+.pc b { display: block; color: var(--rail); }
+.ftbl { border-collapse: collapse; margin: 8px auto 0; font-size: 14px; text-align: center; }
+.ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
+.ftbl th { background: var(--rail-soft); }
+.qq .mx { margin: 4px 0; }
+@media (max-width: 760px) {
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
+}
+
+/* chapter 4 shared: roots, step-through work, plots */
+.rt { display: inline-flex; align-items: baseline; white-space: nowrap; vertical-align: baseline; }
+.rt .rs { font-size: 1.08em; line-height: 1.2; margin-inline-end: -.04em; }
+.rt .rb { border-top: 1.3px solid currentColor; padding: .02em .12em 0; margin-top: .16em; line-height: 1.22; }
+.rt .ri { font-size: .58em; margin-inline-start: .15em; margin-inline-end: -.42em; position: relative; top: -.62em; z-index: 1; }
+.m sup .fr { font-size: .9em; }
+.work { display: flex; flex-direction: column; gap: 8px; }
+.wl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; direction: ltr; padding: 4px 8px; border-radius: 12px; overflow-x: auto; }
+.wl small { direction: rtl; color: var(--rail); font-weight: 700; font-size: 13px; margin-left: auto; }
+.wl.cur { background: var(--rail-soft); }
+.hero .wl.cur { background: rgba(255, 255, 255, .08); }
+.hero .wl small { color: #fde68a; }
+.verdict { text-align: center; font-weight: 700; border-radius: 12px; padding: 6px 12px; }
+.verdict.yes { background: var(--ok-soft); color: var(--ok); } .verdict.no { background: var(--rose-soft); color: var(--rose); }
+.gp { display: block; width: 100%; max-width: 380px; margin: 8px auto 0; direction: ltr; background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; }
+.gp .gl { stroke: var(--line); stroke-width: 1; }
+.gp .ax { stroke: var(--muted); stroke-width: 1.6; }
+.gp .tk { fill: var(--muted); font-size: 10.5px; font-family: var(--font); }
+.gp .cv { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.gp .cv.dash { stroke-dasharray: 7 5; }
+.gp .c1 { stroke: var(--rail); } .gp .c2 { stroke: var(--blue); } .gp .c3 { stroke: var(--red); } .gp .c4 { stroke: var(--plum); }
+.gp .idl { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.gp .sg { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 3 4; }
+.gp .shade { fill: var(--zone); stroke: none; }
+.gp .shade.s2 { fill: rgba(37, 99, 168, .18); }
+.gp .pt { fill: var(--rail); stroke: var(--panel); stroke-width: 1.6; }
+.gp .pt.p2 { fill: var(--blue); } .gp .pt.p3 { fill: var(--red); } .gp .pt.p4 { fill: var(--plum); }
+.gp .pt.open { fill: var(--panel); stroke: var(--rail); stroke-width: 2; }
+.gp .pl { fill: var(--ink); font-size: 12px; font-weight: 700; font-family: var(--font); paint-order: stroke; stroke: var(--panel); stroke-width: 3px; }
+.gp .pl.p2 { fill: var(--blue); } .gp .pl.p3 { fill: var(--red); } .gp .pl.c1 { fill: var(--rail); } .gp .pl.c2 { fill: var(--blue); } .gp .pl.c3 { fill: var(--red); }
+.hero .gp { background: rgba(255, 255, 255, .96); }
+.grid2c { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+@media (max-width: 640px) { .grid2c { grid-template-columns: 1fr; } }
+.tblv { border-collapse: collapse; margin: 6px auto 0; direction: ltr; font-size: 14px; }
+.tblv td, .tblv th { border: 1.5px solid var(--line); padding: 3px 10px; text-align: center; }
+.tblv th { background: var(--rail-soft); }
+.opt .m { white-space: normal; }
+.hero .gp { background: rgba(0, 0, 0, .2); border-color: rgba(255, 255, 255, .16); }
+.hero .gp .gl { stroke: rgba(255, 255, 255, .1); } .hero .gp .ax { stroke: rgba(255, 255, 255, .55); }
+.hero .gp .tk { fill: rgba(255, 255, 255, .7); } .hero .gp .pl { fill: #fff; stroke: #0f172a; }
+.hero .gp .c1 { stroke: #fde68a; } .hero .gp .c2 { stroke: #7dd3fc; } .hero .gp .c3 { stroke: #fca5a5; } .hero .gp .idl { stroke: rgba(255, 255, 255, .5); }
+.hero .gp .pt { fill: #fde68a; stroke: #0f172a; } .hero .gp .pt.p2 { fill: #7dd3fc; } .hero .gp .shade { fill: rgba(253, 230, 138, .22); }
+.gp .sg.solid1 { stroke: var(--rail); stroke-width: 2.6; stroke-dasharray: none; } .gp .sg.solid2 { stroke: var(--blue); stroke-width: 2.6; stroke-dasharray: none; }
+.gp .sg.hl { stroke: var(--red); stroke-width: 2; stroke-dasharray: 6 4; }
+.hero .cap { color: #fde68a; }
+
+.sgm { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin-inline-end: .12em; } .sgm .sgs { font-size: 1.5em; line-height: .95; } .sgm .sgl { font-size: .62em; }
+.ovl { border-top: 1.3px solid currentColor; padding-top: .04em; }
+.ovarc { display: inline-block; position: relative; padding-top: .32em; } .ovarc::before { content: ""; position: absolute; left: 4%; right: 4%; top: .02em; height: .5em; border-top: 1.4px solid currentColor; border-radius: 50% 50% 0 0; }
+
+.fg { width: 100%; max-width: 520px; display: block; margin: 0 auto; }
+.fg .pg { fill: var(--rail-soft); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.fg .pg.b { fill: rgba(56, 189, 248, .12); } .fg .pg.o { fill: rgba(251, 146, 60, .14); } .fg .pg.n { fill: none; }
+.fg .hl { stroke: var(--rail); stroke-width: 4.5; stroke-linecap: round; } .fg .hl.h2 { stroke: var(--blue); }
+.fg .ra { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.fg .ar { fill: none; stroke-width: 2; } .fg .a1 { stroke: #db2777; } .fg .a2 { stroke: #2563eb; } .fg .a3 { stroke: #16a34a; } .fg .a4 { stroke: #d97706; }
+.fg .tk2 { stroke: #db2777; stroke-width: 2; }
+.fg .vn { font: italic 700 16px "Times New Roman", serif; fill: var(--ink); direction: ltr; unicode-bidi: embed; }
+.fg .sl2 { font: 13px "Times New Roman", serif; fill: var(--muted); direction: ltr; unicode-bidi: embed; } .fg .sl2.on { fill: var(--rail); font-weight: 700; }
+.fg .ln { stroke: var(--ink); stroke-width: 2; } .fg .ln.d { stroke-dasharray: 6 4; } .fg .ln.r { stroke: var(--rail); stroke-width: 3; } .fg .ln.b { stroke: var(--blue); stroke-width: 3; }
+.fg .dt { fill: var(--ink); } .fg .cap { font-size: 12px; fill: var(--muted); }
+.figrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; align-items: center; }
+.vc { font: italic 700 1.05em "Times New Roman", serif; padding: 0 1px; border-radius: 4px; }
+.vc.c1 { color: #db2777; } .vc.c2 { color: #2563eb; } .vc.c3 { color: #16a34a; } .vc.c4 { color: #d97706; }
+.fg .ag { font: 12px "Times New Roman", serif; fill: var(--plum); direction: ltr; unicode-bidi: embed; } .fg .pa { fill: none; stroke: #db2777; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* ch7: a shape (rail), its image (blue), an intermediate image (plum) and the mirror line (red) */
+.gp .sg.e1 { stroke: var(--rail); stroke-width: 2.6; stroke-dasharray: none; stroke-linejoin: round; }
+.gp .sg.e2 { stroke: var(--blue); stroke-width: 2.6; stroke-dasharray: none; }
+.gp .sg.e3 { stroke: var(--plum); stroke-width: 2.2; stroke-dasharray: 6 4; }
+.gp .sg.mir { stroke: var(--red); stroke-width: 2; stroke-dasharray: 7 5; }
+.gp .sg.vec { stroke: var(--red); stroke-width: 2; stroke-dasharray: none; marker-end: url(#arr); }
+.gp .pl.p4 { fill: var(--plum); }
+.gp .sg.e2 { stroke: #ea580c; } .gp .pt.p2 { fill: #ea580c; } .gp .pl.c2 { fill: #c2410c; }
+.gp .sg.fit { stroke: var(--rail); stroke-width: 1.6; stroke-dasharray: 6 5; }
+
+/* «الصحن اللاقط» theme: signal ripples along the cards */
+:root { --rail: #4338ca; --rail-soft: #e0e7ff; --bg: #f8f8ff; --panel-2: #fdfdfd; --line: #dfe1f7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rail: #a5b4fc; --rail-soft: #1c1a4a; } }
+:root[data-theme="dark"] { --rail: #a5b4fc; --rail-soft: #1c1a4a; }
+.card::after { height: 8px; inset: auto 0 6px 0; opacity: .8; background: repeating-radial-gradient(circle at 50% 120%, #4338ca 0 2px, transparent 2px 6px); }
+.hero .stand { background: rgba(0, 0, 0, .22); border-color: rgba(255, 255, 255, .15); color: #fff; }
+.hero .slider input { accent-color: #c7d2fe; }
+.park { display: grid; place-items: center; padding: 8px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .15); }
+/* ch8: triangles, angles and circles */
+.geo { width: 100%; max-width: 320px; display: block; margin: 0 auto; background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; }
+.geo .ci { fill: none; stroke: var(--rail); stroke-width: 2.4; } .geo .ci.dim { stroke: var(--muted); stroke-dasharray: 5 4; stroke-width: 1.5; }
+.geo .sg { stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; } .geo .sg.e1 { stroke: var(--blue); stroke-width: 3; } .geo .sg.e2 { stroke: #ea580c; stroke-width: 3; } .geo .sg.e3 { stroke: var(--red); stroke-width: 3; }
+.geo .sg.dash { stroke: var(--muted); stroke-dasharray: 6 4; stroke-width: 1.6; } .geo .sg.thin { stroke-width: 1.3; }
+.geo .sg.axis { stroke: var(--muted); stroke-width: 1.4; } .geo .sg.term { stroke: var(--rail); stroke-width: 2.8; } .geo .sg.grid { stroke: var(--line); stroke-width: 1; }
+.geo .sg.rope { stroke: #92400e; stroke-width: 2; } .geo .sg.water { stroke: #0284c7; stroke-width: 3; } .geo .sg.ground { stroke: #65a30d; stroke-width: 3; }
+.geo .pa { fill: none; stroke: var(--muted); stroke-width: 1.4; } .geo .pa.uc { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.geo .pa.turn { stroke: var(--red); stroke-width: 2.2; } .geo .pa.head { fill: var(--red); stroke: none; }
+.geo .pa.obj { fill: var(--rail-soft); stroke: var(--rail); stroke-width: 1.6; } .geo .pa.obj2 { fill: rgba(37, 99, 235, .14); stroke: var(--blue); stroke-width: 1.6; }
+.geo .pa.sail { fill: #f97316; stroke: #9a3412; stroke-width: 1.4; } .geo .pa.boat { fill: #e2e8f0; stroke: #334155; stroke-width: 1.4; }
+.geo .ang { fill: rgba(234, 88, 12, .22); stroke: #ea580c; stroke-width: 1.3; } .geo .ang.g2 { fill: rgba(37, 99, 235, .18); stroke: var(--blue); }
+.geo .pt { fill: var(--ink); } .geo .pt.p3 { fill: var(--red); } .geo .pt.p2 { fill: var(--blue); }
+.geo text { fill: var(--ink); font: italic 700 14px "Times New Roman", serif; direction: ltr; unicode-bidi: embed; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
+.geo .gl { font: 700 12.5px "IBM Plex Sans Arabic", system-ui, sans-serif; fill: var(--muted); } .geo .gl.v { font: italic 700 14px "Times New Roman", serif; fill: var(--ink); }
+.geo .gl.c3 { fill: var(--red); } .geo .gl.c2 { fill: var(--blue); } .geo .gl.c1 { fill: #c2410c; } .geo .gl.sm { font: 600 11px "IBM Plex Sans Arabic", system-ui, sans-serif; fill: var(--muted); }
+.geo .gl.co { font: 700 12.5px "IBM Plex Sans Arabic", system-ui, sans-serif; fill: var(--red); }
+.geo .rt { fill: none; stroke: var(--red); stroke-width: 1.5; } .geo .tk { stroke: var(--red); stroke-width: 1.8; }
+.hero .geo { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .15); } .hero .geo .sg { stroke: #fff; } .hero .geo .sg.e1 { stroke: #7dd3fc; } .hero .geo .sg.e2 { stroke: #fdba74; } .hero .geo .sg.e3 { stroke: #fca5a5; }
+.hero .geo text { fill: #fff; stroke: rgba(0, 0, 0, .35); } .hero .geo .gl, .hero .geo .gl.sm { fill: #e2e8f0; } .hero .geo .gl.v { fill: #fff; } .hero .geo .pt { fill: #fff; } .hero .geo .gl.c2 { fill: #7dd3fc; } .hero .geo .gl.c1 { fill: #fdba74; } .hero .geo .gl.c3, .hero .geo .gl.co { fill: #fda4af; }
+.hero .geo .sg.axis { stroke: rgba(255, 255, 255, .5); } .hero .geo .sg.term { stroke: var(--accent, #fde68a); } .hero .geo .pa.uc { stroke: rgba(255, 255, 255, .45); } .hero .geo .rt { stroke: #fca5a5; }
+.hero .geo .pa.turn { stroke: #fda4af; } .hero .geo .pa.head { fill: #fda4af; } .hero .geo .sg.dash { stroke: rgba(255, 255, 255, .5); } .hero .geo .pt.p3 { fill: #fda4af; }
+.hero .geo .pa.obj { fill: rgba(255, 255, 255, .15); stroke: var(--accent, #fde68a); }
+.vals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.vals div { text-align: center; padding: 6px 4px; border-radius: 10px; background: var(--rail-soft); font-weight: 700; }
+.hero .vals div { background: rgba(255, 255, 255, .1); }
+.geo .arc { fill: none; stroke: var(--red); stroke-width: 5; stroke-linecap: round; opacity: .85; } .geo .arc.a2 { stroke: var(--blue); }
+.itbl { width: 100%; max-width: 320px; margin: 8px auto; border-collapse: collapse; background: var(--panel); border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; }
+.itbl th, .itbl td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--line); } .itbl th { background: var(--rail-soft); font-size: 14px; }
+.itbl tr.bad td { background: var(--rail-soft); color: var(--rail); font-weight: 800; }
+.hero .gp .pt.open { fill: var(--hero-c3, #1c1917); stroke: #fde68a; stroke-width: 2.4; } .hero .gp .pt.c2 { fill: #fff; }
+.hero .gp .pl { stroke: rgba(15, 10, 5, .7); fill: #fff; } .hero .gp .pl.c2 { fill: #bfdbfe; } .hero .gp .pl.c3 { fill: #fecaca; } .hero .gp .pl.c1 { fill: var(--hero-accent, #fde68a); }
+
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>الصحن اللاقط</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: الصحن اللاقط -->
+  <section class="card hero" id="s0" data-name="الصحن اللاقط">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>الصحن <span>اللاقط</span></h1>
+    <p class="sub">الدرس 4-1 · القطوع المكافئة · رياضيات 3 · الفصل الأول</p>
+    <p class="lead">مقطع الصحن اللاقط <b>قطع مكافئ</b>: كل نقطة عليه تبعد عن نقطة ثابتة (البؤرة) بقدر بعدها عن مستقيم ثابت (الدليل). لذلك تنعكس الإشارات القادمة موازية للمحور كلها نحو البؤرة حيث يوضع جهاز الاستقبال. حركي البعد البؤري <span class="m">c</span> والنقطة <span class="m">P</span> وقارني البعدين.</p>
+    <div class="slider" style="margin-top:12px"><span>البعد البؤري c</span><input type="range" id="hC" min="0.5" max="2.5" step="0.25" value="1" aria-label="البعد البؤري c"><b id="hCv"></b></div><div class="slider"><span>موقع النقطة P</span><input type="range" id="hX" min="-5" max="5" step="0.5" value="3" aria-label="موقع النقطة P"><b id="hXv"></b></div>
+    <div class="grid2c" style="margin-top:10px">
+      <div class="park" id="hB"></div>
+      <div class="stand"><div class="work" id="hW"></div></div>
+    </div>
+  </section>
+
+  <!-- 1: الخصائص -->
+  <section class="card" id="s1" data-name="الخصائص">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">تحديد خصائص القطع المكافئ · مثالان 1 و 2</span><h2>الرأس والبؤرة والدليل</h2></div></div>
+    <p class="lead">في <span class="m">(y − k)<sup>2</sup> = 4c(x − h)</span> يكون القطع أفقيًا، وفي <span class="m">(x − h)<sup>2</sup> = 4c(y − k)</span> رأسيًا. الرأس <span class="m">(h, k)</span>، والبؤرة على بعد <span class="m">c</span> من الرأس، والدليل على البعد نفسه في الجهة المقابلة، وطول الوتر البؤري <span class="m">|4c|</span>.</p>
+    <div class="chips" id="aPick" style="margin-top:12px"></div>
+    <div class="grid2c" style="margin-top:12px">
+      <div id="aG"></div>
+      <div><div class="work" id="aW"></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="aPrev" type="button">السابقة</button><button class="btn go" id="aNext" type="button">الخطوة التالية</button></div></div>
+    </div>
+  </section>
+
+  <!-- 2: كتابة المعادلة -->
+  <section class="card" id="s2" data-name="كتابة المعادلة">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">الصورة القياسية وكتابة المعادلة · مثالان 3 و 4</span><h2>إكمال المربع</h2></div></div>
+    <p class="lead">نحوّل المعادلة إلى الصورة القياسية بإكمال المربع، أو نكتبها من خصائص معطاة: نحدد اتجاه الفتحة وقيمة <span class="m">c</span> وإشارتها ثم نعوّض.</p>
+    <div class="chips" id="bPick" style="margin-top:12px"></div>
+    <div class="grid2c" style="margin-top:12px">
+      <div id="bG"></div>
+      <div><div class="work" id="bW"></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="bPrev" type="button">السابقة</button><button class="btn go" id="bNext" type="button">الخطوة التالية</button></div></div>
+    </div>
+  </section>
+
+  <!-- 3: المماس -->
+  <section class="card" id="s3" data-name="المماس">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">مماس القطع المكافئ · مثال 5</span><h2>مثلث متطابق الضلعين</h2></div></div>
+    <p class="lead">لإيجاد مماس عند <span class="m">P</span> نحسب <span class="m">d = FP</span>، ثم نجد النقطة <span class="m">A</span> على محور التماثل على بعد <span class="m">d</span> من البؤرة، فيكون المماس هو المستقيم <span class="m">AP</span>.</p>
+    <div class="chips" id="cPick" style="margin-top:12px"></div>
+    <div class="grid2c" style="margin-top:12px">
+      <div id="cG"></div>
+      <div><div class="work" id="cW"></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="cPrev" type="button">السابقة</button><button class="btn go" id="cNext" type="button">الخطوة التالية</button></div></div>
+    </div>
+  </section>
+
+  <!-- 4: game -->
+  <section class="card" id="s4" data-name="إشارات الصحن">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">تدرب وحل المسائل</span><h2>إشارات الصحن</h2></div></div>
+    <p class="lead">ثماني إشارات: اتجاه الفتحة، والبؤرة، والدليل، وطول الوتر البؤري. كل إجابة صحيحة إشارة تصل.</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <p style="text-align:center;font-weight:700;margin-top:6px" id="gAsk"></p>
+      <div id="gM" style="margin-top:8px;text-align:center"></div>
+      <div class="chips" id="gC" style="justify-content:center;margin-top:10px"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">ابدئي.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>الإشارة التالية</button><button class="btn" id="gReset" type="button">بث جديد</button></div>
+    </div>
+  </section>
+
+  <!-- 5: quiz -->
+  <section class="card" id="s5" data-name="الاختبار">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">من «تأكد» والأمثلة</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 6: summary -->
+  <section class="card" id="s6" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">البث</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3"><div class="plate"><h3>التعريف</h3><p>بعد النقطة عن البؤرة يساوي بعدها عن الدليل.</p></div><div class="plate"><h3>الاتجاه</h3><p>الحد التربيعي يحدد أفقي أو رأسي، وإشارة <span class="m">c</span> تحدد الجهة.</p></div><div class="plate"><h3>الوتر البؤري</h3><p>طوله <span class="m">|4c|</span>.</p></div></div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, _x subscript, @f{a}{b} fraction, @s{a} square root, @n{k}{a} k-th root, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "a") { out += `<span class="ovarc">${group()}</span>`; }
+        else if (k === "o") { out += `<span class="ovl">${group()}</span>`; }
+        else if (k === "S") { const lo = group(), hi = group(); out += `<span class="sgm"><span class="sgl">${hi}</span><span class="sgs">∑</span><span class="sgl">${lo}</span></span>`; }
+        else if (k === "s") { const a = group(); out += `<span class="rt"><span class="rs">√</span><span class="rb">${a}</span></span>`; }
+        else if (k === "n") { const n = group(), a = group(); out += `<span class="rt"><sup class="ri">${n}</sup><span class="rs">√</span><span class="rb">${a}</span></span>`; }
+        else if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+
+/* ---------- Matrices ----------
+   M(rows, o) draws a matrix as one table so the brackets always span the rows. Entries are numbers or tex strings.
+   o.cols: headings over the columns; o.rl: labels after the closing bracket (on the right, as in the book);
+   o.cls(i, j): extra classes for an entry; o.tap: entries are buttons-like cells; o.big: hero size. */
+const range = n => [...Array(n).keys()];
+const val = v => typeof v === "number" ? neg(String(v)) : tex(v);
+function M(rows, o = {}) {
+  const m = rows.length;
+  let h = `<table class="mx${o.big ? " big" : ""}${o.tap ? " tap" : ""}${o.sm ? " sm" : ""}">`;
+  if (o.cols) h += `<tr class="hd"><th></th>${o.cols.map((c, j) => `<th data-j="${j}" class="${o.tapHead ? "th-tap" : ""}">${c}</th>`).join("")}<th></th>${o.rl ? "<th></th>" : ""}</tr>`;
+  rows.forEach((r, i) => {
+    h += `<tr>${i === 0 ? `<td class="bl" rowspan="${m}"></td>` : ""}${r.map((v, j) => `<td class="e ${o.cls ? o.cls(i, j) : ""}" data-i="${i}" data-j="${j}"${o.tap ? ` tabindex="0" role="button" aria-label="الصف ${i + 1} العمود ${j + 1}"` : ""}>${val(v)}</td>`).join("")}${i === 0 ? `<td class="br" rowspan="${m}"></td>` : ""}${o.rl ? `<th class="rl${o.tapHead ? " th-tap" : ""}" data-i="${i}">${o.rl[i]}</th>` : ""}</tr>`;
+  });
+  return h + "</table>";
+}
+const sub = (L, i, j) => `${L.toLowerCase()}_{${i}${j}}`;
+const ordTx = (m, n) => `${m} × ${n}`;
+const cnt = (k, one, two, many) => k === 1 ? one : k === 2 ? two : `<b>${k}</b> ${many}`;
+function kinds(rows) {
+  const m = rows.length, n = rows[0].length, k = [];
+  if (m === 1) k.push("row");
+  if (n === 1) k.push("col");
+  if (m === n) k.push("sq");
+  if (rows.every(r => r.every(v => v === 0))) k.push("zero");
+  return k;
+}
+const KN = { row: "مصفوفة صف", col: "مصفوفة عمود", sq: "مصفوفة مربعة", zero: "مصفوفة صفرية" };
+function onCell(el, fn) {
+  el.addEventListener("click", e => { const td = e.target.closest("td.e"); if (td) fn(+td.dataset.i, +td.dataset.j, td); });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("td.e")) { e.preventDefault(); fn(+e.target.dataset.i, +e.target.dataset.j, e.target); } });
+}
+const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() => rnd(lo, hi)));
+
+/* ---------- Chapter 4 helpers: fractions, step-through work, a function plotter, the game and the quiz ---------- */
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+/* fr(n, d): a reduced fraction as tex source ("3", "-@f{1}{2}") */
+function fr(n, d = 1) {
+  if (d < 0) { n = -n; d = -d; }
+  const g = gcd(n, d) || 1; n /= g; d /= g;
+  return d === 1 ? String(n) : `${n < 0 ? "-" : ""}@f{${Math.abs(n)}}{${d}}`;
+}
+const pn = v => v < 0 ? `(${v})` : String(v);
+const sg = (v, first) => v < 0 ? (first ? `-${-v}` : ` - ${-v}`) : (first ? `${v}` : ` + ${v}`);
+/* lin(a, b, v): a·v + b as tex source, with 1 and 0 coefficients dropped */
+function lin(a, b, v = "x") {
+  let s = a === 0 ? "" : a === 1 ? v : a === -1 ? `-${v}` : `${a}${v}`;
+  if (b) s += s ? sg(b) : String(b);
+  return s || "0";
+}
+/* poly([a2, a1, a0]) for a quadratic and so on, highest power first */
+function poly(c, v = "x") {
+  const n = c.length - 1; let s = "";
+  c.forEach((a, k) => {
+    const p = n - k; if (!a) return;
+    const m = Math.abs(a), body = p === 0 ? String(m) : `${m === 1 ? "" : m}${v}${p > 1 ? `^${p}` : ""}`;
+    s += s ? ` ${a < 0 ? "-" : "+"} ${body}` : `${a < 0 ? "-" : ""}${body}`;
+  });
+  return s || "0";
+}
+const W = (math, note, cls = "") => `<div class="wl${cls ? " " + cls : ""}">${tex(math)}${note ? `<small>${T(note)}</small>` : ""}</div>`;
+const WH = (html, note) => `<div class="wl">${html}${note ? `<small>${note}</small>` : ""}</div>`;
+const V = (ok, text) => `<p class="verdict ${ok ? "yes" : "no"}">${T(text)}</p>`;
+
+/* Step-through work: lines appear one by one with السابقة / الخطوة التالية */
+function Stepper(wid, pid, nid, after) {
+  const S = { lines: [], st: 0 };
+  S.draw = () => {
+    $(wid).innerHTML = S.lines.slice(0, S.st + 1).map((l, k) => k === S.st && S.lines.length > 1 ? l.replace('class="wl', 'class="wl cur') : l).join("");
+    $(pid).disabled = S.st === 0; $(nid).disabled = S.st >= S.lines.length - 1;
+    if (after) after(S.st);
+  };
+  $(pid).onclick = () => { S.st--; S.draw(); };
+  $(nid).onclick = () => { S.st++; S.draw(); };
+  S.set = lines => { S.lines = lines; S.st = 0; S.draw(); };
+  return S;
+}
+
+/* plot(o): an SVG coordinate plane. o.win = [x0, x1, y0, y1]; o.fns: [{ f, from, to, cls, dash }];
+   o.shade: [{ f, dir: "above" | "below", from, to, cls }]; o.pts: [{ x, y, cls, open, t, dx, dy }];
+   o.segs: [{ a: [x, y], b: [x, y], cls }]; o.id: draws y = x; o.lab: tick label spacing. */
+function plot(o) {
+  const Wd = o.W || 340, H = o.H || 300, [x0, x1, y0, y1] = o.win;
+  const sx = x => +((x - x0) / (x1 - x0) * Wd).toFixed(2), sy = y => +(H - (y - y0) / (y1 - y0) * H).toFixed(2);
+  const st = o.step || 1, lab = o.lab || 2, sty = o.stepY || st, laby = o.labY || lab;
+  let s = `<svg viewBox="0 0 ${Wd} ${H}" class="gp${o.cls ? " " + o.cls : ""}" role="img" aria-label="${o.aria || "تمثيل بياني"}">`;
+  for (let x = Math.ceil(x0 / st) * st; x <= x1 + 1e-9; x += st) s += `<line class="gl" x1="${sx(x)}" y1="0" x2="${sx(x)}" y2="${H}"/>`;
+  for (let y = Math.ceil(y0 / sty) * sty; y <= y1 + 1e-9; y += sty) s += `<line class="gl" x1="0" y1="${sy(y)}" x2="${Wd}" y2="${sy(y)}"/>`;
+  const samp = (f, a, b, n = 240) => { const P = []; for (let k = 0; k <= n; k++) { const x = a + (b - a) * k / n, y = f(x); P.push([x, Number.isFinite(y) ? y : NaN]); } return P; };
+  (o.shade || []).forEach(z => {
+    const a = Math.max(z.from ?? x0, x0), b = Math.min(z.to ?? x1, x1), P = samp(z.f, a, b).filter(p => !isNaN(p[1]));
+    if (!P.length) return;
+    const edge = z.dir === "above" ? y1 : y0, clampY = y => Math.max(y0 - 1, Math.min(y1 + 1, y));
+    s += `<path class="shade ${z.cls || ""}" d="M${sx(P[0][0])} ${sy(edge)} ${P.map(p => `L${sx(p[0])} ${sy(clampY(p[1]))}`).join(" ")} L${sx(P[P.length - 1][0])} ${sy(edge)} Z"/>`;
+  });
+  if (y0 <= 0 && y1 >= 0) s += `<line class="ax" x1="0" y1="${sy(0)}" x2="${Wd}" y2="${sy(0)}"/>`;
+  if (x0 <= 0 && x1 >= 0) s += `<line class="ax" x1="${sx(0)}" y1="0" x2="${sx(0)}" y2="${H}"/>`;
+  const ly = y0 <= 0 && y1 >= 0 ? sy(0) + 13 : H - 4, lx = x0 <= 0 && x1 >= 0 ? sx(0) - 4 : 12;
+  for (let x = Math.ceil(x0 / lab) * lab; x <= x1; x += lab) if (x !== 0 && sx(x) > 8 && sx(x) < Wd - 8) s += `<text class="tk" x="${sx(x)}" y="${ly}" text-anchor="middle">${neg(r6(x))}</text>`;
+  for (let y = Math.ceil(y0 / laby) * laby; y <= y1; y += laby) if (y !== 0 && sy(y) > 8 && sy(y) < H - 6) s += `<text class="tk" x="${lx}" y="${sy(y) + 4}" text-anchor="end">${neg(r6(y))}</text>`;
+  if (o.id) s += `<line class="idl" x1="${sx(Math.max(x0, y0))}" y1="${sy(Math.max(x0, y0))}" x2="${sx(Math.min(x1, y1))}" y2="${sy(Math.min(x1, y1))}"/>`;
+  (o.segs || []).forEach(g => { s += `<line class="sg ${g.cls || ""}" x1="${sx(g.a[0])}" y1="${sy(g.a[1])}" x2="${sx(g.b[0])}" y2="${sy(g.b[1])}"/>`; });
+  (o.fns || []).forEach(F => {
+    const a = Math.max(F.from ?? x0, x0), b = Math.min(F.to ?? x1, x1); if (a >= b) return;
+    let d = "", pen = false;
+    samp(F.f, a, b, F.n || 240).forEach(([x, y]) => {
+      if (isNaN(y) || y < y0 - (y1 - y0) || y > y1 + (y1 - y0)) { pen = false; return; }
+      d += `${pen ? "L" : "M"}${sx(x)} ${sy(y)} `; pen = true;
+    });
+    s += `<path class="cv ${F.cls || "c1"}${F.dash ? " dash" : ""}" d="${d}"/>`;
+  });
+  (o.pts || []).forEach(p => {
+    s += `<circle class="pt ${p.cls || ""}${p.open ? " open" : ""}" cx="${sx(p.x)}" cy="${sy(p.y)}" r="${p.r || 4.5}"/>`;
+    if (p.t) s += `<text class="pl ${p.cls || ""}" x="${sx(p.x) + (p.dx ?? 7)}" y="${sy(p.y) + (p.dy ?? -7)}">${p.t}</text>`;
+  });
+  (o.labels || []).forEach(L => { s += `<text class="pl ${L.cls || ""}" x="${sx(L.x)}" y="${sy(L.y)}">${L.t}</text>`; });
+  return s + "</svg>";
+}
+
+/* The 8-round game: make() returns { ask, html, opts, ans, why } */
+function Game(o) {
+  const G = { n: 0, right: 0, res: [], cur: null, done: false }, R = o.rounds || 8;
+  const lamps = () => { $("#gLamps").innerHTML = range(R).map(k => `<i class="${G.res[k] === true ? "on" : G.res[k] === false ? "bad" : ""}"></i>`).join(""); };
+  const round = () => {
+    const c = G.cur = o.make(G.n); G.done = false;
+    $("#gNo").textContent = `${o.word} ${G.n + 1} من ${R}`;
+    $("#gNext").disabled = true;
+    $("#gAsk").innerHTML = T(c.ask); $("#gM").innerHTML = c.html || "";
+    $("#gC").innerHTML = c.opts.map((x, k) => `<button type="button" class="chip" data-ok="${k === c.ans}">${T(x)}</button>`).join("");
+    $("#gNarr").textContent = "اختاري الإجابة.";
+  };
+  $("#gC").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b || G.done) return;
+    const c = G.cur, ok = b.dataset.ok === "true"; G.done = true;
+    $("#gC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+    if (!ok) b.classList.add("wrong");
+    G.res[G.n] = ok; if (ok) G.right++; lamps();
+    $("#gNarr").innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(c.why)}`;
+    if (G.n + 1 < R) $("#gNext").disabled = false;
+    else $("#gNarr").innerHTML += `<br><b>${o.end}: ${G.right} من ${R}${G.right === R ? " " + o.win : ""}</b>`;
+  });
+  $("#gNext").onclick = () => { G.n++; round(); };
+  $("#gReset").onclick = () => { Object.assign(G, { n: 0, right: 0, res: [] }); lamps(); round(); };
+  lamps(); round();
+  return G;
+}
+/* four distinct options with the right one first in the list given; returns { opts, ans } shuffled */
+function mix(right, wrongs) {
+  const set = [right]; wrongs.forEach(w => set.length < 4 && !set.includes(w) && set.push(w));
+  const order = shuffle(range(set.length));
+  return { opts: order.map(i => set[i]), ans: order.indexOf(0) };
+}
+
+/* Quiz from «تأكد»: the right option is listed first and shuffled here */
+function Quiz(QUIZ, key, win) {
+  let answered = 0, right = 0;
+  const build = () => {
+    $("#quiz").innerHTML = QUIZ.map((it, k) => {
+      const opts = shuffle(it.opts.map((x, j) => ({ h: T(x), ok: j === 0 })));
+      return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q)} <span class="muted" style="font-size:13px">(${it.ref})</span></div>
+      <div class="opts">${opts.map((x, j) => `<button type="button" class="opt" data-ok="${x.ok}"><b>${"أبجد"[j]}</b><span>${x.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+    }).join("");
+  };
+  const restart = () => { answered = right = 0; $("#score").textContent = ""; build(); };
+  $("#quiz").addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if (!b) return;
+    const card = b.closest(".qcard"); if (card.dataset.done) return;
+    card.dataset.done = 1; answered++;
+    const ok = b.dataset.ok === "true"; if (ok) right++;
+    LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+    card.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.dataset.ok === "true") x.classList.add("right"); });
+    if (!ok) b.classList.add("wrong");
+    const why = card.querySelector(".why"); why.hidden = false;
+    why.innerHTML = `${ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`} ${T(QUIZ[+card.dataset.k].why)}`;
+    $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? win : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+    $("#again")?.addEventListener("click", restart);
+    if (answered === QUIZ.length) LessonQuiz.done(right);
+  });
+  build();
+  LessonQuiz.gate(key, $("#quiz"), restart);
+}
+
+/* ---------- Geometry figures for the similarity chapter ----------
+   fig(W, H, inner) wraps SVG; shape(pts, o) draws a polygon from pixel points (y down) with
+   o.names (vertex letters), o.sides (side labels, side k runs from vertex k to k+1), o.arcs (arc count per vertex,
+   coloured by o.ac per vertex), o.right (vertex indices with right-angle marks), o.ticks (tick count per side),
+   o.hl (side indices to highlight), o.cls (fill class). */
+const fig = (W, H, inner, aria = "شكل هندسي", cls = "") => `<svg viewBox="0 0 ${W} ${H}" class="fg${cls ? " " + cls : ""}" role="img" aria-label="${aria}">${inner}</svg>`;
+function shape(P, o = {}) {
+  const n = P.length, cx = P.reduce((a, p) => a + p[0], 0) / n, cy = P.reduce((a, p) => a + p[1], 0) / n, f = v => +v.toFixed(1);
+  const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; };
+  let s = `<polygon points="${P.map(p => p.map(f).join(",")).join(" ")}" class="pg ${o.cls || ""}"/>`;
+  (o.hl || []).forEach(k => { const a = P[k], b = P[(k + 1) % n]; s += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" class="hl ${o.hlc || ""}"/>`; });
+  P.forEach((p, k) => {
+    const u = unit(p, P[(k + n - 1) % n]), v = unit(p, P[(k + 1) % n]);
+    if ((o.right || []).includes(k)) { const r = 10; s += `<path d="M${f(p[0] + u[0] * r)} ${f(p[1] + u[1] * r)} l${f(v[0] * r)} ${f(v[1] * r)} l${f(-u[0] * r)} ${f(-u[1] * r)}" class="ra"/>`; }
+    const c = (o.arcs || [])[k] || 0;
+    for (let j = 0; j < c; j++) {
+      const r = 15 + j * 5, cr = u[0] * v[1] - u[1] * v[0];
+      s += `<path d="M${f(p[0] + u[0] * r)} ${f(p[1] + u[1] * r)} A${r} ${r} 0 0 ${cr > 0 ? 1 : 0} ${f(p[0] + v[0] * r)} ${f(p[1] + v[1] * r)}" class="ar ${(o.ac || [])[k] || "a" + c}"/>`;
+    }
+  });
+  (o.ticks || []).forEach((c, k) => {
+    if (!c) return; const a = P[k], b = P[(k + 1) % n], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = unit(a, b), nn = [-d[1], d[0]];
+    for (let j = 0; j < c; j++) { const t = (j - (c - 1) / 2) * 5, q = [m[0] + d[0] * t, m[1] + d[1] * t]; s += `<line x1="${f(q[0] - nn[0] * 6)}" y1="${f(q[1] - nn[1] * 6)}" x2="${f(q[0] + nn[0] * 6)}" y2="${f(q[1] + nn[1] * 6)}" class="tk2"/>`; }
+  });
+  (o.sides || []).forEach((t, k) => {
+    if (t == null || t === "") return; const a = P[k], b = P[(k + 1) % n], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = unit(a, b);
+    let nn = [-d[1], d[0]]; if ((m[0] - cx) * nn[0] + (m[1] - cy) * nn[1] < 0) nn = [-nn[0], -nn[1]];
+    const off = o.soff || 13;
+    s += `<text x="${f(m[0] + nn[0] * off)}" y="${f(m[1] + nn[1] * off + 4)}" class="sl2${(o.hl || []).includes(k) ? " on" : ""}" text-anchor="middle">${t}</text>`;
+  });
+  (o.at || []).forEach((t, k) => {
+    if (!t) return; const p = P[k], d = unit(p, [cx, cy]), off = o.aoff || 30;
+    s += `<text x="${f(p[0] + d[0] * off)}" y="${f(p[1] + d[1] * off + 4)}" class="ag" text-anchor="middle">${t}</text>`;
+  });
+  (o.names || []).forEach((t, k) => {
+    if (!t) return; const p = P[k], d = unit([cx, cy], p), off = o.noff || 14;
+    s += `<text x="${f(p[0] + d[0] * off)}" y="${f(p[1] + d[1] * off + 5)}" class="vn" text-anchor="middle">${t}</text>`;
+  });
+  return s;
+}
+/* place a list of points (unit-free, y up) into a box: returns pixel points */
+function fit(pts, x0, y0, w, h, keep = true) {
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), mx = Math.min(...xs), Mx = Math.max(...xs), my = Math.min(...ys), My = Math.max(...ys);
+  let sx = w / ((Mx - mx) || 1), sy = h / ((My - my) || 1); if (keep) sx = sy = Math.min(sx, sy);
+  const ox = x0 + (w - (Mx - mx) * sx) / 2, oy = y0 + (h - (My - my) * sy) / 2;
+  return pts.map(p => [ox + (p[0] - mx) * sx, oy + (My - p[1]) * sy]);
+}
+/* fit several point groups into one box with a common scale */
+function fitAll(groups, x0, y0, w, h) {
+  const all = fit(groups.flat(), x0, y0, w, h); let i = 0;
+  return groups.map(g => g.map(() => all[i++]));
+}
+const seg = (a, b, cls = "") => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="ln ${cls}"/>`;
+const lab = (p, t, dx = 0, dy = 0, cls = "vn") => `<text x="${(p[0] + dx).toFixed(1)}" y="${(p[1] + dy).toFixed(1)}" class="${cls}" text-anchor="middle">${t}</text>`;
+/* a small arrowhead in the middle of segment a→b, for parallel marks */
+function par(a, b, n = 1) {
+  const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], L = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], q = [-d[1], d[0]];
+  let s = ""; for (let j = 0; j < n; j++) { const c = [m[0] + d[0] * j * 7, m[1] + d[1] * j * 7]; s += `<path d="M${(c[0] - d[0] * 7 + q[0] * 5).toFixed(1)} ${(c[1] - d[1] * 7 + q[1] * 5).toFixed(1)} L${c[0].toFixed(1)} ${c[1].toFixed(1)} L${(c[0] - d[0] * 7 - q[0] * 5).toFixed(1)} ${(c[1] - d[1] * 7 - q[1] * 5).toFixed(1)}" class="pa"/>`; }
+  return s;
+}
+const triA = (aL, aR) => { const A = aL * Math.PI / 180, B = aR * Math.PI / 180, x = Math.tan(B) / (Math.tan(A) + Math.tan(B)); return [[0, 0], [1, 0], [x, x * Math.tan(A)]]; };
+
+/* ---------- Chapter 8 helpers: triangles, angles and circles drawn in math units (y up), scaled to fit ---------- */
+const DEG = Math.PI / 180;
+const ON = (c, r, a) => [c[0] + r * Math.cos(a * DEG), c[1] + r * Math.sin(a * DEG)];
+/* geo(o): o.circ [{c, r, cls}], o.segs [{a, b, cls}], o.arcs [{c, r, a0, a1, cls}] (degrees, counter-clockwise),
+   o.angs [{v, p, q, r, cls}] angle wedge at v from ray v→p to ray v→q, o.pts [{n, p, dx, dy, cls}],
+   o.labels [{p, t, cls}], o.keep extra points for the frame, o.W width in px */
+function geo(o) {
+  const all = [...(o.circ || []).flatMap(c => [[c.c[0] - c.r, c.c[1] - c.r], [c.c[0] + c.r, c.c[1] + c.r]]), ...(o.segs || []).flatMap(s => [s.a, s.b]),
+    ...(o.pts || []).map(p => p.p), ...(o.keep || [])];
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const W = o.W || 320, pad = 26, k = Math.min((W - 2 * pad) / (x1 - x0 || 1), (o.maxH || 300) / (y1 - y0 || 1));
+  const H = Math.round((y1 - y0) * k + 2 * pad), X = x => +(pad + (x - x0) * k + ((W - 2 * pad) - (x1 - x0) * k) / 2).toFixed(1), Y = y => +(H - pad - (y - y0) * k).toFixed(1);
+  let s = `<svg class="geo" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria || "شكل الدائرة"}">`;
+  (o.angs || []).forEach(g => {
+    const r = (g.r || 14) / k, a = Math.atan2(g.p[1] - g.v[1], g.p[0] - g.v[0]), b = Math.atan2(g.q[1] - g.v[1], g.q[0] - g.v[0]);
+    let d = b - a; while (d < 0) d += 2 * Math.PI; while (d > 2 * Math.PI) d -= 2 * Math.PI;
+    const P = [g.v[0] + r * Math.cos(a), g.v[1] + r * Math.sin(a)], Q = [g.v[0] + r * Math.cos(b), g.v[1] + r * Math.sin(b)];
+    s += `<path class="ang ${g.cls || ""}" d="M${X(g.v[0])} ${Y(g.v[1])}L${X(P[0])} ${Y(P[1])}A${r * k} ${r * k} 0 ${d > Math.PI ? 1 : 0} 0 ${X(Q[0])} ${Y(Q[1])}Z"/>`;
+  });
+  (o.circ || []).forEach(c => { s += `<circle class="ci ${c.cls || ""}" cx="${X(c.c[0])}" cy="${Y(c.c[1])}" r="${(c.r * k).toFixed(1)}"/>`; });
+  (o.arcs || []).forEach(a => {
+    const P = ON(a.c, a.r, a.a0), Q = ON(a.c, a.r, a.a1); let d = a.a1 - a.a0; while (d < 0) d += 360;
+    s += `<path class="arc ${a.cls || ""}" d="M${X(P[0])} ${Y(P[1])}A${a.r * k} ${a.r * k} 0 ${d > 180 ? 1 : 0} 0 ${X(Q[0])} ${Y(Q[1])}"/>`;
+  });
+  (o.polys || []).forEach(p => { s += `<path class="pa ${p.cls || ""}" d="${p.pts.map((q, i) => `${i ? "L" : "M"}${X(q[0])} ${Y(q[1])}`).join("")}${p.close ? "Z" : ""}"/>`; });
+  (o.segs || []).forEach(g => { s += `<line class="sg ${g.cls || ""}" x1="${X(g.a[0])}" y1="${Y(g.a[1])}" x2="${X(g.b[0])}" y2="${Y(g.b[1])}"/>`; });
+  (o.rts || []).forEach(q => { const v = [X(q.v[0]), Y(q.v[1])], u = [X(q.p[0]) - v[0], Y(q.p[1]) - v[1]], w = [X(q.q[0]) - v[0], Y(q.q[1]) - v[1]], z = 9,
+    nu = Math.hypot(...u) || 1, nw = Math.hypot(...w) || 1, A = [v[0] + u[0] / nu * z, v[1] + u[1] / nu * z], B = [v[0] + w[0] / nw * z, v[1] + w[1] / nw * z];
+    s += `<path class="rt" d="M${A[0].toFixed(1)} ${A[1].toFixed(1)}L${(A[0] + B[0] - v[0]).toFixed(1)} ${(A[1] + B[1] - v[1]).toFixed(1)}L${B[0].toFixed(1)} ${B[1].toFixed(1)}"/>`; });
+  (o.ticks || []).forEach(t => { const a = [X(t.a[0]), Y(t.a[1])], b = [X(t.b[0]), Y(t.b[1])], d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(...d) || 1, e = [d[0] / L, d[1] / L], nn = [-e[1], e[0]], c = t.n || 1;
+    for (let i = 0; i < c; i++) { const o2 = (i - (c - 1) / 2) * 4.5, m = [(a[0] + b[0]) / 2 + e[0] * o2, (a[1] + b[1]) / 2 + e[1] * o2];
+      s += `<line class="tk" x1="${(m[0] - nn[0] * 6).toFixed(1)}" y1="${(m[1] - nn[1] * 6).toFixed(1)}" x2="${(m[0] + nn[0] * 6).toFixed(1)}" y2="${(m[1] + nn[1] * 6).toFixed(1)}"/>`; } });
+  (o.pts || []).forEach(p => { if (!p.hide) s += `<circle class="pt ${p.cls || ""}" cx="${X(p.p[0])}" cy="${Y(p.p[1])}" r="${p.r || 3.2}"/>`; if (p.n) s += `<text class="pl ${p.cls || ""}" x="${X(p.p[0]) + (p.dx ?? 6)}" y="${Y(p.p[1]) + (p.dy ?? -6)}">${p.n}</text>`; });
+  (o.labels || []).forEach(l => { s += `<text class="gl ${l.cls || ""}" x="${X(l.p[0])}" y="${Y(l.p[1])}" text-anchor="${l.anc || "middle"}">${l.t}</text>`; });
+  return s + "</svg>";
+}
+/* a point label placed outward from the centre c: [name, point] */
+const OUT = (c, n, p, cls) => { const a = Math.atan2(p[1] - c[1], p[0] - c[0]); return { n, p, cls, dx: 13 * Math.cos(a) - 4, dy: -13 * Math.sin(a) + 4 }; };
+/* chips whose rows step through the work and whose figure is d.fig() */
+function gstation(k, S) {
+  const St = Stepper(`#${k}W`, `#${k}Prev`, `#${k}Next`);
+  pickChips($(`#${k}Pick`), S, d => d.name, d => { $(`#${k}G`).innerHTML = d.fig ? d.fig() : ""; St.set([...d.L.map(([m, n]) => W(m, n)), V(d.ok !== false, d.v)]); });
+}
+/* wheel(o): a circle of radius 1 at the origin with rays from the centre.
+   o.rays [{a, n, cls}] angle in degrees and an end label; o.angs [{a0, a1, t, cls}] a wedge from a0 to a1 (ccw) labelled t;
+   o.arcs [{a0, a1, cls, t}] a highlighted arc (ccw) with an optional label; o.c the centre's name; o.chords [[a0, a1, cls]] */
+function wheel(o) {
+  const C = [0, 0], segs = [], pts = [], angs = [], arcs = [], labels = [];
+  (o.rays || []).forEach(r => { const P = ON(C, 1, r.a); segs.push({ a: C, b: P, cls: r.cls || "" }); pts.push(r.n ? OUT(C, r.n, P) : { p: P }); });
+  (o.chords || []).forEach(([a0, a1, cls]) => segs.push({ a: ON(C, 1, a0), b: ON(C, 1, a1), cls: cls || "e1" }));
+  (o.angs || []).forEach(g => { angs.push({ v: C, p: ON(C, 1, g.a0), q: ON(C, 1, g.a1), r: g.r || 16, cls: g.cls || "" }); let m = g.a1 - g.a0; while (m < 0) m += 360; if (g.t) labels.push({ p: ON(C, g.lr || .4, g.a0 + m / 2), t: g.t, cls: g.tc || "c1" }); });
+  (o.arcs || []).forEach(a => { arcs.push({ c: C, r: 1, a0: a.a0, a1: a.a1, cls: a.cls || "" }); let m = a.a1 - a.a0; while (m < 0) m += 360; if (a.t) labels.push({ p: ON(C, 1.2, a.a0 + m / 2), t: a.t, cls: a.tc || "c3" }); });
+  (o.pts || []).forEach(p => pts.push(OUT(C, p.n, ON(C, 1, p.a))));
+  pts.push({ n: o.c || "", p: C, dx: o.cdx ?? -14, dy: o.cdy ?? 14 });
+  (o.ipts || []).forEach(p => pts.push(p));
+  /* inscribed angles: vertex v and ends p, q given as angles on the circle; the wedge is the angle under 180° */
+  (o.iangs || []).forEach(g => { const V = ON(C, 1, g.v); let P = ON(C, 1, g.p), Q = ON(C, 1, g.q);
+    let d = Math.atan2(Q[1] - V[1], Q[0] - V[0]) - Math.atan2(P[1] - V[1], P[0] - V[0]); while (d < 0) d += 2 * Math.PI; if (d > Math.PI) [P, Q] = [Q, P];
+    if (g.rt) { const u = [P[0] - V[0], P[1] - V[1]], w = [Q[0] - V[0], Q[1] - V[1]]; (o.rts = o.rts || []).push({ v: V, p: P, q: Q }); }
+    else angs.push({ v: V, p: P, q: Q, r: g.r || 18, cls: g.cls || "" });
+    if (g.t) { const nu = Math.hypot(P[0] - V[0], P[1] - V[1]), nw = Math.hypot(Q[0] - V[0], Q[1] - V[1]), b = [(P[0] - V[0]) / nu + (Q[0] - V[0]) / nw, (P[1] - V[1]) / nu + (Q[1] - V[1]) / nw], nb = Math.hypot(...b) || 1;
+      labels.push({ p: [V[0] + b[0] / nb * (g.lr || .34) + (g.dx || 0), V[1] + b[1] / nb * (g.lr || .34) - .05 + (g.dy || 0)], t: g.t, cls: g.tc || "c1" }); } });
+  (o.labels || []).forEach(l => labels.push(l));
+  const ticks = [...(o.ticks || [])];
+  (o.aticks || []).forEach(([g, n]) => { for (let i = 0; i < (n || 1); i++) { const h = g + (i - ((n || 1) - 1) / 2) * 3.2; ticks.push({ a: ON(C, 1, h - 1), b: ON(C, 1, h + 1) }); } });
+  return geo({ circ: [{ c: C, r: 1 }], segs: [...segs, ...(o.segs || [])], pts, angs, arcs, labels, rts: o.rts, ticks, keep: [[-1.3, -1.3], [1.3, 1.3]], aria: o.aria });
+}
+
+/* ---------- Chapter 8 (trigonometry) helpers ---------- */
+const sinD = d => Math.sin(d * DEG), cosD = d => Math.cos(d * DEG), tanD = d => Math.tan(d * DEG);
+const asinD = v => Math.asin(v) / DEG, acosD = v => Math.acos(v) / DEG, atanD = v => Math.atan(v) / DEG;
+const r1 = v => +(+v).toFixed(1), r2 = v => +(+v).toFixed(2), r3 = v => +(+v).toFixed(3), r4 = v => +(+v).toFixed(4);
+const nm = v => neg(r6(v));
+/* a label placed beside the segment a→b, pushed away from the point away by d (data units) */
+function side(a, b, away, t, cls, d) {
+  const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], u = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(...u) || 1;
+  let n = [-u[1] / L, u[0] / L]; if ((m[0] - away[0]) * n[0] + (m[1] - away[1]) * n[1] < 0) n = [-n[0], -n[1]];
+  const anc = n[0] < -.55 ? "end" : n[0] > .55 ? "start" : "middle";
+  return { p: [m[0] + n[0] * d, m[1] + n[1] * d - d * (anc === "middle" ? .25 : .15)], t, cls, anc };
+}
+/* a label inside the angle at v between rays v→p and v→q, at distance d */
+function bis(v, p, q, d, t, cls, cap = Infinity) {
+  const u = [p[0] - v[0], p[1] - v[1]], w = [q[0] - v[0], q[1] - v[1]], nu = Math.hypot(...u) || 1, nw = Math.hypot(...w) || 1;
+  const b = [u[0] / nu + w[0] / nw, u[1] / nu + w[1] / nw], nb = Math.hypot(...b) || 1;
+  const half = Math.acos(Math.max(-1, Math.min(1, (u[0] * w[0] + u[1] * w[1]) / nu / nw))) / 2, d0 = d; d = Math.min(cap, Math.max(d, Math.min(d * 4, d * .4 / Math.max(Math.sin(half), .01))));
+  return { p: [v[0] + b[0] / nb * d, v[1] + b[1] / nb * d - d0 * .12 * Math.min(1, Math.sin(half) * 4)], t, cls };
+}
+/* rtri(o): a right triangle, the angle θ at the bottom-left vertex, the right angle at the bottom-right.
+   o.w, o.h the legs as drawn; o.adj, o.opp, o.hyp side labels; o.th the label of the angle θ, o.thB the label at the top vertex;
+   o.names [bottom-left, top, bottom-right]; o.hl {adj, opp, hyp} segment classes; o.more {segs, labels, pts, polys} extra parts */
+function rtri(o) {
+  const LC = { e1: "c2", e2: "c1", e3: "c3" }, w = o.w, h = o.h, A = [0, 0], C = [w, 0], B = [w, h], k = Math.max(w, h), G = [w * 2 / 3, h / 3], hl = o.hl || {}, nm3 = o.names || [];
+  const more = o.more || {}, d = k * (o.ld || .09);
+  const labels = [];
+  if (o.adj) labels.push(side(A, C, G, o.adj, "v " + (LC[hl.adj] || ""), d));
+  if (o.opp) labels.push(side(C, B, G, o.opp, "v " + (LC[hl.opp] || ""), d * 1.25));
+  if (o.hyp) labels.push(side(A, B, G, o.hyp, "v " + (LC[hl.hyp] || ""), d));
+  if (o.th) labels.push(bis(A, C, B, Math.min(w, h) * .3 + k * .1, o.th, "v c1"));
+  if (o.thB) labels.push(bis(B, A, C, Math.min(w, h) * .3 + k * .1, o.thB, "v c2"));
+  const pts = [];
+  if (nm3[0]) pts.push({ n: nm3[0], p: A, dx: -16, dy: 14, hide: true });
+  if (nm3[1]) pts.push({ n: nm3[1], p: B, dx: 4, dy: -6, hide: true });
+  if (nm3[2]) pts.push({ n: nm3[2], p: C, dx: 6, dy: 15, hide: true });
+  return geo({
+    segs: [{ a: A, b: C, cls: hl.adj || "" }, { a: C, b: B, cls: hl.opp || "" }, { a: A, b: B, cls: hl.hyp || "" }, ...(more.segs || [])],
+    rts: [{ v: C, p: A, q: B }], polys: more.polys,
+    angs: [...(o.th !== undefined ? [{ v: A, p: C, q: B, r: 24 }] : []), ...(o.thB ? [{ v: B, p: A, q: C, r: 22, cls: "g2" }] : []), ...(more.angs || [])],
+    pts: [...pts, ...(more.pts || [])], labels: [...labels, ...(more.labels || [])],
+    keep: [[-k * .12, -k * .14], [w + k * .2, h + k * .06], ...(more.keep || [])], W: o.W, maxH: o.maxH || 230, aria: o.aria || "مثلث قائم الزاوية",
+  });
+}
+/* tri(o): a triangle from its sides a, b, c (a opposite A ...), drawn with A at the left and c along the bottom.
+   o.sa, o.sb, o.sc side labels; o.A, o.B, o.C angle labels; o.names [A, B, C]; o.hl {a, b, c, A, B, C} classes;
+   o.alt draws the height from C; o.more extra parts */
+function tri(o) {
+  const { a, b, c } = o, cA = (b * b + c * c - a * a) / (2 * b * c), sA = Math.sqrt(Math.max(0, 1 - cA * cA));
+  const A = [0, 0], B = [c, 0], C = [b * cA, b * sA], G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], k = Math.max(c, Math.abs(C[0]), Math.abs(C[0] - c), C[1]);
+  const hl = o.hl || {}, nm3 = o.names || ["A", "B", "C"], more = o.more || {}, d = k * .08, labels = [], angs = [], segs = [];
+  if (o.sa) labels.push(side(B, C, G, o.sa, "v " + ({ e1: "c2", e2: "c1", e3: "c3" }[hl.a] || ""), d));
+  if (o.sb) labels.push(side(A, C, G, o.sb, "v " + ({ e1: "c2", e2: "c1", e3: "c3" }[hl.b] || ""), d));
+  if (o.sc) labels.push(side(A, B, G, o.sc, "v " + ({ e1: "c2", e2: "c1", e3: "c3" }[hl.c] || ""), d));
+  [[A, B, C, "A"], [B, C, A, "B"], [C, A, B, "C"]].forEach(([v, p, q, n]) => {
+    if (o[n] === undefined) return;
+    let P = p, Q = q, dd = Math.atan2(q[1] - v[1], q[0] - v[0]) - Math.atan2(p[1] - v[1], p[0] - v[0]); while (dd < 0) dd += 2 * Math.PI; if (dd > Math.PI) [P, Q] = [q, p];
+    angs.push({ v, p: P, q: Q, r: 20, cls: hl[n] || "" });
+    const I = [(a * A[0] + b * B[0] + c * C[0]) / (a + b + c), (a * A[1] + b * B[1] + c * C[1]) / (a + b + c)];
+    const dI = Math.hypot(I[0] - v[0], I[1] - v[1]); if (o[n]) labels.push(bis(v, p, q, Math.min(k * .2, .72 * dI), o[n], "v " + (hl[n] === "g2" ? "c2" : "c1"), 1.1 * dI));
+  });
+  if (o.alt) { const F = [C[0], 0]; segs.push({ a: C, b: F, cls: "dash" }); if (F[0] < 0 || F[0] > c) segs.push({ a: F[0] < 0 ? F : B, b: F[0] < 0 ? A : F, cls: "dash" });
+    if (o.alt !== true) labels.push({ p: [C[0] + k * .06, C[1] / 2], t: o.alt, cls: "v c2" }); }
+  const pts = [[A, -14, 14], [B, 6, 14], [C, -4, -8]].map(([p, dx, dy], i) => ({ n: nm3[i], p, dx, dy, hide: true }));
+  return geo({ segs: [{ a: A, b: B, cls: hl.c || "" }, { a: B, b: C, cls: hl.a || "" }, { a: A, b: C, cls: hl.b || "" }, ...segs, ...(more.segs || [])],
+    angs: [...angs, ...(more.angs || [])], pts: [...pts, ...(more.pts || [])], labels: [...labels, ...(more.labels || [])], polys: more.polys,
+    keep: [[Math.min(0, C[0]) - k * .1, -k * .12], [Math.max(c, C[0]) + k * .1, C[1] + k * .1]], W: o.W, maxH: o.maxH || 220, aria: o.aria || "مثلث" });
+}
+/* std(o): an angle in standard position. o.t the angle in degrees (any size or sign); o.P the point's label; o.r the drawn radius (≤ 1);
+   o.ref shades the reference angle; o.unit draws the unit circle; o.proj draws cos and sin as segments; o.th the label of the angle;
+   o.co [x, y] text for the coordinates; o.ticks marks the axes at ±1 */
+function std(o) {
+  const t = o.t, m = ((t % 360) + 360) % 360, O = [0, 0], R = o.r ?? 1, P = ON(O, R, t), polys = [], segs = [], labels = [], angs = [], pts = [];
+  segs.push({ a: [-1.3, 0], b: [1.3, 0], cls: "axis" }, { a: [0, -1.3], b: [0, 1.3], cls: "axis" });
+  labels.push({ p: [1.36, -.05], t: "x", cls: "v" }, { p: [.07, 1.3], t: "y", cls: "v" });
+  if (o.unit) { polys.push({ pts: range(121).map(i => ON(O, 1, i * 3)), cls: "uc" }); }
+  if (o.ticks) labels.push({ p: [1.08, -.13], t: "1", cls: "sm" }, { p: [-1.1, -.13], t: "-1", cls: "sm" }, { p: [-.12, 1.03], t: "1", cls: "sm" }, { p: [-.14, -1.1], t: "-1", cls: "sm" });
+  /* the turning arc: a circle for |t| ≤ 360, a spiral beyond */
+  if (t) {
+    const n = Math.max(8, Math.ceil(Math.abs(t) / 4)), sgn = Math.sign(t), r0 = o.ar || .26, grow = Math.abs(t) > 360 ? .07 : 0;
+    const Q = range(n + 1).map(i => { const s = Math.abs(t) * i / n; return ON(O, r0 + grow * s / 360, sgn * s); });
+    polys.push({ pts: Q, cls: "turn" });
+    const E = Q[n], F = Q[n - 1], u = [E[0] - F[0], E[1] - F[1]], L = Math.hypot(...u) || 1, e = [u[0] / L, u[1] / L], nn = [-e[1], e[0]], z = .075;
+    polys.push({ pts: [[E[0] + e[0] * z * .6, E[1] + e[1] * z * .6], [E[0] - e[0] * z + nn[0] * z * .55, E[1] - e[1] * z + nn[1] * z * .55], [E[0] - e[0] * z - nn[0] * z * .55, E[1] - e[1] * z - nn[1] * z * .55]], cls: "head", close: true });
+    if (o.th) { const rEnd = r0 + grow * Math.abs(t) / 360, ad = g => { const x = Math.abs(g - m) % 360; return Math.min(x, 360 - x); };
+      const p = Math.abs(t) > 360 ? ON(O, rEnd + .27, [45, 135, 225, 315].sort((u, v) => ad(v) - ad(u))[0]) : Math.abs(t) < 70 ? ON(O, .74, t / 2) : ON(O, Math.max(.42, rEnd + .15), t / 2);
+      labels.push({ p, t: o.th, cls: "v c3" }); }
+  }
+  if (o.ref && m % 90 && m > 90) {
+    const q = Math.floor(m / 90), ax = q === 0 || q === 3 ? [1, 0] : [-1, 0], T = ON(O, 1, t);
+    angs.push(q === 0 || q === 2 ? { v: O, p: ax, q: T, r: 44, cls: "g2" } : { v: O, p: T, q: ax, r: 44, cls: "g2" });
+    if (o.ref !== true) labels.push({ p: ON(O, .62, q === 0 ? m / 2 : q === 1 ? (m + 180) / 2 : q === 2 ? (m + 180) / 2 : (m + 360) / 2), t: o.ref, cls: "v c2" });
+  }
+  if (o.proj) { segs.push({ a: O, b: [P[0], 0], cls: "e2" }, { a: [P[0], 0], b: P, cls: "e1" });
+    if (o.proj !== true) { labels.push({ p: [P[0] / 2, P[1] >= 0 ? -.13 : .07], t: o.proj[0], cls: "v c1" }, { p: [P[0] + (P[0] >= 0 ? .2 : -.2), P[1] / 2], t: o.proj[1], cls: "v c2" }); } }
+  if (!o.bare) segs.push({ a: O, b: ON(O, Math.max(R, 1.12), t), cls: "term" });
+  if (!o.bare) pts.push({ p: P, cls: "p3", n: o.P || "", dx: P[0] >= 0 ? 7 : -8, dy: P[1] >= 0 ? -7 : 16 });
+  if (o.co) labels.push({ p: [P[0] + (P[0] >= 0 ? .02 : -.02), P[1] + (P[1] >= 0 ? .16 : -.26)], t: o.co, cls: "co" });
+  return geo({ segs: [...segs, ...(o.segs || [])], polys: [...polys, ...(o.polys || [])], angs, pts: [...pts, ...(o.pts || [])], labels: [...labels, ...(o.labels || [])],
+    keep: [[-1.4, -1.35], [1.45, 1.35]], W: o.W, maxH: o.maxH || 280, aria: o.aria || "زاوية في الوضع القياسي" });
+}
+/* function names upright in math: sin, cos, tan, csc, sec, cot (and Sin, Cos, Tan for principal values) */
+const TRIG = s => s.replace(/(?<![a-zA-Z\\@])(Sin|Cos|Tan|sin|cos|tan|csc|sec|cot|lim|log|ln)(?![a-z])/g, m => m.replace(/./g, c => "\\" + c));
+{ const tex0 = tex; tex = s => tex0(TRIG(s)); }
+/* RAD(deg): a degree measure as radians in tex source, e.g. -30 → -@f{π}{6} */
+function RAD(deg) {
+  const g = gcd(Math.abs(deg), 180) || 180, sgn = deg < 0 ? "-" : "", n = Math.abs(deg / g), d = 180 / g;
+  if (!n) return "0"; const num = n === 1 ? "π" : `${n}π`; return d === 1 ? sgn + num : `${sgn}@f{${num}}{${d}}`;
+}
+/* EX(v): an exact value of a special angle as tex source (0, ±1/2, ±√2/2, ±√3/2, ±1, ±√3/3, ±√3, ±2, ±2√3/3, ±√2) */
+const EXV = [[0, "0"], [.5, "@f{1}{2}"], [Math.SQRT2 / 2, "@f{@s{2}}{2}"], [Math.sqrt(3) / 2, "@f{@s{3}}{2}"], [1, "1"], [Math.sqrt(3) / 3, "@f{@s{3}}{3}"], [Math.sqrt(3), "@s{3}"], [2, "2"], [2 / Math.sqrt(3), "@f{2@s{3}}{3}"], [Math.SQRT2, "@s{2}"]];
+function EX(v) {
+  if (!Number.isFinite(v) || Math.abs(v) > 1e6) return "@t{غير معرفة}";
+  const e = EXV.find(([a]) => Math.abs(Math.abs(v) - a) < 1e-9); return e ? (v < -1e-9 ? "-" : "") + e[1] : String(r4(v));
+}
+const TF = { sin: sinD, cos: cosD, tan: d => (MODD(d) % 180 === 90 ? Infinity : tanD(d)), csc: d => (MODD(d) % 180 === 0 ? Infinity : 1 / sinD(d)), sec: d => (MODD(d) % 180 === 90 ? Infinity : 1 / cosD(d)), cot: d => (MODD(d) % 180 === 0 ? Infinity : 1 / tanD(d)) };
+function MODD(t) { return ((t % 360) + 360) % 360; }
+/* a small table figure; rows are arrays, bad marks a row index in red */
+function itbl(head, rows, bad = -1) {
+  return `<table class="itbl"><thead><tr>${head.map(h => `<th>${T(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr class="${i === bad ? "bad" : ""}">${r.map(x => `<td>${T(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+/* ---------- 0. The satellite dish: every point is as far from the focus as from the directrix ---------- */
+const sq = v => v < 0 && v > -1e-9 ? 0 : Math.sqrt(v);
+const parH = (h, k, c, cls = "c1") => [1, -1].map(s => ({ f: x => k + s * sq(4 * c * (x - h)), from: c > 0 ? h : -1e9, to: c > 0 ? 1e9 : h, cls, n: 400 }));
+const parV = (h, k, c, cls = "c1") => ({ f: x => k + (x - h) ** 2 / (4 * c), cls, n: 300 });
+function hero() {
+  const c = +$("#hC").value, x = +$("#hX").value, y = x * x / (4 * c), PF = Math.hypot(x, y - c), PM = y + c;
+  $("#hCv").textContent = nm(c); $("#hXv").textContent = nm(x);
+  $("#hB").innerHTML = plot({ win: [-6.2, 6.2, -3, 7], step: 1, lab: 2, stepY: 1, labY: 2, W: 320, H: 258,
+    fns: [parV(0, 0, c), { f: () => -c, cls: "c3", dash: true }],
+    segs: [{ a: [x, y], b: [0, c], cls: "solid2" }, { a: [x, y], b: [x, -c], cls: "hl" }],
+    pts: [{ x: 0, y: c, cls: "c2", t: "F", dx: -16 }, { x, y, cls: "c1", t: "P", dx: x < 0 ? -18 : 8 }, { x, y: -c, cls: "c3", t: "M", dx: 6, dy: 16 }], aria: "القطع المكافئ والبؤرة والدليل" });
+  $("#hW").innerHTML = [W(`x^2 = 4cy = ${nm(4 * c)} y`, `الرأس $(0, 0)$، والبؤرة $(0, ${nm(c)})$، والدليل $y = - ${nm(c)}$`),
+    W(`PF = @s{${nm(x)}^2 + (${nm(r2(y))} - ${nm(c)})^2} ≈ ${r2(PF)}`, "بُعد P عن البؤرة"),
+    W(`PM = y + c = ${nm(r2(y))} + ${nm(c)} ≈ ${r2(PM)}`, "بُعد P عن الدليل"),
+    V(Math.abs(PF - PM) < 1e-9, "$PF = PM$ لكل نقطة على القطع، ولهذا ينعكس كل شعاع يوازي المحور نحو البؤرة حيث يوضع جهاز الاستقبال.")].join("");
+}
+["#hC", "#hX"].forEach(s => $(s).oninput = hero); hero();
+
+/* ---------- 1. Features and the solar mirror (examples 1 and 2) ---------- */
+gstation("a", [
+  { name: "مثال 1", fig: () => plot({ win: [-9, 7, -11, 2], step: 1, lab: 2, stepY: 1, labY: 2, W: 300, H: 244, fns: [...parH(2, -5, -3), { f: () => -5, cls: "c2", dash: true }],
+      segs: [{ a: [5, -11], b: [5, 2], cls: "hl" }, { a: [-1, 1], b: [-1, -11], cls: "solid2" }], pts: [{ x: 2, y: -5, cls: "c1", t: "V", dy: 16 }, { x: -1, y: -5, cls: "c3", t: "F", dx: -16, dy: 16 }], aria: "قطع مكافئ مفتوح إلى اليسار" }),
+    L: [["(y + 5)^2 = - 12 (x - 2)", "الحد التربيعي y: مفتوح أفقيًا"], ["h = 2 ,\\ k = - 5 ,\\ 4c = - 12 ⇒ c = - 3", "c سالبة: مفتوح إلى اليسار"], ["@t{الرأس } (2, - 5) ,\\ @t{البؤرة } (- 1, - 5)", "(h + c, k)"], ["@t{الدليل } x = 5 ,\\ @t{المحور } y = - 5", "x = h − c"], ["@t{طول الوتر البؤري } |4c| = 12", ""]], v: "مفتوح إلى اليسار، والوتر البؤري 12." },
+  { name: "تحقق 1A", L: [["(x - 4)^2 = 8 (y + 3)", "الحد التربيعي x: مفتوح رأسيًا"], ["4c = 8 ⇒ c = 2", "مفتوح إلى أعلى"], ["@t{الرأس } (4, - 3) ,\\ @t{البؤرة } (4, - 1)", "(h, k + c)"], ["@t{الدليل } y = - 5 ,\\ @t{المحور } x = 4 ,\\ |4c| = 8", ""]], v: "مفتوح إلى أعلى، والبؤرة $(4, - 1)$." },
+  { name: "مثال 2", L: [["x^2 = 3.04 y", "مرآة المجمّع الشمسي بالأمتار"], ["4c = 3.04 ⇒ c = 0.76", "مفتوح إلى أعلى"], ["@t{البؤرة } (0, 0.76)", "يوضع عندها المستقبل الخطي"]], v: "المستقبل على بعد $0.76$ م فوق الرأس." },
+]);
+
+/* ---------- 2. Standard form and writing the equation (examples 3 and 4) ---------- */
+gstation("b", [
+  { name: "مثال 3", fig: () => plot({ win: [-2, 14, -2, 20], step: 1, lab: 2, stepY: 2, labY: 4, W: 300, H: 230, fns: [parV(6, 15, -1), { f: () => 16, cls: "c3", dash: true }], pts: [{ x: 6, y: 15, cls: "c1", t: "V", dx: 8, dy: -10 }, { x: 6, y: 14, cls: "c3", t: "F", dx: 8, dy: 14 }], aria: "قطع مكافئ مفتوح إلى أسفل" }),
+    L: [["y = - @f{1}{4} x^2 + 3x + 6", "نكمل المربع"], ["y = - @f{1}{4} (x^2 - 12x + 36) + 9 + 6", ""], ["(x - 6)^2 = - 4 (y - 15)", "الصورة القياسية"], ["c = - 1 :\\ @t{الرأس } (6, 15) ,\\ @t{البؤرة } (6, 14) ,\\ @t{الدليل } y = 16", "مفتوح إلى أسفل"]], v: "$(x - 6)^2 = - 4 (y - 15)$، والوتر البؤري $4$." },
+  { name: "مثال 4a و 4b", L: [["@t{البؤرة } (3, - 4) ,\\ @t{الرأس } (1, - 4)", "الإحداثي y مشترك: مفتوح أفقيًا"], ["c = 3 - 1 = 2 ⇒ (y + 4)^2 = 8 (x - 1)", "إلى اليمين"], ["@t{الرأس } (- 2, 4) ,\\ @t{الدليل } y = 1", "الدليل تحت الرأس: إلى أعلى"], ["c = 4 - 1 = 3 ⇒ (x + 2)^2 = 12 (y - 4)", ""]], v: "$(y + 4)^2 = 8 (x - 1)$ و $(x + 2)^2 = 12 (y - 4)$." },
+  { name: "مثال 4c", fig: () => plot({ win: [-6, 6, -4, 7], step: 1, lab: 2, stepY: 1, labY: 2, W: 300, H: 260, fns: parH(4, 1, -2), pts: [{ x: 4, y: 1, cls: "c1", t: "V", dy: 16 }, { x: 2, y: 1, cls: "c3", t: "F", dx: -16, dy: 16 }, { x: 2, y: 5, cls: "c2", t: "(2, 5)", dx: 8 }], aria: "قطع مكافئ يمر بالنقطة 2 و 5" }),
+    L: [["@t{البؤرة } (2, 1) ,\\ @t{مفتوح إلى اليسار ويمر بـ } (2, 5)", ""], ["(5 - 1)^2 = 4c [2 - (2 - c)] ⇒ 16 = 4c^2", "الرأس (2 − c, 1)"], ["c = - 2", "سالبة لأنه مفتوح إلى اليسار"], ["(y - 1)^2 = - 8 (x - 4)", "الرأس (4, 1)"]], v: "$(y - 1)^2 = - 8 (x - 4)$." },
+]);
+
+/* ---------- 3. Tangent lines (example 5) ---------- */
+gstation("c", [
+  { name: "مثال 5", fig: () => plot({ win: [-2, 9, -4, 4], step: 1, lab: 2, stepY: 1, labY: 2, W: 300, H: 218, fns: [...parH(3, 0, 0.25), { f: x => x / 4 + 1 / 4, cls: "c2" }], segs: [{ a: [3.25, 0], b: [7, 2], cls: "hl" }], pts: [{ x: 7, y: 2, cls: "c1", t: "P", dx: 8 }, { x: 3.25, y: 0, cls: "c3", t: "F", dx: 4, dy: 16 }, { x: -1, y: 0, cls: "c2", t: "A", dx: -4, dy: 16 }], aria: "مماس القطع المكافئ" }),
+    L: [["x = y^2 + 3 :\\ (y - 0)^2 = 1 (x - 3)", "مماس عند P(7, 2)"], ["c = 0.25 ⇒ F (3.25, 0)", ""], ["d = FP = @s{3.75^2 + 2^2} = 4.25", "المثلث FPA متطابق الضلعين"], ["A = (3.25 - 4.25, 0) = (- 1, 0)", "على محور التماثل"], ["m = @f{2 - 0}{7 + 1} = @f{1}{4} ⇒ y = @f{1}{4} x + @f{1}{4}", "المماس يمر بـ A و P"]], v: "معادلة المماس $y = @f{1}{4} x + @f{1}{4}$." },
+  { name: "تحقق 5A", L: [["y = 4x^2 + 4 ,\\ P (- 1, 8)", ""], ["x^2 = @f{1}{4} (y - 4) ⇒ c = @f{1}{16}", "البؤرة $(0, @f{65}{16})$"], ["d = @s{1 + (8 - @f{65}{16})^2} = @f{65}{16}", ""], ["A = (0, 0) ⇒ m = - 8", ""], ["y = - 8x", ""]], v: "المماس $y = - 8x$." },
+  { name: "خصائص", L: [["(y - k)^2 = 4c (x - h)", "أفقي: إلى اليمين إذا c > 0"], ["(x - h)^2 = 4c (y - k)", "رأسي: إلى أعلى إذا c > 0"], ["@t{الوتر البؤري } = |4c|", "يمر بالبؤرة ويعامد المحور"]], v: "إشارة $c$ تحدد اتجاه الفتحة." },
+]);
+
+/* ---------- 4. Dish game ---------- */
+const PQ = [[2, -5, -3, "y"], [4, -3, 2, "x"], [-1, 2, 1, "y"], [0, 3, -2, "x"], [3, 0, 0.5, "y"], [-2, -1, -1, "x"], [1, 4, 3, "y"]];
+const pq = (h, k, c, sq) => sq === "y" ? `(y ${k < 0 ? "+ " + -k : "- " + k})^2 = ${nm(4 * c)} (x ${h < 0 ? "+ " + -h : "- " + h})` : `(x ${h < 0 ? "+ " + -h : "- " + h})^2 = ${nm(4 * c)} (y ${k < 0 ? "+ " + -k : "- " + k})`;
+const tidy = s => s.replace(/\(y - 0\)/g, "y").replace(/\(x - 0\)/g, "x").replace(/ - 0\)/g, ")");
+Game({
+  word: "الإشارة", end: "إشاراتك", win: "📡 إشارة واضحة!",
+  make(n) {
+    const kind = n % 4, [h, k, c, s] = PQ[rnd(0, PQ.length - 1)], eq = tidy(pq(h, k, c, s));
+    if (kind === 0) {
+      const dir = s === "y" ? (c > 0 ? "إلى اليمين" : "إلى اليسار") : (c > 0 ? "إلى أعلى" : "إلى أسفل");
+      return { ask: `القطع $${eq}$ مفتوح:`, ...mix(dir, ["إلى اليمين", "إلى اليسار", "إلى أعلى", "إلى أسفل"].filter(x => x !== dir)), why: `الحد التربيعي ${s === "y" ? "y فالفتحة أفقية" : "x فالفتحة رأسية"}، و $c = ${nm(c)}$.` };
+    }
+    if (kind === 1) {
+      const F = s === "y" ? `(${nm(h + c)}, ${nm(k)})` : `(${nm(h)}, ${nm(k + c)})`, Fw = s === "y" ? [`(${nm(h)}, ${nm(k + c)})`, `(${nm(h - c)}, ${nm(k)})`, `(${nm(h)}, ${nm(k)})`] : [`(${nm(h + c)}, ${nm(k)})`, `(${nm(h)}, ${nm(k - c)})`, `(${nm(h)}, ${nm(k)})`];
+      return { ask: `بؤرة القطع $${eq}$:`, ...mix(`$${F}$`, [...new Set(Fw)].filter(x => x !== F).map(x => `$${x}$`)), why: `$4c = ${nm(4 * c)}$ إذن $c = ${nm(c)}$، والبؤرة $${F}$.` };
+    }
+    if (kind === 2) {
+      const D = s === "y" ? `x = ${nm(h - c)}` : `y = ${nm(k - c)}`, Dw = s === "y" ? [`x = ${nm(h + c)}`, `y = ${nm(k - c)}`, `x = ${nm(h)}`] : [`y = ${nm(k + c)}`, `x = ${nm(h - c)}`, `y = ${nm(k)}`];
+      return { ask: `معادلة الدليل للقطع $${eq}$:`, ...mix(`$${D}$`, Dw.filter(x => x !== D).map(x => `$${x}$`)), why: `الدليل على بعد $|c|$ من الرأس في الجهة المقابلة للبؤرة: $${D}$.` };
+    }
+    const L = Math.abs(4 * c);
+    return { ask: `طول الوتر البؤري للقطع $${eq}$:`, ...mix(`${nm(L)}`, [nm(Math.abs(c)), nm(2 * Math.abs(c)), nm(8 * Math.abs(c))].filter(x => x !== nm(L))), why: `طول الوتر البؤري $|4c| = ${nm(L)}$.` };
+  },
+});
+
+/* ---------- 5. Quiz ---------- */
+Quiz([
+  { q: "بؤرة القطع $(y + 5)^2 = - 12 (x - 2)$:", ref: "مثال 1", opts: ["$(- 1, - 5)$", "$(5, - 5)$", "$(2, - 8)$", "$(2, - 2)$"], why: "$c = - 3$، والبؤرة $(h + c, k)$." },
+  { q: "المرآة $x^2 = 3.04 y$ (بالأمتار): المستقبل يقع فوق الرأس بمسافة:", ref: "مثال 2", opts: ["$0.76$ م", "$3.04$ م", "$1.52$ م", "$0.38$ م"], why: "$4c = 3.04$." },
+  { q: "الصورة القياسية لـ $y = - @f{1}{4} x^2 + 3x + 6$:", ref: "مثال 3", opts: ["$(x - 6)^2 = - 4 (y - 15)$", "$(x - 6)^2 = 4 (y - 15)$", "$(x + 6)^2 = - 4 (y - 15)$", "$(x - 6)^2 = - 4 (y + 15)$"], why: "بإكمال المربع." },
+  { q: "القطع الذي بؤرته $(3, - 4)$ ورأسه $(1, - 4)$:", ref: "مثال 4", opts: ["$(y + 4)^2 = 8 (x - 1)$", "$(y + 4)^2 = 4 (x - 1)$", "$(x - 1)^2 = 8 (y + 4)$", "$(y - 4)^2 = 8 (x + 1)$"], why: "$c = 2$ ومفتوح إلى اليمين." },
+  { q: "مماس $x = y^2 + 3$ عند $(7, 2)$:", ref: "مثال 5", opts: ["$y = @f{1}{4} x + @f{1}{4}$", "$y = 4x - 26$", "$y = @f{1}{2} x - @f{3}{2}$", "$y = - @f{1}{4} x + @f{15}{4}$"], why: "يمر بالنقطتين $(- 1, 0)$ و $(7, 2)$." },
+  { q: "طول الوتر البؤري للقطع $(x - 4)^2 = 8 (y + 3)$:", ref: "تحقق 1", opts: ["$8$", "$2$", "$4$", "$16$"], why: "$|4c| = 8$." },
+], "parabolas", "📡 إشارة واضحة!");
+</script>
+</body>
+</html>
