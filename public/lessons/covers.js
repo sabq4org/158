@@ -86,11 +86,18 @@
 .t-arch .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #9a3412 55%, #1f0b03); }
 .t-chain .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #155e75 55%, #04161c); }
 .t-camera .cover { background: radial-gradient(120% 120% at 85% 0%, #be123c, #9f1239 55%, #1f050b); }
+.t-cake .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #854d0e 55%, #1c1003); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  cake: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#854d0e"/>
+    <path d="M90 105A80 80 0 0 1 210 105Z" fill="#fde68a" stroke="#fef3c7" stroke-width="5"/>
+    <line x1="150" y1="105" x2="150" y2="42" stroke="#be185d" stroke-width="4"/>
+    <line x1="80" y1="105" x2="220" y2="105" stroke="#fff" stroke-width="5"/>
+  </svg>`,
   camera: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#9f1239"/>
     <circle cx="200" cy="75" r="42" fill="#fff1f2" stroke="#fecdd3" stroke-width="6"/>
