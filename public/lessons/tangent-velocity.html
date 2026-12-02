@@ -976,9 +976,9 @@ const lineSeg = (x0, y0, m, X0, X1) => ({ a: [X0, y0 + m * (X0 - x0)], b: [X1, y
 function hero() {
   const x = +$("#hX").value, h = HS[+$("#hH").value], y = x * x, x2 = x + h, y2 = x2 * x2, ms = (y2 - y) / h, mt = 2 * x;
   $("#hXv").textContent = x; $("#hHv").textContent = h;
-  const sec = lineSeg(x, y, ms, -3.5, 3.5), tan = lineSeg(x, y, mt, -3.5, 3.5);
-  $("#hB").innerHTML = plot({ win: [-3.5, 3.5, -2, 10], step: 1, lab: 1, stepY: 1, labY: 2, W: 300, H: 230, fns: [{ f: t => t * t }],
-    segs: [{ ...tan, cls: "tan" }, { ...sec, cls: "sec" }], pts: [{ x, y, cls: "c3", t: "P" }, { x: x2, y: Math.min(y2, 9.8), cls: "c2", t: "Q" }], aria: "القاطع يقترب من المماس" });
+  const sec = lineSeg(x, y, ms, -3.5, 4.5), tan = lineSeg(x, y, mt, -3.5, 4.5);
+  $("#hB").innerHTML = plot({ win: [-3.5, 4.5, -3, 17], step: 1, lab: 1, stepY: 2, labY: 4, W: 300, H: 260, fns: [{ f: t => t * t }],
+    segs: [{ ...tan, cls: "tan" }, { ...sec, cls: "sec" }], pts: [{ x, y, cls: "c3", t: "P" }, { x: x2, y: y2, cls: "c2", t: "Q" }], aria: "القاطع يقترب من المماس" });
   $("#hW").innerHTML = [W(`m_{PQ} = @f{f(${x} + h) - f(${x})}{h} = ${r4(ms)}`, `ميل القاطع عندما h = ${h}`),
     W(`m = lim_{h→0} (${r2(2 * x)} + h) = ${r2(mt)}`, "ميل المماس عند P"),
     V(true, h <= 0.01 ? "القاطع يكاد ينطبق على المماس: ميله يقترب من ميل المماس." : "قرّبي Q من P بتصغير h، وراقبي ميل القاطع.")].join("");

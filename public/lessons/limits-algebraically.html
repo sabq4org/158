@@ -1018,7 +1018,7 @@ gstation("c", [
 /* ---------- 4. Vision game ---------- */
 const sgn = v => (v < 0 ? "-" : "+");
 const term = (k, s) => (k === 0 ? "" : ` ${sgn(k)} ${Math.abs(k) === 1 && s ? "" : Math.abs(k)}${s}`);
-const numO = (ans, c) => { const out = []; for (const x of [...c, "غير موجودة", "0"]) if (x !== ans && !out.includes(x)) { out.push(x); if (out.length === 3) break; } return mix(ans, out); };
+const numO = (ans, c) => { const out = []; for (const x of [...c, "غير موجودة", "$0$"]) if (x !== ans && !out.includes(x)) { out.push(x); if (out.length === 3) break; } return mix(ans, out); };
 Game({
   word: "النظرة", end: "نظراتك", win: "🐱 رؤية حادة في الضوء والظلام!",
   make(n) {
