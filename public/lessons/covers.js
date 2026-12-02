@@ -72,11 +72,17 @@
 .t-carpark .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #164e63 55%, #04161c); }
 .t-parade .cover { background: radial-gradient(120% 120% at 85% 0%, #15803d, #14532d 55%, #04140a); }
 .t-windfarm .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #0c4a6e 55%, #03131f); }
+.t-beach .cover { background: radial-gradient(120% 120% at 85% 0%, #b45309, #78350f 55%, #1c0d02); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  beach: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#fde68a"/><path d="M0 0 H300 V30 Q 225 44 150 30 T 0 30 Z" fill="#38bdf8"/>
+    <g fill="#b45309"><ellipse cx="50" cy="70" rx="12" ry="7"/><ellipse cx="110" cy="100" rx="12" ry="7"/><ellipse cx="170" cy="70" rx="12" ry="7"/><ellipse cx="230" cy="100" rx="12" ry="7"/></g>
+    <line x1="0" y1="85" x2="300" y2="85" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5"/>
+  </svg>`,
   windfarm: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#bae6fd"/><rect y="128" width="300" height="22" fill="#86efac"/>
     <g stroke="#f8fafc" stroke-width="5" stroke-linecap="round"><line x1="150" y1="60" x2="150" y2="130"/></g>
