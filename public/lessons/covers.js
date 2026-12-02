@@ -101,11 +101,64 @@
 .t-waves .cover { background: radial-gradient(120% 120% at 85% 0%, #6366f1, #312e81 55%, #1e1b4b); }
 .t-books .cover { background: radial-gradient(120% 120% at 85% 0%, #0891b2, #164e63 55%, #083344); }
 .t-ferris .cover { background: radial-gradient(120% 120% at 85% 0%, #c026d3, #701a75 55%, #2e0531); }
+.t-meter .cover { background: radial-gradient(120% 120% at 85% 0%, #16a34a, #14532d 55%, #052e16); }
+.t-clinic .cover { background: radial-gradient(120% 120% at 85% 0%, #e11d48, #881337 55%, #3f0712); }
+.t-coupon .cover { background: radial-gradient(120% 120% at 85% 0%, #ea580c, #7c2d12 55%, #2a0f05); }
+.t-fishing .cover { background: radial-gradient(120% 120% at 85% 0%, #0d9488, #134e4a 55%, #042f2e); }
+.t-press .cover { background: radial-gradient(120% 120% at 85% 0%, #475569, #1e293b 55%, #0b1120); }
+.t-library .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #713f12 55%, #2b1806); }
+.t-tickets .cover { background: radial-gradient(120% 120% at 85% 0%, #9333ea, #581c87 55%, #200733); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  tickets: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#581c87"/>
+    <path d="M30 140L270 10" stroke="#d8b4fe" stroke-width="2" stroke-dasharray="6 5"/>
+    <g transform="rotate(-12 110 80)"><rect x="60" y="55" width="100" height="50" rx="8" fill="#fde68a"/><circle cx="60" cy="80" r="9" fill="#581c87"/><circle cx="160" cy="80" r="9" fill="#581c87"/><path d="M128 60L128 100" stroke="#581c87" stroke-width="2" stroke-dasharray="4 4"/></g>
+    <g transform="rotate(-62 200 70)"><rect x="150" y="45" width="100" height="50" rx="8" fill="#f0abfc"/><circle cx="150" cy="70" r="9" fill="#581c87"/><circle cx="250" cy="70" r="9" fill="#581c87"/></g>
+  </svg>`,
+  library: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#713f12"/>
+    <g fill="#2b1806"><rect x="0" y="62" width="300" height="8"/><rect x="0" y="132" width="300" height="8"/></g>
+    <g><rect x="30" y="20" width="14" height="42" fill="#fde68a"/><rect x="46" y="26" width="12" height="36" fill="#15803d"/><rect x="60" y="18" width="16" height="44" fill="#1d4ed8"/><rect x="78" y="28" width="12" height="34" fill="#be123c"/><rect x="200" y="90" width="14" height="42" fill="#fde68a"/><rect x="216" y="96" width="12" height="36" fill="#1d4ed8"/><rect x="230" y="88" width="16" height="44" fill="#15803d"/></g>
+    <g fill="none" stroke="#fde68a" stroke-width="4"><circle cx="150" cy="95" r="18"/><circle cx="110" cy="95" r="18"/></g>
+  </svg>`,
+  press: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1e293b"/>
+    <path d="M40 30Q90 140 140 30" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 5"/>
+    <path d="M150 50Q190 140 230 50" fill="none" stroke="#fbbf24" stroke-width="5"/>
+    <path d="M140 80L165 80M158 73L166 80L158 87" stroke="#fbbf24" stroke-width="3" fill="none"/>
+    <rect x="0" y="128" width="300" height="10" fill="#334155"/><g fill="#fbbf24"><circle cx="30" cy="133" r="4"/><circle cx="110" cy="133" r="4"/><circle cx="190" cy="133" r="4"/><circle cx="270" cy="133" r="4"/></g>
+  </svg>`,
+  fishing: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#134e4a"/>
+    <path d="M0 110Q40 100 75 110T150 110T225 110T300 110L300 150L0 150Z" fill="#042f2e"/>
+    <path d="M20 95L60 70L100 45L130 40L160 60L190 75L220 75L250 55L280 62" fill="none" stroke="#fde68a" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="130" cy="40" r="7" fill="#fde68a"/>
+    <path d="M195 120Q215 108 235 120Q215 132 195 120ZM235 120L248 112L248 128Z" fill="#5eead4"/>
+  </svg>`,
+  coupon: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#7c2d12"/>
+    <g fill="none" stroke="#fde68a" stroke-width="5" stroke-linecap="round"><path d="M30 120L90 120M90 95L150 95M150 70L210 70M210 40L270 40"/></g>
+    <g fill="#fde68a"><circle cx="30" cy="120" r="6"/><circle cx="90" cy="95" r="6"/><circle cx="150" cy="70" r="6"/><circle cx="210" cy="40" r="6"/></g>
+    <g fill="#7c2d12" stroke="#fde68a" stroke-width="3"><circle cx="90" cy="120" r="5"/><circle cx="150" cy="95" r="5"/><circle cx="210" cy="70" r="5"/></g>
+  </svg>`,
+  clinic: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#881337"/>
+    <path d="M0 90L90 90L105 60L120 120L140 30L158 105L172 90L300 90" fill="none" stroke="#fecdd3" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#fff"><rect x="224" y="20" width="44" height="14" rx="3"/><rect x="239" y="5" width="14" height="44" rx="3"/></g>
+  </svg>`,
+  meter: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#14532d"/>
+    <rect x="95" y="22" width="110" height="106" rx="14" fill="#052e16" stroke="#86efac" stroke-width="3"/>
+    <rect x="110" y="38" width="80" height="26" rx="4" fill="#dcfce7"/>
+    <g fill="#14532d" font-family="monospace" font-size="18" font-weight="700"><text x="116" y="57">04250</text></g>
+    <path d="M150 112L150 86M150 86A26 26 0 0 1 176 112" fill="none" stroke="#fde047" stroke-width="3"/>
+    <path d="M150 112L168 94" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+    <path d="M40 120L60 90L52 90L70 60" fill="none" stroke="#fde047" stroke-width="5" stroke-linejoin="round"/>
+  </svg>`,
   ferris: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#701a75"/>
     <g stroke="#f5d0fe" stroke-width="2" fill="none"><circle cx="150" cy="68" r="52"/><path d="M150 16L150 120M98 68L202 68M113 31L187 105M187 31L113 105"/></g>
