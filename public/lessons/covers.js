@@ -88,11 +88,44 @@
 .t-camera .cover { background: radial-gradient(120% 120% at 85% 0%, #be123c, #9f1239 55%, #1f050b); }
 .t-cake .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #854d0e 55%, #1c1003); }
 .t-tower .cover { background: radial-gradient(120% 120% at 85% 0%, #4338ca, #3730a3 55%, #0c0a24); }
+.t-tailor .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
+.t-photo .cover { background: radial-gradient(120% 120% at 85% 0%, #7e22ce, #581c87 55%, #1e0a2e); }
+.t-spinner .cover { background: radial-gradient(120% 120% at 85% 0%, #be123c, #881337 55%, #2a0610); }
+.t-slips .cover { background: radial-gradient(120% 120% at 85% 0%, #1d4ed8, #1e3a8a 55%, #0a1230); }
+.t-camels .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #7c2d12 55%, #1f0a03); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  camels: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#7c2d12"/>
+    <path d="M0 125Q75 105 150 125T300 120L300 150L0 150Z" fill="#fed7aa" opacity=".35"/>
+    <g fill="none" stroke-width="5"><circle cx="125" cy="75" r="45" stroke="#fed7aa"/><circle cx="180" cy="75" r="45" stroke="#fdba74"/></g>
+    <path d="M140 95Q150 70 165 95Q170 80 182 82L190 70L196 74L188 88L186 105M146 100L144 118M178 100L180 118" stroke="#1f0a03" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  slips: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1e3a8a"/>
+    <path d="M95 40Q85 135 150 135Q215 135 205 40" fill="rgba(255,255,255,.1)" stroke="#bfdbfe" stroke-width="3"/><path d="M88 40L212 40" stroke="#bfdbfe" stroke-width="4" stroke-linecap="round"/>
+    <g stroke="#0a1230" stroke-width="1.5"><rect x="110" y="60" width="34" height="20" rx="4" fill="#3b82f6"/><rect x="152" y="60" width="34" height="20" rx="4" fill="#facc15"/><rect x="110" y="88" width="34" height="20" rx="4" fill="#facc15"/><rect x="152" y="88" width="34" height="20" rx="4" fill="#facc15"/><rect x="225" y="25" width="34" height="20" rx="4" fill="#3b82f6" transform="rotate(20 242 35)"/></g>
+  </svg>`,
+  spinner: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#881337"/>
+    <circle cx="150" cy="78" r="58" fill="#facc15"/><path d="M150 78L150 20A58 58 0 0 1 208 78Z" fill="#a855f7"/><path d="M150 78L208 78A58 58 0 0 1 150 136Z" fill="#3b82f6"/><path d="M150 78L150 136A58 58 0 0 1 100 107Z" fill="#22c55e"/>
+    <path d="M150 78L182 40" stroke="#111827" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="78" r="8" fill="#111827"/>
+  </svg>`,
+  photo: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#581c87"/>
+    <rect x="95" y="40" width="110" height="75" rx="12" fill="#1e0a2e" stroke="#e9d5ff" stroke-width="3"/><circle cx="150" cy="78" r="24" fill="#7e22ce" stroke="#e9d5ff" stroke-width="3"/><circle cx="150" cy="78" r="10" fill="#e9d5ff"/><rect x="115" y="30" width="30" height="12" rx="3" fill="#e9d5ff"/>
+    <g fill="#d8b4fe"><circle cx="40" cy="70" r="10"/><circle cx="250" cy="70" r="10"/><circle cx="270" cy="105" r="10"/><circle cx="25" cy="105" r="10"/></g>
+  </svg>`,
+  tailor: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#134e4a"/>
+    <path d="M150 30L180 40L215 60L200 80L185 72L185 135L115 135L115 72L100 80L85 60L120 40Z" fill="#f8fafc" stroke="#99f6e4" stroke-width="3"/>
+    <path d="M150 30L150 135" stroke="#99f6e4" stroke-width="2" stroke-dasharray="5 5"/>
+    <g fill="#5eead4"><circle cx="40" cy="40" r="6"/><circle cx="40" cy="75" r="6"/><circle cx="40" cy="110" r="6"/></g>
+    <path d="M40 40L70 75M40 75L70 75M40 110L70 75" stroke="#99f6e4" stroke-width="2"/>
+  </svg>`,
   tower: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#3730a3"/>
     <g fill="none" stroke="#c7d2fe" stroke-width="3"><circle cx="150" cy="80" r="25"/><circle cx="150" cy="80" r="45" opacity=".7"/><circle cx="150" cy="80" r="65" opacity=".4"/></g>
