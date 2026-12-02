@@ -87,11 +87,17 @@
 .t-chain .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #155e75 55%, #04161c); }
 .t-camera .cover { background: radial-gradient(120% 120% at 85% 0%, #be123c, #9f1239 55%, #1f050b); }
 .t-cake .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #854d0e 55%, #1c1003); }
+.t-tower .cover { background: radial-gradient(120% 120% at 85% 0%, #4338ca, #3730a3 55%, #0c0a24); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  tower: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#3730a3"/>
+    <g fill="none" stroke="#c7d2fe" stroke-width="3"><circle cx="150" cy="80" r="25"/><circle cx="150" cy="80" r="45" opacity=".7"/><circle cx="150" cy="80" r="65" opacity=".4"/></g>
+    <path d="M150 80L138 140M150 80L162 140M142 120L158 120" stroke="#fde68a" stroke-width="4"/>
+  </svg>`,
   cake: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#854d0e"/>
     <path d="M90 105A80 80 0 0 1 210 105Z" fill="#fde68a" stroke="#fef3c7" stroke-width="5"/>
