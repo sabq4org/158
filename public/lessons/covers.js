@@ -61,11 +61,30 @@
 .t-clock .cover { background: radial-gradient(120% 120% at 85% 0%, #92400e, #78350f 55%, #2a1306); }
 .t-blocks .cover { background: radial-gradient(120% 120% at 85% 0%, #4338ca, #312e81 55%, #110f33); }
 .t-golden .cover { background: radial-gradient(120% 120% at 85% 0%, #047857, #064e3b 55%, #021c15); }
+.t-studio .cover { background: radial-gradient(120% 120% at 85% 0%, #7e22ce, #581c87 55%, #1e0a30); }
+.t-park .cover { background: radial-gradient(120% 120% at 85% 0%, #ea580c, #9a3412 55%, #2a0f05); }
+.t-oasis .cover { background: radial-gradient(120% 120% at 85% 0%, #15803d, #14532d 55%, #05160b); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  oasis: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="120" fill="#bbf7d0"/><rect y="120" width="300" height="30" fill="#fcd9a0"/>
+    <rect x="30" y="56" width="56" height="48" rx="7" fill="#334155"/><circle cx="86" cy="80" r="9" fill="#93c5fd"/>
+    <line x1="230" y1="122" x2="230" y2="36" stroke="#78350f" stroke-width="7"/>
+    <g stroke="#15803d" stroke-width="5" fill="none" stroke-linecap="round"><path d="M230 36 q-30 4 -40 26 M230 36 q30 4 40 26 M230 36 q-16 -12 -34 -4 M230 36 q16 -12 34 -4"/></g>
+    <g stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"><line x1="230" y1="36" x2="40" y2="98"/><line x1="230" y1="122" x2="40" y2="66"/></g>
+  </svg>`,
+  park: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="245" cy="38" r="16" fill="#fed7aa"/><rect x="0" y="118" width="300" height="32" fill="#9a3412"/>
+    <g stroke="#fdba74" stroke-width="3" fill="none"><path d="M40 118 V40 M56 118 V40"/><path d="M48 40 C 90 30, 100 110, 150 100 S 210 60, 260 118"/></g>
+    <polygon points="48,40 48,118 170,118" fill="rgba(0,0,0,.25)"/><line x1="210" y1="118" x2="210" y2="98" stroke="#fff" stroke-width="3"/><polygon points="210,98 210,118 228,118" fill="rgba(0,0,0,.25)"/>
+  </svg>`,
+  studio: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="0" y="22" width="300" height="106" fill="#18181b"/><g fill="#f5f5f4"><rect x="8" y="28" width="10" height="7" rx="2"/><rect x="8" y="115" width="10" height="7" rx="2"/><rect x="30" y="28" width="10" height="7" rx="2"/><rect x="30" y="115" width="10" height="7" rx="2"/><rect x="52" y="28" width="10" height="7" rx="2"/><rect x="52" y="115" width="10" height="7" rx="2"/><rect x="74" y="28" width="10" height="7" rx="2"/><rect x="74" y="115" width="10" height="7" rx="2"/><rect x="96" y="28" width="10" height="7" rx="2"/><rect x="96" y="115" width="10" height="7" rx="2"/><rect x="118" y="28" width="10" height="7" rx="2"/><rect x="118" y="115" width="10" height="7" rx="2"/><rect x="140" y="28" width="10" height="7" rx="2"/><rect x="140" y="115" width="10" height="7" rx="2"/><rect x="162" y="28" width="10" height="7" rx="2"/><rect x="162" y="115" width="10" height="7" rx="2"/><rect x="184" y="28" width="10" height="7" rx="2"/><rect x="184" y="115" width="10" height="7" rx="2"/><rect x="206" y="28" width="10" height="7" rx="2"/><rect x="206" y="115" width="10" height="7" rx="2"/><rect x="228" y="28" width="10" height="7" rx="2"/><rect x="228" y="115" width="10" height="7" rx="2"/><rect x="250" y="28" width="10" height="7" rx="2"/><rect x="250" y="115" width="10" height="7" rx="2"/><rect x="272" y="28" width="10" height="7" rx="2"/><rect x="272" y="115" width="10" height="7" rx="2"/><rect x="294" y="28" width="10" height="7" rx="2"/><rect x="294" y="115" width="10" height="7" rx="2"/></g>
+    <rect x="30" y="44" width="80" height="64" fill="#bae6fd"/><ellipse cx="70" cy="80" rx="19" ry="17" fill="#fdba74"/><rect x="130" y="40" width="120" height="72" fill="#bae6fd"/><ellipse cx="190" cy="80" rx="29" ry="19" fill="#fdba74"/>
+  </svg>`,
   golden: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect x="40" y="20" width="178" height="110" fill="none" stroke="#fcd34d" stroke-width="4"/><rect x="40" y="20" width="110" height="110" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
     <rect x="150" y="20" width="68" height="68" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="176" y="88" width="42" height="42" fill="#fcd34d" stroke="#78350f" stroke-width="2"/>
