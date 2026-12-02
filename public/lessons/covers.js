@@ -74,11 +74,17 @@
 .t-windfarm .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #0c4a6e 55%, #03131f); }
 .t-beach .cover { background: radial-gradient(120% 120% at 85% 0%, #b45309, #78350f 55%, #1c0d02); }
 .t-mashrabiya .cover { background: radial-gradient(120% 120% at 85% 0%, #7e22ce, #4c1d95 55%, #13062a); }
+.t-darkroom .cover { background: radial-gradient(120% 120% at 85% 0%, #b91c1c, #7f1d1d 55%, #1a0505); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  darkroom: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#7f1d1d"/><circle cx="150" cy="18" r="9" fill="#facc15"/>
+    <g stroke="#fecaca" stroke-width="2" stroke-dasharray="6 4"><line x1="150" y1="18" x2="60" y2="135"/><line x1="150" y1="18" x2="240" y2="135"/></g>
+    <rect x="128" y="45" width="44" height="7" fill="#fca5a5"/><rect x="60" y="132" width="180" height="10" fill="#f8fafc"/>
+  </svg>`,
   mashrabiya: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#f3e8ff"/>
     <g fill="#7e22ce" opacity=".9"><polygon points="150,25 163,57 196,49 178,78 205,100 171,104 168,138 150,110 132,138 129,104 95,100 122,78 104,49 137,57"/></g>
