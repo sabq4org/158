@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رافعة الإطار</title>
+<meta name="description" content="درس تفاعلي: المتباينات في مثلثين، رياضيات 1، الدرس 4-6">
+<meta name="theme-color" content="#134e4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «رافعة الإطار»: lesson 4-6 told with a car jack. Two arms of fixed length on a hinge: the wider the opening, the longer
+   the opposite side (SAS inequality, the hinge theorem) and its converse. Stations: the jack, compare measures (example 1),
+   who is farther (example 2), the range of x (example 3), two-column proofs (examples 4 and 5), the jacks game, the quiz and the summary. */
+:root {
+  --bg: #eef4ef;
+  --panel: #ffffff;
+  --panel-2: #f2f7f3;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #d3e2d7;
+  --rail: #1d6b3c;
+  --rail-soft: #dcefe2;
+  --zone: rgba(31, 111, 120, .22);
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sub { font-size: .68em; vertical-align: -.32em; line-height: 0; font-style: normal; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: pitch lines along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#99f6e4, #99f6e4) 0 1px / 100% 2px no-repeat, linear-gradient(#99f6e4, #99f6e4) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #5fae78 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #fde68a; }
+.hero .sub { color: #99f6e4; font-weight: 600; }
+.hero .lead { color: #e3f3e8; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Matrices */
+.mxbox { direction: ltr; text-align: center; overflow-x: auto; padding: 4px 0; }
+.mxbox.pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mxbox .m.q { font-size: 26px; }
+.mx { display: inline-table; border-collapse: separate; border-spacing: 3px; direction: ltr; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.mx td.e { padding: 1px 9px; text-align: center; font-size: 1.12em; border-radius: 8px; min-width: 2em; white-space: nowrap; transition: background .2s, box-shadow .2s, opacity .2s; }
+.mx td.e .m { font-size: 1em; }
+.mx td.bl, .mx td.br { width: 7px; border: 2px solid currentColor; padding: 0; }
+.mx td.bl { border-right: 0; border-radius: 4px 0 0 4px; }
+.mx td.br { border-left: 0; border-radius: 0 4px 4px 0; }
+.mx th { font: 600 12.5px var(--font); color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.mx th.rl { text-align: left; padding-left: 8px; }
+.mx th.th-tap { cursor: pointer; color: var(--rail); text-decoration: underline dotted; }
+.mx th.th-tap:hover { color: var(--ink); }
+.mx.big td.e { font-size: 1.5em; padding: 4px 13px; }
+.mx.sm td.e { font-size: 1em; padding: 0 6px; min-width: 1.4em; }
+.mx.tap td.e { cursor: pointer; background: var(--panel-2); box-shadow: inset 0 -3px 0 var(--line); }
+.mx.tap td.e:hover { box-shadow: inset 0 0 0 2px var(--rail); }
+.mx td.e.r { background: var(--blue-soft); }
+.mx td.e.c { background: var(--red-soft); }
+.mx td.e.on { background: #fde68a; color: #1a1a1a; font-weight: 700; box-shadow: 0 0 0 2px #e0a800; }
+.mx td.e.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); font-weight: 700; }
+.mx td.e.no { background: var(--rose-soft); box-shadow: inset 0 0 0 2px var(--rose); }
+.mx td.e.dim { opacity: .35; }
+.cb { color: var(--blue); } .cr { color: var(--red); }
+.hero .stand { background: rgba(0, 0, 0, .18); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 12px; }
+.hero .cap { font-size: 12.5px; color: #99f6e4; text-align: center; }
+.hero .mx { color: #fff; }
+.hero .mx th { color: #99f6e4; }
+.hero .mx.tap td.e { background: rgba(255, 255, 255, .08); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.hero .mx td.e.r { background: rgba(127, 179, 238, .32); }
+.hero .mx td.e.c { background: rgba(255, 154, 102, .32); }
+.hero .mx td.e.on { background: #fde68a; color: #1a1a1a; }
+.hero .cb { color: #9cc8ff; } .hero .cr { color: #ffb08a; }
+.hero .ord { background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 10px 14px; }
+.big-ord { font-size: 30px; text-align: center; }
+.kind { display: inline-block; margin-top: 6px; background: #fde68a; color: #1a1a1a; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 14px; }
+.btn.sm { padding: 3px 12px; font-size: 14px; }
+.hero .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 15px; }
+.piece.done { border-color: var(--ok); }
+.chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.chip.x { opacity: .5; }
+.btn.bad { background: var(--rose-soft); border-color: var(--rose); }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.type { border: 1.5px solid var(--line); border-top: 5px solid var(--rail); border-radius: 14px; padding: 10px; background: var(--panel-2); text-align: center; }
+.type:nth-child(2) { border-top-color: var(--red); } .type:nth-child(3) { border-top-color: var(--blue); } .type:nth-child(4) { border-top-color: var(--plum); }
+.type h4 { margin: 0; font-size: 15px; } .type p { font-size: 13.5px; }
+.mini-h { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.cardsP { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.pc { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel-2); font-size: 14px; }
+.pc b { display: block; color: var(--rail); }
+.ftbl { border-collapse: collapse; margin: 8px auto 0; font-size: 14px; text-align: center; }
+.ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
+.ftbl th { background: var(--rail-soft); }
+.qq .mx { margin: 4px 0; }
+@media (max-width: 760px) {
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
+}
+
+.work { display: flex; flex-direction: column; gap: 8px; }
+.wl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; direction: ltr; padding: 6px 10px; border-radius: 12px; overflow-x: auto; }
+.wl small { direction: rtl; color: var(--rail); font-weight: 700; font-size: 13px; margin-left: auto; }
+.wl.rtl { direction: rtl; flex-wrap: nowrap; align-items: flex-start; }
+.wl.rtl small { margin-left: 0; min-width: 1.4em; height: 1.4em; display: inline-grid; place-items: center; border-radius: 50%; background: var(--rail); color: #fff; font-size: 12px; flex: none; }
+.wl.cur { background: var(--rail-soft); }
+.verdict { text-align: center; font-weight: 700; border-radius: 12px; padding: 8px 12px; }
+.verdict.yes { background: var(--ok-soft); color: var(--ok); } .verdict.no { background: var(--rose-soft); color: var(--rose); }
+.plot { width: 100%; max-width: 560px; display: block; margin: 0 auto; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel-2); }
+.plot text { font-family: "Times New Roman", serif; fill: currentColor; }
+.plot .lb { font-size: 16px; font-style: italic; font-weight: 700; }
+.plot .ax { font-family: inherit; font-size: 12px; opacity: .75; }
+.plot .gr { stroke: var(--line); }
+.plot .ln { stroke: currentColor; stroke-width: 2.2; fill: none; }
+.plot .ln.a { stroke: var(--rail); } .plot .ln.b { stroke: #f59e0b; } .plot .ln.dim { opacity: .3; stroke-dasharray: 5 5; }
+.plot .sh { fill: var(--rail-soft); stroke: currentColor; stroke-width: 2; }
+.plot .pt { fill: currentColor; }
+.plot .arc { fill: none; stroke-width: 2.5; } .plot .arc.a { stroke: var(--rail); } .plot .arc.b { stroke: #f59e0b; }
+.plot .tick line { stroke: var(--rose); stroke-width: 2.5; }
+.key { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 13px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 5px; vertical-align: -1px; }
+.conj { text-align: center; font-size: 17px; background: var(--panel-2); border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; }
+.hero .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.hero .chip.wrong { background: rgba(244, 63, 94, .3); }
+.hero .chip.right { background: rgba(16, 185, 129, .35); border-color: #34d399; }
+.tc table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
+.tc th { text-align: start; font-size: 13px; color: var(--rail); padding: 2px 10px; }
+.hero .tc th { color: #fde68a; }
+.tc td { padding: 6px 10px; background: var(--panel-2); border-block: 1.5px solid var(--line); font-size: 15px; }
+.tc td:first-child { border-inline-start: 1.5px solid var(--line); border-start-start-radius: 10px; border-end-start-radius: 10px; width: 55%; }
+.tc td:last-child { border-inline-end: 1.5px solid var(--line); border-start-end-radius: 10px; border-end-end-radius: 10px; }
+.hero .tc td { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .18); color: #fff; }
+.tc tr.cur td { border-color: var(--rail); background: var(--rail-soft); }
+.tc tr.cur td:last-child { font-weight: 700; color: var(--rail); }
+.tc .no { color: var(--muted); font-size: 13px; }
+.hero .tc .no { color: #fde68a; }
+.gp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 600px) { .gp { grid-template-columns: 1fr; } .tc td { font-size: 13.5px; padding: 6px 7px; } .tc td:first-child { width: auto; } .tc td:last-child { min-width: 7.5em; } }
+.gp > div { background: var(--rail-soft); border-radius: 12px; padding: 6px 12px; }
+.gp small { display: block; color: var(--rail); font-weight: 700; font-size: 12.5px; }
+.chip.shake { animation: shk .4s; }
+@keyframes shk { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* «رافعة الإطار» theme: a garage in teal, a hazard strip along the cards */
+:root { --rail: #0f766e; --rail-soft: #ccfbf1; --bg: #f5faf9; --panel-2: #f9fcfb; --line: #dcebe8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rail: #5eead4; --rail-soft: #042f2e; } }
+:root[data-theme="dark"] { --rail: #5eead4; --rail-soft: #042f2e; }
+.card::after { height: 8px; inset: auto 0 6px 0; opacity: .8; background: repeating-linear-gradient(45deg, #fbbf24 0 10px, #1c1917 10px 20px); }
+.hero::after { opacity: .9; }
+.rail { max-width: 470px; margin-inline: auto; } .rail.sm { max-width: 400px; }
+.qfig { max-width: 300px; margin: 6px auto 0; }
+.sl { display: grid; gap: 4px; max-width: 460px; margin-inline: auto; }
+.sl label { display: grid; grid-template-columns: 7.5em 1fr; align-items: center; gap: 8px; font-size: 15px; }
+.sl input { width: 100%; accent-color: #5eead4; }
+.m .co { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.plot.kt .floor { fill: #0b1f1e; } .plot.kt .tile { stroke: rgba(255, 255, 255, .06); stroke-width: 1; }
+.plot.kt .tri { fill: rgba(255, 255, 255, .05); stroke: #f1f5f9; stroke-width: 2.5; stroke-linejoin: round; }
+.plot.kt .seg { stroke: #e2e8f0; stroke-width: 2.4; } .plot.kt .seg.ask { stroke: #fde047; stroke-width: 3.6; }
+.plot.kt .pbl { stroke: #fbbf24; stroke-width: 2; stroke-dasharray: 7 5; }
+.plot.kt .abl { stroke: #5eead4; stroke-width: 2; stroke-dasharray: 7 5; }
+.plot.kt .rad { stroke: #fbbf24; stroke-width: 1.6; stroke-dasharray: 3 4; } .plot.kt .rad.in { stroke: #5eead4; stroke-dasharray: none; stroke-width: 1.8; }
+.plot.kt .circ { fill: rgba(251, 191, 36, .07); stroke: #fbbf24; stroke-width: 2; } .plot.kt .circ.in { fill: rgba(94, 234, 212, .12); stroke: #5eead4; }
+.plot.kt .rug { fill: #be123c; stroke: #fda4af; stroke-width: 2; opacity: .9; } .plot.kt .rug2 { fill: none; stroke: #fecdd3; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.plot.kt .table { fill: #92400e; stroke: #fcd34d; stroke-width: 2; }
+.plot.kt .rm { fill: none; stroke: #f1f5f9; stroke-width: 1.4; }
+.plot.kt .tk { stroke: #f472b6; stroke-width: 2.2; }
+.plot.kt .arc { fill: none; stroke: #f472b6; stroke-width: 2; }
+.plot.kt .dot { fill: #f1f5f9; } .plot.kt .ctr { fill: #f43f5e; stroke: #fff; stroke-width: 2; }
+.plot.kt .pt { fill: #f8fafc; font: italic 700 16px "Times New Roman", serif; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; direction: ltr; unicode-bidi: embed; }
+.plot.kt .vl { fill: #fde68a; font-size: 13px; font-weight: 700; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; direction: ltr; unicode-bidi: embed; }
+.plot.kt .vl.ask { fill: #fde047; font-size: 15px; }
+.plot.kt .dev rect { stroke: #0f172a; stroke-width: 2; } .plot.kt .sink rect { fill: #38bdf8; } .plot.kt .stove rect { fill: #f97316; } .plot.kt .fridge rect { fill: #e2e8f0; }
+.plot.kt .dvl { fill: #f8fafc; font-size: 13px; font-weight: 700; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; }
+
+.plot.kt .arm { stroke-width: 7; stroke-linecap: round; } .plot.kt .a0 { stroke: #94a3b8; } .plot.kt .a1 { stroke: #f472b6; } .plot.kt .a2 { stroke: #60a5fa; }
+.plot.kt .th { stroke-width: 3; stroke-dasharray: 7 5; } .plot.kt .th1 { stroke: #f9a8d4; } .plot.kt .th2 { stroke: #93c5fd; }
+.plot.kt .tri.j1 { fill: rgba(244, 114, 182, .12); stroke: none; } .plot.kt .tri.j2 { fill: rgba(96, 165, 250, .12); stroke: none; }
+.plot.kt .base { fill: #475569; }
+.plot.kt .arc.b { stroke: #60a5fa; } .plot.kt .arc.q { stroke: #fde68a; stroke-dasharray: 3 3; } .plot.kt .arc.ask { stroke: #fde047; stroke-width: 3; }
+.plot.kt .seg.q { stroke: #fde68a; stroke-dasharray: 6 4; }
+.plot.kt .vl.c1 { fill: #f9a8d4; } .plot.kt .vl.c2 { fill: #93c5fd; }
+.plot.kt .knot { fill: #fff; stroke: #14b8a6; stroke-width: 3; }
+.plot.kt .path { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .plot.kt .p1 { stroke: #f472b6; } .plot.kt .p2 { stroke: #60a5fa; }
+.plot.kt .ext { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 3 4; }
+.plot.kt .far { stroke-width: 2.2; stroke-dasharray: 6 5; } .plot.kt .f1 { stroke: #f9a8d4; } .plot.kt .f2 { stroke: #93c5fd; }
+.plot.kt .narw { stroke: #e2e8f0; stroke-width: 2; marker-end: none; }
+.sl { gap: 8px; }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>رافعة الإطار</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the car jack -->
+  <section class="card hero" id="s0" data-name="رافعة الإطار">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>رافعة <span>الإطار</span></h1>
+    <p class="sub">الدرس 4-6 · المتباينات في مثلثين · رياضيات 1 · الفصل الرابع</p>
+    <p class="lead">في رافعة الإطار ذراعان طولاهما ثابتان يجمعهما مفصل. كلما كبرت زاوية الفتح بينهما طال الضلع المقابل وارتفعت السيارة. حرّكي زاويتي الفتح وقارني الضلعين المقابلين.</p>
+    <div class="rail" id="hX" style="margin-top:8px"></div>
+    <div class="sl" style="margin-top:8px"><label><span>زاوية الفتح الأولى <bdi dir="ltr" style="color:#f472b6;font-weight:700">∠BAC</bdi></span><input type="range" id="hA" min="10" max="170" step="5" value="40" dir="ltr"></label><label><span>زاوية الفتح الثانية <bdi dir="ltr" style="color:#60a5fa;font-weight:700">∠DAC</bdi></span><input type="range" id="hB" min="10" max="170" step="5" value="75" dir="ltr"></label></div>
+    <p class="narr" id="hNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 1: compare measures -->
+  <section class="card" id="s1" data-name="قارني">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">النظريتان 4.12 و 4.13 · المثال 1</span><h2>متباينة SAS وعكسها</h2></div></div>
+    <p class="lead"><b>متباينة SAS:</b> إذا طابق ضلعان في مثلث ضلعين في مثلث آخر، وكانت الزاوية المحصورة في الأول أكبر، فالضلع الثالث في الأول أطول. <b>وعكسها (SSS):</b> إذا كان الضلع الثالث في الأول أطول، فالزاوية المحصورة فيه أكبر.</p>
+    <div class="chips" id="aPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="aFig" style="margin-top:10px"></div>
+    <p class="conj" id="aAsk" style="margin-top:6px"></p>
+    <div class="chips" id="aC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="aNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 2: who is farther -->
+  <section class="card" id="s2" data-name="الأبعد">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">المثال 2 · من واقع الحياة</span><h2>أيهما أبعد؟</h2></div></div>
+    <p class="lead">ينطلق اثنان من المكان نفسه، يقطع كلٌّ منهما المسافتين نفسيهما لكن ينعطف بزاوية مختلفة. الانعطاف الأصغر يترك زاوية محصورة أكبر بين المسارين، فيكون صاحبه أبعد.</p>
+    <div class="chips" id="bPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="bFig" style="margin-top:10px"></div>
+    <p class="conj" id="bAsk" style="margin-top:6px"></p>
+    <div class="chips" id="bC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="bNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3: range of x -->
+  <section class="card" id="s3" data-name="مدى x">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">المثال 3 · جبر</span><h2>مدى القيم الممكنة لـ <span class="m">x</span></h2></div></div>
+    <p class="lead">اكتبي متباينة من المقارنة بين المثلثين، ثم أضيفي حقيقة أخرى: قياس أي زاوية في المثلث بين <span class="m">0</span> و <span class="m">180</span>، وطول أي ضلع أكبر من <span class="m">0</span>.</p>
+    <div class="chips" id="dPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="dFig" style="margin-top:10px"></div>
+    <p class="conj" id="dAsk" style="margin-top:6px"></p>
+    <div class="chips" id="dC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="dNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 4: proofs -->
+  <section class="card" id="s4" data-name="البراهين">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">المثالان 4 و 5</span><h2>براهين بمتباينة SAS وعكسها</h2></div></div>
+    <p class="lead">اختاري مبرر كل سطر. انتبهي: إذا عرفنا الزاويتين واستنتجنا الضلعين فهي متباينة SAS، وإذا عرفنا الضلعين واستنتجنا الزاويتين فهو عكسها.</p>
+    <div class="chips" id="cPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="cFig" style="margin-top:10px"></div>
+    <div id="cAsk" style="margin-top:8px"></div>
+    <div class="chips" id="cC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="cNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 5: game -->
+  <section class="card" id="s5" data-name="الرافعات">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">تدرب وحل المسائل</span><h2>ثماني رافعات</h2></div></div>
+    <p class="lead">قارني الأضلاع والزوايا، وجدي مدى <span class="m">x</span>، واعرفي أيّ المتنزهتين أبعد.</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <p style="text-align:center;font-weight:700;margin-top:6px" id="gAsk"></p>
+      <div id="gM" style="margin-top:8px"></div>
+      <div class="chips" id="gC" style="justify-content:center;margin-top:10px"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">ابدئي.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>الرافعة التالية</button><button class="btn" id="gReset" type="button">من جديد</button></div>
+    </div>
+  </section>
+
+  <!-- 6: quiz -->
+  <section class="card" id="s6" data-name="الاختبار">
+    <div class="head"><span class="sign">6</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 7: summary -->
+  <section class="card" id="s7" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">آخر محطة</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>متباينة SAS</h3><p>ضلعان متطابقان وزاوية محصورة أكبر، فالضلع الثالث أطول. مثل الرافعة: الفتح الأكبر يرفع أعلى.</p></div>
+      <div class="plate"><h3>عكس متباينة SAS</h3><p>ضلعان متطابقان وضلع ثالث أطول، فالزاوية المحصورة المقابلة له أكبر.</p></div>
+      <div class="plate"><h3>مدى <span class="m">x</span></h3><p>متباينة من المقارنة، ومعها <span class="m">0 < m∠ < 180</span> للزوايا أو طول أكبر من <span class="m">0</span> للأضلاع.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, _x subscript, @f{a}{b} fraction, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+
+/* ---------- Matrices ----------
+   M(rows, o) draws a matrix as one table so the brackets always span the rows. Entries are numbers or tex strings.
+   o.cols: headings over the columns; o.rl: labels after the closing bracket (on the right, as in the book);
+   o.cls(i, j): extra classes for an entry; o.tap: entries are buttons-like cells; o.big: hero size. */
+const range = n => [...Array(n).keys()];
+const val = v => typeof v === "number" ? neg(String(v)) : tex(v);
+function M(rows, o = {}) {
+  const m = rows.length;
+  let h = `<table class="mx${o.big ? " big" : ""}${o.tap ? " tap" : ""}${o.sm ? " sm" : ""}">`;
+  if (o.cols) h += `<tr class="hd"><th></th>${o.cols.map((c, j) => `<th data-j="${j}" class="${o.tapHead ? "th-tap" : ""}">${c}</th>`).join("")}<th></th>${o.rl ? "<th></th>" : ""}</tr>`;
+  rows.forEach((r, i) => {
+    h += `<tr>${i === 0 ? `<td class="bl" rowspan="${m}"></td>` : ""}${r.map((v, j) => `<td class="e ${o.cls ? o.cls(i, j) : ""}" data-i="${i}" data-j="${j}"${o.tap ? ` tabindex="0" role="button" aria-label="الصف ${i + 1} العمود ${j + 1}"` : ""}>${val(v)}</td>`).join("")}${i === 0 ? `<td class="br" rowspan="${m}"></td>` : ""}${o.rl ? `<th class="rl${o.tapHead ? " th-tap" : ""}" data-i="${i}">${o.rl[i]}</th>` : ""}</tr>`;
+  });
+  return h + "</table>";
+}
+const sub = (L, i, j) => `${L.toLowerCase()}_{${i}${j}}`;
+const ordTx = (m, n) => `${m} × ${n}`;
+const cnt = (k, one, two, many) => k === 1 ? one : k === 2 ? two : `<b>${k}</b> ${many}`;
+function kinds(rows) {
+  const m = rows.length, n = rows[0].length, k = [];
+  if (m === 1) k.push("row");
+  if (n === 1) k.push("col");
+  if (m === n) k.push("sq");
+  if (rows.every(r => r.every(v => v === 0))) k.push("zero");
+  return k;
+}
+const KN = { row: "مصفوفة صف", col: "مصفوفة عمود", sq: "مصفوفة مربعة", zero: "مصفوفة صفرية" };
+function onCell(el, fn) {
+  el.addEventListener("click", e => { const td = e.target.closest("td.e"); if (td) fn(+td.dataset.i, +td.dataset.j, td); });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("td.e")) { e.preventDefault(); fn(+e.target.dataset.i, +e.target.dataset.j, e.target); } });
+}
+const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() => rnd(lo, hi)));
+
+/* ---------- Helpers ---------- */
+$$(".lead .m, .plate .m, h2 .m").forEach(m => { if (!m.children.length) m.outerHTML = tex(m.textContent); });
+const svgEl = (w, h, inner, cls = "plot kt") => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+const tag = ok => ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`;
+function pickOne(el, opts, onDone) {
+  let done = false;
+  el.innerHTML = opts.map((o, k) => `<button type="button" class="chip" data-k="${k}" data-ok="${!!o.ok}">${o.h}</button>`).join("");
+  el.onclick = e => {
+    const b = e.target.closest(".chip"); if (!b || done) return; done = true;
+    const k = +b.dataset.k, ok = opts[k].ok;
+    el.querySelectorAll(".chip").forEach(x => opts[+x.dataset.k].ok && x.classList.add("right"));
+    if (!ok) b.classList.add("wrong");
+    onDone(ok, k);
+  };
+}
+const f1 = v => Math.round(v * 10) / 10;
+const sv = s => String(s).replace(/-/g, "−");
+
+/* ---------- Plane geometry ---------- */
+const pa = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const pd = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const pk = (a, k) => [a[0] * k, a[1] * k];
+const pl = v => Math.hypot(v[0], v[1]);
+const pu = v => pk(v, 1 / (pl(v) || 1));
+const dd = (a, b) => pl(pd(a, b));
+const midp = (a, b) => pk(pa(a, b), .5);
+const pdot = (a, b) => a[0] * b[0] + a[1] * b[1];
+const pcr = (a, b) => a[0] * b[1] - a[1] * b[0];
+const proj = (P, A, B) => { const u = pu(pd(B, A)); return pa(A, pk(u, pdot(pd(P, A), u))); };
+function circum(A, B, C) {
+  const d = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1])), a2 = pdot(A, A), b2 = pdot(B, B), c2 = pdot(C, C);
+  return [(a2 * (B[1] - C[1]) + b2 * (C[1] - A[1]) + c2 * (A[1] - B[1])) / d, (a2 * (C[0] - B[0]) + b2 * (A[0] - C[0]) + c2 * (B[0] - A[0])) / d];
+}
+function incen(A, B, C) { const a = dd(B, C), b = dd(A, C), c = dd(A, B), s = a + b + c; return [(a * A[0] + b * B[0] + c * C[0]) / s, (a * A[1] + b * B[1] + c * C[1]) / s]; }
+const angAt = (P, Q, R) => Math.acos(Math.max(-1, Math.min(1, pdot(pu(pd(P, Q)), pu(pd(R, Q)))))) * 180 / Math.PI;
+
+/* ---------- SVG pieces ---------- */
+const ln = (a, b, cls) => `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" class="${cls}"/>`;
+const tx = (p, s, cls, an = "middle") => `<text x="${f1(p[0])}" y="${f1(p[1]) + 5}" class="${cls}" text-anchor="${an}">${s}</text>`;
+const dotAt = (p, cls = "dot", r = 3.5) => `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" class="${cls}"/>`;
+function rmk(F, u, w, s = 8) { const a = pa(F, pk(u, s)), b = pa(a, pk(w, s)), c = pa(F, pk(w, s)); return `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(b[0])} ${f1(b[1])} L${f1(c[0])} ${f1(c[1])}" class="rm"/>`; }
+function tick(a, b, n = 1) {
+  const m = midp(a, b), u = pu(pd(b, a)), w = [-u[1], u[0]];
+  return range(n).map(k => { const c = pa(m, pk(u, (k - (n - 1) / 2) * 5)); return ln(pa(c, pk(w, 6)), pa(c, pk(w, -6)), "tk"); }).join("");
+}
+function arcAt(V, u1, u2, r, cls = "arc") {
+  const p = pa(V, pk(u1, r)), q = pa(V, pk(u2, r)), sw = pcr(u1, u2) > 0 ? 1 : 0;
+  return `<path d="M${f1(p[0])} ${f1(p[1])} A${r} ${r} 0 0 ${sw} ${f1(q[0])} ${f1(q[1])}" class="${cls}"/>`;
+}
+const floor = (w, h) => `<rect width="${w}" height="${h}" rx="14" class="floor"/>` +
+  range(Math.ceil(w / 30)).map(k => `<line x1="${k * 30 + 15}" y1="0" x2="${k * 30 + 15}" y2="${h}" class="tile"/>`).join("") +
+  range(Math.ceil(h / 30)).map(k => `<line x1="0" y1="${k * 30 + 15}" x2="${w}" y2="${k * 30 + 15}" class="tile"/>`).join("");
+const askLab = (d, key, val, done) => d.ask === key ? (done ? d.al : "؟") : val;
+
+const polar = (V, r, deg) => [V[0] + r * Math.cos(deg * Math.PI / 180), V[1] - r * Math.sin(deg * Math.PI / 180)];
+const nn = v => String(f1(v));
+const cmpS = (x, y) => Math.abs(x - y) < 1e-9 ? "=" : x > y ? ">" : "<";
+/* The point P with |PA| = la·k and |PB| = lb·k, on the left of A→B when s = 1 (up for a rightward base). */
+function third(A, B, la, lb, s, k) {
+  const d = dd(A, B), u = pu(pd(B, A)), w = [u[1], -u[0]], a = la * k, b = lb * k, x = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(a * a - x * x, 0));
+  return pa(pa(A, pk(u, x)), pk(w, h * s));
+}
+
+/* A figure from a spec: named points, shaded triangles, segments, ticks, angle arcs with labels, side labels.
+   hl / hla are the segments and angles the question asks about; they turn yellow once answered. */
+function geo(sp, done) {
+  const P = sp.P, W = sp.W || 340, H = sp.H || 230, names = Object.keys(P);
+  let s = floor(W, H);
+  (sp.tris || []).forEach(t => { s += `<polygon points="${t.map(n => P[n].map(f1).join(",")).join(" ")}" class="tri"/>`; });
+  (sp.segs || []).forEach(([a, b]) => { s += ln(P[a], P[b], "seg"); });
+  (sp.hl || []).forEach(([a, b]) => { s += ln(P[a], P[b], done ? "seg ask" : "seg q"); });
+  (sp.ticks || []).forEach(([a, b, n]) => { s += tick(P[a], P[b], n); });
+  (sp.angs || []).forEach(([v, a, b, t, r = 22]) => {
+    const u1 = pu(pd(P[a], P[v])), u2 = pu(pd(P[b], P[v])), m = pu(pa(u1, u2));
+    s += arcAt(P[v], u1, u2, r);
+    if (t) s += tx(pa(P[v], pk(m, r + 15)), t, "vl");
+  });
+  (sp.hla || []).forEach(([v, a, b, r = 30]) => { s += arcAt(P[v], pu(pd(P[a], P[v])), pu(pd(P[b], P[v])), r, done ? "arc ask" : "arc q"); });
+  (sp.txt || []).forEach(([p, t, an]) => { s += tx(p, t, "vl", an); });
+  (sp.labs || []).forEach(([a, b, t, dx = 0, dy = 0, an = "middle"]) => { s += tx(pa(midp(P[a], P[b]), [dx, dy]), t, sp.lc || "vl", an); });
+  const cen = pts => pk(pts.reduce((m, p) => pa(m, p), [0, 0]), 1 / pts.length);
+  names.forEach(n => {
+    const own = (sp.tris || []).filter(t => t.includes(n)), c = own.length ? cen(own.map(t => cen(t.map(m => P[m])))) : cen(names.map(m => P[m]));
+    const off = sp.off && sp.off[n] ? sp.off[n] : pk(pu(pd(P[n], c)), 15);
+    s += dotAt(P[n]) + tx(pa(P[n], off), n, "pt");
+  });
+  return svgEl(W, H, s);
+}
+
+/* ---------- 0. The car jack ---------- */
+const JA = 8, JB = 10, JK = 16;
+const outN = (P, Q, A) => { const u = pu(pd(Q, P)), w = [-u[1], u[0]]; return pdot(w, pd(midp(P, Q), A)) > 0 ? w : pk(w, -1); };
+function jackSvg(t1, t2) {
+  const A = [140, 192], C = [140 + JB * JK, 192], B = polar(A, JA * JK, t1), D = polar(A, JA * JK, t2);
+  const c1 = dd(B, C) / JK, c2 = dd(D, C) / JK;
+  let s = floor(340, 215);
+  s += `<polygon points="${[A, B, C].map(p => p.map(f1).join(",")).join(" ")}" class="tri j1"/><polygon points="${[A, D, C].map(p => p.map(f1).join(",")).join(" ")}" class="tri j2"/>`;
+  s += ln(B, C, "th th1") + ln(D, C, "th th2") + ln(A, C, "arm a0") + ln(A, B, "arm a1") + ln(A, D, "arm a2");
+  const e = [1, 0];
+  s += arcAt(A, e, pu(pd(B, A)), 26, "arc") + arcAt(A, e, pu(pd(D, A)), 40, "arc b");
+  s += tx(pa(A, pk(pu(pa(e, pu(pd(B, A)))), 46)), `${t1}°`, "vl c1") + tx(pa(A, pk(pu(pa(e, pu(pd(D, A)))), 62)), `${t2}°`, "vl c2");
+  s += tx(pa(midp(B, C), pk(outN(B, C, A), 16)), nn(c1), "vl c1") + tx(pa(midp(D, C), pk(outN(D, C, A), 16)), nn(c2), "vl c2");
+  s += dotAt(A, "knot", 6) + dotAt(B) + dotAt(C) + dotAt(D);
+  s += [["A", A, [0, 18]], ["B", B, pk(pu(pd(B, A)), 15)], ["D", D, pk(pu(pd(D, A)), 15)], ["C", C, [14, 10]]].map(([n, p, o]) => tx(pa(p, o), n, "pt")).join("");
+  return { svg: svgEl(340, 215, s), c1, c2 };
+}
+function hDraw() {
+  const t1 = +$("#hA").value, t2 = +$("#hB").value, r = jackSvg(t1, t2), c = cmpS(t1, t2);
+  $("#hX").innerHTML = r.svg;
+  $("#hNarr").innerHTML = `${tex(`AB = AD = ${JA}`)} و ${tex(`AC = ${JB}`)} مشترك.<br>${tex(`m∠BAC = ${t1}° ${c} m∠DAC = ${t2}°`)}، إذن ${tex(`BC ${c} DC`)} (${tex(`BC ≈ ${nn(r.c1)}`)}، ${tex(`DC ≈ ${nn(r.c2)}`)}).` +
+    `<br>${c === "=" ? "الزاويتان متساويتان فالمثلثان متطابقان (SAS)." : "<b>الزاوية المحصورة الأكبر تقابل الضلع الأطول.</b>"}`;
+}
+["#hA", "#hB"].forEach(id => $(id).addEventListener("input", hDraw));
+hDraw();
+
+function station(pick, fig, ask, ch, narr, list, draw, hint) {
+  pickChips($(pick), list, d => d.name, d => {
+    $(fig).innerHTML = draw(d, false);
+    $(ask).innerHTML = T(d.q);
+    $(narr).textContent = hint;
+    pickOne($(ch), shuffle(d.opts.map((h, j) => ({ h: T(h), ok: j === 0 }))), ok => { $(fig).innerHTML = draw(d, true); $(narr).innerHTML = `${tag(ok)} ${T(d.why)}`; });
+  });
+}
+const OPS3 = (x, y, ans) => [ans, ...[">", "<", "="].filter(o => o !== ans)].map(o => `$${x} ${o} ${y}$`);
+
+/* ---------- 1. Compare ---------- */
+function ex1a() {
+  const Z = [170, 205], X = [170, 40];
+  return { P: { W: polar(Z, 135, 141), X, Y: polar(Z, 135, 35), Z }, tris: [["W", "X", "Z"], ["Y", "X", "Z"]], ticks: [["W", "Z", 1], ["Y", "Z", 1]],
+    angs: [["Z", "W", "X", "51°"], ["Z", "X", "Y", "55°"]], hl: [["W", "X"], ["X", "Y"]] };
+}
+function ex1b() {
+  const P = { B: [52, 50], C: [268, 50], D: [250, 170], F: [70, 170] };
+  return { P, H: 215, tris: [["B", "C", "F"], ["F", "C", "D"]], ticks: [["B", "F", 1], ["C", "D", 1]], labs: [["B", "C", "3.6", 0, -14], ["F", "D", "3", 0, 16]], hla: [["C", "F", "D"], ["F", "B", "C"]] };
+}
+function ch1a() {
+  const Pp = [125, 34], L = [305, 196], J = [193, 196];
+  return { P: { M: polar(Pp, 112, 215), P: Pp, Q: polar(Pp, 90, 276), J, K: polar(L, 90, 108), L }, tris: [["M", "P", "Q"], ["J", "K", "L"]],
+    labs: [["M", "P", "15", -8, -10], ["P", "Q", "12", 12, 0], ["J", "L", "15", 0, 16], ["L", "K", "12", 14, 0]], angs: [["P", "M", "Q", "61°"], ["L", "K", "J", "72°"]], hl: [["J", "K"], ["M", "Q"]], off: { Q: [0, 16] } };
+}
+function ch1b() {
+  const R = [95, 105], T = [235, 105], k = 14;
+  return { P: { R, S: third(R, T, 8, 6, 1, k), T, V: third(R, T, 8, 11, -1, k) }, H: 235, tris: [["R", "S", "T"], ["R", "V", "T"]], ticks: [["R", "S", 1], ["R", "V", 1]],
+    labs: [["S", "T", "6", 12, -6], ["V", "T", "11", 14, 8]], hla: [["R", "S", "T", 26], ["R", "T", "V", 34]], segs: [["R", "T"]] };
+}
+function pr8() {
+  const k = 22, C = [62, 186], B = [62 + 4 * k, 186], D = [196, 196], G = [196 + 6 * k, 196];
+  return { P: { A: third(C, B, 3, 6, 1, k), B, C, D, E: third(D, G, 5, 3, 1, k), G }, W: 350, H: 225, tris: [["A", "B", "C"], ["D", "E", "G"]],
+    ticks: [["A", "B", 2], ["D", "G", 2], ["A", "C", 1], ["G", "E", 1]], labs: [["B", "C", "4", 0, 16], ["D", "E", "5", -10, -10]], hla: [["A", "B", "C", 22], ["G", "D", "E", 22]] };
+}
+function pr9() {
+  const W = [80, 205], U = [185, 115], k = 16;
+  return { P: { T: third(W, U, 12, 7.5, 1, k), U, V: third(W, U, 11, 7.5, -1, k), W }, H: 230, tris: [["T", "U", "W"], ["V", "U", "W"]], ticks: [["T", "U", 1], ["U", "V", 1]],
+    labs: [["T", "W", "12", -14, 0], ["W", "V", "11", 0, 16]], hla: [["U", "T", "W", 24], ["U", "W", "V", 32]] };
+}
+function pr10() {
+  const Q = [62, 42], S = polar(Q, 235, -38);
+  return { P: { P: polar(Q, 150, -9), Q, R: polar(Q, 150, -76), S }, H: 230, tris: [["Q", "P", "S"], ["Q", "S", "R"]], ticks: [["Q", "P", 1], ["Q", "R", 1]],
+    labs: [["Q", "P", "10", 0, -14], ["Q", "R", "10", -14, 0]], angs: [["Q", "S", "P", "29°", 40], ["Q", "R", "S", "38°", 26]], hl: [["P", "S"], ["S", "R"]] };
+}
+const S1 = [
+  { name: "مثال 1a", fig: ex1a, q: "قارني بين $WX$ و $XY$.", opts: OPS3("WX", "XY", "<"),
+    why: "في $△WXZ$ و $△YXZ$: $@o{WZ} ≅ @o{YZ}$ و $@o{XZ}$ مشترك، والزاوية المحصورة $51° < 55°$، فبحسب متباينة SAS: $WX < XY$." },
+  { name: "مثال 1b", fig: ex1b, q: "قارني بين $m∠FCD$ و $m∠BFC$.", opts: OPS3("m∠FCD", "m∠BFC", "<"),
+    why: "في $△BCF$ و $△DFC$: $@o{BF} ≅ @o{DC}$ و $@o{FC}$ مشترك، و $BC = 3.6 > FD = 3$. فبحسب عكس متباينة SAS الزاوية المقابلة للضلع الأطول أكبر: $m∠BFC > m∠FCD$." },
+  { name: "تحقق 1A", fig: ch1a, q: "قارني بين $JK$ و $MQ$.", opts: OPS3("JK", "MQ", ">"),
+    why: "$LJ = PM = 15$ و $LK = PQ = 12$، والزاوية المحصورة $72° > 61°$، فبحسب متباينة SAS: $JK > MQ$." },
+  { name: "تحقق 1B", fig: ch1b, q: "قارني بين $m∠SRT$ و $m∠VRT$.", opts: OPS3("m∠SRT", "m∠VRT", "<"),
+    why: "$RS = RV = 8$ و $@o{RT}$ مشترك، و $ST = 6 < VT = 11$، فبحسب عكس متباينة SAS: $m∠SRT < m∠VRT$." },
+  { name: "تدرب 8", fig: pr8, q: "قارني بين $m∠BAC$ و $m∠DGE$.", opts: OPS3("m∠BAC", "m∠DGE", "<"),
+    why: "$AB = DG = 6$ و $AC = GE = 3$، والضلع الثالث $BC = 4 < DE = 5$، فبحسب عكس متباينة SAS: $m∠BAC < m∠DGE$." },
+  { name: "تدرب 9", fig: pr9, q: "قارني بين $m∠TUW$ و $m∠VUW$.", opts: OPS3("m∠TUW", "m∠VUW", ">"),
+    why: "$@o{TU} ≅ @o{UV}$ و $@o{UW}$ مشترك، و $TW = 12 > WV = 11$، فبحسب عكس متباينة SAS: $m∠TUW > m∠VUW$." },
+  { name: "تدرب 10", fig: pr10, q: "قارني بين $PS$ و $SR$.", opts: OPS3("PS", "SR", "<"),
+    why: "$QP = QR = 10$ و $@o{QS}$ مشترك، والزاوية المحصورة $29° < 38°$، فبحسب متباينة SAS: $PS < SR$." },
+];
+station("#aPick", "#aFig", "#aAsk", "#aC", "#aNarr", S1, (d, dn) => geo(d.fig(), dn), "حددي الضلعين المتطابقين في المثلثين، ثم قارني ما بينهما.");
+
+/* ---------- 2. Who is farther ---------- */
+/* The left traveller walks west d1 then turns tL toward the north; the right one walks east d1 then turns tR. */
+function tripSvg(d, done) {
+  const k = 132 / (d.d1 + d.d2), O = [170, Math.min(178, 112 + d.d2 * k * Math.sin(Math.max(d.tL, d.tR) * Math.PI / 180) / 2)], A1 = [O[0] - d.d1 * k, O[1]], B1 = [O[0] + d.d1 * k, O[1]];
+  const A2 = polar(A1, d.d2 * k, 180 - d.tL), B2 = polar(B1, d.d2 * k, d.tR);
+  let s = floor(340, 215) + `<polyline points="${[O, A1, A2].map(p => p.map(f1).join(",")).join(" ")}" class="path p1"/><polyline points="${[O, B1, B2].map(p => p.map(f1).join(",")).join(" ")}" class="path p2"/>`;
+  s += ln(A1, polar(A1, 34, 180), "ext") + ln(B1, polar(B1, 34, 0), "ext");
+  s += arcAt(A1, [-1, 0], pu(pd(A2, A1)), 24, "arc") + tx(pa(A1, pk(pu(pa([-1, 0], pu(pd(A2, A1)))), 40)), `${d.tL}°`, "vl c1");
+  s += arcAt(B1, [1, 0], pu(pd(B2, B1)), 24, "arc b") + tx(pa(B1, pk(pu(pa([1, 0], pu(pd(B2, B1)))), 40)), `${d.tR}°`, "vl c2");
+  s += tx(midp(O, A1), nn(d.d1), "vl", "middle").replace(/y="([\d.]+)"/, (m, y) => `y="${+y + 16}"`) + tx(midp(O, B1), nn(d.d1), "vl").replace(/y="([\d.]+)"/, (m, y) => `y="${+y + 16}"`);
+  s += tx(pa(midp(A1, A2), [-14, 0]), nn(d.d2), "vl", "end") + tx(pa(midp(B1, B2), [14, 0]), nn(d.d2), "vl", "start");
+  if (done) {
+    s += ln(O, A2, "far f1") + ln(O, B2, "far f2");
+    s += arcAt(A1, [1, 0], pu(pd(A2, A1)), 16, "arc ask") + arcAt(B1, [-1, 0], pu(pd(B2, B1)), 16, "arc ask");
+    s += tx(pa(midp(O, A2), [10, -8]), `≈ ${nn(dd(O, A2) / k)}`, "vl c1", "start") + tx(pa(midp(O, B2), [-10, -8]), `≈ ${nn(dd(O, B2) / k)}`, "vl c2", "end");
+  }
+  s += dotAt(O, "knot", 6) + dotAt(A2, "dot") + dotAt(B2, "dot") + tx([O[0], O[1] + 22], "الانطلاق", "dvl");
+  const cl = p => [Math.min(296, Math.max(44, p[0])), p[1] - 14];
+  s += tx(cl(A2), d.L, "dvl") + tx(cl(B2), d.R, "dvl");
+  s += ln([170, 50], [170, 18], "narw") + `<path d="M164 26 L170 16 L176 26" class="narw" fill="none"/>` + tx([170, 62], "شمال", "dvl");
+  return svgEl(340, 215, s);
+}
+const far = d => d.tL === d.tR ? "على البعد نفسه" : d.tL < d.tR ? d.L : d.R;
+const S2 = [
+  { name: "مثال 2 (التزلج)", d1: 17.5, d2: 15, L: "المتزلج A", tL: 35, R: "المتزلج B", tR: 40,
+    story: "ينطلق متزلجان من المكان نفسه: A يقطع $17.5$ م غربًا ثم ينحرف $35°$ نحو الشمال الغربي ويقطع $15$ م، و B يقطع $17.5$ م شرقًا ثم ينحرف $40°$ نحو الشمال الشرقي ويقطع $15$ م." },
+  { name: "تحقق 2", d1: 4, d2: 3, L: "المجموعة B", tL: 75, R: "المجموعة A", tR: 70,
+    story: "المجموعة A تقطع $4$ ميل شرقًا ثم تنحرف $70°$ وتقطع $3$ ميل، والمجموعة B تقطع $4$ ميل غربًا ثم تنحرف $75°$ وتقطع $3$ ميل." },
+  { name: "تدرب 11a", d1: 5, d2: 2, L: "عثمان", tL: 35, R: "باسم", tR: 15,
+    story: "رحلة برية: باسم يسير $5$ كم شرقًا ثم ينعطف $15°$ ويسير $2$ كم، وعثمان يسير $5$ كم غربًا ثم ينعطف $35°$ ويسير $2$ كم." },
+  { name: "تدرب 11b", d1: 5, d2: 2, L: "عثمان", tL: 10, R: "باسم", tR: 15,
+    story: "لو انعطف عثمان $10°$ بدلًا من $35°$ (وباسم كما هو $15°$)." },
+  { name: "انعطاف متساوٍ", d1: 6, d2: 4, L: "منى", tL: 30, R: "سارة", tR: 30,
+    story: "منى تسير $6$ كم غربًا وسارة $6$ كم شرقًا، ثم تنعطف كلٌّ منهما $30°$ وتسير $4$ كم." },
+].map(d => {
+  const ans = far(d), iL = 180 - d.tL, iR = 180 - d.tR;
+  return { ...d, q: `${d.story}<br>أيهما أبعد عن مكان الانطلاق؟`, opts: [ans, ...[d.L, d.R, "على البعد نفسه"].filter(o => o !== ans)],
+    why: `الزاوية المحصورة عند ${d.L}: $180° - ${d.tL}° = ${iL}°$، وعند ${d.R}: $180° - ${d.tR}° = ${iR}°$. الضلعان متطابقان في المثلثين: $${d.d1}$ و $${d.d2}$، ` +
+      (iL === iR ? "والزاويتان متساويتان فالمثلثان متطابقان (SAS) والبعدان متساويان." : `فبحسب متباينة SAS ${ans} أبعد لأن زاويته المحصورة أكبر.`) };
+});
+station("#bPick", "#bFig", "#bAsk", "#bC", "#bNarr", S2, tripSvg, "الانعطاف الأصغر يترك زاوية محصورة أكبر.");
+
+/* ---------- 3. Range of x ---------- */
+/* Fan: V is the hinge, M the shared end, P and Q the ends of the two congruent arms. */
+function fan(d) {
+  const V = [170, 205], [nP, nM, nQ, nV] = d.n;
+  const P = { [nP]: polar(V, 130, 90 + d.dL), [nM]: [170, 42], [nQ]: polar(V, 130, 90 - d.dR), [nV]: V };
+  return { P, tris: [[nP, nM, nV], [nQ, nM, nV]], ticks: [[nP, nV, 1], [nQ, nV, 1]], angs: [[nV, nP, nM, "", 24], [nV, nM, nQ, "", 30]],
+    txt: [[pa(polar(V, 44, 90 + Math.max(d.dL, 30) / 2), [-4, 0]), d.aL, "end"], [pa(polar(V, 50, 90 - Math.max(d.dR, 30) / 2), [4, 0]), d.aR, "start"]],
+    labs: [[nP, nM, d.sL, -8, 0, "end"], [nM, nQ, d.sR, 8, 0, "start"]] };
+}
+const S3 = [
+  { name: "مثال 3", n: ["J", "E", "G", "H"], dL: 80, dR: 65, aL: "(6x + 15)°", aR: "65°", sL: "11", sR: "9", q: "أوجدي مدى القيم الممكنة لـ $x$.",
+    opts: ["$8@f{1}{3} < x < 27.5$", "$x > 8@f{1}{3}$", "$x < 27.5$", "$8@f{1}{3} < x < 30$"],
+    why: "$JE = 11 > EG = 9$، فبحسب عكس متباينة SAS: $6x + 15 > 65$ أي $x > 8@f{1}{3}$. وقياس الزاوية أقل من $180°$: $6x + 15 < 180$ أي $x < 27.5$." },
+  { name: "تأكد 4", n: ["A", "B", "C", "D"], dL: 30, dR: 41, aL: "(2x + 7)°", aR: "41°", sL: "4", sR: "5", q: "أوجدي مدى القيم الممكنة لـ $x$.",
+    opts: ["$-3.5 < x < 17$", "$x < 17$", "$0 < x < 17$", "$17 < x < 86.5$"],
+    why: "$AB = 4 < BC = 5$، فالزاوية المقابلة لـ $AB$ أصغر: $2x + 7 < 41$ أي $x < 17$. وقياس الزاوية موجب: $2x + 7 > 0$ أي $x > -3.5$." },
+  { name: "تأكد 5", n: ["K", "L", "M", "N"], dL: 27, dR: 37, aL: "27°", aR: "37°", sL: "3x − 5", sR: "2x + 3", q: "أوجدي مدى القيم الممكنة لـ $x$.",
+    opts: ["$@f{5}{3} < x < 8$", "$x < 8$", "$x > 8$", "$0 < x < 8$"],
+    why: "$27° < 37°$، فبحسب متباينة SAS: $3x - 5 < 2x + 3$ أي $x < 8$. والطول موجب: $3x - 5 > 0$ أي $x > @f{5}{3}$." },
+  { name: "تدرب 12", n: ["P", "Q", "R", "S"], dL: 57, dR: 41, aL: "57°", aR: "41°", sL: "12", sR: "3x − 6", q: "أوجدي مدى القيم الممكنة لـ $x$.",
+    opts: ["$2 < x < 6$", "$x < 6$", "$x > 6$", "$2 < x < 18$"],
+    why: "$57° > 41°$، فبحسب متباينة SAS: $12 > 3x - 6$ أي $x < 6$. والطول موجب: $3x - 6 > 0$ أي $x > 2$." },
+  { name: "تدرب 13", n: ["T", "U", "W", "X"], dL: 60, dR: 95, aL: "60°", aR: "95°", sL: "5x + 3", sR: "3x + 17", q: "أوجدي مدى القيم الممكنة لـ $x$.",
+    opts: ["$-@f{3}{5} < x < 7$", "$x < 7$", "$x > 7$", "$0 < x < 7$"],
+    why: "$60° < 95°$، فبحسب متباينة SAS: $5x + 3 < 3x + 17$ أي $x < 7$. والطول موجب: $5x + 3 > 0$ أي $x > -@f{3}{5}$." },
+];
+station("#dPick", "#dFig", "#dAsk", "#dC", "#dNarr", S3, d => geo(fan(d)), "قارني، ثم أضيفي شرط الزاوية أو الطول.");
+
+/* ---------- 4. Proofs ---------- */
+function tcTable(rows, cur) {
+  return `<div class="tc"><table><thead><tr><th>العبارات</th><th>المبررات</th></tr></thead><tbody>${rows.map((r, k) => `<tr class="${k === cur ? "cur" : ""}"><td><span class="no">${k + 1})</span> ${T(r[0])}</td><td>${r[1] == null ? "؟" : r[1]}</td></tr>`).join("")}</tbody></table></div>`;
+}
+const GIV = "معطى", REF = "خاصية الانعكاس", AADD = "مسلّمة جمع قياسات الزوايا", INEQ = "تعريف المتباينة", SAS = "متباينة SAS", CSAS = "عكس متباينة SAS",
+  MID = "نظرية نقطة المنتصف", VERT = "الزاويتان المتقابلتان بالرأس متطابقتان", DCA = "تعريف تطابق الزوايا", SUB = "بالتعويض", MED = "تعريف القطعة المتوسطة", EXT = "نظرية متباينة الزاوية الخارجية";
+const ex4Fig = () => geo({ P: { A: [78, 62], B: [262, 30], D: [252, 132], E: [52, 200] }, H: 225, segs: [["A", "B"], ["A", "D"], ["A", "E"], ["E", "B"], ["E", "D"]], ticks: [["A", "B", 1], ["A", "D", 1]], off: { A: [-12, -8] } });
+function ex5Fig() {
+  const T0 = [165, 125], S = polar(T0, 95, 110), W = polar(T0, 95, 50);
+  return geo({ P: { S, W, Z: [55, 125], X: [275, 125], T: T0, R: pa(T0, pk(pd(T0, S), .62)), Y: pa(T0, pk(pd(T0, W), .62)) }, H: 210,
+    segs: [["Z", "X"], ["S", "Z"], ["S", "R"], ["W", "Y"], ["W", "X"], ["Z", "Y"], ["X", "R"]], ticks: [["S", "T", 1], ["W", "T", 1], ["Z", "T", 2], ["T", "X", 2]], off: { T: [0, -16], R: [8, 14], Y: [-8, 14] } });
+}
+const ch4Fig = () => geo({ P: { R: [40, 70], Q: [150, 70], T: [300, 70], S: [192, 175] }, H: 210, segs: [["R", "T"], ["R", "S"], ["Q", "S"], ["S", "T"]], ticks: [["R", "Q", 1], ["S", "T", 1]],
+  angs: [["Q", "R", "S", "1", 20], ["S", "Q", "T", "2", 20]], off: { R: [-12, -10], Q: [0, -16], T: [12, -10], S: [0, 18] } });
+const ch5Fig = () => geo({ P: { J: [30, 50], K: [165, 50], M: [300, 50], N: [195, 195] }, H: 220, segs: [["J", "M"], ["J", "N"], ["K", "N"], ["M", "N"]], ticks: [["J", "K", 1], ["K", "M", 1]],
+  angs: [["K", "J", "N", "1", 22], ["K", "N", "M", "2", 22]], off: { J: [-12, -8], K: [0, -16], M: [12, -8], N: [0, 18] } });
+const PR = [
+  { name: "مثال 4", fig: ex4Fig, given: "$@o{AB} ≅ @o{AD}$", prove: "$EB > ED$",
+    rows: [["$@o{AB} ≅ @o{AD}$", GIV], ["$@o{AE} ≅ @o{AE}$", REF], ["$m∠EAB = m∠EAD + m∠DAB$", AADD], ["$m∠EAB > m∠EAD$", INEQ], ["$EB > ED$", SAS]], extra: [CSAS, SUB] },
+  { name: "تحقق 4", fig: ch4Fig, given: "$@o{RQ} ≅ @o{ST}$", prove: "$RS > TQ$",
+    rows: [["$@o{RQ} ≅ @o{ST}$", GIV], ["$@o{QS} ≅ @o{SQ}$", REF], ["$m∠1 > m∠2$", EXT], ["$RS > TQ$", SAS]], extra: [CSAS, SUB] },
+  { name: "مثال 5", fig: ex5Fig, given: "$T$ منتصف $@o{ZX}$، $@o{ST} ≅ @o{WT}$، $SZ > WX$", prove: "$m∠XTR > m∠ZTY$",
+    rows: [["$T$ منتصف $@o{ZX}$، $@o{ST} ≅ @o{WT}$، $SZ > WX$", GIV], ["$@o{ZT} ≅ @o{TX}$", MID], ["$m∠STZ > m∠WTX$", CSAS], ["$∠STZ ≅ ∠XTR$، $∠WTX ≅ ∠ZTY$", VERT],
+      ["$m∠STZ = m∠XTR$، $m∠WTX = m∠ZTY$", DCA], ["$m∠XTR > m∠ZTY$", SUB]], extra: [SAS, REF] },
+  { name: "تحقق 5", fig: ch5Fig, given: "$@o{NK}$ قطعة متوسطة في $△JMN$، $JN > NM$", prove: "$m∠1 > m∠2$",
+    rows: [["$@o{NK}$ قطعة متوسطة، $JN > NM$", GIV], ["$@o{JK} ≅ @o{KM}$", MED], ["$@o{NK} ≅ @o{NK}$", REF], ["$m∠1 > m∠2$", CSAS]], extra: [SAS, SUB] },
+];
+const PB = { d: null, k: 1, miss: 0, opts: [] };
+function cDraw() {
+  const d = PB.d;
+  $("#cAsk").innerHTML = `<div class="gp"><div><small>المعطيات</small>${T(d.given)}</div><div><small>المطلوب</small>${T(d.prove)}</div></div>` + tcTable(d.rows.map((r, k) => [r[0], k < PB.k ? r[1] : null]), PB.k);
+  $("#cC").innerHTML = PB.k >= d.rows.length ? "" : PB.opts.map(o => `<button type="button" class="chip" data-ok="${o === d.rows[PB.k][1]}">${o}</button>`).join("");
+}
+pickChips($("#cPick"), PR, d => d.name, d => {
+  Object.assign(PB, { d, k: 1, miss: 0, opts: shuffle([...new Set([...d.rows.slice(1).map(r => r[1]), ...d.extra])]) });
+  $("#cFig").innerHTML = d.fig();
+  $("#cNarr").textContent = "السطر الأول معطى. ما مبرر السطر الثاني؟";
+  cDraw();
+});
+$("#cC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const d = PB.d;
+  if (b.dataset.ok !== "true") { PB.miss++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake", "wrong"); $("#cNarr").innerHTML = `${tag(false)} ليس هذا. هل عرفنا الزاويتين واستنتجنا الضلعين (متباينة SAS)، أم عرفنا الضلعين واستنتجنا الزاويتين (عكسها)؟ أم هو تعويض؟`; return; }
+  PB.k++; cDraw();
+  $("#cNarr").innerHTML = PB.k >= d.rows.length ? `${tag(true)} اكتمل البرهان${PB.miss ? ` (مع ${PB.miss === 1 ? "محاولة خاطئة واحدة" : PB.miss === 2 ? "محاولتين خاطئتين" : `${PB.miss} محاولات خاطئة`})` : " من أول مرة"}.` : `${tag(true)} والسطر ${PB.k + 1}؟`;
+});
+
+/* ---------- 5. Game ---------- */
+/* Two hinged triangles side by side: arms a (rotated) and b (base) with the given included angles. */
+function pairSvg(a, b, t1, t2, n1, n2, done, askSide) {
+  const third1 = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(t1 * Math.PI / 180)), third2 = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(t2 * Math.PI / 180));
+  const k = 120 / Math.max(a, b, third1 * .9, third2 * .9);
+  const one = (t, x0, names, third) => {
+    let A = [0, 0], C = [b * k, 0], B = polar(A, a * k, t);
+    const xs = [A[0], B[0], C[0]], dx = x0 - Math.min(...xs) + (150 - (Math.max(...xs) - Math.min(...xs))) / 2;
+    [A, B, C] = [A, B, C].map(p => [p[0] + dx, p[1] + 175]);
+    let s = `<polygon points="${[A, B, C].map(p => p.map(f1).join(",")).join(" ")}" class="tri"/>` + ln(B, C, done ? "seg ask" : askSide ? "seg q" : "seg");
+    s += arcAt(A, [1, 0], pu(pd(B, A)), 20, askSide ? "arc" : done ? "arc ask" : "arc q") + tick(A, B, 1) + tick(A, C, 2);
+    const m = pu(pa([1, 0], pu(pd(B, A))));
+    s += tx(pa(A, pk(m, 36)), askSide ? `${t}°` : "؟", "vl");
+    s += tx(pa(midp(B, C), pk(outN(B, C, A), 14)), askSide ? "؟" : nn(third), "vl");
+    s += [A, B, C].map(p => dotAt(p)).join("") + tx(pa(A, [-4, 18]), names[0], "pt") + tx(pa(B, pk(pu(pd(B, A)), 14)), names[1], "pt") + tx(pa(C, [6, 18]), names[2], "pt");
+    return s;
+  };
+  return svgEl(340, 205, floor(340, 205) + one(t1, 10, n1, third1) + one(t2, 180, n2, third2));
+}
+const ROUNDS = 8, PAIRS = [["سارة", "منى"], ["ريم", "هند"], ["لمى", "نورة"], ["جود", "رغد"]];
+const G = { n: 0, right: 0, res: [], cur: null, done: false };
+function gLamps() { $("#gLamps").innerHTML = range(ROUNDS).map(k => `<i class="${G.res[k] === true ? "on" : G.res[k] === false ? "bad" : ""}"></i>`).join(""); }
+const angPick = () => 5 * rnd(5, 30);
+function gMake() {
+  const t = G.n % 4;
+  if (t === 0 || t === 1) {
+    const a = rnd(4, 12), b = rnd(4, 12), t1 = angPick(); let t2 = rnd(0, 5) ? angPick() : t1; while (t2 === t1 && rnd(0, 5)) t2 = angPick();
+    const c1 = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(t1 * Math.PI / 180)), c2 = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(t2 * Math.PI / 180)), c = cmpS(t1, t2);
+    if (t === 0) {
+      return { ask: T(`$AB = DE = ${a}$، $AC = DF = ${b}$، $m∠A = ${t1}°$، $m∠D = ${t2}°$. قارني بين $BC$ و $EF$.`), fig: dn => pairSvg(a, b, t1, t2, "ABC", "DEF", dn, true), fixed: true,
+        opts: [">", "<", "="].map(o => ({ h: tex(`BC ${o} EF`), ok: o === c })), why: T(c === "=" ? "الزاويتان متساويتان، فالمثلثان متطابقان (SAS) و $BC = EF$." : `الزاوية المحصورة $${t1}° ${c} ${t2}°$، فبحسب متباينة SAS: $BC ${c} EF$.`) };
+    }
+    const s1 = f1(c1), s2 = f1(c2), cc = cmpS(s1, s2);
+    return { ask: T(`$AB = DE = ${a}$، $AC = DF = ${b}$، $BC = ${nn(s1)}$، $EF = ${nn(s2)}$. قارني بين $m∠A$ و $m∠D$.`), fig: dn => pairSvg(a, b, t1, t2, "ABC", "DEF", dn, false), fixed: true,
+      opts: [">", "<", "="].map(o => ({ h: tex(`m∠A ${o} m∠D`), ok: o === cc })), why: T(cc === "=" ? "الأضلاع الثلاثة متطابقة، فالمثلثان متطابقان (SSS) والزاويتان متساويتان." : `الضلع الثالث $${nn(s1)} ${cc} ${nn(s2)}$، فبحسب عكس متباينة SAS: $m∠A ${cc} m∠D$.`) };
+  }
+  if (t === 2) {
+    const p = [2, 3, 4, 5, 6][rnd(0, 4)], U = Math.ceil(140 / p) + rnd(0, 5), q = 180 - p * U, L = rnd(Math.max(1, Math.ceil((20 - q) / p)), Math.min(U - 2, Math.floor((150 - q) / p))), n = q + p * L;
+    const ex = q > 0 ? `${p}x + ${q}` : q < 0 ? `${p}x − ${-q}` : `${p}x`, s1 = rnd(9, 15), s2 = s1 - rnd(1, 5);
+    const opts = [`${L} < x < ${U}`, `x > ${L}`, `${L} < x < 180`, `0 < x < ${U}`];
+    return { ask: T(`$AB = DE$، $AC = DF$، $BC = ${s1}$، $EF = ${s2}$، $m∠A = (${ex})°$، $m∠D = ${n}°$. ما مدى قيم $x$؟`), fig: () => "",
+      opts: opts.map((h, j) => ({ h: tex(h), ok: j === 0 })), why: T(`$BC > EF$ فـ $${ex} > ${n}$ أي $x > ${L}$، و $${ex} < 180$ أي $x < ${U}$.`) };
+  }
+  const [nL, nR] = shuffle(PAIRS[rnd(0, PAIRS.length - 1)]), d1 = rnd(3, 9), d2 = rnd(2, d1), tL = 5 * rnd(2, 16); let tR = rnd(0, 5) ? 5 * rnd(2, 16) : tL;
+  const d = { d1, d2, L: nL, R: nR, tL, tR }, ans = far(d);
+  return { ask: T(`تنطلق ${nL} و ${nR} من المكان نفسه: تسير ${nL} $${d1}$ كم غربًا و ${nR} $${d1}$ كم شرقًا، ثم تنعطف ${nL} $${tL}°$ و ${nR} $${tR}°$ وتسير كلٌّ منهما $${d2}$ كم. أيهما أبعد عن مكان الانطلاق؟`),
+    fig: dn => dn ? tripSvg(d, true) : "", fixed: true, opts: [nL, nR, "على البعد نفسه"].map(h => ({ h, ok: h === ans })),
+    why: T(tL === tR ? "الانعطافان متساويان فالزاويتان المحصورتان متساويتان والبعدان متساويان." : `الزاوية المحصورة: $${180 - tL}°$ عند ${nL} و $${180 - tR}°$ عند ${nR}، فالأبعد ${ans}.`) };
+}
+function gRound() {
+  const c = G.cur = gMake(); G.done = false;
+  $("#gNo").textContent = `الرافعة ${G.n + 1} من ${ROUNDS}`;
+  $("#gNext").disabled = true;
+  $("#gAsk").innerHTML = c.ask; $("#gM").innerHTML = c.fig(false) ? `<div class="rail sm">${c.fig(false)}</div>` : "";
+  $("#gC").innerHTML = (c.fixed ? c.opts : shuffle(c.opts)).map(x => `<button type="button" class="chip" data-ok="${!!x.ok}">${x.h}</button>`).join("");
+  $("#gNarr").textContent = "اختاري الإجابة.";
+}
+$("#gC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || G.done) return;
+  const c = G.cur, ok = b.dataset.ok === "true"; G.done = true;
+  $("#gC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  G.res[G.n] = ok; if (ok) G.right++; gLamps();
+  const f = c.fig(true); if (f) $("#gM").innerHTML = `<div class="rail sm">${f}</div>`;
+  $("#gNarr").innerHTML = `${tag(ok)} ${c.why}`;
+  if (G.n + 1 < ROUNDS) $("#gNext").disabled = false;
+  else $("#gNarr").innerHTML += `<br><b>أصبتِ ${G.right} من ${ROUNDS}${G.right === ROUNDS ? " 🚗 رفعتِ كل السيارات!" : ""}</b>`;
+});
+$("#gNext").onclick = () => { G.n++; gRound(); };
+$("#gReset").onclick = () => { Object.assign(G, { n: 0, right: 0, res: [] }); gLamps(); gRound(); };
+gLamps(); gRound();
+
+/* ---------- 6. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+function ck1() {
+  const k = 24, B = [40, 182], C = [40 + 4 * k, 182], D = [185, 92], E = [185 + 4 * k, 92];
+  return geo({ P: { A: third(B, C, 3.2, 5, 1, k), B, C, D, E, G: third(D, E, 5, 3, -1, k) }, H: 215, tris: [["A", "B", "C"], ["D", "E", "G"]],
+    labs: [["A", "B", "3.2", -14, 0], ["B", "C", "4", 0, 16], ["A", "C", "5", 12, -4], ["D", "E", "4", 0, -14], ["E", "G", "3", 14, 0], ["D", "G", "5", -10, 10]] });
+}
+function ck2() {
+  const K = [180, 40], L = [150, 180];
+  return geo({ P: { J: polar(K, 120, 211), K, L, M: polar(L, 120, -3) }, H: 215, tris: [["J", "K", "L"], ["K", "L", "M"]],
+    labs: [["J", "K", "6", -6, -12], ["L", "M", "6", 0, 16]], angs: [["K", "J", "L", "47°", 28], ["L", "M", "K", "81°", 22]] });
+}
+const QUIZ = [
+  { q: () => "قارني بين $m∠ACB$ و $m∠GDE$.", fig: ck1, ref: "تأكد 1",
+    opts: ["$m∠ACB > m∠GDE$", "$m∠ACB < m∠GDE$", "$m∠ACB = m∠GDE$", "لا يمكن المقارنة"], why: "$AC = DG = 5$ و $BC = DE = 4$، و $AB = 3.2 > EG = 3$، فبحسب عكس متباينة SAS: $m∠ACB > m∠GDE$." },
+  { q: () => "قارني بين $JL$ و $KM$.", fig: ck2, ref: "تأكد 2",
+    opts: ["$JL < KM$", "$JL > KM$", "$JL = KM$", "لا يمكن المقارنة"], why: "$JK = ML = 6$ و $@o{KL}$ مشترك، والزاوية المحصورة $47° < 81°$، فبحسب متباينة SAS: $JL < KM$." },
+  { q: () => "أرجوحتان سلاسلهما متطابقة: $AB = DE$ و $AC = DF$. دُفعت الثانية أقوى فكانت $EF > BC$. أيهما أكبر؟", ref: "تأكد 3",
+    opts: ["$m∠D > m∠A$", "$m∠A > m∠D$", "$m∠A = m∠D$", "لا يمكن المقارنة"], why: "الضلعان متطابقان و $EF > BC$، فبحسب عكس متباينة SAS الزاوية المقابلة للضلع الأطول أكبر: $m∠D > m∠A$." },
+  { q: () => "قارني بين $JK$ و $MQ$.", fig: () => geo(ch1a()), ref: "تحقق 1A",
+    opts: ["$JK > MQ$", "$JK < MQ$", "$JK = MQ$", "لا يمكن المقارنة"], why: "$15$ و $12$ في المثلثين، والزاوية المحصورة $72° > 61°$، فـ $JK > MQ$." },
+  { q: () => "ما مدى القيم الممكنة لـ $x$؟", fig: () => geo(fan(S3[0])), ref: "مثال 3",
+    opts: ["$8@f{1}{3} < x < 27.5$", "$x > 8@f{1}{3}$", "$0 < x < 27.5$", "$x < 8@f{1}{3}$"], why: "$6x + 15 > 65$ أي $x > 8@f{1}{3}$، و $6x + 15 < 180$ أي $x < 27.5$." },
+  { q: () => "المجموعة A تقطع $4$ ميل شرقًا ثم تنحرف $70°$ وتقطع $3$ ميل، والمجموعة B تقطع $4$ ميل غربًا ثم تنحرف $75°$ وتقطع $3$ ميل. أيهما أبعد عن مكان الانطلاق؟", ref: "تحقق 2",
+    opts: ["المجموعة A", "المجموعة B", "على البعد نفسه", "لا يمكن المقارنة"], why: "الزاوية المحصورة للمجموعة A هي $110°$ وللمجموعة B هي $105°$، فالمجموعة A أبعد." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q())} <span class="muted" style="font-size:13px">(${it.ref})</span></div>${it.fig ? `<div class="qfig">${it.fig()}</div>` : ""}
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${tag(ok)} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "🚗 رافعةٌ متقنة!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("inequalities-two-triangles", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>

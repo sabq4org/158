@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صندوق القفز</title>
+<meta name="description" content="درس تفاعلي: شبه المنحرف وشكل الطائرة الورقية، رياضيات 1، الدرس 5-6">
+<meta name="theme-color" content="#065f46">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «صندوق القفز»: lesson 5-6 told with a gymnastics vaulting box whose layers are isosceles trapezoids. Stations: the box
+   and its midsegment, isosceles trapezoids (example 1), the midsegment (example 3), trapezoids on the grid (example 2), kites
+   (example 4), two-column proofs of theorems 5.23 and 5.25, the vaults game, the quiz and the summary. */
+:root {
+  --bg: #eef4ef;
+  --panel: #ffffff;
+  --panel-2: #f2f7f3;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #d3e2d7;
+  --rail: #1d6b3c;
+  --rail-soft: #dcefe2;
+  --zone: rgba(31, 111, 120, .22);
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sub { font-size: .68em; vertical-align: -.32em; line-height: 0; font-style: normal; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: pitch lines along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, #047857, #065f46 55%, #022c22); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#a7f3d0, #a7f3d0) 0 1px / 100% 2px no-repeat, linear-gradient(#a7f3d0, #a7f3d0) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #5fae78 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #fde68a; }
+.hero .sub { color: #a7f3d0; font-weight: 600; }
+.hero .lead { color: #e3f3e8; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Matrices */
+.mxbox { direction: ltr; text-align: center; overflow-x: auto; padding: 4px 0; }
+.mxbox.pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mxbox .m.q { font-size: 26px; }
+.mx { display: inline-table; border-collapse: separate; border-spacing: 3px; direction: ltr; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.mx td.e { padding: 1px 9px; text-align: center; font-size: 1.12em; border-radius: 8px; min-width: 2em; white-space: nowrap; transition: background .2s, box-shadow .2s, opacity .2s; }
+.mx td.e .m { font-size: 1em; }
+.mx td.bl, .mx td.br { width: 7px; border: 2px solid currentColor; padding: 0; }
+.mx td.bl { border-right: 0; border-radius: 4px 0 0 4px; }
+.mx td.br { border-left: 0; border-radius: 0 4px 4px 0; }
+.mx th { font: 600 12.5px var(--font); color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.mx th.rl { text-align: left; padding-left: 8px; }
+.mx th.th-tap { cursor: pointer; color: var(--rail); text-decoration: underline dotted; }
+.mx th.th-tap:hover { color: var(--ink); }
+.mx.big td.e { font-size: 1.5em; padding: 4px 13px; }
+.mx.sm td.e { font-size: 1em; padding: 0 6px; min-width: 1.4em; }
+.mx.tap td.e { cursor: pointer; background: var(--panel-2); box-shadow: inset 0 -3px 0 var(--line); }
+.mx.tap td.e:hover { box-shadow: inset 0 0 0 2px var(--rail); }
+.mx td.e.r { background: var(--blue-soft); }
+.mx td.e.c { background: var(--red-soft); }
+.mx td.e.on { background: #fde68a; color: #1a1a1a; font-weight: 700; box-shadow: 0 0 0 2px #e0a800; }
+.mx td.e.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); font-weight: 700; }
+.mx td.e.no { background: var(--rose-soft); box-shadow: inset 0 0 0 2px var(--rose); }
+.mx td.e.dim { opacity: .35; }
+.cb { color: var(--blue); } .cr { color: var(--red); }
+.hero .stand { background: rgba(0, 0, 0, .18); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 12px; }
+.hero .cap { font-size: 12.5px; color: #a7f3d0; text-align: center; }
+.hero .mx { color: #fff; }
+.hero .mx th { color: #a7f3d0; }
+.hero .mx.tap td.e { background: rgba(255, 255, 255, .08); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.hero .mx td.e.r { background: rgba(127, 179, 238, .32); }
+.hero .mx td.e.c { background: rgba(255, 154, 102, .32); }
+.hero .mx td.e.on { background: #fde68a; color: #1a1a1a; }
+.hero .cb { color: #9cc8ff; } .hero .cr { color: #ffb08a; }
+.hero .ord { background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 10px 14px; }
+.big-ord { font-size: 30px; text-align: center; }
+.kind { display: inline-block; margin-top: 6px; background: #fde68a; color: #1a1a1a; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 14px; }
+.btn.sm { padding: 3px 12px; font-size: 14px; }
+.hero .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 15px; }
+.piece.done { border-color: var(--ok); }
+.chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.chip.x { opacity: .5; }
+.btn.bad { background: var(--rose-soft); border-color: var(--rose); }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.type { border: 1.5px solid var(--line); border-top: 5px solid var(--rail); border-radius: 14px; padding: 10px; background: var(--panel-2); text-align: center; }
+.type:nth-child(2) { border-top-color: var(--red); } .type:nth-child(3) { border-top-color: var(--blue); } .type:nth-child(4) { border-top-color: var(--plum); }
+.type h4 { margin: 0; font-size: 15px; } .type p { font-size: 13.5px; }
+.mini-h { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.cardsP { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.pc { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel-2); font-size: 14px; }
+.pc b { display: block; color: var(--rail); }
+.ftbl { border-collapse: collapse; margin: 8px auto 0; font-size: 14px; text-align: center; }
+.ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
+.ftbl th { background: var(--rail-soft); }
+.qq .mx { margin: 4px 0; }
+@media (max-width: 760px) {
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
+}
+
+.work { display: flex; flex-direction: column; gap: 8px; }
+.wl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; direction: ltr; padding: 6px 10px; border-radius: 12px; overflow-x: auto; }
+.wl small { direction: rtl; color: var(--rail); font-weight: 700; font-size: 13px; margin-left: auto; }
+.wl.rtl { direction: rtl; flex-wrap: nowrap; align-items: flex-start; }
+.wl.rtl small { margin-left: 0; min-width: 1.4em; height: 1.4em; display: inline-grid; place-items: center; border-radius: 50%; background: var(--rail); color: #fff; font-size: 12px; flex: none; }
+.wl.cur { background: var(--rail-soft); }
+.verdict { text-align: center; font-weight: 700; border-radius: 12px; padding: 8px 12px; }
+.verdict.yes { background: var(--ok-soft); color: var(--ok); } .verdict.no { background: var(--rose-soft); color: var(--rose); }
+.plot { width: 100%; max-width: 560px; display: block; margin: 0 auto; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel-2); }
+.plot text { font-family: "Times New Roman", serif; fill: currentColor; }
+.plot .lb { font-size: 16px; font-style: italic; font-weight: 700; }
+.plot .ax { font-family: inherit; font-size: 12px; opacity: .75; }
+.plot .gr { stroke: var(--line); }
+.plot .ln { stroke: currentColor; stroke-width: 2.2; fill: none; }
+.plot .ln.a { stroke: var(--rail); } .plot .ln.b { stroke: #f59e0b; } .plot .ln.dim { opacity: .3; stroke-dasharray: 5 5; }
+.plot .sh { fill: var(--rail-soft); stroke: currentColor; stroke-width: 2; }
+.plot .pt { fill: currentColor; }
+.plot .arc { fill: none; stroke-width: 2.5; } .plot .arc.a { stroke: var(--rail); } .plot .arc.b { stroke: #f59e0b; }
+.plot .tick line { stroke: var(--rose); stroke-width: 2.5; }
+.key { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 13px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 5px; vertical-align: -1px; }
+.conj { text-align: center; font-size: 17px; background: var(--panel-2); border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; }
+.hero .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.hero .chip.wrong { background: rgba(244, 63, 94, .3); }
+.hero .chip.right { background: rgba(16, 185, 129, .35); border-color: #34d399; }
+.tc table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
+.tc th { text-align: start; font-size: 13px; color: var(--rail); padding: 2px 10px; }
+.hero .tc th { color: #fde68a; }
+.tc td { padding: 6px 10px; background: var(--panel-2); border-block: 1.5px solid var(--line); font-size: 15px; }
+.tc td:first-child { border-inline-start: 1.5px solid var(--line); border-start-start-radius: 10px; border-end-start-radius: 10px; width: 55%; }
+.tc td:last-child { border-inline-end: 1.5px solid var(--line); border-start-end-radius: 10px; border-end-end-radius: 10px; }
+.hero .tc td { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .18); color: #fff; }
+.tc tr.cur td { border-color: var(--rail); background: var(--rail-soft); }
+.tc tr.cur td:last-child { font-weight: 700; color: var(--rail); }
+.tc .no { color: var(--muted); font-size: 13px; }
+.hero .tc .no { color: #fde68a; }
+.gp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 600px) { .gp { grid-template-columns: 1fr; } .tc td { font-size: 13.5px; padding: 6px 7px; } .tc td:first-child { width: auto; } .tc td:last-child { min-width: 7.5em; } }
+.gp > div { background: var(--rail-soft); border-radius: 12px; padding: 6px 12px; }
+.gp small { display: block; color: var(--rail); font-weight: 700; font-size: 12.5px; }
+.chip.shake { animation: shk .4s; }
+@keyframes shk { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* «صندوق القفز» theme: a gym in green, the coloured layers of a vaulting box along the cards */
+:root { --rail: #047857; --rail-soft: #d1fae5; --bg: #f4faf7; --panel-2: #fafdfb; --line: #d9ece3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rail: #6ee7b7; --rail-soft: #022c22; } }
+:root[data-theme="dark"] { --rail: #6ee7b7; --rail-soft: #022c22; }
+.card::after { height: 8px; inset: auto 0 6px 0; opacity: .8; background: repeating-linear-gradient(90deg, #ef4444 0 18px, #3b82f6 18px 36px, #22c55e 36px 54px, #eab308 54px 72px); }
+.hero::after { opacity: .9; }
+.rail { max-width: 470px; margin-inline: auto; } .rail.sm { max-width: 400px; }
+.qfig { max-width: 300px; margin: 6px auto 0; }
+.sl { display: grid; gap: 4px; max-width: 460px; margin-inline: auto; }
+.sl label { display: grid; grid-template-columns: 7.5em 1fr; align-items: center; gap: 8px; font-size: 15px; }
+.sl input { width: 100%; accent-color: #6ee7b7; }
+.m .co { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.plot.kt .floor { fill: #06170f; } .plot.kt .tile { stroke: rgba(255, 255, 255, .06); stroke-width: 1; }
+.plot.kt .tri { fill: rgba(255, 255, 255, .05); stroke: #f1f5f9; stroke-width: 2.5; stroke-linejoin: round; }
+.plot.kt .seg { stroke: #e2e8f0; stroke-width: 2.4; } .plot.kt .seg.ask { stroke: #fde047; stroke-width: 3.6; }
+.plot.kt .pbl { stroke: #fbbf24; stroke-width: 2; stroke-dasharray: 7 5; }
+.plot.kt .abl { stroke: #5eead4; stroke-width: 2; stroke-dasharray: 7 5; }
+.plot.kt .rad { stroke: #fbbf24; stroke-width: 1.6; stroke-dasharray: 3 4; } .plot.kt .rad.in { stroke: #5eead4; stroke-dasharray: none; stroke-width: 1.8; }
+.plot.kt .circ { fill: rgba(251, 191, 36, .07); stroke: #fbbf24; stroke-width: 2; } .plot.kt .circ.in { fill: rgba(94, 234, 212, .12); stroke: #5eead4; }
+.plot.kt .rug { fill: #be123c; stroke: #fda4af; stroke-width: 2; opacity: .9; } .plot.kt .rug2 { fill: none; stroke: #fecdd3; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.plot.kt .table { fill: #92400e; stroke: #fcd34d; stroke-width: 2; }
+.plot.kt .rm { fill: none; stroke: #f1f5f9; stroke-width: 1.4; }
+.plot.kt .tk { stroke: #f472b6; stroke-width: 2.2; }
+.plot.kt .arc { fill: none; stroke: #f472b6; stroke-width: 2; }
+.plot.kt .dot { fill: #f1f5f9; } .plot.kt .ctr { fill: #f43f5e; stroke: #fff; stroke-width: 2; }
+.plot.kt .pt { fill: #f8fafc; font: italic 700 16px "Times New Roman", serif; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; direction: ltr; unicode-bidi: embed; }
+.plot.kt .vl { fill: #fde68a; font-size: 13px; font-weight: 700; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; direction: ltr; unicode-bidi: embed; }
+.plot.kt .vl.ask { fill: #fde047; font-size: 15px; }
+.plot.kt .dev rect { stroke: #0f172a; stroke-width: 2; } .plot.kt .sink rect { fill: #38bdf8; } .plot.kt .stove rect { fill: #f97316; } .plot.kt .fridge rect { fill: #e2e8f0; }
+.plot.kt .dvl { fill: #f8fafc; font-size: 13px; font-weight: 700; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; }
+
+.plot.kt .seg.q { stroke: #a7f3d0; stroke-dasharray: 6 4; } .plot.kt .arc.q { stroke: #fde68a; stroke-dasharray: 3 3; } .plot.kt .arc.ask { stroke: #fde047; stroke-width: 3; }
+.plot.kt .dg { stroke-width: 2.6; stroke-dasharray: 7 5; } .plot.kt .dg.d1 { stroke: #a78bfa; } .plot.kt .dg.d2 { stroke: #f472b6; } .plot.kt .dg.eq { stroke: #4ade80; stroke-dasharray: none; }
+.plot.kt .grid { stroke: rgba(255, 255, 255, .08); stroke-width: 1; } .plot.kt .axis { stroke: rgba(255, 255, 255, .45); stroke-width: 1.4; }
+.plot.kt .cl { fill: #cbd5e1; font-size: 10.5px; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; direction: ltr; unicode-bidi: embed; text-anchor: middle; }
+.plot.kt .seg.mseg { stroke: #fbbf24; stroke-width: 3; }
+.sl { gap: 8px; }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>صندوق القفز</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the vaulting box -->
+  <section class="card hero" id="s0" data-name="صندوق القفز">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>صندوق <span>القفز</span></h1>
+    <p class="sub">الدرس 5-6 · شبه المنحرف وشكل الطائرة الورقية · رياضيات 1 · الفصل الخامس</p>
+    <p class="lead">صندوق القفز في الجمباز طبقات متداخلة، كل طبقة شبه منحرف متطابق الساقين. غيّري طول القاعدة العليا وراقبي القطعة المتوسطة وزاويتي القاعدة.</p>
+    <div class="rail" id="hX" style="margin-top:8px"></div>
+    <div class="sl" style="margin-top:8px"><label><span>القاعدة العليا <b id="hCv"></b></span><input type="range" id="hC" min="2" max="13" value="6" dir="ltr"></label></div>
+    <p class="narr" id="hNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 1: isosceles trapezoids -->
+  <section class="card" id="s1" data-name="شبه المنحرف">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">النظريات 5.21 إلى 5.23 · المثال 1</span><h2>شبه المنحرف متطابق الساقين</h2></div></div>
+    <p class="lead">شبه المنحرف رباعي فيه ضلعان متوازيان فقط هما القاعدتان، والآخران ساقاه. إذا تطابق الساقان كانت زاويتا كل قاعدة متطابقتين، وكان القطران متطابقين.</p>
+    <div class="chips" id="aPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="aFig" style="margin-top:10px"></div>
+    <p class="conj" id="aAsk" style="margin-top:6px"></p>
+    <div class="chips" id="aC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="aNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 2: the midsegment -->
+  <section class="card" id="s2" data-name="القطعة المتوسطة">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">النظرية 5.24 · المثال 3</span><h2>القطعة المتوسطة لشبه المنحرف</h2></div></div>
+    <p class="lead">القطعة المتوسطة تصل بين منتصفي الساقين، وتوازي القاعدتين، وطولها نصف مجموع طوليهما: <span class="m">EF = @f{1}{2}(AB + DC)</span>.</p>
+    <div class="chips" id="bPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="bFig" style="margin-top:10px"></div>
+    <p class="conj" id="bAsk" style="margin-top:6px"></p>
+    <div class="chips" id="bC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="bNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3: on the grid -->
+  <section class="card" id="s3" data-name="الإحداثيات">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">المثال 2 · هندسة إحداثية</span><h2>شبه منحرف على المستوى الإحداثي</h2></div></div>
+    <p class="lead">صيغة الميل تكشف هل في الرباعي ضلعان متوازيان فقط، وصيغة المسافة تقارن طولي الساقين.</p>
+    <div class="chips" id="dPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="dFig" style="margin-top:10px"></div>
+    <p class="conj" id="dAsk" style="margin-top:6px"></p>
+    <div class="chips" id="dC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="dNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 4: kites -->
+  <section class="card" id="s4" data-name="الطائرة الورقية">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">النظريتان 5.25 و 5.26 · المثال 4</span><h2>شكل الطائرة الورقية</h2></div></div>
+    <p class="lead">الطائرة الورقية رباعي له زوجان مختلفان من الأضلاع المتجاورة المتطابقة. قطراها متعامدان، وفيها زوج واحد فقط من الزوايا المتقابلة المتطابقة.</p>
+    <div class="chips" id="ePick" style="margin-top:12px"></div>
+    <div class="rail sm" id="eFig" style="margin-top:10px"></div>
+    <p class="conj" id="eAsk" style="margin-top:6px"></p>
+    <div class="chips" id="eC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="eNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 5: proofs -->
+  <section class="card" id="s5" data-name="البراهين">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">برهان</span><h2>براهين شبه المنحرف والطائرة الورقية</h2></div></div>
+    <p class="lead">اختاري مبرر كل سطر في البراهين ذات العمودين.</p>
+    <div class="chips" id="cPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="cFig" style="margin-top:10px"></div>
+    <div id="cAsk" style="margin-top:8px"></div>
+    <div class="chips" id="cC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="cNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 6: game -->
+  <section class="card" id="s6" data-name="القفزات">
+    <div class="head"><span class="sign">6</span><div><span class="kicker">تدرب وحل المسائل</span><h2>ثماني قفزات</h2></div></div>
+    <p class="lead">زوايا القاعدة والقطعة المتوسطة وزوايا الطائرة الورقية وأضلاعها.</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <p style="text-align:center;font-weight:700;margin-top:6px" id="gAsk"></p>
+      <div id="gM" style="margin-top:8px"></div>
+      <div class="chips" id="gC" style="justify-content:center;margin-top:10px"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">ابدئي.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>القفزة التالية</button><button class="btn" id="gReset" type="button">من جديد</button></div>
+    </div>
+  </section>
+
+  <!-- 7: quiz -->
+  <section class="card" id="s7" data-name="الاختبار">
+    <div class="head"><span class="sign">7</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 8: summary -->
+  <section class="card" id="s8" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">آخر محطة</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>شبه المنحرف متطابق الساقين</h3><p>زاويتا كل قاعدة متطابقتان، وقطراه متطابقان، والعكس صحيح.</p></div>
+      <div class="plate"><h3>القطعة المتوسطة</h3><p>توازي القاعدتين، وطولها نصف مجموع طوليهما.</p></div>
+      <div class="plate"><h3>الطائرة الورقية</h3><p>قطراها متعامدان، وزوج واحد فقط من زواياها المتقابلة متطابق.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, _x subscript, @f{a}{b} fraction, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+
+/* ---------- Matrices ----------
+   M(rows, o) draws a matrix as one table so the brackets always span the rows. Entries are numbers or tex strings.
+   o.cols: headings over the columns; o.rl: labels after the closing bracket (on the right, as in the book);
+   o.cls(i, j): extra classes for an entry; o.tap: entries are buttons-like cells; o.big: hero size. */
+const range = n => [...Array(n).keys()];
+const val = v => typeof v === "number" ? neg(String(v)) : tex(v);
+function M(rows, o = {}) {
+  const m = rows.length;
+  let h = `<table class="mx${o.big ? " big" : ""}${o.tap ? " tap" : ""}${o.sm ? " sm" : ""}">`;
+  if (o.cols) h += `<tr class="hd"><th></th>${o.cols.map((c, j) => `<th data-j="${j}" class="${o.tapHead ? "th-tap" : ""}">${c}</th>`).join("")}<th></th>${o.rl ? "<th></th>" : ""}</tr>`;
+  rows.forEach((r, i) => {
+    h += `<tr>${i === 0 ? `<td class="bl" rowspan="${m}"></td>` : ""}${r.map((v, j) => `<td class="e ${o.cls ? o.cls(i, j) : ""}" data-i="${i}" data-j="${j}"${o.tap ? ` tabindex="0" role="button" aria-label="الصف ${i + 1} العمود ${j + 1}"` : ""}>${val(v)}</td>`).join("")}${i === 0 ? `<td class="br" rowspan="${m}"></td>` : ""}${o.rl ? `<th class="rl${o.tapHead ? " th-tap" : ""}" data-i="${i}">${o.rl[i]}</th>` : ""}</tr>`;
+  });
+  return h + "</table>";
+}
+const sub = (L, i, j) => `${L.toLowerCase()}_{${i}${j}}`;
+const ordTx = (m, n) => `${m} × ${n}`;
+const cnt = (k, one, two, many) => k === 1 ? one : k === 2 ? two : `<b>${k}</b> ${many}`;
+function kinds(rows) {
+  const m = rows.length, n = rows[0].length, k = [];
+  if (m === 1) k.push("row");
+  if (n === 1) k.push("col");
+  if (m === n) k.push("sq");
+  if (rows.every(r => r.every(v => v === 0))) k.push("zero");
+  return k;
+}
+const KN = { row: "مصفوفة صف", col: "مصفوفة عمود", sq: "مصفوفة مربعة", zero: "مصفوفة صفرية" };
+function onCell(el, fn) {
+  el.addEventListener("click", e => { const td = e.target.closest("td.e"); if (td) fn(+td.dataset.i, +td.dataset.j, td); });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("td.e")) { e.preventDefault(); fn(+e.target.dataset.i, +e.target.dataset.j, e.target); } });
+}
+const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() => rnd(lo, hi)));
+
+/* ---------- Helpers ---------- */
+$$(".lead .m, .plate .m, h2 .m").forEach(m => { if (!m.children.length) m.outerHTML = tex(m.textContent); });
+const svgEl = (w, h, inner, cls = "plot kt") => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+const tag = ok => ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`;
+function pickOne(el, opts, onDone) {
+  let done = false;
+  el.innerHTML = opts.map((o, k) => `<button type="button" class="chip" data-k="${k}" data-ok="${!!o.ok}">${o.h}</button>`).join("");
+  el.onclick = e => {
+    const b = e.target.closest(".chip"); if (!b || done) return; done = true;
+    const k = +b.dataset.k, ok = opts[k].ok;
+    el.querySelectorAll(".chip").forEach(x => opts[+x.dataset.k].ok && x.classList.add("right"));
+    if (!ok) b.classList.add("wrong");
+    onDone(ok, k);
+  };
+}
+const f1 = v => Math.round(v * 10) / 10;
+const sv = s => String(s).replace(/-/g, "−");
+
+/* ---------- Plane geometry ---------- */
+const pa = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const pd = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const pk = (a, k) => [a[0] * k, a[1] * k];
+const pl = v => Math.hypot(v[0], v[1]);
+const pu = v => pk(v, 1 / (pl(v) || 1));
+const dd = (a, b) => pl(pd(a, b));
+const midp = (a, b) => pk(pa(a, b), .5);
+const pdot = (a, b) => a[0] * b[0] + a[1] * b[1];
+const pcr = (a, b) => a[0] * b[1] - a[1] * b[0];
+const proj = (P, A, B) => { const u = pu(pd(B, A)); return pa(A, pk(u, pdot(pd(P, A), u))); };
+function circum(A, B, C) {
+  const d = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1])), a2 = pdot(A, A), b2 = pdot(B, B), c2 = pdot(C, C);
+  return [(a2 * (B[1] - C[1]) + b2 * (C[1] - A[1]) + c2 * (A[1] - B[1])) / d, (a2 * (C[0] - B[0]) + b2 * (A[0] - C[0]) + c2 * (B[0] - A[0])) / d];
+}
+function incen(A, B, C) { const a = dd(B, C), b = dd(A, C), c = dd(A, B), s = a + b + c; return [(a * A[0] + b * B[0] + c * C[0]) / s, (a * A[1] + b * B[1] + c * C[1]) / s]; }
+const angAt = (P, Q, R) => Math.acos(Math.max(-1, Math.min(1, pdot(pu(pd(P, Q)), pu(pd(R, Q)))))) * 180 / Math.PI;
+
+/* ---------- SVG pieces ---------- */
+const ln = (a, b, cls) => `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" class="${cls}"/>`;
+const tx = (p, s, cls, an = "middle") => `<text x="${f1(p[0])}" y="${f1(p[1]) + 5}" class="${cls}" text-anchor="${an}">${s}</text>`;
+const dotAt = (p, cls = "dot", r = 3.5) => `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" class="${cls}"/>`;
+function rmk(F, u, w, s = 8) { const a = pa(F, pk(u, s)), b = pa(a, pk(w, s)), c = pa(F, pk(w, s)); return `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(b[0])} ${f1(b[1])} L${f1(c[0])} ${f1(c[1])}" class="rm"/>`; }
+function tick(a, b, n = 1) {
+  const m = midp(a, b), u = pu(pd(b, a)), w = [-u[1], u[0]];
+  return range(n).map(k => { const c = pa(m, pk(u, (k - (n - 1) / 2) * 5)); return ln(pa(c, pk(w, 6)), pa(c, pk(w, -6)), "tk"); }).join("");
+}
+function arcAt(V, u1, u2, r, cls = "arc") {
+  const p = pa(V, pk(u1, r)), q = pa(V, pk(u2, r)), sw = pcr(u1, u2) > 0 ? 1 : 0;
+  return `<path d="M${f1(p[0])} ${f1(p[1])} A${r} ${r} 0 0 ${sw} ${f1(q[0])} ${f1(q[1])}" class="${cls}"/>`;
+}
+const floor = (w, h) => `<rect width="${w}" height="${h}" rx="14" class="floor"/>` +
+  range(Math.ceil(w / 30)).map(k => `<line x1="${k * 30 + 15}" y1="0" x2="${k * 30 + 15}" y2="${h}" class="tile"/>`).join("") +
+  range(Math.ceil(h / 30)).map(k => `<line x1="0" y1="${k * 30 + 15}" x2="${w}" y2="${k * 30 + 15}" class="tile"/>`).join("");
+const askLab = (d, key, val, done) => d.ask === key ? (done ? d.al : "؟") : val;
+
+const polar = (V, r, deg) => [V[0] + r * Math.cos(deg * Math.PI / 180), V[1] - r * Math.sin(deg * Math.PI / 180)];
+const nn = v => String(f1(v));
+const cmpS = (x, y) => Math.abs(x - y) < 1e-9 ? "=" : x > y ? ">" : "<";
+/* The point P with |PA| = la·k and |PB| = lb·k, on the left of A→B when s = 1 (up for a rightward base). */
+function third(A, B, la, lb, s, k) {
+  const d = dd(A, B), u = pu(pd(B, A)), w = [u[1], -u[0]], a = la * k, b = lb * k, x = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(a * a - x * x, 0));
+  return pa(pa(A, pk(u, x)), pk(w, h * s));
+}
+
+/* A figure from a spec: named points, shaded triangles, segments, ticks, angle arcs with labels, side labels.
+   hl / hla are the segments and angles the question asks about; they turn yellow once answered. */
+function geo(sp, done) {
+  const P = sp.P, W = sp.W || 340, H = sp.H || 230, names = Object.keys(P);
+  let s = floor(W, H);
+  (sp.tris || []).forEach(t => { s += `<polygon points="${t.map(n => P[n].map(f1).join(",")).join(" ")}" class="tri"/>`; });
+  (sp.segs || []).forEach(([a, b]) => { s += ln(P[a], P[b], "seg"); });
+  (sp.hl || []).forEach(([a, b]) => { s += ln(P[a], P[b], done ? "seg ask" : "seg q"); });
+  (sp.ticks || []).forEach(([a, b, n]) => { s += tick(P[a], P[b], n); });
+  (sp.angs || []).forEach(([v, a, b, t, r = 22]) => {
+    const u1 = pu(pd(P[a], P[v])), u2 = pu(pd(P[b], P[v])), m = pu(pa(u1, u2));
+    s += arcAt(P[v], u1, u2, r);
+    if (t) s += tx(pa(P[v], pk(m, r + 15)), t, "vl");
+  });
+  (sp.hla || []).forEach(([v, a, b, r = 30]) => { s += arcAt(P[v], pu(pd(P[a], P[v])), pu(pd(P[b], P[v])), r, done ? "arc ask" : "arc q"); });
+  (sp.txt || []).forEach(([p, t, an]) => { s += tx(p, t, "vl", an); });
+  (sp.labs || []).forEach(([a, b, t, dx = 0, dy = 0, an = "middle"]) => { s += tx(pa(midp(P[a], P[b]), [dx, dy]), t, sp.lc || "vl", an); });
+  const cen = pts => pk(pts.reduce((m, p) => pa(m, p), [0, 0]), 1 / pts.length);
+  names.forEach(n => {
+    const own = (sp.tris || []).filter(t => t.includes(n)), c = own.length ? cen(own.map(t => cen(t.map(m => P[m])))) : cen(names.map(m => P[m]));
+    const off = sp.off && sp.off[n] ? sp.off[n] : pk(pu(pd(P[n], c)), 15);
+    s += dotAt(P[n]) + tx(pa(P[n], off), n, "pt");
+  });
+  return svgEl(W, H, s);
+}
+
+/* ---------- Parallelogram figures ----------
+   names go round as bottom-left, top-left, top-right, bottom-right; b = top/bottom length, s = slanted side, ang = angle at bottom-left. */
+function paraPts(names, b, s, ang, W = 340, H = 220) {
+  const c = Math.cos(ang * Math.PI / 180), sn = Math.sin(ang * Math.PI / 180), wd = b + s * Math.abs(c), ht = s * sn, k = Math.min((W - 110) / wd, (H - 70) / ht);
+  const BL = [(W - wd * k) / 2 + (c < 0 ? -s * k * c : 0), (H + ht * k) / 2], TL = polar(BL, s * k, ang), TR = [TL[0] + b * k, TL[1]], BR = [BL[0] + b * k, BL[1]];
+  const P = {}; [BL, TL, TR, BR].forEach((p, i) => { P[names[i]] = p; });
+  return P;
+}
+const cenOf = P => { const v = Object.values(P).slice(0, 4); return pk(v.reduce((m, p) => pa(m, p), [0, 0]), 1 / v.length); };
+/* text outside the side p–q */
+const sideTx = (P, p, q, t, d = 15) => { const C = cenOf(P), m = midp(P[p], P[q]), u = pu(pd(P[q], P[p])); let w = [-u[1], u[0]]; if (pdot(w, pd(m, C)) < 0) w = pk(w, -1); return [pa(m, pk(w, d)), t, "middle"]; };
+/* text inside the corner v */
+const angTx = (P, v, a, b, t, d = 30) => [pa(P[v], pk(pu(pa(pu(pd(P[a], P[v])), pu(pd(P[b], P[v])))), d)), t, "middle"];
+const uniq = a => a.filter((v, j) => a.indexOf(v) === j);
+const crd = p => `(${p.map(v => sv(nn(v))).join(", ")})`;
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const rmark = (O, a, b, r = 9) => { const u = pk(pu(pd(a, O)), r), w = pk(pu(pd(b, O)), r); return `<path d="M${f1(O[0] + u[0])} ${f1(O[1] + u[1])} L${f1(O[0] + u[0] + w[0])} ${f1(O[1] + u[1] + w[1])} L${f1(O[0] + w[0])} ${f1(O[1] + w[1])}" class="rm"/>`; };
+
+/* shared by both figures: side labels, angle labels, what is asked, what is revealed */
+function decorate(sp, d, P, n, done) {
+  const lab = ([a, b, t, dx, dy]) => dx === undefined && n.includes(a) && n.includes(b) ? sideTx(P, a, b, t, 16) : [pa(midp(P[a], P[b]), [dx || 0, dy || 0]), t, "middle"];
+  sp.txt.push(...(d.parts || []).map(lab));
+  (d.pangs || []).forEach(([v, a, b, t, r = 24, at]) => { sp.angs.push([v, a, b, "", r]); sp.txt.push([at ? pa(P[v], at) : pa(P[v], pk(pu(pa(pu(pd(P[a], P[v])), pu(pd(P[b], P[v])))), r + 16)), t, "middle"]); });
+  (d.ask || []).forEach(x => x.length === 2 ? sp.hl.push(x) : sp.hla.push([...x, 32]));
+  if (done && d.ans) sp.txt.push(...d.ans.map(lab));
+}
+
+/* A trapezoid: names go round bottom-left, top-left, top-right, bottom-right; a = top base, b = bottom base, h = height,
+   sh = sideways shift of the top base. mid = the midsegment's end points, c = where the diagonals meet. */
+function trapFig(d, done) {
+  const n = d.names, a = d.a, b = d.b, h = d.h || 4, x1 = (b - a) / 2 + (d.sh || 0), xs = [0, b, x1, x1 + a], mn = Math.min(...xs), mx = Math.max(...xs);
+  const k = Math.min(250 / (mx - mn), 140 / h), ox = 170 - k * (mn + mx) / 2, yb = 112 + h * k / 2, yt = 112 - h * k / 2;
+  const P = { [n[0]]: [ox, yb], [n[1]]: [ox + x1 * k, yt], [n[2]]: [ox + (x1 + a) * k, yt], [n[3]]: [ox + b * k, yb] };
+  const sp = { P, H: 220, tris: [n], segs: [], txt: [], angs: [], hl: [], hla: [], off: {} };
+  if (d.iso !== false) sp.ticks = [[n[0], n[1], 1], [n[3], n[2], 1]];
+  if (d.mid) { P[d.mid[0]] = midp(P[n[0]], P[n[1]]); P[d.mid[1]] = midp(P[n[3]], P[n[2]]); sp.segs.push(d.mid); sp.off[d.mid[0]] = [-14, 0]; sp.off[d.mid[1]] = [14, 0]; }
+  if (d.c) { P[d.c] = pa(P[n[0]], pk(pd(P[n[2]], P[n[0]]), b / (a + b))); sp.segs.push([n[0], n[2]], [n[1], n[3]]); sp.off[d.c] = d.coff || [0, -14]; }
+  decorate(sp, d, P, n, done);
+  return geo(sp, done);
+}
+
+/* A kite or rhombus standing on a corner: names go round top, right, bottom, left; t, r, b, l are the distances
+   from where the diagonals cross to each corner. */
+function kFig(d, done) {
+  const n = d.names, t = d.t, r = d.r, b = d.b, l = d.l, k = Math.min(250 / (l + r), 164 / (t + b)), O = [170 + k * (l - r) / 2, 112 + k * (t - b) / 2];
+  const P = { [n[0]]: [O[0], O[1] - t * k], [n[1]]: [O[0] + r * k, O[1]], [n[2]]: [O[0], O[1] + b * k], [n[3]]: [O[0] - l * k, O[1]] };
+  const c = d.c || "P"; if (d.diag !== false) P[c] = O;
+  const sp = { P, H: 220, tris: [n], segs: d.diag !== false ? [[n[0], n[2]], [n[1], n[3]]] : [], txt: [], angs: [], hl: [], hla: [], off: { [c]: d.coff || [12, -12] } };
+  /* the congruent pairs: across the vertical axis when l = r, across the horizontal axis otherwise */
+  sp.ticks = l === r ? [[n[0], n[1], 1], [n[0], n[3], 1], [n[2], n[1], 2], [n[2], n[3], 2]] : [[n[3], n[0], 1], [n[3], n[2], 1], [n[1], n[0], 2], [n[1], n[2], 2]];
+  decorate(sp, d, P, n, done);
+  let s = geo(sp, done);
+  if (d.diag !== false && d.rmc !== false) s = s.replace("</svg>", rmark(O, P[n[1]], P[n[2]]) + "</svg>");
+  return s;
+}
+
+/* ---------- 0. The vaulting box ---------- */
+function hDraw() {
+  const a = +$("#hC").value, B = 14, H = 5, n = ["D", "A", "B", "C"], m = (a + B) / 2, ang = Math.atan2(H, (B - a) / 2) * 180 / Math.PI;
+  const d = { names: n, a, b: B, h: H, mid: ["E", "F"], parts: [["A", "B", String(a)], ["D", "C", String(B)], ["E", "F", nn(m), 0, -12]], pangs: [["D", "C", "A", `${Math.round(ang)}°`, 24], ["C", "B", "D", `${Math.round(ang)}°`, 24]] };
+  let s = trapFig(d, true);
+  s = s.replace('class="seg"/>', 'class="seg mseg"/>');
+  $("#hX").innerHTML = s;
+  $("#hNarr").innerHTML = `القاعدتان ${tex(`AB = ${a}`)} و ${tex(`DC = ${B}`)}، فالقطعة المتوسطة ${tex(`EF = @f{1}{2}(${a} + ${B}) = ${nn(m)}`)}، توازي القاعدتين. والساقان متطابقان، فزاويتا القاعدة متطابقتان: ${tex(`m∠D = m∠C ≈ ${Math.round(ang)}°`)}.`;
+  $("#hCv").textContent = a;
+}
+$("#hC").addEventListener("input", hDraw);
+hDraw();
+
+function station(pick, fig, ask, ch, narr, list, draw, hint) {
+  pickChips($(pick), list, d => d.name, d => {
+    $(fig).innerHTML = draw(d, false);
+    $(ask).innerHTML = T(d.q);
+    $(narr).textContent = hint;
+    pickOne($(ch), shuffle(d.opts.map((h, j) => ({ h: T(h), ok: j === 0 }))), ok => { $(fig).innerHTML = draw(d, true); $(narr).innerHTML = `${tag(ok)} ${T(d.why)}`; });
+  });
+}
+
+/* ---------- 1. Isosceles trapezoids ---------- */
+const FGHJ = { names: ["J", "F", "G", "H"], a: 6, b: 8.4, h: 6, c: "K" };
+const WXYZ = { names: ["W", "X", "Y", "Z"], a: 8, b: 10.5, h: 6, c: "V", coff: [0, 16] };
+const S1 = [
+  { name: "مثال 1A (مكبر الصوت)", ...FGHJ, pangs: [["J", "H", "F", "85°", 22]], ask: [["G", "F", "H"]], q: "مكبر صوت على شكل شبه منحرف متطابق الساقين $FGHJ$. إذا كان $m∠FJH = 85°$، فأوجدي $m∠FGH$.",
+    opts: ["$95°$", "$85°$", "$105°$", "$170°$"], why: "زاويتا القاعدة متطابقتان: $m∠GHJ = 85°$. و $@o{FG} ∥ @o{JH}$، فالمتحالفتان متكاملتان: $m∠FGH = 180° - 85° = 95°$." },
+  { name: "مثال 1B", ...FGHJ, parts: [["F", "K", "8", -8, -10], ["J", "H", "JG = 19", 0, 22]], ask: [["K", "H"]], ans: [["K", "H", "11", 10, -10]], q: "$FK = 8$ بوصات و $JG = 19$ بوصة. أوجدي $KH$.",
+    opts: ["$11$ بوصة", "$8$ بوصات", "$19$ بوصة", "$27$ بوصة"], why: "قطرا شبه المنحرف متطابق الساقين متطابقان: $FH = JG = 19$، و $FK + KH = 19$ ⇒ $KH = 19 - 8 = 11$ بوصة." },
+  { name: "تحقق 1A (الصينية)", ...WXYZ, pangs: [["Z", "Y", "W", "85°", 22]], ask: [["W", "X", "Z"]], q: "صينية على شكل شبه منحرف متطابق الساقين $WXYZ$. إذا كان $m∠YZW = 85°$، فأوجدي $m∠XWZ$.",
+    opts: ["$85°$", "$95°$", "$170°$", "$42.5°$"], why: "زاويتا كل قاعدة في شبه المنحرف متطابق الساقين متطابقتان: $m∠XWZ = m∠YZW = 85°$." },
+  { name: "تحقق 1B", ...WXYZ, pangs: [["Z", "Y", "W", "85°", 22]], ask: [["X", "W", "Y"]], q: "إذا كان $m∠YZW = 85°$، فأوجدي $m∠WXY$.",
+    opts: ["$95°$", "$85°$", "$175°$", "$90°$"], why: "$m∠XWZ = 85°$، و $∠WXY$ تحالفها: $180° - 85° = 95°$." },
+  { name: "تحقق 1C", ...WXYZ, parts: [["W", "V", "15", -6, 14], ["V", "Y", "10", 6, -12]], ask: [["X", "Z"]], ans: [["X", "V", "XZ = 25", -26, 12]], q: "$WV = 15$ سم و $VY = 10$ سم. أوجدي $XZ$.",
+    opts: ["$25$ سم", "$15$ سم", "$10$ سم", "$5$ سم"], why: "القطران متطابقان: $XZ = WY = 15 + 10 = 25$ سم." },
+  { name: "تأكد 1", names: ["D", "A", "B", "C"], a: 9, b: 6, h: 4, pangs: [["C", "D", "B", "101°", 22]], ask: [["D", "A", "C"]], q: "$ABCD$ شبه منحرف متطابق الساقين. إذا كان $m∠C = 101°$، فأوجدي $m∠D$.",
+    opts: ["$101°$", "$79°$", "$90°$", "$202°$"], why: "زاويتا القاعدة $@o{DC}$ متطابقتان: $m∠D = m∠C = 101°$." },
+  { name: "تأكد 2", names: ["Z", "W", "X", "Y"], a: 3, b: 9, h: 4.5, c: "T", parts: [["X", "Z", "ZX = 20", 26, 16], ["T", "Y", "15", 6, -10]], ask: [["W", "T"]], ans: [["W", "T", "5", 0, 12]], q: "شبه منحرف متطابق الساقين $WXYZ$ قاعدتاه $@o{WX}$ و $@o{ZY}$. إذا كان $ZX = 20$ و $TY = 15$، فأوجدي $WT$.",
+    opts: ["$5$", "$15$", "$20$", "$35$"], why: "القطران متطابقان: $WY = ZX = 20$، إذن $WT = 20 - 15 = 5$." },
+  { name: "تدرب 8", names: ["M", "J", "K", "L"], a: 5, b: 7.5, h: 5, parts: [["M", "J", "6"], ["L", "K", "6"]], pangs: [["M", "L", "J", "80°", 22]], ask: [["K", "J", "L"]], q: "$JKLM$ شبه منحرف ساقاه $6$ و $6$. إذا كان $m∠M = 80°$، فأوجدي $m∠K$.",
+    opts: ["$100°$", "$80°$", "$90°$", "$160°$"], why: "$m∠L = m∠M = 80°$، و $∠K$ تحالف $∠L$: $180° - 80° = 100°$." },
+  { name: "تدرب 9", names: ["W", "X", "Y", "Z"], a: 2, b: 10, h: 5, c: "P", coff: [-16, 4], parts: [["X", "Z", "XZ = 18", 40, -22], ["P", "Y", "3", 10, 2]], ask: [["P", "W"]], ans: [["P", "W", "15", -12, 4]], q: "شبه منحرف متطابق الساقين قطراه $@o{XZ}$ و $@o{YW}$ يتقاطعان في $P$. إذا كان $XZ = 18$ و $PY = 3$، فأوجدي $PW$.",
+    opts: ["$15$", "$3$", "$18$", "$21$"], why: "$YW = XZ = 18$، إذن $PW = 18 - 3 = 15$." },
+];
+station("#aPick", "#aFig", "#aAsk", "#aC", "#aNarr", S1, trapFig, "زاويتا كل قاعدة متطابقتان، والقطران متطابقان، والمتحالفتان متكاملتان.");
+
+/* ---------- 2. The midsegment ---------- */
+const S2 = [
+  { name: "مثال 3", names: ["K", "F", "G", "J"], a: 11.8, b: 18.2, h: 7, mid: ["L", "H"], parts: [["F", "G", "x"], ["L", "H", "15", 0, -11], ["K", "J", "18.2"]], q: "$@o{LH}$ القطعة المتوسطة لشبه المنحرف $FGJK$. ما قيمة $x$؟",
+    opts: ["$11.8$", "$16.6$", "$3.2$", "$33.2$"], why: "$LH = @f{1}{2}(FG + KJ)$: $15 = @f{1}{2}(x + 18.2)$ ⇒ $30 = x + 18.2$ ⇒ $x = 11.8$." },
+  { name: "تحقق 3", names: ["P", "L", "M", "N"], a: 3, b: 8, h: 5, sh: -1.5, iso: false, mid: ["Q", "R"], parts: [["L", "M", "4x − 10", 0, -28], ["Q", "R", "5", 0, -11], ["P", "N", "8"]], q: "$@o{QR}$ القطعة المتوسطة لشبه المنحرف $LMNP$. ما قيمة $x$؟",
+    opts: ["$x = 3$", "$x = 2$", "$x = 4.5$", "$x = 5$"], why: "$5 = @f{1}{2}(LM + 8)$ ⇒ $LM = 2$، و $4x - 10 = 2$ ⇒ $x = 3$." },
+  { name: "تأكد 5", names: ["V", "T", "W", "R"], a: 14.8, b: 3, h: 5, mid: ["Y", "Z"], parts: [["T", "W", "14.8"], ["Y", "Z", "8", 0, -11], ["V", "R", "x"]], q: "$@o{YZ}$ القطعة المتوسطة لشبه المنحرف $TWRV$. أوجدي $x$.",
+    opts: ["$1.2$", "$6.8$", "$22.8$", "$3.4$"], why: "$8 = @f{1}{2}(14.8 + x)$ ⇒ $16 = 14.8 + x$ ⇒ $x = 1.2$." },
+  { name: "تدرب 14", names: ["U", "Q", "R", "T"], a: 12, b: 22, h: 6, mid: ["V", "S"], parts: [["Q", "R", "12"], ["U", "T", "22"]], ask: [["V", "S"]], ans: [["V", "S", "17", 0, -11]], q: "$V$ و $S$ منتصفا ساقي شبه المنحرف $QRTU$. إذا كان $QR = 12$ و $UT = 22$، فأوجدي $VS$.",
+    opts: ["$17$", "$34$", "$10$", "$5$"], why: "$VS = @f{1}{2}(12 + 22) = 17$." },
+  { name: "تدرب 15", names: ["U", "Q", "R", "T"], a: 6, b: 12, h: 6, mid: ["V", "S"], parts: [["V", "S", "9", 0, -11], ["U", "T", "12"]], ask: [["Q", "R"]], ans: [["Q", "R", "6"]], q: "إذا كان $VS = 9$ و $UT = 12$، فأوجدي $QR$.",
+    opts: ["$6$", "$3$", "$10.5$", "$15$"], why: "$9 = @f{1}{2}(QR + 12)$ ⇒ $QR = 18 - 12 = 6$." },
+  { name: "تدرب 16", names: ["U", "Q", "R", "T"], a: 5, b: 17, h: 6, mid: ["V", "S"], parts: [["Q", "R", "5"], ["V", "S", "11", 0, -11]], ask: [["U", "T"]], ans: [["U", "T", "17"]], q: "إذا كان $RQ = 5$ و $VS = 11$، فأوجدي $UT$.",
+    opts: ["$17$", "$8$", "$6$", "$27$"], why: "$11 = @f{1}{2}(5 + UT)$ ⇒ $UT = 22 - 5 = 17$." },
+];
+station("#bPick", "#bFig", "#bAsk", "#bC", "#bNarr", S2, trapFig, "طول القطعة المتوسطة نصف مجموع طولي القاعدتين.");
+
+/* ---------- 3. On the grid ---------- */
+function quadSvg(nm, pts, done) {
+  const xs = [0, ...pts.map(p => p[0])], ys = [0, ...pts.map(p => p[1])];
+  const x0 = Math.min(...xs) - 2.4, x1 = Math.max(...xs) + 2.4, y0 = Math.min(...ys) - 2.6, y1 = Math.max(...ys) + 2.6;
+  const k = Math.min(14, 310 / (x1 - x0), 206 / (y1 - y0)), ox = 170 - k * (x0 + x1) / 2, oy = 118 + k * (y0 + y1) / 2, gp = p => [ox + p[0] * k, oy - p[1] * k];
+  let s = floor(340, 236);
+  for (let i = Math.ceil(x0); i <= x1; i++) s += ln(gp([i, y0]), gp([i, y1]), "grid");
+  for (let j = Math.ceil(y0); j <= y1; j++) s += ln(gp([x0, j]), gp([x1, j]), "grid");
+  s += ln(gp([x0, 0]), gp([x1, 0]), "axis") + ln(gp([0, y0]), gp([0, y1]), "axis");
+  const P = pts.map(gp), C = pk(P.reduce((m, p) => pa(m, p), [0, 0]), .25);
+  s += `<polygon points="${P.map(p => p.map(f1).join(",")).join(" ")}" class="tri"/>`;
+  P.forEach((p, i) => { const o = pu(pd(p, C)); s += dotAt(p) + tx(pa(p, pk(o, 14)), nm[i], "pt") + tx(pa(p, pa(pk(o, 16), [0, o[1] < -.3 ? -14 : 15])), crd(pts[i]), "cl"); });
+  return svgEl(340, 236, s);
+}
+const L2 = (p, q) => (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2;
+const fr = (a, b) => { if (b < 0) { a = -a; b = -b; } const g = gcd(a, b) || 1; a /= g; b /= g; return b === 1 ? sv(a) : `@f{${sv(a)}}{${b}}`; };
+const slT = (p, q) => q[0] === p[0] ? "غير معرّف" : `$${fr(q[1] - p[1], q[0] - p[0])}$`;
+const rt = v => Number.isInteger(Math.sqrt(v)) ? String(Math.sqrt(v)) : `√${v}`;
+const cross = (u, v) => u[0] * v[1] - u[1] * v[0];
+const TK = { iso: "شبه منحرف متطابق الساقين", tr: "شبه منحرف ساقاه غير متطابقين", no: "ليس شبه منحرف" };
+function classify(nm, pts) {
+  const [A, B, C, D] = pts, [a, b, c, e] = nm, s = [[A, B, a + b], [B, C, b + c], [C, D, c + e], [D, A, e + a]];
+  const p1 = cross(pd(B, A), pd(C, D)) === 0, p2 = cross(pd(C, B), pd(A, D)) === 0;
+  let why = s.map(([p, q, t]) => `ميل $@o{${t}}$ هو ${slT(p, q)}`).join("، ") + ". ";
+  if (p1 === p2) return { kind: "no", why: why + (p1 ? "كل ضلعين متقابلين متوازيان، فهو متوازي أضلاع لا شبه منحرف." : "لا يوجد ضلعان متوازيان، فليس شبه منحرف.") };
+  const legs = p1 ? [s[1], s[3]] : [s[0], s[2]], bases = p1 ? [s[0], s[2]] : [s[1], s[3]], l1 = L2(legs[0][0], legs[0][1]), l2 = L2(legs[1][0], legs[1][1]);
+  why += `$@o{${bases[0][2]}} ∥ @o{${bases[1][2]}}$ فقط، فهو شبه منحرف. الساقان: $${legs[0][2]} = ${rt(l1)}$ و $${legs[1][2]} = ${rt(l2)}$` + (l1 === l2 ? "، متطابقان، فهو متطابق الساقين." : "، غير متطابقين.");
+  return { kind: l1 === l2 ? "iso" : "tr", why };
+}
+const S3 = [
+  { name: "مثال 2", nm: "ABCD", pts: [[-3, 4], [2, 5], [3, 3], [-1, 0]] },
+  { name: "تحقق 2", nm: "QRST", pts: [[-8, -4], [0, 8], [6, 8], [-6, -10]] },
+  { name: "تأكد 3 و 4", nm: "ABCD", pts: [[-4, -1], [-2, 3], [3, 3], [5, -1]] },
+  { name: "تدرب 10", nm: "ABCD", pts: [[-2, 5], [-3, 1], [6, 1], [3, 5]] },
+  { name: "تدرب 12", nm: "QRST", pts: [[2, 5], [-2, 1], [-1, -6], [9, 4]] },
+].map(d => {
+  const { kind, why } = classify(d.nm, d.pts);
+  return { ...d, q: `الرباعي $${d.nm}$ رؤوسه ${d.pts.map((p, i) => `$${d.nm[i]}${crd(p)}$`).join("، ")}. ما هو؟`, opts: [kind, ...Object.keys(TK).filter(x => x !== kind)].map(x => TK[x]), why };
+});
+station("#dPick", "#dFig", "#dAsk", "#dC", "#dNarr", S3, (d, dn) => quadSvg(d.nm, d.pts, dn), "الميل يكشف الضلعين المتوازيين، والمسافة تقارن الساقين.");
+
+/* ---------- 4. Kites ---------- */
+const S4 = [
+  { name: "مثال 4A", names: ["G", "H", "J", "F"], t: 2.44, r: 5, b: 6.88, l: 5, diag: false, pangs: [["G", "F", "H", "128°", 20], ["J", "H", "F", "72°", 22]], ask: [["F", "G", "J"]], q: "$FGHJ$ شكل طائرة ورقية. إذا كان $m∠G = 128°$ و $m∠J = 72°$، فأوجدي $m∠F$.",
+    opts: ["$80°$", "$160°$", "$100°$", "$72°$"], why: "في الطائرة الورقية زوج واحد من الزوايا المتقابلة متطابق: $∠F ≅ ∠H$. إذن $2m∠F + 128° + 72° = 360°$ ⇒ $m∠F = 80°$." },
+  { name: "مثال 4B", names: ["X", "Y", "Z", "W"], t: 8, r: 24, b: 8, l: 6, parts: [["W", "P", "6", 0, -10], ["P", "Y", "24", 0, -10], ["X", "P", "8", -8, 0]], ask: [["Z", "Y"]], ans: [["Z", "Y", "8√10", 10, 14]], q: "$WXYZ$ شكل طائرة ورقية. أوجدي $ZY$.",
+    opts: ["$8√10$", "$32$", "$24$", "$4√10$"], why: "قطرا الطائرة الورقية متعامدان، و $PZ = PX = 8$. في المثلث القائم $YPZ$: $ZY = √(8² + 24²) = √640 = 8√10$." },
+  { name: "تحقق 4A", names: ["B", "C", "D", "A"], t: 2, r: 4.29, b: 2, l: 5.81, diag: false, pangs: [["A", "B", "D", "38°", 40], ["C", "D", "B", "50°", 22]], ask: [["D", "A", "C"]], q: "$ABCD$ شكل طائرة ورقية. $m∠BAD = 38°$ و $m∠BCD = 50°$. أوجدي $m∠ADC$.",
+    opts: ["$136°$", "$272°$", "$88°$", "$44°$"], why: "$∠ABC ≅ ∠ADC$، إذن $2m∠ADC + 38° + 50° = 360°$ ⇒ $m∠ADC = 136°$." },
+  { name: "تحقق 4B", names: ["B", "C", "D", "A"], t: 5, r: 8, b: 5, l: 12, c: "T", parts: [["B", "T", "5", -8, 0], ["T", "C", "8", 0, -10]], ask: [["C", "D"]], ans: [["C", "D", "√89", 18, 6]], q: "$ABCD$ شكل طائرة ورقية. إذا كان $BT = 5$ و $TC = 8$، فأوجدي $CD$.",
+    opts: ["$√89$", "$13$", "$√39$", "$8$"], why: "القطران متعامدان: $BC = √(5² + 8²) = √89$، و $CD = BC = √89$." },
+  { name: "تأكد 6", names: ["A", "B", "C", "D"], t: 4, r: 3, b: 5, l: 3, parts: [["P", "A", "4", -9, 8], ["P", "B", "3", 0, -10]], coff: [-12, 14], ask: [["A", "B"]], ans: [["A", "B", "5"]], q: "$ABCD$ شكل طائرة ورقية. أوجدي $AB$.",
+    opts: ["$5$", "$7$", "$12$", "$√7$"], why: "القطران متعامدان: $AB = √(4² + 3²) = 5$." },
+  { name: "تأكد 7", names: ["A", "B", "C", "D"], t: 2.89, r: 5, b: 7.14, l: 5, diag: false, pangs: [["A", "B", "D", "120°", 18], ["D", "A", "C", "85°", 20]], ask: [["C", "D", "B"]], q: "$ABCD$ شكل طائرة ورقية. أوجدي $m∠C$.",
+    opts: ["$70°$", "$85°$", "$120°$", "$155°$"], why: "$m∠B = m∠D = 85°$، إذن $m∠C = 360° - 120° - 85° - 85° = 70°$." },
+];
+station("#ePick", "#eFig", "#eAsk", "#eC", "#eNarr", S4, kFig, "قطراها متعامدان، وزوج واحد فقط من زواياها المتقابلة متطابق.");
+
+/* ---------- 5. Proofs ---------- */
+function tcTable(rows, cur) {
+  return `<div class="tc"><table><thead><tr><th>العبارات</th><th>المبررات</th></tr></thead><tbody>${rows.map((r, k) => `<tr class="${k === cur ? "cur" : ""}"><td><span class="no">${k + 1})</span> ${T(r[0])}</td><td>${r[1] == null ? "؟" : r[1]}</td></tr>`).join("")}</tbody></table></div>`;
+}
+const GIV = "معطى", DEFIT = "تعريف شبه المنحرف متطابق الساقين", T521 = "زاويتا قاعدة شبه المنحرف متطابق الساقين متطابقتان", REF = "خاصية الانعكاس", SAS = "SAS", CPC = "العناصر المتناظرة في المثلثين المتطابقين متطابقة",
+  PBC = "النقطة التي تبعد البعد نفسه عن طرفي قطعة تقع على عمودها المنصف", LINE = "يمر بنقطتين مستقيم واحد فقط", DEFPB = "تعريف العمود المنصف", T525 = "قطرا الطائرة الورقية متعامدان", T524 = "القطعة المتوسطة توازي القاعدتين";
+const PR = [
+  { name: "النظرية 5.23", fig: () => trapFig({ names: ["D", "A", "B", "C"], a: 5, b: 9, h: 4, c: "P", coff: [0, -14] }, false),
+    given: "$ABCD$ شبه منحرف متطابق الساقين", prove: "$@o{AC} ≅ @o{BD}$",
+    rows: [["$ABCD$ شبه منحرف متطابق الساقين", GIV], ["$@o{AD} ≅ @o{BC}$", DEFIT], ["$∠ADC ≅ ∠BCD$", T521], ["$@o{DC} ≅ @o{CD}$", REF], ["$△ADC ≅ △BCD$", SAS], ["$@o{AC} ≅ @o{BD}$", CPC]], extra: [T525] },
+  { name: "النظرية 5.25", fig: () => kFig({ names: ["B", "C", "D", "A"], t: 3, r: 3, b: 3, l: 7, c: "P", rmc: false }, false),
+    given: "$ABCD$ طائرة ورقية فيها $@o{AB} ≅ @o{AD}$ و $@o{CB} ≅ @o{CD}$", prove: "$@o{AC} ⊥ @o{BD}$",
+    rows: [["$@o{AB} ≅ @o{AD}$، $@o{CB} ≅ @o{CD}$", GIV], ["$A$ على العمود المنصف لـ $@o{BD}$", PBC], ["$C$ على العمود المنصف لـ $@o{BD}$", PBC], ["$@o{AC}$ هو العمود المنصف لـ $@o{BD}$", LINE], ["$@o{AC} ⊥ @o{BD}$", DEFPB]], extra: [T525, REF] },
+];
+const PB = { d: null, k: 1, miss: 0, opts: [] };
+function cDraw() {
+  const d = PB.d;
+  $("#cAsk").innerHTML = `<div class="gp"><div><small>المعطيات</small>${T(d.given)}</div><div><small>المطلوب</small>${T(d.prove)}</div></div>` + tcTable(d.rows.map((r, k) => [r[0], k < PB.k ? r[1] : null]), PB.k);
+  $("#cC").innerHTML = PB.k >= d.rows.length ? "" : PB.opts.map(o => `<button type="button" class="chip" data-ok="${o === d.rows[PB.k][1]}">${o}</button>`).join("");
+}
+pickChips($("#cPick"), PR, d => d.name, d => {
+  Object.assign(PB, { d, k: 1, miss: 0, opts: shuffle([...new Set([...d.rows.slice(1).map(r => r[1]), ...d.extra])]) });
+  $("#cFig").innerHTML = d.fig();
+  $("#cNarr").textContent = "السطر الأول معطى. ما مبرر السطر الثاني؟";
+  cDraw();
+});
+$("#cC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const d = PB.d;
+  if (b.dataset.ok !== "true") { PB.miss++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake", "wrong"); $("#cNarr").innerHTML = `${tag(false)} ليس هذا. ما الذي يجعل هذا السطر صحيحًا بالضبط؟`; return; }
+  PB.k++; cDraw();
+  $("#cNarr").innerHTML = PB.k >= d.rows.length ? `${tag(true)} اكتمل البرهان${PB.miss ? ` (مع ${PB.miss === 1 ? "محاولة خاطئة واحدة" : PB.miss === 2 ? "محاولتين خاطئتين" : `${PB.miss} محاولات خاطئة`})` : " من أول مرة"}.` : `${tag(true)} والسطر ${PB.k + 1}؟`;
+});
+
+/* ---------- 6. Game ---------- */
+const ROUNDS = 8;
+const G = { n: 0, right: 0, res: [], cur: null, done: false };
+const TRIP = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [9, 12, 15], [7, 24, 25]];
+function gLamps() { $("#gLamps").innerHTML = range(ROUNDS).map(k => `<i class="${G.res[k] === true ? "on" : G.res[k] === false ? "bad" : ""}"></i>`).join(""); }
+function gMake() {
+  const t = G.n % 4;
+  if (t === 0) {
+    const a = rnd(55, 80), top = rnd(0, 1), F = { names: ["D", "A", "B", "C"], a: 5, b: 5 + 8 / Math.tan(a * Math.PI / 180), h: 4 }, ans = top ? 180 - a : a;
+    return { ask: T(top ? `$ABCD$ شبه منحرف متطابق الساقين، $m∠D = ${a}°$. ما $m∠B$؟` : `$ABCD$ شبه منحرف متطابق الساقين، $m∠D = ${a}°$. ما $m∠C$؟`),
+      fig: dn => trapFig({ ...F, pangs: [["D", "C", "A", `${a}°`, 22]], ask: [top ? ["B", "C", "A"] : ["C", "B", "D"]] }, dn),
+      opts: uniq([ans, top ? a : 180 - a, 90, 2 * a > 180 ? 360 - 2 * a : 2 * a, a / 2]).slice(0, 4).map((x, j) => ({ h: tex(`${x}°`), ok: j === 0 })),
+      why: T(top ? `$m∠C = ${a}°$، و $∠B$ تحالفها: $180° - ${a}° = ${180 - a}°$.` : `زاويتا القاعدة متطابقتان: $m∠C = ${a}°$.`) };
+  }
+  if (t === 1) {
+    const a = rnd(4, 14), b = a + 2 * rnd(2, 8), m = (a + b) / 2, ask = rnd(0, 1);
+    return { ask: T(ask ? `قاعدتا شبه منحرف $${a}$ و $${b}$. ما طول قطعته المتوسطة؟` : `القطعة المتوسطة لشبه منحرف طولها $${m}$، وإحدى قاعدتيه $${b}$. ما طول القاعدة الأخرى؟`), fig: () => "",
+      opts: (ask ? uniq([m, a + b, b - a, m + 2]) : uniq([a, 2 * m + b, b - m, m])).map((x, j) => ({ h: tex(String(x)), ok: j === 0 })),
+      why: T(ask ? `$@f{1}{2}(${a} + ${b}) = ${m}$.` : `$${m} = @f{1}{2}(x + ${b})$ ⇒ $x = ${2 * m} - ${b} = ${a}$.`) };
+  }
+  if (t === 2) {
+    const a = 2 * rnd(40, 70), c = 2 * rnd(25, 45), e = (360 - a - c) / 2;
+    return { ask: T(`$ABCD$ طائرة ورقية فيها $m∠A = ${a}°$ و $m∠C = ${c}°$، و $∠B ≅ ∠D$. ما $m∠B$؟`), fig: () => "",
+      opts: uniq([e, 360 - a - c, 180 - a, 90]).map((x, j) => ({ h: tex(`${x}°`), ok: j === 0 })), why: T(`$2m∠B + ${a}° + ${c}° = 360°$ ⇒ $m∠B = ${e}°$.`) };
+  }
+  const [x, y, z] = TRIP[rnd(0, TRIP.length - 1)];
+  return { ask: T(`قطرا طائرة ورقية يتقاطعان في $P$. إذا كان $AP = ${x}$ و $PB = ${y}$، فما $AB$؟`), fig: dn => kFig({ names: ["A", "B", "C", "D"], t: x, r: y, b: Math.round(1.6 * Math.max(x, y)), l: y, parts: [["P", "A", String(x), -10, 0], ["P", "B", String(y), 0, -10]], coff: [-12, 14], ask: [["A", "B"]] }, dn),
+    opts: uniq([z, x + y, z + 1, Math.abs(y - x) || z + 2]).map((v, j) => ({ h: tex(String(v)), ok: j === 0 })), why: T(`القطران متعامدان: $AB = √(${x}² + ${y}²) = ${z}$.`) };
+}
+function gRound() {
+  const c = G.cur = gMake(); G.done = false;
+  $("#gNo").textContent = `القفزة ${G.n + 1} من ${ROUNDS}`;
+  $("#gNext").disabled = true;
+  $("#gAsk").innerHTML = c.ask; $("#gM").innerHTML = c.fig(false) ? `<div class="rail sm">${c.fig(false)}</div>` : "";
+  $("#gC").innerHTML = (c.fixed ? c.opts : shuffle(c.opts)).map(x => `<button type="button" class="chip" data-ok="${!!x.ok}">${x.h}</button>`).join("");
+  $("#gNarr").textContent = "اختاري الإجابة.";
+}
+$("#gC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || G.done) return;
+  const c = G.cur, ok = b.dataset.ok === "true"; G.done = true;
+  $("#gC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  G.res[G.n] = ok; if (ok) G.right++; gLamps();
+  const f = c.fig(true); if (f) $("#gM").innerHTML = `<div class="rail sm">${f}</div>`;
+  $("#gNarr").innerHTML = `${tag(ok)} ${c.why}`;
+  if (G.n + 1 < ROUNDS) $("#gNext").disabled = false;
+  else $("#gNarr").innerHTML += `<br><b>أصبتِ ${G.right} من ${ROUNDS}${G.right === ROUNDS ? " 🤸 كل القفزات متقنة!" : ""}</b>`;
+});
+$("#gNext").onclick = () => { G.n++; gRound(); };
+$("#gReset").onclick = () => { Object.assign(G, { n: 0, right: 0, res: [] }); gLamps(); gRound(); };
+gLamps(); gRound();
+
+/* ---------- 7. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const QUIZ = [
+  { q: () => "$ABCD$ شبه منحرف متطابق الساقين، $m∠C = 101°$. أوجدي $m∠D$.", fig: () => trapFig({ names: ["D", "A", "B", "C"], a: 9, b: 6, h: 4, pangs: [["C", "D", "B", "101°", 22]] }, false), ref: "تأكد 1", opts: ["$101°$", "$79°$", "$90°$", "$202°$"], why: "زاويتا القاعدة متطابقتان." },
+  { q: () => "شبه منحرف متطابق الساقين $WXYZ$ قطراه يتقاطعان في $T$. إذا كان $ZX = 20$ و $TY = 15$، فأوجدي $WT$.", ref: "تأكد 2", opts: ["$5$", "$15$", "$20$", "$35$"], why: "$WY = ZX = 20$، و $WT = 20 - 15 = 5$." },
+  { q: () => "$A(−4, −1)$، $B(−2, 3)$، $C(3, 3)$، $D(5, −1)$: هل $ABCD$ شبه منحرف متطابق الساقين؟", ref: "تأكد 3 و 4", opts: ["نعم: $@o{BC} ∥ @o{AD}$ و $AB = CD = √20$", "لا، ليس شبه منحرف", "شبه منحرف ساقاه غير متطابقين", "متوازي أضلاع"], why: "ميل $@o{BC}$ و $@o{AD}$ صفر، وميلا $@o{AB}$ و $@o{CD}$ هما $2$ و $−2$، والساقان $√20$ و $√20$." },
+  { q: () => "$@o{YZ}$ القطعة المتوسطة لشبه المنحرف $TWRV$، $TW = 14.8$ و $YZ = 8$. أوجدي $VR$.", ref: "تأكد 5", opts: ["$1.2$", "$6.8$", "$22.8$", "$11.4$"], why: "$8 = @f{1}{2}(14.8 + x)$ ⇒ $x = 1.2$." },
+  { q: () => "قطرا الطائرة الورقية $ABCD$ يتقاطعان في نقطة تبعد $4$ عن $A$ و $3$ عن $B$. أوجدي $AB$.", ref: "تأكد 6", opts: ["$5$", "$7$", "$12$", "$1$"], why: "القطران متعامدان: $√(4² + 3²) = 5$." },
+  { q: () => "طائرة ورقية $ABCD$ فيها $m∠A = 120°$ و $m∠D = 85°$ و $∠B ≅ ∠D$. أوجدي $m∠C$.", fig: () => kFig({ names: ["A", "B", "C", "D"], t: 2.89, r: 5, b: 7.14, l: 5, diag: false, pangs: [["A", "B", "D", "120°", 18], ["D", "A", "C", "85°", 20]] }, false), ref: "تأكد 7", opts: ["$70°$", "$85°$", "$155°$", "$60°$"], why: "$360° - 120° - 85° - 85° = 70°$." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q())} <span class="muted" style="font-size:13px">(${it.ref})</span></div>${it.fig ? `<div class="qfig">${it.fig()}</div>` : ""}
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${tag(ok)} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "🤸 قفزةٌ متقنة!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("trapezoids-kites", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>

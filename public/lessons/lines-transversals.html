@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقاطع السكة</title>
+<meta name="description" content="درس تفاعلي: المستقيمات والقواطع، رياضيات 1، الدرس 2-1">
+<meta name="theme-color" content="#1e293b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «تقاطع السكة»: lesson 2-1 told at a level crossing. Rails q and r are cut by street t, the transversal; tapping two
+   of the eight angles names the pair. Stations: the crossing, parallel and skew lines in a box (example 1), classify the pair
+   (example 2), which transversal (example 3), the stations game, the quiz and the summary. */
+:root {
+  --bg: #eef4ef;
+  --panel: #ffffff;
+  --panel-2: #f2f7f3;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #d3e2d7;
+  --rail: #1d6b3c;
+  --rail-soft: #dcefe2;
+  --zone: rgba(31, 111, 120, .22);
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sub { font-size: .68em; vertical-align: -.32em; line-height: 0; font-style: normal; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: pitch lines along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, #475569, #1e293b 55%, #0f172a); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#cbd5e1, #cbd5e1) 0 1px / 100% 2px no-repeat, linear-gradient(#cbd5e1, #cbd5e1) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #5fae78 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #fbbf24; }
+.hero .sub { color: #cbd5e1; font-weight: 600; }
+.hero .lead { color: #e3f3e8; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Matrices */
+.mxbox { direction: ltr; text-align: center; overflow-x: auto; padding: 4px 0; }
+.mxbox.pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mxbox .m.q { font-size: 26px; }
+.mx { display: inline-table; border-collapse: separate; border-spacing: 3px; direction: ltr; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.mx td.e { padding: 1px 9px; text-align: center; font-size: 1.12em; border-radius: 8px; min-width: 2em; white-space: nowrap; transition: background .2s, box-shadow .2s, opacity .2s; }
+.mx td.e .m { font-size: 1em; }
+.mx td.bl, .mx td.br { width: 7px; border: 2px solid currentColor; padding: 0; }
+.mx td.bl { border-right: 0; border-radius: 4px 0 0 4px; }
+.mx td.br { border-left: 0; border-radius: 0 4px 4px 0; }
+.mx th { font: 600 12.5px var(--font); color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.mx th.rl { text-align: left; padding-left: 8px; }
+.mx th.th-tap { cursor: pointer; color: var(--rail); text-decoration: underline dotted; }
+.mx th.th-tap:hover { color: var(--ink); }
+.mx.big td.e { font-size: 1.5em; padding: 4px 13px; }
+.mx.sm td.e { font-size: 1em; padding: 0 6px; min-width: 1.4em; }
+.mx.tap td.e { cursor: pointer; background: var(--panel-2); box-shadow: inset 0 -3px 0 var(--line); }
+.mx.tap td.e:hover { box-shadow: inset 0 0 0 2px var(--rail); }
+.mx td.e.r { background: var(--blue-soft); }
+.mx td.e.c { background: var(--red-soft); }
+.mx td.e.on { background: #fbbf24; color: #1a1a1a; font-weight: 700; box-shadow: 0 0 0 2px #e0a800; }
+.mx td.e.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); font-weight: 700; }
+.mx td.e.no { background: var(--rose-soft); box-shadow: inset 0 0 0 2px var(--rose); }
+.mx td.e.dim { opacity: .35; }
+.cb { color: var(--blue); } .cr { color: var(--red); }
+.hero .stand { background: rgba(0, 0, 0, .18); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 12px; }
+.hero .cap { font-size: 12.5px; color: #cbd5e1; text-align: center; }
+.hero .mx { color: #fff; }
+.hero .mx th { color: #cbd5e1; }
+.hero .mx.tap td.e { background: rgba(255, 255, 255, .08); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.hero .mx td.e.r { background: rgba(127, 179, 238, .32); }
+.hero .mx td.e.c { background: rgba(255, 154, 102, .32); }
+.hero .mx td.e.on { background: #fbbf24; color: #1a1a1a; }
+.hero .cb { color: #9cc8ff; } .hero .cr { color: #ffb08a; }
+.hero .ord { background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 10px 14px; }
+.big-ord { font-size: 30px; text-align: center; }
+.kind { display: inline-block; margin-top: 6px; background: #fbbf24; color: #1a1a1a; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 14px; }
+.btn.sm { padding: 3px 12px; font-size: 14px; }
+.hero .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 15px; }
+.piece.done { border-color: var(--ok); }
+.chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.chip.x { opacity: .5; }
+.btn.bad { background: var(--rose-soft); border-color: var(--rose); }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.type { border: 1.5px solid var(--line); border-top: 5px solid var(--rail); border-radius: 14px; padding: 10px; background: var(--panel-2); text-align: center; }
+.type:nth-child(2) { border-top-color: var(--red); } .type:nth-child(3) { border-top-color: var(--blue); } .type:nth-child(4) { border-top-color: var(--plum); }
+.type h4 { margin: 0; font-size: 15px; } .type p { font-size: 13.5px; }
+.mini-h { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.cardsP { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.pc { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel-2); font-size: 14px; }
+.pc b { display: block; color: var(--rail); }
+.ftbl { border-collapse: collapse; margin: 8px auto 0; font-size: 14px; text-align: center; }
+.ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
+.ftbl th { background: var(--rail-soft); }
+.qq .mx { margin: 4px 0; }
+@media (max-width: 760px) {
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
+}
+
+.work { display: flex; flex-direction: column; gap: 8px; }
+.wl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; direction: ltr; padding: 6px 10px; border-radius: 12px; overflow-x: auto; }
+.wl small { direction: rtl; color: var(--rail); font-weight: 700; font-size: 13px; margin-left: auto; }
+.wl.rtl { direction: rtl; flex-wrap: nowrap; align-items: flex-start; }
+.wl.rtl small { margin-left: 0; min-width: 1.4em; height: 1.4em; display: inline-grid; place-items: center; border-radius: 50%; background: var(--rail); color: #fff; font-size: 12px; flex: none; }
+.wl.cur { background: var(--rail-soft); }
+.verdict { text-align: center; font-weight: 700; border-radius: 12px; padding: 8px 12px; }
+.verdict.yes { background: var(--ok-soft); color: var(--ok); } .verdict.no { background: var(--rose-soft); color: var(--rose); }
+.plot { width: 100%; max-width: 560px; display: block; margin: 0 auto; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel-2); }
+.plot text { font-family: "Times New Roman", serif; fill: currentColor; }
+.plot .lb { font-size: 16px; font-style: italic; font-weight: 700; }
+.plot .ax { font-family: inherit; font-size: 12px; opacity: .75; }
+.plot .gr { stroke: var(--line); }
+.plot .ln { stroke: currentColor; stroke-width: 2.2; fill: none; }
+.plot .ln.a { stroke: var(--rail); } .plot .ln.b { stroke: #f59e0b; } .plot .ln.dim { opacity: .3; stroke-dasharray: 5 5; }
+.plot .sh { fill: var(--rail-soft); stroke: currentColor; stroke-width: 2; }
+.plot .pt { fill: currentColor; }
+.plot .arc { fill: none; stroke-width: 2.5; } .plot .arc.a { stroke: var(--rail); } .plot .arc.b { stroke: #f59e0b; }
+.plot .tick line { stroke: var(--rose); stroke-width: 2.5; }
+.key { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 13px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 5px; vertical-align: -1px; }
+.conj { text-align: center; font-size: 17px; background: var(--panel-2); border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; }
+.hero .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.hero .chip.wrong { background: rgba(244, 63, 94, .3); }
+.hero .chip.right { background: rgba(16, 185, 129, .35); border-color: #34d399; }
+
+/* «تقاطع السكة» theme: a level crossing seen from above, slate rails on wooden ties, amber and teal for the two chosen angles */
+:root { --rail: #475569; --rail-soft: #e2e8f0; --bg: #f4f5f7; --panel-2: #f8fafc; --line: #dde3ea; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rail: #cbd5e1; --rail-soft: #1e293b; } }
+:root[data-theme="dark"] { --rail: #cbd5e1; --rail-soft: #1e293b; }
+.card::after { height: 10px; inset: auto 0 6px 0; opacity: .75; background: repeating-linear-gradient(90deg, #92400e 0 7px, transparent 7px 20px) 0 50% / 100% 10px no-repeat, linear-gradient(#94a3b8, #94a3b8) 0 2px / 100% 2px no-repeat, linear-gradient(#94a3b8, #94a3b8) 0 6px / 100% 2px no-repeat; }
+.hero::after { opacity: .95; }
+.rail { max-width: 470px; margin-inline: auto; } .rail.sm { max-width: 400px; }
+.box3 { max-width: 400px; margin-inline: auto; }
+.qfig { max-width: 300px; margin: 6px auto 0; }
+.m .co { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.plot.rl .land { fill: #1f2937; }
+.plot.rl .tie { fill: #78350f; opacity: .85; }
+.plot.rl .road { stroke: #64748b; stroke-width: 30; }
+.plot.rl .lane { stroke: #f8fafc; stroke-width: 2; stroke-dasharray: 10 9; opacity: .75; }
+.plot.rl .steel { stroke: #e2e8f0; stroke-width: 4; }
+.plot.rl .ln2 { stroke: #94a3b8; stroke-width: 3; }
+.plot.rl .ll { fill: #f8fafc; font: italic 700 17px "Times New Roman", serif; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; }
+.plot .wg { fill: rgba(255, 255, 255, .1); stroke: rgba(255, 255, 255, .35); stroke-width: 1; }
+.plot .wg[data-n] { cursor: pointer; }
+.plot .wg[data-n]:hover { fill: rgba(255, 255, 255, .25); }
+.plot .wg.sa { fill: rgba(251, 191, 36, .75); stroke: #fbbf24; }
+.plot .wg.sb { fill: rgba(45, 212, 191, .75); stroke: #2dd4bf; }
+.plot .wn { fill: #f8fafc; font-size: 13px; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; }
+.plot.bx .ed { stroke: currentColor; stroke-width: 2; }
+.plot.bx .ed.hid { stroke-dasharray: 6 5; opacity: .6; }
+.plot.bx .ed.ref { stroke: #f59e0b; stroke-width: 4.5; opacity: 1; }
+.plot.bx .ed.hi { stroke: #14b8a6; stroke-width: 4.5; opacity: 1; }
+.plot.bx .pl { stroke: none; }
+.plot.bx .pl.p1 { fill: rgba(245, 158, 11, .25); } .plot.bx .pl.p2 { fill: rgba(20, 184, 166, .28); }
+.plot .lbs { font-size: 15px; font-style: italic; font-family: "Times New Roman", serif; fill: currentColor; }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>تقاطع السكة</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the railway crossing -->
+  <section class="card hero" id="s0" data-name="تقاطع السكة">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>تقاطع <span>السكة</span></h1>
+    <p class="sub">الدرس 2-1 · المستقيمات والقواطع · رياضيات 1 · الفصل الثاني</p>
+    <p class="lead">قضيبا السكة <span class="m">q</span> و <span class="m">r</span> يقطعهما الشارع <span class="m">t</span>، فهو <b>قاطع</b> يكوّن معهما ثماني زوايا. اضغطي على أي زاويتين لتعرفي اسم الزوج، وأديري الشارع وجرّبي.</p>
+    <div class="rail" id="hX" style="margin-top:12px"></div>
+    <div class="sl" style="margin-top:8px"><label><span>ميل الشارع</span><input type="range" id="hA" min="35" max="145" value="62" dir="ltr"></label></div>
+    <p class="narr" id="hNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 1: parallel, skew, planes -->
+  <section class="card" id="s1" data-name="متوازية ومتخالفة">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">العلاقات بين المستقيمات والمستويات · مثال 1</span><h2>متوازيان أم متخالفان؟</h2></div></div>
+    <p class="lead"><b>المستقيمان المتوازيان</b> في مستوى واحد ولا يتقاطعان. <b>المستقيمان المتخالفان</b> لا يتقاطعان ولا يقعان في مستوى واحد. و<b>المستويان المتوازيان</b> لا يتقاطعان. اختاري سؤالًا عن الصندوق.</p>
+    <div class="chips" id="aPick" style="margin-top:12px"></div>
+    <div class="box3" id="aFig" style="margin-top:10px"></div>
+    <p class="conj" id="aAsk" style="margin-top:6px"></p>
+    <div class="chips" id="aC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="aNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 2: angle pairs -->
+  <section class="card" id="s2" data-name="أزواج الزوايا">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">الزوايا الناتجة عن قاطع · مثال 2</span><h2>صنّفي الزوج</h2></div></div>
+    <p class="lead"><b>الداخلية</b> بين المستقيمين، و<b>الخارجية</b> خارجهما. <b>المتحالفتان</b> داخليتان في جهة واحدة من القاطع، و<b>المتبادلتان داخليًا</b> داخليتان في جهتين مختلفتين، و<b>المتبادلتان خارجيًا</b> خارجيتان في جهتين مختلفتين، و<b>المتناظرتان</b> في الموقع نفسه عند كل مستقيم.</p>
+    <div class="chips" id="bPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="bFig" style="margin-top:10px"></div>
+    <div class="chips" id="bC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="bNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3: which transversal -->
+  <section class="card" id="s3" data-name="أي قاطع؟">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">أكثر من قاطع · مثال 3</span><h2>عيّني القاطع أولًا</h2></div></div>
+    <p class="lead">إذا كان في الشكل أكثر من قاطع، فالقاطع هو المستقيم الذي يصل بين رأسي الزاويتين. حددي القاطع ونوع الزوج معًا.</p>
+    <div class="chips" id="cPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="cFig" style="margin-top:10px"></div>
+    <div class="chips" id="cC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="cNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 4: game -->
+  <section class="card" id="s4" data-name="المحطات">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">تدرب وحل المسائل</span><h2>ثماني محطات</h2></div></div>
+    <p class="lead">مرة تصنّفين زوج زوايا، ومرة تجيبين عن الصندوق، ومرة تعيّنين القاطع.</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <p style="text-align:center;font-weight:700;margin-top:6px" id="gAsk"></p>
+      <div id="gM" style="margin-top:8px"></div>
+      <div class="chips" id="gC" style="justify-content:center;margin-top:10px"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">ابدئي.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>المحطة التالية</button><button class="btn" id="gReset" type="button">من جديد</button></div>
+    </div>
+  </section>
+
+  <!-- 5: quiz -->
+  <section class="card" id="s5" data-name="الاختبار">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 6: summary -->
+  <section class="card" id="s6" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">آخر محطة</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>متوازية ومتخالفة</h3><p>المتوازيان في مستوى واحد ولا يتقاطعان، والمتخالفان لا يتقاطعان ولا يجمعهما مستوى. والمستويان المتوازيان لا يتقاطعان.</p></div>
+      <div class="plate"><h3>القاطع</h3><p>مستقيم يقطع مستقيمين أو أكثر في نقاط مختلفة، ويكوّن معهما ثماني زوايا: أربع داخلية وأربع خارجية.</p></div>
+      <div class="plate"><h3>أزواج الزوايا</h3><p>متناظرتان (الموقع نفسه)، متبادلتان داخليًا، متبادلتان خارجيًا، ومتحالفتان (داخليتان في جهة واحدة).</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, _x subscript, @f{a}{b} fraction, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+
+/* ---------- Matrices ----------
+   M(rows, o) draws a matrix as one table so the brackets always span the rows. Entries are numbers or tex strings.
+   o.cols: headings over the columns; o.rl: labels after the closing bracket (on the right, as in the book);
+   o.cls(i, j): extra classes for an entry; o.tap: entries are buttons-like cells; o.big: hero size. */
+const range = n => [...Array(n).keys()];
+const val = v => typeof v === "number" ? neg(String(v)) : tex(v);
+function M(rows, o = {}) {
+  const m = rows.length;
+  let h = `<table class="mx${o.big ? " big" : ""}${o.tap ? " tap" : ""}${o.sm ? " sm" : ""}">`;
+  if (o.cols) h += `<tr class="hd"><th></th>${o.cols.map((c, j) => `<th data-j="${j}" class="${o.tapHead ? "th-tap" : ""}">${c}</th>`).join("")}<th></th>${o.rl ? "<th></th>" : ""}</tr>`;
+  rows.forEach((r, i) => {
+    h += `<tr>${i === 0 ? `<td class="bl" rowspan="${m}"></td>` : ""}${r.map((v, j) => `<td class="e ${o.cls ? o.cls(i, j) : ""}" data-i="${i}" data-j="${j}"${o.tap ? ` tabindex="0" role="button" aria-label="الصف ${i + 1} العمود ${j + 1}"` : ""}>${val(v)}</td>`).join("")}${i === 0 ? `<td class="br" rowspan="${m}"></td>` : ""}${o.rl ? `<th class="rl${o.tapHead ? " th-tap" : ""}" data-i="${i}">${o.rl[i]}</th>` : ""}</tr>`;
+  });
+  return h + "</table>";
+}
+const sub = (L, i, j) => `${L.toLowerCase()}_{${i}${j}}`;
+const ordTx = (m, n) => `${m} × ${n}`;
+const cnt = (k, one, two, many) => k === 1 ? one : k === 2 ? two : `<b>${k}</b> ${many}`;
+function kinds(rows) {
+  const m = rows.length, n = rows[0].length, k = [];
+  if (m === 1) k.push("row");
+  if (n === 1) k.push("col");
+  if (m === n) k.push("sq");
+  if (rows.every(r => r.every(v => v === 0))) k.push("zero");
+  return k;
+}
+const KN = { row: "مصفوفة صف", col: "مصفوفة عمود", sq: "مصفوفة مربعة", zero: "مصفوفة صفرية" };
+function onCell(el, fn) {
+  el.addEventListener("click", e => { const td = e.target.closest("td.e"); if (td) fn(+td.dataset.i, +td.dataset.j, td); });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("td.e")) { e.preventDefault(); fn(+e.target.dataset.i, +e.target.dataset.j, e.target); } });
+}
+const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() => rnd(lo, hi)));
+
+
+/* ---------- Helpers ---------- */
+$$(".lead .m, .plate .m").forEach(m => { if (!m.children.length) m.outerHTML = tex(m.textContent); });
+const svgEl = (w, h, inner, cls = "plot") => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+const tag = ok => ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`;
+function pickOne(el, opts, onDone) {
+  let done = false;
+  el.innerHTML = opts.map((o, k) => `<button type="button" class="chip" data-k="${k}" data-ok="${!!o.ok}">${o.h}</button>`).join("");
+  el.onclick = e => {
+    const b = e.target.closest(".chip"); if (!b || done) return; done = true;
+    const k = +b.dataset.k, ok = opts[k].ok;
+    el.querySelectorAll(".chip").forEach(x => opts[+x.dataset.k].ok && x.classList.add("right"));
+    if (!ok) b.classList.add("wrong");
+    onDone(ok, k);
+  };
+}
+const f1 = v => Math.round(v * 10) / 10;
+const rad = a => a * Math.PI / 180;
+
+/* ---------- Angle engine ----------
+   A line is {n, p, d}; an angle is {n, L1, L2, s1, s2}: its vertex is where L1 and L2 meet and its sides run along s1·d1 and s2·d2.
+   classify() names a pair by checking which side of the transversal each angle opens to and whether it opens between the two lines. */
+const nrm = v => { const l = Math.hypot(v[0], v[1]); return [v[0] / l, v[1] / l]; };
+const cr = (a, b) => a[0] * b[1] - a[1] * b[0];
+const vsub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const mkL = (n, p, d) => ({ n, p, d: nrm(d) });
+function meet(A, B) { const u = cr(vsub(B.p, A.p), B.d) / cr(A.d, B.d); return [A.p[0] + u * A.d[0], A.p[1] + u * A.d[1]]; }
+const side = (L, P) => Math.sign(cr(L.d, vsub(P, L.p)));
+function geo(a) {
+  const V = meet(a.L1, a.L2), u1 = [a.s1 * a.L1.d[0], a.s1 * a.L1.d[1]], u2 = [a.s2 * a.L2.d[0], a.s2 * a.L2.d[1]], m = nrm([u1[0] + u2[0], u1[1] + u2[1]]);
+  return { V, u1, u2, m, P: [V[0] + 20 * m[0], V[1] + 20 * m[1]] };
+}
+const K = { corr: "متناظرتان", aint: "متبادلتان داخليًا", aext: "متبادلتان خارجيًا", cons: "متحالفتان", vert: "متقابلتان بالرأس", lin: "متجاورتان على مستقيم", none: "ليس لهما اسم بين أزواج القاطع", far: "لا يجمعهما قاطع واحد" };
+const K4 = ["corr", "aint", "aext", "cons"];
+function classify(A, B) {
+  const la = [A.L1, A.L2], lb = [B.L1, B.L2], gA = geo(A), gB = geo(B);
+  const common = la.filter(l => lb.includes(l));
+  if (common.length === 2) return { k: (A.L1 === B.L1 ? A.s1 !== B.s1 && A.s2 !== B.s2 : A.s1 !== B.s2 && A.s2 !== B.s1) ? "vert" : "lin" };
+  if (!common.length) return { k: "far" };
+  const T = common[0], X1 = la.find(l => l !== T), X2 = lb.find(l => l !== T);
+  const inA = side(X1, gA.P) === side(X1, gB.V), inB = side(X2, gB.P) === side(X2, gA.V), same = side(T, gA.P) === side(T, gB.P);
+  const k = inA !== inB ? (same ? "corr" : "none") : inA ? (same ? "cons" : "aint") : (same ? "none" : "aext");
+  return { k, T, X1, X2, inA, inB, same };
+}
+function why(c) {
+  const t = c.T ? tex(c.T.n) : "", x = c.X1 ? `${tex(c.X1.n)} و ${tex(c.X2.n)}` : "";
+  return {
+    corr: `في الموقع نفسه عند المستقيمين ${x}، وفي جهة واحدة من القاطع ${t}.`,
+    aint: `كلتاهما داخلية (بين ${x})، وهما في جهتين مختلفتين من القاطع ${t}.`,
+    aext: `كلتاهما خارجية (خارج ${x})، وهما في جهتين مختلفتين من القاطع ${t}.`,
+    cons: `كلتاهما داخلية (بين ${x})، وهما في جهة واحدة من القاطع ${t}.`,
+    none: `القاطع ${t}، لكن موقعيهما لا يطابقان أي زوج من الأزواج الأربعة.`,
+    vert: "لهما الرأس نفسه وضلعاهما متقابلان: هذا ليس زوجًا من أزواج القاطع.",
+    lin: "لهما الرأس نفسه وضلع مشترك: هذا ليس زوجًا من أزواج القاطع.",
+    far: "رأساهما على مستقيمين مختلفين لا يصل بينهما مستقيم من الشكل.",
+  }[c.k];
+}
+function wedge(a, r, cls, tap) {
+  const g = geo(a), p = [g.V[0] + r * g.u1[0], g.V[1] + r * g.u1[1]], q = [g.V[0] + r * g.u2[0], g.V[1] + r * g.u2[1]], sw = cr(g.u1, g.u2) > 0 ? 1 : 0;
+  const n = [g.V[0] + (r * .62) * g.m[0], g.V[1] + (r * .62) * g.m[1]];
+  return `<path d="M${f1(g.V[0])} ${f1(g.V[1])} L${f1(p[0])} ${f1(p[1])} A${r} ${r} 0 0 ${sw} ${f1(q[0])} ${f1(q[1])}Z" class="wg ${cls || ""}"${tap ? ` data-n="${a.n}"` : ""}/>` +
+    `<text x="${f1(n[0])}" y="${f1(n[1]) + 5}" class="wn ${cls || ""}" text-anchor="middle">${a.n}</text>`;
+}
+
+/* The railway: rails q and r, street t crossing at angle th. Angles 1–4 at q, 5–8 at r (1 top-left, 2 top-right, 3 bottom-left, 4 bottom-right). */
+function railSet(th) {
+  const q = mkL("q", [0, 80], [1, 0]), r = mkL("r", [0, 170], [1, 0]), t = mkL("t", [180, 125], [Math.cos(rad(th)), -Math.sin(rad(th))]);
+  const S = [[-1, 1], [1, 1], [-1, -1], [1, -1]];
+  const A = {}; S.forEach(([s1, s2], k) => { A[k + 1] = { n: k + 1, L1: q, L2: t, s1, s2 }; A[k + 5] = { n: k + 5, L1: r, L2: t, s1, s2 }; });
+  return { q, r, t, A };
+}
+function railSvg(th, sel = [], tap = false) {
+  const R = railSet(th), d = R.t.d, ends = [-260, 260].map(u => [f1(180 + u * d[0]), f1(125 + u * d[1])]);
+  let s = `<rect width="360" height="250" rx="14" class="land"/>`;
+  s += range(16).map(k => `<rect x="${6 + k * 23}" y="72" width="9" height="106" rx="2" class="tie"/>`).join("");
+  s += `<line x1="${ends[0][0]}" y1="${ends[0][1]}" x2="${ends[1][0]}" y2="${ends[1][1]}" class="road"/><line x1="${ends[0][0]}" y1="${ends[0][1]}" x2="${ends[1][0]}" y2="${ends[1][1]}" class="lane"/>`;
+  s += `<line x1="0" y1="80" x2="360" y2="80" class="steel"/><line x1="0" y1="170" x2="360" y2="170" class="steel"/>`;
+  s += `<text x="14" y="70" class="ll">q</text><text x="14" y="196" class="ll">r</text><text x="${f1(180 - 112 * d[0] + 22)}" y="${f1(125 - 112 * d[1] + 4)}" class="ll">t</text>`;
+  s += Object.values(R.A).map(a => wedge(a, 34, sel[0] === a.n ? "sa" : sel[1] === a.n ? "sb" : "", tap)).join("");
+  return svgEl(360, 250, s, "plot rl");
+}
+
+/* ---------- 0. The railway crossing ---------- */
+const H = { sel: [] };
+function hDraw() {
+  const th = +$("#hA").value;
+  $("#hX").innerHTML = railSvg(th, H.sel, true);
+  if (H.sel.length < 2) { $("#hNarr").innerHTML = H.sel.length ? `اخترتِ ${tex("∠" + H.sel[0])}. اضغطي زاوية ثانية.` : "الزوايا <b>الداخلية</b> على السكة بين القضيبين (3 و 4 و 5 و 6)، و<b>الخارجية</b> خارجهما. اضغطي زاويتين."; return; }
+  const R = railSet(th), c = classify(R.A[H.sel[0]], R.A[H.sel[1]]);
+  $("#hNarr").innerHTML = `${tex(`∠${H.sel[0]}`)} و ${tex(`∠${H.sel[1]}`)}: <b>${K[c.k]}</b>. ${why(c)}`;
+}
+$("#hX").addEventListener("click", e => {
+  const w = e.target.closest(".wg[data-n]"); if (!w) return;
+  const n = +w.dataset.n;
+  if (H.sel.length >= 2) H.sel = [];
+  if (H.sel[0] !== n) H.sel.push(n);
+  hDraw();
+});
+$("#hA").addEventListener("input", hDraw);
+H.sel = [3, 6]; hDraw();
+
+/* ---------- 1. The box: parallel, skew, planes ---------- */
+const BV = { A: [0, 0, 0], B: [1, 0, 0], C: [1, 1, 0], D: [0, 1, 0], E: [0, 0, 1], F: [1, 0, 1], G: [1, 1, 1], H: [0, 1, 1] };
+const BP = k => { const [x, y, z] = BV[k]; return [85 + 150 * x + 70 * y, 175 - 95 * z - 45 * y]; };
+const EDGES = ["AB", "BC", "CD", "DA", "EF", "FG", "GH", "HE", "AE", "BF", "CG", "DH"], HIDDEN = ["CD", "DA", "DH"];
+const ek = s => s.split("").sort().join("");
+function boxSvg(ref = [], hi = [], planes = []) {
+  const R = ref.map(ek), Hh = hi.map(ek);
+  let s = planes.map((p, k) => `<polygon points="${p.split("").map(v => BP(v).join(",")).join(" ")}" class="pl ${k ? "p2" : "p1"}"/>`).join("");
+  s += EDGES.map(e => { const a = BP(e[0]), b = BP(e[1]), k = ek(e); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="ed${HIDDEN.includes(e) ? " hid" : ""}${R.includes(k) ? " ref" : Hh.includes(k) ? " hi" : ""}"/>`; }).join("");
+  s += Object.keys(BV).map(v => { const P = BP(v), u = nrm(vsub(P, [195, 105])); return `<circle cx="${P[0]}" cy="${P[1]}" r="3" class="pt"/><text x="${f1(P[0] + 14 * u[0])}" y="${f1(P[1] + 14 * u[1] + 5)}" class="lbs" text-anchor="middle">${v}</text>`; }).join("");
+  return svgEl(340, 200, s, "plot bx");
+}
+const seg = s => `$@o{${s}}$`;
+const SB = [
+  { name: "توازي AB", ask: `أي قطعة مستقيمة توازي ${seg("AB")}؟`, ref: ["AB"], ans: ["DC", "EF", "HG"], ok: seg("DC"), wr: [seg("BC"), seg("CG"), seg("AE")],
+    why: `${seg("DC")} و ${seg("EF")} و ${seg("HG")} توازي ${seg("AB")}: كل منها يقع معها في مستوى واحد ولا يقطعها.` },
+  { name: "تخالف AB", ask: `أي قطعة مستقيمة تخالف ${seg("AB")}؟`, ref: ["AB"], ans: ["CG", "DH", "EH", "FG"], ok: seg("CG"), wr: [seg("DC"), seg("BF"), seg("EF")],
+    why: `${seg("CG")} و ${seg("DH")} و ${seg("EH")} و ${seg("FG")} لا تقطع ${seg("AB")} ولا توازيها، ولا يجمعها معها مستوى واحد: متخالفة.` },
+  { name: "تخالف BC", ask: `أي قطعة مستقيمة تخالف ${seg("BC")}؟`, ref: ["BC"], ans: ["AE", "DH", "EF", "HG"], ok: seg("EF"), wr: [seg("AD"), seg("CG"), seg("FG")],
+    why: `${seg("AE")} و ${seg("DH")} و ${seg("EF")} و ${seg("HG")} تخالف ${seg("BC")}. أما ${seg("AD")} و ${seg("FG")} فتوازيانها، و ${seg("CG")} تقطعها في $C$.` },
+  { name: "موازي AE", ask: `أي قطعة مستقيمة توازي ${seg("AE")}؟`, ref: ["AE"], ans: ["BF", "CG", "DH"], ok: seg("CG"), wr: [seg("EF"), seg("AB"), seg("FG")],
+    why: `الأحرف الرأسية الأربعة متوازية: ${seg("AE")} ∥ ${seg("BF")} ∥ ${seg("CG")} ∥ ${seg("DH")}.` },
+  { name: "مستوى ABCD", ask: "أي مستوى يوازي المستوى $ABCD$؟", ref: [], planes: ["ABCD", "EFGH"], ok: "$EFGH$", wr: ["$ABFE$", "$BCGF$", "$DCGH$"],
+    why: "القاعدة السفلية $ABCD$ والعلوية $EFGH$ لا تتقاطعان: مستويان متوازيان." },
+  { name: "مستوى ABFE", ask: "أي مستوى يوازي المستوى $ABFE$؟", ref: [], planes: ["ABFE", "DCGH"], ok: "$DCGH$", wr: ["$ABCD$", "$ADHE$", "$EFGH$"],
+    why: "الوجه الأمامي $ABFE$ يوازي الوجه الخلفي $DCGH$. أما بقية الوجوه فتقطعه في أحد أحرفه." },
+];
+pickChips($("#aPick"), SB, d => d.name, d => {
+  $("#aFig").innerHTML = boxSvg(d.ref, [], d.planes ? [d.planes[0]] : []);
+  $("#aAsk").innerHTML = T(d.ask); $("#aNarr").textContent = "اختاري الإجابة.";
+  pickOne($("#aC"), shuffle([{ h: T(d.ok), ok: true }, ...d.wr.map(h => ({ h: T(h) }))]), ok => {
+    $("#aFig").innerHTML = boxSvg(d.ref, d.ans || [], d.planes || []);
+    $("#aNarr").innerHTML = `${tag(ok)} ${T(d.why)}`;
+  });
+});
+
+/* ---------- 2. Classify the pair ---------- */
+const TH2 = 62, R2 = railSet(TH2);
+const SP = [[3, 6], [1, 8], [4, 6], [2, 6], [4, 5], [2, 7], [3, 7], [3, 5]];
+pickChips($("#bPick"), SP.map(p => ({ p })), d => `${tex("∠" + d.p[0])} و ${tex("∠" + d.p[1])}`, d => {
+  const c = classify(R2.A[d.p[0]], R2.A[d.p[1]]);
+  $("#bFig").innerHTML = railSvg(TH2, d.p);
+  $("#bNarr").textContent = "ما نوع هذا الزوج؟";
+  pickOne($("#bC"), K4.map(k => ({ h: K[k], ok: k === c.k })), ok => $("#bNarr").innerHTML = `${tag(ok)} ${tex(`∠${d.p[0]}`)} و ${tex(`∠${d.p[1]}`)} ${K[c.k]}: ${why(c)}`);
+});
+
+/* ---------- 3. Which transversal? ----------
+   a ∥ b horizontal; s and t are two streets crossing both. */
+const C3 = (() => {
+  const a = mkL("a", [0, 50], [1, 0]), b = mkL("b", [0, 150], [1, 0]), s = mkL("s", [90, 10], [60, 180]), t = mkL("t", [280, 10], [-60, 180]);
+  const D = [[1, a, s, -1, -1], [2, a, s, 1, 1], [3, a, t, -1, 1], [4, b, s, 1, -1], [5, b, t, -1, -1], [6, b, t, -1, 1], [7, b, s, -1, -1], [8, a, t, 1, -1]];
+  const A = {}; D.forEach(([n, L1, L2, s1, s2]) => A[n] = { n, L1, L2, s1, s2 });
+  return { L: [a, b, s, t], A };
+})();
+function c3Svg(sel = []) {
+  let s = `<rect width="330" height="200" rx="14" class="land"/>`;
+  s += C3.L.map(L => { const p = [L.p[0] - 400 * L.d[0], L.p[1] - 400 * L.d[1]], q = [L.p[0] + 400 * L.d[0], L.p[1] + 400 * L.d[1]]; return `<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" class="${L.n === "a" || L.n === "b" ? "steel" : "ln2"}"/>`; }).join("");
+  s += `<text x="12" y="42" class="ll">a</text><text x="12" y="142" class="ll">b</text><text x="68" y="24" class="ll">s</text><text x="292" y="24" class="ll">t</text>`;
+  s += Object.values(C3.A).map(a => wedge(a, 26, sel[0] === a.n ? "sa" : sel[1] === a.n ? "sb" : "")).join("");
+  return svgEl(330, 200, s, "plot rl");
+}
+const SC = [[1, 7], [2, 7], [8, 6], [3, 5], [2, 3], [4, 5], [2, 4]];
+function c3Opts(c) {
+  const Ts = ["a", "b", "s", "t"], oT = shuffle(Ts.filter(x => x !== c.T.n)), oK = shuffle(K4.filter(x => x !== c.k));
+  const f = (t, k) => `القاطع ${tex(t)}: ${K[k]}`;
+  return shuffle([{ h: f(c.T.n, c.k), ok: true }, { h: f(oT[0], c.k) }, { h: f(c.T.n, oK[0]) }, { h: f(oT[1], oK[1]) }]);
+}
+pickChips($("#cPick"), SC.map(p => ({ p })), d => `${tex("∠" + d.p[0])} و ${tex("∠" + d.p[1])}`, d => {
+  const c = classify(C3.A[d.p[0]], C3.A[d.p[1]]);
+  $("#cFig").innerHTML = c3Svg(d.p);
+  $("#cNarr").textContent = "أي مستقيم يصل بين رأسي الزاويتين؟ وما نوع الزوج؟";
+  pickOne($("#cC"), c3Opts(c), ok => $("#cNarr").innerHTML = `${tag(ok)} رأسا الزاويتين على ${tex(c.T.n)}، فهو القاطع للمستقيمين ${tex(c.X1.n)} و ${tex(c.X2.n)}. ${K[c.k]}: ${why(c)}`);
+});
+
+/* ---------- 4. Game ---------- */
+const GP = [[1, 5], [2, 6], [3, 7], [4, 8], [3, 6], [4, 5], [1, 8], [2, 7], [3, 5], [4, 6]];
+const G = { n: 0, right: 0, res: [], cur: null, done: false, bags: null };
+const ROUNDS = 8;
+const bags = () => ({ p: shuffle([...GP]), b: shuffle([...SB]), c: shuffle([...SC]) });
+function gLamps() { $("#gLamps").innerHTML = range(ROUNDS).map(k => `<i class="${G.res[k] === true ? "on" : G.res[k] === false ? "bad" : ""}"></i>`).join(""); }
+function gMake() {
+  const t = G.n % 3;
+  if (t === 0) {
+    const p = G.bags.p.pop(), th = 45 + Math.floor(Math.random() * 91), R = railSet(th), c = classify(R.A[p[0]], R.A[p[1]]);
+    return { ask: `ما نوع الزوج ${tex(`∠${p[0]}`)} و ${tex(`∠${p[1]}`)}؟`, html: `<div class="rail sm">${railSvg(th, p)}</div>`, opts: K4.map(k => ({ h: K[k], ok: k === c.k })), fixed: true, why: `${K[c.k]}: ${why(c)}` };
+  }
+  if (t === 1) { const d = G.bags.b.pop(); return { ask: T(d.ask), html: `<div class="box3">${boxSvg(d.ref, [], d.planes ? [d.planes[0]] : [])}</div>`, opts: [{ h: T(d.ok), ok: true }, ...d.wr.map(h => ({ h: T(h) }))], why: d.why }; }
+  const p = G.bags.c.pop(), c = classify(C3.A[p[0]], C3.A[p[1]]);
+  return { ask: `عيّني القاطع ونوع الزوج ${tex(`∠${p[0]}`)} و ${tex(`∠${p[1]}`)}`, html: `<div class="rail sm">${c3Svg(p)}</div>`, opts: c3Opts(c), fixed: true, why: `القاطع ${tex(c.T.n)}، و${K[c.k]}: ${why(c)}` };
+}
+function gRound() {
+  const c = G.cur = gMake(); G.done = false;
+  $("#gNo").textContent = `المحطة ${G.n + 1} من ${ROUNDS}`;
+  $("#gNext").disabled = true;
+  $("#gAsk").innerHTML = c.ask; $("#gM").innerHTML = c.html;
+  $("#gC").innerHTML = (c.fixed ? c.opts : shuffle(c.opts)).map(x => `<button type="button" class="chip" data-ok="${!!x.ok}">${x.h}</button>`).join("");
+  $("#gNarr").textContent = "اختاري الإجابة.";
+}
+$("#gC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || G.done) return;
+  const c = G.cur, ok = b.dataset.ok === "true"; G.done = true;
+  $("#gC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  G.res[G.n] = ok; if (ok) G.right++; gLamps();
+  $("#gNarr").innerHTML = `${tag(ok)} ${T(c.why)}`;
+  if (G.n + 1 < ROUNDS) $("#gNext").disabled = false;
+  else $("#gNarr").innerHTML += `<br><b>وصلتِ ${G.right} من ${ROUNDS} محطات${G.right === ROUNDS ? " 🚆 الرحلة كاملة في موعدها!" : ""}</b>`;
+});
+$("#gNext").onclick = () => { G.n++; gRound(); };
+$("#gReset").onclick = () => { Object.assign(G, { n: 0, right: 0, res: [], bags: bags() }); gLamps(); gRound(); };
+G.bags = bags(); gLamps(); gRound();
+
+/* ---------- 5. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const QUIZ = [
+  { q: () => `في الصندوق، ما جميع القطع المستقيمة التي توازي ${seg("AE")}؟`, fig: () => boxSvg(["AE"]), ref: "تأكد 1",
+    opts: ["$@o{BF}$ ، $@o{CG}$ ، $@o{DH}$", "$@o{AB}$ ، $@o{AD}$ ، $@o{EF}$", "$@o{CG}$ ، $@o{FG}$ ، $@o{GH}$", "$@o{BF}$ ، $@o{BC}$ ، $@o{DH}$"], why: "الأحرف الرأسية الثلاثة الأخرى توازي $@o{AE}$." },
+  { q: () => "في الصندوق نفسه، أي مستوى يوازي المستوى $ADHE$؟", ref: "تأكد 2",
+    opts: ["$BCGF$", "$ABCD$", "$EFGH$", "$DCGH$"], why: "الوجه الأيسر $ADHE$ يوازي الوجه الأيمن $BCGF$." },
+  { q: () => `قطعة مستقيمة تخالف ${seg("AB")} وتحتوي على النقطة $H$:`, ref: "تأكد 3",
+    opts: [seg("HE"), seg("HG"), seg("EA"), seg("DC")], why: `${seg("HE")} لا تقطع ${seg("AB")} ولا توازيها، ولا يجمعهما مستوى. أما ${seg("HG")} و ${seg("DC")} فتوازيانها، و ${seg("EA")} تقطعها في $A$.` },
+  { q: () => "صنّفي الزوج $∠1$ و $∠8$:", fig: () => railSvg(62), ref: "تأكد 5",
+    opts: [K.aext, K.aint, K.corr, K.cons], why: "خارجيتان (خارج القضيبين) وفي جهتين مختلفتين من القاطع $t$." },
+  { q: () => "في الشكل نفسه، صنّفي الزوج $∠3$ و $∠6$:", ref: "تأكد 7",
+    opts: [K.aint, K.aext, K.corr, K.cons], why: "داخليتان (بين القضيبين) وفي جهتين مختلفتين من القاطع." },
+  { q: () => "في الشكل نفسه، صنّفي الزوج $∠4$ و $∠6$:", ref: "تأكد 8",
+    opts: [K.cons, K.aint, K.corr, K.aext], why: "داخليتان وفي جهة واحدة من القاطع $t$ (يمينه)." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q())} <span class="muted" style="font-size:13px">(${it.ref})</span></div>${it.fig ? `<div class="qfig">${it.fig()}</div>` : ""}
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${tag(ok)} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "🚆 وصلتِ المحطة الأخيرة!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("lines-transversals", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>

@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موسم التخفيضات</title>
+<meta name="description" content="درس تفاعلي: البرهان غير المباشر، رياضيات 1، الدرس 4-4">
+<meta name="theme-color" content="#831843">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «موسم التخفيضات»: lesson 4-4 told at a 25% sale. Was the shoe more than 100 riyals? Assume not, and the till contradicts you.
+   Stations: the sale, the assumption (example 1), building indirect proofs step by step (examples 2 to 4), where the contradiction
+   lies (example 5), the cards game, the quiz and the summary. */
+:root {
+  --bg: #eef4ef;
+  --panel: #ffffff;
+  --panel-2: #f2f7f3;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #d3e2d7;
+  --rail: #1d6b3c;
+  --rail-soft: #dcefe2;
+  --zone: rgba(31, 111, 120, .22);
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sub { font-size: .68em; vertical-align: -.32em; line-height: 0; font-style: normal; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: pitch lines along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, #be185d, #831843 55%, #500724); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#fbcfe8, #fbcfe8) 0 1px / 100% 2px no-repeat, linear-gradient(#fbcfe8, #fbcfe8) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #5fae78 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #fde68a; }
+.hero .sub { color: #fbcfe8; font-weight: 600; }
+.hero .lead { color: #e3f3e8; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Matrices */
+.mxbox { direction: ltr; text-align: center; overflow-x: auto; padding: 4px 0; }
+.mxbox.pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mxbox .m.q { font-size: 26px; }
+.mx { display: inline-table; border-collapse: separate; border-spacing: 3px; direction: ltr; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.mx td.e { padding: 1px 9px; text-align: center; font-size: 1.12em; border-radius: 8px; min-width: 2em; white-space: nowrap; transition: background .2s, box-shadow .2s, opacity .2s; }
+.mx td.e .m { font-size: 1em; }
+.mx td.bl, .mx td.br { width: 7px; border: 2px solid currentColor; padding: 0; }
+.mx td.bl { border-right: 0; border-radius: 4px 0 0 4px; }
+.mx td.br { border-left: 0; border-radius: 0 4px 4px 0; }
+.mx th { font: 600 12.5px var(--font); color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.mx th.rl { text-align: left; padding-left: 8px; }
+.mx th.th-tap { cursor: pointer; color: var(--rail); text-decoration: underline dotted; }
+.mx th.th-tap:hover { color: var(--ink); }
+.mx.big td.e { font-size: 1.5em; padding: 4px 13px; }
+.mx.sm td.e { font-size: 1em; padding: 0 6px; min-width: 1.4em; }
+.mx.tap td.e { cursor: pointer; background: var(--panel-2); box-shadow: inset 0 -3px 0 var(--line); }
+.mx.tap td.e:hover { box-shadow: inset 0 0 0 2px var(--rail); }
+.mx td.e.r { background: var(--blue-soft); }
+.mx td.e.c { background: var(--red-soft); }
+.mx td.e.on { background: #fde68a; color: #1a1a1a; font-weight: 700; box-shadow: 0 0 0 2px #e0a800; }
+.mx td.e.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); font-weight: 700; }
+.mx td.e.no { background: var(--rose-soft); box-shadow: inset 0 0 0 2px var(--rose); }
+.mx td.e.dim { opacity: .35; }
+.cb { color: var(--blue); } .cr { color: var(--red); }
+.hero .stand { background: rgba(0, 0, 0, .18); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 12px; }
+.hero .cap { font-size: 12.5px; color: #fbcfe8; text-align: center; }
+.hero .mx { color: #fff; }
+.hero .mx th { color: #fbcfe8; }
+.hero .mx.tap td.e { background: rgba(255, 255, 255, .08); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.hero .mx td.e.r { background: rgba(127, 179, 238, .32); }
+.hero .mx td.e.c { background: rgba(255, 154, 102, .32); }
+.hero .mx td.e.on { background: #fde68a; color: #1a1a1a; }
+.hero .cb { color: #9cc8ff; } .hero .cr { color: #ffb08a; }
+.hero .ord { background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 10px 14px; }
+.big-ord { font-size: 30px; text-align: center; }
+.kind { display: inline-block; margin-top: 6px; background: #fde68a; color: #1a1a1a; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 14px; }
+.btn.sm { padding: 3px 12px; font-size: 14px; }
+.hero .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 15px; }
+.piece.done { border-color: var(--ok); }
+.chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.chip.x { opacity: .5; }
+.btn.bad { background: var(--rose-soft); border-color: var(--rose); }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.type { border: 1.5px solid var(--line); border-top: 5px solid var(--rail); border-radius: 14px; padding: 10px; background: var(--panel-2); text-align: center; }
+.type:nth-child(2) { border-top-color: var(--red); } .type:nth-child(3) { border-top-color: var(--blue); } .type:nth-child(4) { border-top-color: var(--plum); }
+.type h4 { margin: 0; font-size: 15px; } .type p { font-size: 13.5px; }
+.mini-h { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.cardsP { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.pc { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel-2); font-size: 14px; }
+.pc b { display: block; color: var(--rail); }
+.ftbl { border-collapse: collapse; margin: 8px auto 0; font-size: 14px; text-align: center; }
+.ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
+.ftbl th { background: var(--rail-soft); }
+.qq .mx { margin: 4px 0; }
+@media (max-width: 760px) {
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
+}
+
+.work { display: flex; flex-direction: column; gap: 8px; }
+.wl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; direction: ltr; padding: 6px 10px; border-radius: 12px; overflow-x: auto; }
+.wl small { direction: rtl; color: var(--rail); font-weight: 700; font-size: 13px; margin-left: auto; }
+.wl.rtl { direction: rtl; flex-wrap: nowrap; align-items: flex-start; }
+.wl.rtl small { margin-left: 0; min-width: 1.4em; height: 1.4em; display: inline-grid; place-items: center; border-radius: 50%; background: var(--rail); color: #fff; font-size: 12px; flex: none; }
+.wl.cur { background: var(--rail-soft); }
+.verdict { text-align: center; font-weight: 700; border-radius: 12px; padding: 8px 12px; }
+.verdict.yes { background: var(--ok-soft); color: var(--ok); } .verdict.no { background: var(--rose-soft); color: var(--rose); }
+.plot { width: 100%; max-width: 560px; display: block; margin: 0 auto; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel-2); }
+.plot text { font-family: "Times New Roman", serif; fill: currentColor; }
+.plot .lb { font-size: 16px; font-style: italic; font-weight: 700; }
+.plot .ax { font-family: inherit; font-size: 12px; opacity: .75; }
+.plot .gr { stroke: var(--line); }
+.plot .ln { stroke: currentColor; stroke-width: 2.2; fill: none; }
+.plot .ln.a { stroke: var(--rail); } .plot .ln.b { stroke: #f59e0b; } .plot .ln.dim { opacity: .3; stroke-dasharray: 5 5; }
+.plot .sh { fill: var(--rail-soft); stroke: currentColor; stroke-width: 2; }
+.plot .pt { fill: currentColor; }
+.plot .arc { fill: none; stroke-width: 2.5; } .plot .arc.a { stroke: var(--rail); } .plot .arc.b { stroke: #f59e0b; }
+.plot .tick line { stroke: var(--rose); stroke-width: 2.5; }
+.key { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 13px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 5px; vertical-align: -1px; }
+.conj { text-align: center; font-size: 17px; background: var(--panel-2); border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; }
+.hero .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.hero .chip.wrong { background: rgba(244, 63, 94, .3); }
+.hero .chip.right { background: rgba(16, 185, 129, .35); border-color: #34d399; }
+.tc table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
+.tc th { text-align: start; font-size: 13px; color: var(--rail); padding: 2px 10px; }
+.hero .tc th { color: #fde68a; }
+.tc td { padding: 6px 10px; background: var(--panel-2); border-block: 1.5px solid var(--line); font-size: 15px; }
+.tc td:first-child { border-inline-start: 1.5px solid var(--line); border-start-start-radius: 10px; border-end-start-radius: 10px; width: 55%; }
+.tc td:last-child { border-inline-end: 1.5px solid var(--line); border-start-end-radius: 10px; border-end-end-radius: 10px; }
+.hero .tc td { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .18); color: #fff; }
+.tc tr.cur td { border-color: var(--rail); background: var(--rail-soft); }
+.tc tr.cur td:last-child { font-weight: 700; color: var(--rail); }
+.tc .no { color: var(--muted); font-size: 13px; }
+.hero .tc .no { color: #fde68a; }
+.gp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 600px) { .gp { grid-template-columns: 1fr; } .tc td { font-size: 13.5px; padding: 6px 7px; } .tc td:first-child { width: auto; } .tc td:last-child { min-width: 7.5em; } }
+.gp > div { background: var(--rail-soft); border-radius: 12px; padding: 6px 12px; }
+.gp small { display: block; color: var(--rail); font-weight: 700; font-size: 12.5px; }
+.chip.shake { animation: shk .4s; }
+@keyframes shk { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* «موسم التخفيضات» theme: a shop window in plum, a price-tag strip along the cards */
+:root { --rail: #be185d; --rail-soft: #fce7f3; --bg: #fbf6f8; --panel-2: #fdfafb; --line: #f0e1e8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rail: #f9a8d4; --rail-soft: #3b0a2a; } }
+:root[data-theme="dark"] { --rail: #f9a8d4; --rail-soft: #3b0a2a; }
+.card::after { height: 8px; inset: auto 0 6px 0; opacity: .8; background: repeating-linear-gradient(90deg, #f472b6 0 18px, transparent 18px 26px); }
+.hero::after { opacity: .9; }
+.rail { max-width: 470px; margin-inline: auto; } .rail.sm { max-width: 400px; }
+.qfig { max-width: 300px; margin: 6px auto 0; }
+.sl { display: grid; gap: 4px; max-width: 460px; margin-inline: auto; }
+.sl label { display: grid; grid-template-columns: 7.5em 1fr; align-items: center; gap: 8px; font-size: 15px; }
+.sl input { width: 100%; accent-color: #f9a8d4; }
+.m .co { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.plot.kt .floor { fill: #3b0a2a; } .plot.kt .tile { stroke: rgba(255, 255, 255, .06); stroke-width: 1; }
+.plot.kt .tri { fill: rgba(255, 255, 255, .05); stroke: #f1f5f9; stroke-width: 2.5; stroke-linejoin: round; }
+.plot.kt .seg { stroke: #e2e8f0; stroke-width: 2.4; } .plot.kt .seg.ask { stroke: #fde047; stroke-width: 3.6; }
+.plot.kt .pbl { stroke: #fbbf24; stroke-width: 2; stroke-dasharray: 7 5; }
+.plot.kt .abl { stroke: #5eead4; stroke-width: 2; stroke-dasharray: 7 5; }
+.plot.kt .rad { stroke: #fbbf24; stroke-width: 1.6; stroke-dasharray: 3 4; } .plot.kt .rad.in { stroke: #5eead4; stroke-dasharray: none; stroke-width: 1.8; }
+.plot.kt .circ { fill: rgba(251, 191, 36, .07); stroke: #fbbf24; stroke-width: 2; } .plot.kt .circ.in { fill: rgba(94, 234, 212, .12); stroke: #5eead4; }
+.plot.kt .rug { fill: #be123c; stroke: #fda4af; stroke-width: 2; opacity: .9; } .plot.kt .rug2 { fill: none; stroke: #fecdd3; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.plot.kt .table { fill: #92400e; stroke: #fcd34d; stroke-width: 2; }
+.plot.kt .rm { fill: none; stroke: #f1f5f9; stroke-width: 1.4; }
+.plot.kt .tk { stroke: #f472b6; stroke-width: 2.2; }
+.plot.kt .arc { fill: none; stroke: #f472b6; stroke-width: 2; }
+.plot.kt .dot { fill: #f1f5f9; } .plot.kt .ctr { fill: #f43f5e; stroke: #fff; stroke-width: 2; }
+.plot.kt .pt { fill: #f8fafc; font: italic 700 16px "Times New Roman", serif; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; direction: ltr; unicode-bidi: embed; }
+.plot.kt .vl { fill: #fde68a; font-size: 13px; font-weight: 700; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; direction: ltr; unicode-bidi: embed; }
+.plot.kt .vl.ask { fill: #fde047; font-size: 15px; }
+.plot.kt .dev rect { stroke: #0f172a; stroke-width: 2; } .plot.kt .sink rect { fill: #38bdf8; } .plot.kt .stove rect { fill: #f97316; } .plot.kt .fridge rect { fill: #e2e8f0; }
+.plot.kt .dvl { fill: #f8fafc; font-size: 13px; font-weight: 700; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; }
+
+.plot.kt .shop { fill: #3b0a2a; } .plot.kt .shelf { fill: #5b1740; }
+.plot.kt .bar0 { fill: rgba(244, 114, 182, .35); stroke: #f9a8d4; stroke-width: 2; }
+.plot.kt .bar1 { fill: rgba(253, 224, 71, .5); stroke: #fde047; stroke-width: 2; } .plot.kt .bar1.lo { fill: rgba(248, 113, 113, .55); stroke: #fca5a5; }
+.plot.kt .paid { stroke: #fde047; stroke-width: 2.5; stroke-dasharray: 6 4; } .plot.kt .hund { stroke: #f9a8d4; stroke-width: 2; stroke-dasharray: 3 4; }
+.plot.kt .vl.big { font-size: 15px; }
+.plot.kt .ext { stroke-dasharray: 6 4; }
+.pbox { max-width: 560px; margin-inline: auto; }
+.steps { margin: 10px 0 0; padding: 0 1.6em 0 0; display: grid; gap: 6px; }
+.steps li { padding: 6px 10px; border-radius: 10px; background: var(--panel-2); border: 1px dashed var(--line); color: var(--muted); }
+.steps li.on { border-style: solid; border-color: var(--rail); color: inherit; background: var(--rail-soft); }
+.chip.step { white-space: normal; text-align: start; max-width: 100%; }
+.chip.gone { display: none; }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>موسم التخفيضات</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the sale -->
+  <section class="card hero" id="s0" data-name="التخفيضات">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>موسم <span>التخفيضات</span></h1>
+    <p class="sub">الدرس 4-4 · البرهان غير المباشر · رياضيات 1 · الفصل الرابع</p>
+    <p class="lead">أعلن محل تخفيضًا مقداره 25٪ على كل القطع، ودفعتِ 80 ريالًا ثمن حذاء. هل كان سعره الأصلي أكثر من 100 ريال؟ بدل الحساب المباشر <b>افترضي العكس</b>: حرّكي السعر الأصلي وانظري متى يحدث التناقض.</p>
+        <div class="rail" id="hX" style="margin-top:8px"></div>
+    <div class="sl" style="margin-top:8px"><label><span>السعر الأصلي</span><input type="range" id="hA" min="60" max="140" value="96" dir="ltr"></label></div>
+    <p class="narr" id="hNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 1: the assumption -->
+  <section class="card" id="s1" data-name="الافتراض">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">خطوات البرهان غير المباشر · المثال 1</span><h2>بماذا نبدأ؟</h2></div></div>
+    <p class="lead"><b>الخطوة 1:</b> نفترض أن النتيجة المطلوبة خطأ (نفيها). <b>الخطوة 2:</b> نستنتج حتى نصل إلى تناقض مع معطى أو تعريف أو مسلّمة أو نظرية. <b>الخطوة 3:</b> إذن الافتراض خطأ، والنتيجة صحيحة.</p>
+    <div class="chips" id="aPick" style="margin-top:12px"></div>
+    <div id="aFig"></div>
+    <p class="conj" id="aAsk" style="margin-top:6px"></p>
+    <div class="chips" id="aC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="aNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 2: build the proof -->
+  <section class="card" id="s2" data-name="رتّبي البرهان">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">الأمثلة 2 و 3 و 4</span><h2>رتّبي خطوات البرهان</h2></div></div>
+    <p class="lead">البرهان الجبري غير المباشر، ومسألة القميصين، وبرهان من نظرية الأعداد: اضغطي الخطوات بالترتيب لتكتمل.</p>
+    <div class="chips" id="bPick" style="margin-top:12px"></div>
+    <div class="pbox" id="bFig" style="margin-top:10px"></div>
+    <p class="conj" id="bAsk" style="margin-top:6px"></p>
+    <div class="chips" id="bC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="bNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3: the contradiction -->
+  <section class="card" id="s3" data-name="التناقض">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">المثال 5 · برهان هندسي</span><h2>أين التناقض؟</h2></div></div>
+    <p class="lead">قلب البرهان غير المباشر لحظة التناقض: الافتراض يقود إلى شيء نعرف أنه مستحيل. حددي مع ماذا يتناقض في كل برهان.</p>
+    <div class="chips" id="cPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="cFig" style="margin-top:10px"></div>
+    <p class="conj" id="cAsk" style="margin-top:6px"></p>
+    <div class="chips" id="cC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="cNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 4: game -->
+  <section class="card" id="s4" data-name="البطاقات">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">تدرب وحل المسائل</span><h2>ثماني بطاقات</h2></div></div>
+    <p class="lead">مرة تنفين متباينة، ومرة تنفين عبارة، ومرة تحددين التناقض.</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <p style="text-align:center;font-weight:700;margin-top:6px" id="gAsk"></p>
+      <div id="gM" style="margin-top:8px"></div>
+      <div class="chips" id="gC" style="justify-content:center;margin-top:10px"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">ابدئي.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>البطاقة التالية</button><button class="btn" id="gReset" type="button">من جديد</button></div>
+    </div>
+  </section>
+
+  <!-- 5: quiz -->
+  <section class="card" id="s5" data-name="الاختبار">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 6: summary -->
+  <section class="card" id="s6" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">آخر محطة</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>الافتراض</h3><p>نبدأ بنفي النتيجة المطلوبة، لا المعطيات. نفي x &gt; 5 هو x ≤ 5، ونفي «منفرجة» هو «ليست منفرجة».</p></div>
+      <div class="plate"><h3>التناقض</h3><p>نستنتج من الافتراض حتى نصطدم بمعطى أو تعريف أو مسلّمة أو نظرية، أو بالافتراض نفسه.</p></div>
+      <div class="plate"><h3>النتيجة</h3><p>بما أن الافتراض قاد إلى تناقض فهو خطأ، فالنتيجة الأصلية صحيحة. يصلح هذا في الجبر ونظرية الأعداد والهندسة.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, _x subscript, @f{a}{b} fraction, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+
+/* ---------- Matrices ----------
+   M(rows, o) draws a matrix as one table so the brackets always span the rows. Entries are numbers or tex strings.
+   o.cols: headings over the columns; o.rl: labels after the closing bracket (on the right, as in the book);
+   o.cls(i, j): extra classes for an entry; o.tap: entries are buttons-like cells; o.big: hero size. */
+const range = n => [...Array(n).keys()];
+const val = v => typeof v === "number" ? neg(String(v)) : tex(v);
+function M(rows, o = {}) {
+  const m = rows.length;
+  let h = `<table class="mx${o.big ? " big" : ""}${o.tap ? " tap" : ""}${o.sm ? " sm" : ""}">`;
+  if (o.cols) h += `<tr class="hd"><th></th>${o.cols.map((c, j) => `<th data-j="${j}" class="${o.tapHead ? "th-tap" : ""}">${c}</th>`).join("")}<th></th>${o.rl ? "<th></th>" : ""}</tr>`;
+  rows.forEach((r, i) => {
+    h += `<tr>${i === 0 ? `<td class="bl" rowspan="${m}"></td>` : ""}${r.map((v, j) => `<td class="e ${o.cls ? o.cls(i, j) : ""}" data-i="${i}" data-j="${j}"${o.tap ? ` tabindex="0" role="button" aria-label="الصف ${i + 1} العمود ${j + 1}"` : ""}>${val(v)}</td>`).join("")}${i === 0 ? `<td class="br" rowspan="${m}"></td>` : ""}${o.rl ? `<th class="rl${o.tapHead ? " th-tap" : ""}" data-i="${i}">${o.rl[i]}</th>` : ""}</tr>`;
+  });
+  return h + "</table>";
+}
+const sub = (L, i, j) => `${L.toLowerCase()}_{${i}${j}}`;
+const ordTx = (m, n) => `${m} × ${n}`;
+const cnt = (k, one, two, many) => k === 1 ? one : k === 2 ? two : `<b>${k}</b> ${many}`;
+function kinds(rows) {
+  const m = rows.length, n = rows[0].length, k = [];
+  if (m === 1) k.push("row");
+  if (n === 1) k.push("col");
+  if (m === n) k.push("sq");
+  if (rows.every(r => r.every(v => v === 0))) k.push("zero");
+  return k;
+}
+const KN = { row: "مصفوفة صف", col: "مصفوفة عمود", sq: "مصفوفة مربعة", zero: "مصفوفة صفرية" };
+function onCell(el, fn) {
+  el.addEventListener("click", e => { const td = e.target.closest("td.e"); if (td) fn(+td.dataset.i, +td.dataset.j, td); });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("td.e")) { e.preventDefault(); fn(+e.target.dataset.i, +e.target.dataset.j, e.target); } });
+}
+const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() => rnd(lo, hi)));
+
+/* ---------- Helpers ---------- */
+$$(".lead .m, .plate .m, h2 .m").forEach(m => { if (!m.children.length) m.outerHTML = tex(m.textContent); });
+const svgEl = (w, h, inner, cls = "plot kt") => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+const tag = ok => ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`;
+function pickOne(el, opts, onDone) {
+  let done = false;
+  el.innerHTML = opts.map((o, k) => `<button type="button" class="chip" data-k="${k}" data-ok="${!!o.ok}">${o.h}</button>`).join("");
+  el.onclick = e => {
+    const b = e.target.closest(".chip"); if (!b || done) return; done = true;
+    const k = +b.dataset.k, ok = opts[k].ok;
+    el.querySelectorAll(".chip").forEach(x => opts[+x.dataset.k].ok && x.classList.add("right"));
+    if (!ok) b.classList.add("wrong");
+    onDone(ok, k);
+  };
+}
+const f1 = v => Math.round(v * 10) / 10;
+const sv = s => String(s).replace(/-/g, "−");
+
+/* ---------- Plane geometry ---------- */
+const pa = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const pd = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const pk = (a, k) => [a[0] * k, a[1] * k];
+const pl = v => Math.hypot(v[0], v[1]);
+const pu = v => pk(v, 1 / (pl(v) || 1));
+const dd = (a, b) => pl(pd(a, b));
+const midp = (a, b) => pk(pa(a, b), .5);
+const pdot = (a, b) => a[0] * b[0] + a[1] * b[1];
+const pcr = (a, b) => a[0] * b[1] - a[1] * b[0];
+const proj = (P, A, B) => { const u = pu(pd(B, A)); return pa(A, pk(u, pdot(pd(P, A), u))); };
+function circum(A, B, C) {
+  const d = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1])), a2 = pdot(A, A), b2 = pdot(B, B), c2 = pdot(C, C);
+  return [(a2 * (B[1] - C[1]) + b2 * (C[1] - A[1]) + c2 * (A[1] - B[1])) / d, (a2 * (C[0] - B[0]) + b2 * (A[0] - C[0]) + c2 * (B[0] - A[0])) / d];
+}
+function incen(A, B, C) { const a = dd(B, C), b = dd(A, C), c = dd(A, B), s = a + b + c; return [(a * A[0] + b * B[0] + c * C[0]) / s, (a * A[1] + b * B[1] + c * C[1]) / s]; }
+const angAt = (P, Q, R) => Math.acos(Math.max(-1, Math.min(1, pdot(pu(pd(P, Q)), pu(pd(R, Q)))))) * 180 / Math.PI;
+
+/* ---------- SVG pieces ---------- */
+const ln = (a, b, cls) => `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" class="${cls}"/>`;
+const tx = (p, s, cls, an = "middle") => `<text x="${f1(p[0])}" y="${f1(p[1]) + 5}" class="${cls}" text-anchor="${an}">${s}</text>`;
+const dotAt = (p, cls = "dot", r = 3.5) => `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" class="${cls}"/>`;
+function rmk(F, u, w, s = 8) { const a = pa(F, pk(u, s)), b = pa(a, pk(w, s)), c = pa(F, pk(w, s)); return `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(b[0])} ${f1(b[1])} L${f1(c[0])} ${f1(c[1])}" class="rm"/>`; }
+function tick(a, b, n = 1) {
+  const m = midp(a, b), u = pu(pd(b, a)), w = [-u[1], u[0]];
+  return range(n).map(k => { const c = pa(m, pk(u, (k - (n - 1) / 2) * 5)); return ln(pa(c, pk(w, 6)), pa(c, pk(w, -6)), "tk"); }).join("");
+}
+function arcAt(V, u1, u2, r, cls = "arc") {
+  const p = pa(V, pk(u1, r)), q = pa(V, pk(u2, r)), sw = pcr(u1, u2) > 0 ? 1 : 0;
+  return `<path d="M${f1(p[0])} ${f1(p[1])} A${r} ${r} 0 0 ${sw} ${f1(q[0])} ${f1(q[1])}" class="${cls}"/>`;
+}
+const floor = (w, h) => `<rect width="${w}" height="${h}" rx="14" class="floor"/>` +
+  range(Math.ceil(w / 30)).map(k => `<line x1="${k * 30 + 15}" y1="0" x2="${k * 30 + 15}" y2="${h}" class="tile"/>`).join("") +
+  range(Math.ceil(h / 30)).map(k => `<line x1="0" y1="${k * 30 + 15}" x2="${w}" y2="${k * 30 + 15}" class="tile"/>`).join("");
+const askLab = (d, key, val, done) => d.ask === key ? (done ? d.al : "؟") : val;
+
+/* Tap-in-order chips: items are in the right order; onStep(k) after each right tap, a wrong tap shakes and counts. */
+function orderPick(el, items, onStep, onDone, onMiss) {
+  let next = 0, miss = 0;
+  el.innerHTML = shuffle(items.map((h, i) => ({ h, i }))).map(o => `<button type="button" class="chip step" data-i="${o.i}">${o.h}</button>`).join("");
+  el.onclick = e => {
+    const b = e.target.closest(".chip"); if (!b || b.disabled || next >= items.length) return;
+    if (+b.dataset.i === next) { b.disabled = true; b.classList.add("right", "gone"); next++; onStep(next); if (next === items.length) onDone(miss); }
+    else { miss++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); onMiss(); }
+  };
+}
+const missTx = m => m === 1 ? "محاولة خاطئة واحدة" : m === 2 ? "محاولتين خاطئتين" : `${m} محاولات خاطئة`;
+function station(pick, fig, ask, ch, narr, list, draw, hint) {
+  pickChips($(pick), list, d => d.name, d => {
+    $(fig).innerHTML = draw ? draw(d, false) : "";
+    $(ask).innerHTML = T(d.q);
+    $(narr).textContent = hint;
+    pickOne($(ch), shuffle(d.opts.map((h, j) => ({ h: T(h), ok: j === 0 }))), ok => { if (draw) $(fig).innerHTML = draw(d, true); $(narr).innerHTML = `${tag(ok)} ${T(d.why)}`; });
+  });
+}
+
+/* ---------- 0. The sale ----------
+   A shop takes 25% off everything; the till says one pair of shoes cost 80 riyals after the discount. Could the original price be 100 or less? */
+function hDraw() {
+  const p = +$("#hA").value, after = p * .75, ok = false, k = 1.3, base = 196;
+  let s = `<rect width="360" height="230" rx="14" class="shop"/><rect x="0" y="196" width="360" height="34" class="shelf"/>`;
+  s += `<rect x="70" y="${f1(base - p * k)}" width="70" height="${f1(p * k)}" rx="6" class="bar0"/><rect x="200" y="${f1(base - after * k)}" width="70" height="${f1(after * k)}" rx="6" class="bar1${ok ? " ok" : after < 80 ? " lo" : " hi"}"/>`;
+  s += ln([180, base - 80 * k], [350, base - 80 * k], "paid") + tx([352, base - 80 * k - 10], "دُفع 80", "dvl", "end");
+  s += ln([40, base - 100 * k], [160, base - 100 * k], "hund") + tx([40, base - 100 * k - 10], "100", "vl", "start");
+  s += tx([105, base - p * k - 12], `${p}`, "vl big") + tx([235, base - after * k - 12], `${f1(after)}`, "vl big");
+  s += tx([105, 215], "قبل التخفيض", "dvl") + tx([235, 215], "بعد 25٪", "dvl");
+  $("#hX").innerHTML = svgEl(360, 230, s);
+  $("#hNarr").innerHTML = p <= 100
+    ? `<b>افترضي</b> أن السعر الأصلي ${tex(`${p}`)} ريالًا (لا يزيد على 100). بعد التخفيض يصبح ${tex(`${f1(after)}`)} ريالًا، وهو أقل من 80: <b>تناقض</b> مع ما دفعناه! فكل سعر لا يزيد على 100 يعطي ${tex("75")} أو أقل.`
+    : `${tex(`${p}`)} أكثر من 100، وبعد التخفيض ${tex(`${f1(after)}`)} ريالًا. السعر الذي يعطي 80 تمامًا ${tex("≈ 106.7")} ريالًا. ولأن افتراض «100 أو أقل» قاد دائمًا إلى تناقض، فالسعر الأصلي <b>أكثر من 100</b>: هذا هو البرهان غير المباشر.`;
+}
+$("#hA").addEventListener("input", hDraw);
+hDraw();
+
+/* ---------- 1. The first step: the assumption ---------- */
+const S1 = [
+  { name: "مثال 1a", q: "المطلوب: $∠ABC ≇ ∠XYZ$. بماذا يبدأ البرهان غير المباشر؟", opts: ["$∠ABC ≅ ∠XYZ$", "$∠ABC ≇ ∠XYZ$", "$m∠ABC > m∠XYZ$", "$∠XYZ ≇ ∠ABC$"], why: "نفترض نفي النتيجة: نفي «غير متطابقتين» هو «متطابقتان»." },
+  { name: "مثال 1b", q: "«إذا كان العدد 6 عاملًا للعدد $n$، فإن 2 عامل للعدد $n$». ما الافتراض؟", opts: ["العدد 2 ليس عاملًا للعدد $n$", "العدد 6 ليس عاملًا للعدد $n$", "العدد 2 عامل للعدد $n$", "العدد $n$ فردي و 6 عامل له"], why: "نفترض نفي <b>النتيجة</b> (لا الفرض): 2 ليس عاملًا للعدد $n$." },
+  { name: "مثال 1c", q: "المطلوب: $∠3$ زاوية منفرجة. ما الافتراض؟", opts: ["$∠3$ ليست زاوية منفرجة", "$∠3$ زاوية حادة", "$∠3$ زاوية قائمة", "$m∠3 > 90°$"], why: "نفي «منفرجة» هو «ليست منفرجة»، وتشمل الحادة والقائمة معًا، فلا نكتفي بإحداهما." },
+  { name: "تحقق 1A", q: "المطلوب: $x > 5$. ما الافتراض؟", opts: ["$x ≤ 5$", "$x < 5$", "$x ≥ 5$", "$x = 5$"], why: "نفي $x > 5$ هو $x ≤ 5$، أي $x < 5$ أو $x = 5$." },
+  { name: "تحقق 1B", q: "المطلوب: النقاط $J$ و $K$ و $L$ تقع على استقامة واحدة. ما الافتراض؟", opts: ["النقاط $J$ و $K$ و $L$ ليست على استقامة واحدة", "النقاط تقع على مستوى واحد", "$JK = KL$", "النقطة $K$ منتصف $@o{JL}$"], why: "نفترض نقيض النتيجة: النقاط ليست على استقامة واحدة." },
+  { name: "تحقق 1C", q: "المطلوب: $△XYZ$ متطابق الأضلاع. ما الافتراض؟", opts: ["$△XYZ$ ليس متطابق الأضلاع", "$△XYZ$ مختلف الأضلاع", "$△XYZ$ متطابق الضلعين", "$△XYZ$ قائم الزاوية"], why: "نفي «متطابق الأضلاع» هو «ليس متطابق الأضلاع»، وقد يكون مختلف الأضلاع أو متطابق ضلعين فقط." },
+];
+station("#aPick", "#aFig", "#aAsk", "#aC", "#aNarr", S1, null, "الافتراض هو نفي النتيجة المطلوب إثباتها، لا نفي المعطيات.");
+
+/* ---------- 2. Build the proof in order ---------- */
+const S2 = [
+  { name: "مثال 2", given: "$-3x + 4 < 16$", prove: "$x > -4$",
+    steps: ["نفترض أن $x ≤ -4$", "نضرب في $-3$ فتنعكس المتباينة: $-3x ≥ 12$", "نجمع 4: $-3x + 4 ≥ 16$", "هذا يناقض المعطى $-3x + 4 < 16$", "إذن الافتراض خطأ، و $x > -4$"] },
+  { name: "تحقق 2A", given: "$7x > 56$", prove: "$x > 8$",
+    steps: ["نفترض أن $x ≤ 8$", "نضرب في 7: $7x ≤ 56$", "هذا يناقض المعطى $7x > 56$", "إذن $x > 8$"] },
+  { name: "مثال 3 (القميصان)", given: "ثمن القميصين معًا أكثر من 60 ريالًا: $x + y > 60$", prove: "ثمن أحدهما على الأقل أكثر من 30",
+    steps: ["نفترض أن $x ≤ 30$ و $y ≤ 30$", "نجمع: $x + y ≤ 60$", "هذا يناقض أن $x + y > 60$", "إذن ثمن أحد القميصين على الأقل أكثر من 30 ريالًا"] },
+  { name: "مثال 4 (الأعداد)", given: "$x + 2$ عدد زوجي", prove: "$x$ عدد زوجي",
+    steps: ["نفترض أن $x$ فردي، أي $x = 2k + 1$", "$x + 2 = 2k + 3 = 2(k + 1) + 1$", "فـ $x + 2$ عدد فردي", "هذا يناقض أن $x + 2$ زوجي، إذن $x$ زوجي"] },
+];
+const B = { d: null };
+function bDraw(k) {
+  const d = B.d;
+  $("#bFig").innerHTML = `<div class="gp"><div><small>المعطيات</small>${T(d.given)}</div><div><small>المطلوب</small>${T(d.prove)}</div></div>` +
+    `<ol class="steps">${d.steps.map((st, j) => `<li class="${j < k ? "on" : ""}">${j < k ? T(st) : "…"}</li>`).join("")}</ol>`;
+}
+pickChips($("#bPick"), S2, d => d.name, d => {
+  B.d = d; bDraw(0);
+  $("#bAsk").innerHTML = "اضغطي خطوات البرهان غير المباشر بالترتيب:";
+  $("#bNarr").textContent = "الخطوة الأولى دائمًا: افتراض نفي المطلوب.";
+  orderPick($("#bC"), d.steps.map(T), k => bDraw(k), miss => $("#bNarr").innerHTML = `${tag(!miss)} اكتمل البرهان${miss ? ` (مع ${missTx(miss)})` : " من أول مرة"}: افتراض، ثم استنتاج، ثم تناقض، ثم النتيجة.`,
+    () => $("#bNarr").innerHTML = `${tag(false)} ليست هذه الخطوة التالية. افتراض، ثم استنتاج، ثم تناقض، ثم النتيجة.`);
+});
+
+/* ---------- 3. Where is the contradiction? ---------- */
+function exFig() {
+  const A = [70, 30], B = [250, 196], C = [70, 196];
+  let s = floor(330, 235) + ln(C, [70, 232], "seg ext") + `<polygon points="${[A, B, C].map(p => p.join(",")).join(" ")}" class="tri"/>`;
+  s += tx([82, 70], "1", "vl big") + tx([214, 184], "2", "vl big") + tx([84, 184], "3", "vl big") + tx([58, 216], "4", "vl big");
+  s += tx([60, 24], "A", "pt") + tx([264, 200], "B", "pt") + tx([54, 196], "C", "pt");
+  return svgEl(330, 235, s);
+}
+function mopFig() {
+  const M = [50, 100], O = [200, 30], N = [270, 205], P = [150, 150];
+  let s = floor(330, 235) + `<polygon points="${[M, O, N].map(p => p.join(",")).join(" ")}" class="tri"/>` + ln(O, P, "seg") + ln(M, P, "seg") + ln(N, P, "seg");
+  s += tick(M, O) + tick(O, N) + [M, O, N, P].map(p => dotAt(p)).join("");
+  s += tx([36, 100], "M", "pt") + tx([210, 22], "O", "pt") + tx([282, 212], "N", "pt") + tx([140, 168], "P", "pt");
+  return svgEl(330, 235, s);
+}
+const S3 = [
+  { name: "التخفيضات", q: "افترضنا أن السعر الأصلي 100 ريال أو أقل، فكان بعد التخفيض 75 أو أقل. ماذا يناقض؟", opts: ["المعطى: دفعنا 80 ريالًا", "تعريف التخفيض", "أن السعر عدد موجب", "لا يوجد تناقض"], why: "الافتراض أعطى سعرًا لا يزيد على 75، والمعطى أننا دفعنا 80." },
+  { name: "مثال 5 (الحالة 1)", fig: exFig, q: "لإثبات $m∠4 > m∠1$ افترضنا $m∠4 = m∠1$. بما أن $m∠4 = m∠1 + m∠2$ نحصل على $m∠2 = 0$. ماذا يناقض؟", opts: ["أن قياس أي زاوية أكبر من 0", "المعطى أن $∠4$ زاوية خارجية", "مسلّمة المسطرة", "لا يوجد تناقض"], why: "قياس زاوية المثلث لا يكون صفرًا، فالحالة مستحيلة." },
+  { name: "مثال 5 (الحالة 2)", fig: exFig, q: "افترضنا $m∠4 < m∠1$. لكن $m∠4 = m∠1 + m∠2$ و $m∠2 > 0$. ماذا نستنتج؟", opts: ["$m∠4 > m∠1$، وهذا يناقض الافتراض", "$m∠4 = m∠2$", "$m∠1 = 0$", "الافتراض صحيح"], why: "من نظرية الزاوية الخارجية $m∠4 > m∠1$، وهذا يناقض الافتراض نفسه، فالحالتان مستحيلتان و $m∠4 > m∠1$." },
+  { name: "تحقق 5", fig: mopFig, q: "المعطيات $@o{MO} ≅ @o{ON}$ و $@o{MP} ≇ @o{NP}$، والمطلوب $∠MOP ≇ ∠NOP$. افترضنا $∠MOP ≅ ∠NOP$، فـ $△MOP ≅ △NOP$ (SAS). ماذا يناقض؟", opts: ["المعطى $@o{MP} ≇ @o{NP}$", "المعطى $@o{MO} ≅ @o{ON}$", "خاصية الانعكاس $@o{OP} ≅ @o{OP}$", "لا يوجد تناقض"], why: "من تطابق المثلثين $@o{MP} ≅ @o{NP}$، وهذا يناقض المعطى، إذن $∠MOP ≇ ∠NOP$." },
+  { name: "تأكد 10", q: "لإثبات أن زاويتين متكاملتين لا تكونان منفرجتين معًا، افترضنا أنهما منفرجتان معًا. ماذا ينتج؟", opts: ["مجموعهما أكبر من $180°$، وهذا يناقض تعريف التكامل", "مجموعهما $180°$ تمامًا", "إحداهما حادة", "لا يوجد تناقض"], why: "كل منهما أكبر من $90°$ فمجموعهما أكبر من $180°$، لكن المتكاملتين مجموعهما $180°$." },
+];
+station("#cPick", "#cFig", "#cAsk", "#cC", "#cNarr", S3, (d) => d.fig ? d.fig() : "", "التناقض يكون مع معطى، أو تعريف، أو مسلّمة، أو نظرية، أو مع الافتراض نفسه.");
+
+/* ---------- 4. Game ---------- */
+const ROUNDS = 8;
+const NEG = [
+  ["$△ABC$ قائم الزاوية", "$△ABC$ ليس قائم الزاوية", "$△ABC$ حاد الزوايا", "$△ABC$ منفرج الزاوية"],
+  ["$@o{AB} ∥ @o{CD}$", "$@o{AB} ∦ @o{CD}$", "$@o{AB} ⊥ @o{CD}$", "$@o{AB} ≅ @o{CD}$"],
+  ["$n$ عدد فردي", "$n$ عدد زوجي", "$n$ عدد أولي", "$n$ عدد سالب"],
+  ["$∠1 ≅ ∠2$", "$∠1 ≇ ∠2$", "$m∠1 > m∠2$", "$∠1$ و $∠2$ متكاملتان"],
+  ["$a ≠ b$", "$a = b$", "$a > b$", "$a < b$"],
+  ["$△PQR$ مختلف الأضلاع", "$△PQR$ ليس مختلف الأضلاع", "$△PQR$ متطابق الأضلاع", "$△PQR$ قائم"],
+  ["$∠A$ ليست قائمة", "$∠A$ قائمة", "$∠A$ حادة", "$∠A$ منفرجة"],
+];
+const CONTRA = [
+  { q: "لإثبات $x > 3$ من المعطى $2x + 1 > 7$ افترضنا $x ≤ 3$، فحصلنا على $2x + 1 ≤ 7$. ماذا يناقض؟", opts: ["المعطى $2x + 1 > 7$", "الافتراض $x ≤ 3$", "تعريف المتباينة", "لا شيء"] },
+  { q: "لإثبات أن الوتر أطول أضلاع المثلث القائم افترضنا أن ساقًا أطول منه أو تساويه، فالزاوية المقابلة لها تساوي القائمة أو تزيد. ماذا يناقض؟", opts: ["أن مجموع زوايا المثلث $180°$", "أن الوتر يقابل القائمة", "مسلّمة المسطرة", "لا شيء"] },
+  { q: "لإثبات أن $n^2$ فردي يعطي $n$ فردي، افترضنا $n$ زوجيًا $= 2k$، فـ $n^2 = 4k^2$ زوجي. ماذا يناقض؟", opts: ["المعطى أن $n^2$ فردي", "تعريف العدد الزوجي", "أن $k$ عدد صحيح", "لا شيء"] },
+];
+const G = { n: 0, right: 0, res: [], cur: null, done: false, bn: [], bc: [] };
+function gLamps() { $("#gLamps").innerHTML = range(ROUNDS).map(k => `<i class="${G.res[k] === true ? "on" : G.res[k] === false ? "bad" : ""}"></i>`).join(""); }
+const IQ = [[">", "≤"], ["<", "≥"], ["≥", "<"], ["≤", ">"]];
+function gMake() {
+  const t = G.n % 4;
+  if (t === 0) {
+    const [r, nr] = IQ[rnd(0, 3)], k = rnd(-9, 12), v = ["x", "y", "a", "n"][rnd(0, 3)], wrong = IQ.map(p => p[0]).filter(o => o !== nr && o !== r);
+    return { ask: T(`المطلوب: $${v} ${r} ${k}$. بأي افتراض يبدأ البرهان غير المباشر؟`), opts: [nr, r, ...wrong.slice(0, 2)].map((o, j) => ({ h: tex(`${v} ${o} ${k}`), ok: j === 0 })),
+      why: T(`نفي $${v} ${r} ${k}$ هو $${v} ${nr} ${k}$${r === ">" || r === "<" ? "، ويشمل حالة التساوي" : "، دون حالة التساوي"}.`) };
+  }
+  if (t === 1 || t === 3) {
+    if (!G.bn.length) G.bn = shuffle([...NEG]);
+    const [st, ...o] = G.bn.pop();
+    return { ask: T(`المطلوب: ${st}. ما الافتراض؟`), opts: o.map((h, j) => ({ h: T(h), ok: j === 0 })), why: T(`نفترض نفي النتيجة تمامًا: ${o[0]}.`) };
+  }
+  if (!G.bc.length) G.bc = shuffle([...CONTRA]);
+  const c = G.bc.pop();
+  return { ask: T(c.q), opts: c.opts.map((h, j) => ({ h: T(h), ok: j === 0 })), why: T(`التناقض مع ${c.opts[0]}، فالافتراض خطأ والنتيجة صحيحة.`) };
+}
+function gRound() {
+  const c = G.cur = gMake(); G.done = false;
+  $("#gNo").textContent = `البطاقة ${G.n + 1} من ${ROUNDS}`;
+  $("#gNext").disabled = true;
+  $("#gAsk").innerHTML = c.ask; $("#gM").innerHTML = "";
+  $("#gC").innerHTML = shuffle(c.opts).map(x => `<button type="button" class="chip" data-ok="${!!x.ok}">${x.h}</button>`).join("");
+  $("#gNarr").textContent = "اختاري الإجابة.";
+}
+$("#gC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || G.done) return;
+  const c = G.cur, ok = b.dataset.ok === "true"; G.done = true;
+  $("#gC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  G.res[G.n] = ok; if (ok) G.right++; gLamps();
+  $("#gNarr").innerHTML = `${tag(ok)} ${c.why}`;
+  if (G.n + 1 < ROUNDS) $("#gNext").disabled = false;
+  else $("#gNarr").innerHTML += `<br><b>كشفتِ ${G.right} من ${ROUNDS} بطاقات${G.right === ROUNDS ? " 🏷️ لا يفوتك تخفيض!" : ""}</b>`;
+});
+$("#gNext").onclick = () => { G.n++; gRound(); };
+$("#gReset").onclick = () => { Object.assign(G, { n: 0, right: 0, res: [], bn: [], bc: [] }); gLamps(); gRound(); };
+gLamps(); gRound();
+
+/* ---------- 5. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const QUIZ = [
+  { q: () => "ما الافتراض الذي يبدأ به برهان غير مباشر للعبارة $@o{AB} ≅ @o{CD}$؟", ref: "تأكد 1",
+    opts: ["$@o{AB} ≇ @o{CD}$", "$@o{AB} ≅ @o{CD}$", "$AB > CD$", "$@o{AB} ∥ @o{CD}$"], why: "نفي التطابق: $@o{AB} ≇ @o{CD}$." },
+  { q: () => "ما الافتراض للعبارة: $△XYZ$ مختلف الأضلاع؟", ref: "تأكد 2",
+    opts: ["$△XYZ$ ليس مختلف الأضلاع", "$△XYZ$ متطابق الأضلاع", "$△XYZ$ قائم الزاوية", "$△XYZ$ مختلف الزوايا"], why: "نفي «مختلف الأضلاع» أن ضلعين على الأقل متطابقان، أي ليس مختلف الأضلاع." },
+  { q: () => "«إذا كان $4x < 24$ فإن $x < 6$». ما الافتراض؟", ref: "تأكد 3",
+    opts: ["$x ≥ 6$", "$x > 6$", "$4x ≥ 24$", "$x ≤ 6$"], why: "ننفي النتيجة $x < 6$ فنفترض $x ≥ 6$." },
+  { q: () => "ما الافتراض للعبارة: $∠A$ ليست زاوية قائمة؟", ref: "تأكد 4",
+    opts: ["$∠A$ زاوية قائمة", "$∠A$ زاوية حادة", "$∠A$ زاوية منفرجة", "$m∠A ≠ 90°$"], why: "نفي «ليست قائمة» هو «قائمة»." },
+  { q: () => "لإثبات «إذا كان $2x + 3 < 7$ فإن $x < 2$» افترضنا $x ≥ 2$. ماذا ينتج؟", ref: "تأكد 5",
+    opts: ["$2x + 3 ≥ 7$، وهذا يناقض المعطى", "$2x + 3 < 7$، فالافتراض صحيح", "$x = 2$ فقط", "$2x ≥ 7$"], why: "$x ≥ 2$ يعطي $2x ≥ 4$ ثم $2x + 3 ≥ 7$، وهذا يناقض $2x + 3 < 7$." },
+  { q: () => "لإثبات «إذا كانت الزاويتان متكاملتين فلا يمكن أن تكونا منفرجتين معًا»، ما الافتراض؟", ref: "تأكد 10",
+    opts: ["الزاويتان المتكاملتان منفرجتان معًا", "الزاويتان حادتان معًا", "الزاويتان غير متكاملتين", "إحداهما قائمة"], why: "ننفي النتيجة «لا تكونان منفرجتين معًا» فنفترض أنهما منفرجتان معًا، فيزيد مجموعهما على $180°$." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q())} <span class="muted" style="font-size:13px">(${it.ref})</span></div>${it.fig ? `<div class="qfig">${it.fig()}</div>` : ""}
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${tag(ok)} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "🏷️ برهانٌ محكم!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("indirect-proof", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>

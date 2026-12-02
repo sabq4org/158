@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خيوط الزينة</title>
+<meta name="description" content="درس تفاعلي: متباينة المثلث، رياضيات 1، الدرس 4-5">
+<meta name="theme-color" content="#78350f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* «خيوط الزينة»: lesson 4-5 told with three uncut pieces of trim thread on a cushion. They make a triangle only when every
+   two are longer than the third. Stations: the threads, can these be a triangle (example 1), the range of the third side
+   (example 2), two-column proofs with the triangle inequality (example 3), the pieces game, the quiz and the summary. */
+:root {
+  --bg: #eef4ef;
+  --panel: #ffffff;
+  --panel-2: #f2f7f3;
+  --ink: #2a211b;
+  --muted: #6a5c50;
+  --line: #d3e2d7;
+  --rail: #1d6b3c;
+  --rail-soft: #dcefe2;
+  --zone: rgba(31, 111, 120, .22);
+  --red: #c2410c;
+  --red-soft: #fde3d4;
+  --green: #2f7d4a;
+  --green-soft: #dcf0e2;
+  --blue: #2563a8;
+  --blue-soft: #dce8f7;
+  --plum: #7a3e9d;
+  --plum-soft: #efe2f6;
+  --ok: #18794e;
+  --ok-soft: #d6f1e3;
+  --rose: #c0334c;
+  --rose-soft: #f8dde2;
+  --shadow: 0 1px 1px rgba(50, 35, 20, .07), 0 14px 34px -16px rgba(50, 35, 20, .4);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+    --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+    --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110e; --panel: #1f1a16; --panel-2: #27211c; --ink: #f1ebe4; --muted: #b3a597; --line: #3d342c;
+  --rail: #6fd394; --rail-soft: #17351f; --zone: rgba(111, 211, 148, .24); --red: #ff9a66; --red-soft: #3e2116; --green: #6fd394; --green-soft: #183527;
+  --blue: #7fb3ee; --blue-soft: #1a2c44; --plum: #c99be6; --plum-soft: #33233f; --ok: #5fd39a; --ok-soft: #153a29; --rose: #f2879c; --rose-soft: #431f29;
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .8); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+a { color: var(--rail); }
+.muted { color: var(--muted); }
+svg { direction: ltr; }
+
+/* Math */
+.m { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.12em; white-space: nowrap; line-height: 1.45; }
+.m i { font-style: italic; }
+.m .m { font-size: 1em; }
+.m sub { font-size: .68em; vertical-align: -.32em; line-height: 0; font-style: normal; }
+.m sup { font-size: .68em; vertical-align: .62em; line-height: 0; font-style: normal; }
+.m .ar { font-family: var(--font); font-size: .86em; font-style: normal; padding: 0 .3em; unicode-bidi: isolate; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 1.4px solid currentColor; padding: 0 .2em .05em; }
+.fr > span:last-child { padding: .05em .2em 0; }
+.pw { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.pw > .br { font-size: 2.6em; font-weight: 200; line-height: 1; transform: scaleX(.7); }
+.pw table { border-collapse: collapse; }
+.pw td { padding: 0 6px; white-space: nowrap; text-align: left; }
+.pw tr.on td { background: var(--rail-soft); }
+.c0 { color: var(--blue); font-weight: 600; } .c1 { color: var(--red); font-weight: 600; } .c2 { color: var(--green); font-weight: 600; } .c3 { color: var(--plum); font-weight: 600; }
+
+/* Layout */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
+.ribbon { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.ribbon-in { max-width: 980px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.ribbon b { font-size: 14px; white-space: nowrap; }
+.stations { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; }
+.stations::-webkit-scrollbar { display: none; }
+.stations a { flex: none; text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; transition: all .2s; white-space: nowrap; }
+.stations a.on { color: #fff; background: var(--rail); border-color: var(--rail); }
+.stations a.done { color: var(--rail); border-color: var(--rail); }
+.theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 18px; height: 18px; }
+
+/* Cards: pitch lines along the bottom */
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 28px 38px; margin: 34px 0 0; scroll-margin-top: 70px; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: auto 0 8px 0; height: 12px; opacity: .55;
+  background: linear-gradient(var(--rail), var(--rail)) 0 1px / 100% 2px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--rail) 0 6px, transparent 6px 22px); }
+.card > * { position: relative; z-index: 1; }
+.head { display: flex; gap: 14px; align-items: center; }
+.sign { flex: none; width: 50px; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #fff; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--green), var(--shadow); }
+.kicker { font-size: 13px; font-weight: 700; color: var(--rail); }
+h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.btn { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { border-color: var(--rail); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn.go { background: var(--rail); border-color: var(--rail); color: #fff; }
+:root[data-theme="dark"] .btn.go, :root[data-theme="dark"] .stations a.on { color: #15110e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go, :root:not([data-theme="light"]) .stations a.on { color: #15110e; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 3px 12px; cursor: pointer; font-size: 14px; transition: all .15s; }
+.chip[aria-pressed="true"] { border-color: var(--rail); background: var(--rail-soft); }
+.chip small { color: var(--muted); font-size: 11.5px; margin-inline-start: 4px; }
+.narr { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 15.5px; min-height: 3.2em; }
+.narr .m, .note .m { white-space: normal; }
+.note { background: var(--rail-soft); border-radius: 14px; padding: 12px 16px; border-inline-start: 5px solid var(--rail); }
+.slider { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.slider input { flex: 1; accent-color: var(--red); }
+.dr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dr div { border-radius: 12px; padding: 6px 12px; background: var(--blue-soft); font-size: 15px; overflow-x: auto; }
+.dr div:last-child { background: var(--red-soft); }
+.dr .m { white-space: normal; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 90% at 85% 0%, #b45309, #78350f 55%, #451a03); color: #f5ece2; border: 0; }
+.hero::after { opacity: .9; background: linear-gradient(#fde68a, #fde68a) 0 1px / 100% 2px no-repeat, linear-gradient(#fde68a, #fde68a) 0 9px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #5fae78 0 6px, transparent 6px 22px); }
+.hero .logos { display: flex; gap: 10px; }
+.hero .logos img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
+.hero h1 { font-size: clamp(32px, 7vw, 54px); margin: 12px 0 0; line-height: 1.2; }
+.hero h1 span { color: #fde68a; }
+.hero .sub { color: #fde68a; font-weight: 600; }
+.hero .lead { color: #e3f3e8; }
+.hero .narr { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fbf3ea; }
+.hero .c0 { color: #9cc8ff; } .hero .c1 { color: #ffa98a; }
+
+
+/* Game */
+.box { background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; }
+.lamps { display: flex; gap: 8px; justify-content: center; }
+.lamps i { width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: all .3s; }
+.lamps i.on { background: #2fbf71; box-shadow: 0 0 10px #2fbf71; }
+.lamps i.bad { background: var(--rose); box-shadow: 0 0 10px var(--rose); }
+.trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.trip button { border: 2px solid var(--line); background: var(--panel); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 15px; overflow-x: auto; }
+.trip button.right { border-color: var(--ok); background: var(--ok-soft); }
+.trip button.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.trip button:disabled { cursor: default; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+.qcard { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel-2); }
+.qcard .qq { font-weight: 600; margin-bottom: 8px; }
+.qcard .qq .m { white-space: normal; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { text-align: start; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: all .15s; overflow-x: auto; }
+.opt b { color: var(--muted); flex: none; }
+.opt:hover:not(:disabled) { border-color: var(--rail); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt:disabled { cursor: default; }
+.why { margin-top: 8px; font-size: 14.5px; }
+.why .m { white-space: normal; }
+.tagok, .tagno { display: inline-block; border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: 13px; color: #fff; }
+.tagok { background: var(--ok); } .tagno { background: var(--rose); }
+.score { text-align: center; font-size: 20px; font-weight: 700; margin-top: 14px; }
+
+/* Summary */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.plate { background: var(--panel-2); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); border-top: 5px solid var(--rail); }
+.plate:nth-child(2) { border-top-color: var(--red); } .plate:nth-child(3) { border-top-color: var(--green); }
+.plate h3 { margin: 0 0 6px; font-size: 17px; }
+.plate .m { white-space: normal; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .card { padding: 26px 16px 34px; border-radius: 18px; }
+  .grid2, .cards3, .dr { grid-template-columns: minmax(0, 1fr); }
+  .opts, .trip { grid-template-columns: minmax(0, 1fr); }
+  .ribbon b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Matrices */
+.mxbox { direction: ltr; text-align: center; overflow-x: auto; padding: 4px 0; }
+.mxbox.pair { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.mxbox .m.q { font-size: 26px; }
+.mx { display: inline-table; border-collapse: separate; border-spacing: 3px; direction: ltr; vertical-align: middle; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.mx td.e { padding: 1px 9px; text-align: center; font-size: 1.12em; border-radius: 8px; min-width: 2em; white-space: nowrap; transition: background .2s, box-shadow .2s, opacity .2s; }
+.mx td.e .m { font-size: 1em; }
+.mx td.bl, .mx td.br { width: 7px; border: 2px solid currentColor; padding: 0; }
+.mx td.bl { border-right: 0; border-radius: 4px 0 0 4px; }
+.mx td.br { border-left: 0; border-radius: 0 4px 4px 0; }
+.mx th { font: 600 12.5px var(--font); color: var(--muted); padding: 0 4px; white-space: nowrap; }
+.mx th.rl { text-align: left; padding-left: 8px; }
+.mx th.th-tap { cursor: pointer; color: var(--rail); text-decoration: underline dotted; }
+.mx th.th-tap:hover { color: var(--ink); }
+.mx.big td.e { font-size: 1.5em; padding: 4px 13px; }
+.mx.sm td.e { font-size: 1em; padding: 0 6px; min-width: 1.4em; }
+.mx.tap td.e { cursor: pointer; background: var(--panel-2); box-shadow: inset 0 -3px 0 var(--line); }
+.mx.tap td.e:hover { box-shadow: inset 0 0 0 2px var(--rail); }
+.mx td.e.r { background: var(--blue-soft); }
+.mx td.e.c { background: var(--red-soft); }
+.mx td.e.on { background: #fde68a; color: #1a1a1a; font-weight: 700; box-shadow: 0 0 0 2px #e0a800; }
+.mx td.e.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); font-weight: 700; }
+.mx td.e.no { background: var(--rose-soft); box-shadow: inset 0 0 0 2px var(--rose); }
+.mx td.e.dim { opacity: .35; }
+.cb { color: var(--blue); } .cr { color: var(--red); }
+.hero .stand { background: rgba(0, 0, 0, .18); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 12px; }
+.hero .cap { font-size: 12.5px; color: #fde68a; text-align: center; }
+.hero .mx { color: #fff; }
+.hero .mx th { color: #fde68a; }
+.hero .mx.tap td.e { background: rgba(255, 255, 255, .08); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.hero .mx td.e.r { background: rgba(127, 179, 238, .32); }
+.hero .mx td.e.c { background: rgba(255, 154, 102, .32); }
+.hero .mx td.e.on { background: #fde68a; color: #1a1a1a; }
+.hero .cb { color: #9cc8ff; } .hero .cr { color: #ffb08a; }
+.hero .ord { background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 10px 14px; }
+.big-ord { font-size: 30px; text-align: center; }
+.kind { display: inline-block; margin-top: 6px; background: #fde68a; color: #1a1a1a; border-radius: 8px; padding: 0 10px; font-weight: 700; font-size: 14px; }
+.btn.sm { padding: 3px 12px; font-size: 14px; }
+.hero .btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
+.pieces { display: flex; flex-direction: column; gap: 10px; }
+.piece { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--panel-2); }
+.piece h4 { margin: 0 0 6px; font-size: 15px; }
+.piece.done { border-color: var(--ok); }
+.chip.right { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--rose); background: var(--rose-soft); }
+.chip.x { opacity: .5; }
+.btn.bad { background: var(--rose-soft); border-color: var(--rose); }
+.types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.type { border: 1.5px solid var(--line); border-top: 5px solid var(--rail); border-radius: 14px; padding: 10px; background: var(--panel-2); text-align: center; }
+.type:nth-child(2) { border-top-color: var(--red); } .type:nth-child(3) { border-top-color: var(--blue); } .type:nth-child(4) { border-top-color: var(--plum); }
+.type h4 { margin: 0; font-size: 15px; } .type p { font-size: 13.5px; }
+.mini-h { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.cardsP { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.pc { border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel-2); font-size: 14px; }
+.pc b { display: block; color: var(--rail); }
+.ftbl { border-collapse: collapse; margin: 8px auto 0; font-size: 14px; text-align: center; }
+.ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
+.ftbl th { background: var(--rail-soft); }
+.qq .mx { margin: 4px 0; }
+@media (max-width: 760px) {
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
+}
+
+.work { display: flex; flex-direction: column; gap: 8px; }
+.wl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; direction: ltr; padding: 6px 10px; border-radius: 12px; overflow-x: auto; }
+.wl small { direction: rtl; color: var(--rail); font-weight: 700; font-size: 13px; margin-left: auto; }
+.wl.rtl { direction: rtl; flex-wrap: nowrap; align-items: flex-start; }
+.wl.rtl small { margin-left: 0; min-width: 1.4em; height: 1.4em; display: inline-grid; place-items: center; border-radius: 50%; background: var(--rail); color: #fff; font-size: 12px; flex: none; }
+.wl.cur { background: var(--rail-soft); }
+.verdict { text-align: center; font-weight: 700; border-radius: 12px; padding: 8px 12px; }
+.verdict.yes { background: var(--ok-soft); color: var(--ok); } .verdict.no { background: var(--rose-soft); color: var(--rose); }
+.plot { width: 100%; max-width: 560px; display: block; margin: 0 auto; border-radius: 16px; border: 1.5px solid var(--line); background: var(--panel-2); }
+.plot text { font-family: "Times New Roman", serif; fill: currentColor; }
+.plot .lb { font-size: 16px; font-style: italic; font-weight: 700; }
+.plot .ax { font-family: inherit; font-size: 12px; opacity: .75; }
+.plot .gr { stroke: var(--line); }
+.plot .ln { stroke: currentColor; stroke-width: 2.2; fill: none; }
+.plot .ln.a { stroke: var(--rail); } .plot .ln.b { stroke: #f59e0b; } .plot .ln.dim { opacity: .3; stroke-dasharray: 5 5; }
+.plot .sh { fill: var(--rail-soft); stroke: currentColor; stroke-width: 2; }
+.plot .pt { fill: currentColor; }
+.plot .arc { fill: none; stroke-width: 2.5; } .plot .arc.a { stroke: var(--rail); } .plot .arc.b { stroke: #f59e0b; }
+.plot .tick line { stroke: var(--rose); stroke-width: 2.5; }
+.key { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 13px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 5px; vertical-align: -1px; }
+.conj { text-align: center; font-size: 17px; background: var(--panel-2); border: 1.5px dashed var(--line); border-radius: 12px; padding: 8px 12px; }
+.hero .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.hero .chip.wrong { background: rgba(244, 63, 94, .3); }
+.hero .chip.right { background: rgba(16, 185, 129, .35); border-color: #34d399; }
+.tc table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
+.tc th { text-align: start; font-size: 13px; color: var(--rail); padding: 2px 10px; }
+.hero .tc th { color: #fde68a; }
+.tc td { padding: 6px 10px; background: var(--panel-2); border-block: 1.5px solid var(--line); font-size: 15px; }
+.tc td:first-child { border-inline-start: 1.5px solid var(--line); border-start-start-radius: 10px; border-end-start-radius: 10px; width: 55%; }
+.tc td:last-child { border-inline-end: 1.5px solid var(--line); border-start-end-radius: 10px; border-end-end-radius: 10px; }
+.hero .tc td { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .18); color: #fff; }
+.tc tr.cur td { border-color: var(--rail); background: var(--rail-soft); }
+.tc tr.cur td:last-child { font-weight: 700; color: var(--rail); }
+.tc .no { color: var(--muted); font-size: 13px; }
+.hero .tc .no { color: #fde68a; }
+.gp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 600px) { .gp { grid-template-columns: 1fr; } .tc td { font-size: 13.5px; padding: 6px 7px; } .tc td:first-child { width: auto; } .tc td:last-child { min-width: 7.5em; } }
+.gp > div { background: var(--rail-soft); border-radius: 12px; padding: 6px 12px; }
+.gp small { display: block; color: var(--rail); font-weight: 700; font-size: 12.5px; }
+.chip.shake { animation: shk .4s; }
+@keyframes shk { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* «خيوط الزينة» theme: a cushion workshop in amber, a stitched strip along the cards */
+:root { --rail: #b45309; --rail-soft: #fef3c7; --bg: #fbf8f3; --panel-2: #fdfbf7; --line: #efe4d2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rail: #fcd34d; --rail-soft: #3a1c05; } }
+:root[data-theme="dark"] { --rail: #fcd34d; --rail-soft: #3a1c05; }
+.card::after { height: 8px; inset: auto 0 6px 0; opacity: .8; background: repeating-linear-gradient(90deg, #b45309 0 10px, transparent 10px 16px); }
+.hero::after { opacity: .9; }
+.rail { max-width: 470px; margin-inline: auto; } .rail.sm { max-width: 400px; }
+.qfig { max-width: 300px; margin: 6px auto 0; }
+.sl { display: grid; gap: 4px; max-width: 460px; margin-inline: auto; }
+.sl label { display: grid; grid-template-columns: 7.5em 1fr; align-items: center; gap: 8px; font-size: 15px; }
+.sl input { width: 100%; accent-color: #fcd34d; }
+.m .co { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.plot.kt .floor { fill: #2a1608; } .plot.kt .tile { stroke: rgba(255, 255, 255, .06); stroke-width: 1; }
+.plot.kt .tri { fill: rgba(255, 255, 255, .05); stroke: #f1f5f9; stroke-width: 2.5; stroke-linejoin: round; }
+.plot.kt .seg { stroke: #e2e8f0; stroke-width: 2.4; } .plot.kt .seg.ask { stroke: #fde047; stroke-width: 3.6; }
+.plot.kt .pbl { stroke: #fbbf24; stroke-width: 2; stroke-dasharray: 7 5; }
+.plot.kt .abl { stroke: #5eead4; stroke-width: 2; stroke-dasharray: 7 5; }
+.plot.kt .rad { stroke: #fbbf24; stroke-width: 1.6; stroke-dasharray: 3 4; } .plot.kt .rad.in { stroke: #5eead4; stroke-dasharray: none; stroke-width: 1.8; }
+.plot.kt .circ { fill: rgba(251, 191, 36, .07); stroke: #fbbf24; stroke-width: 2; } .plot.kt .circ.in { fill: rgba(94, 234, 212, .12); stroke: #5eead4; }
+.plot.kt .rug { fill: #be123c; stroke: #fda4af; stroke-width: 2; opacity: .9; } .plot.kt .rug2 { fill: none; stroke: #fecdd3; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.plot.kt .table { fill: #92400e; stroke: #fcd34d; stroke-width: 2; }
+.plot.kt .rm { fill: none; stroke: #f1f5f9; stroke-width: 1.4; }
+.plot.kt .tk { stroke: #f472b6; stroke-width: 2.2; }
+.plot.kt .arc { fill: none; stroke: #f472b6; stroke-width: 2; }
+.plot.kt .dot { fill: #f1f5f9; } .plot.kt .ctr { fill: #f43f5e; stroke: #fff; stroke-width: 2; }
+.plot.kt .pt { fill: #f8fafc; font: italic 700 16px "Times New Roman", serif; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; direction: ltr; unicode-bidi: embed; }
+.plot.kt .vl { fill: #fde68a; font-size: 13px; font-weight: 700; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; direction: ltr; unicode-bidi: embed; }
+.plot.kt .vl.ask { fill: #fde047; font-size: 15px; }
+.plot.kt .dev rect { stroke: #0f172a; stroke-width: 2; } .plot.kt .sink rect { fill: #38bdf8; } .plot.kt .stove rect { fill: #f97316; } .plot.kt .fridge rect { fill: #e2e8f0; }
+.plot.kt .dvl { fill: #f8fafc; font-size: 13px; font-weight: 700; paint-order: stroke; stroke: #0f172a; stroke-width: 3px; }
+
+.plot.kt .pc { stroke-width: 6; stroke-linecap: round; } .plot.kt .pc0 { stroke: #fbbf24; } .plot.kt .pc1 { stroke: #f472b6; } .plot.kt .pc2 { stroke: #60a5fa; }
+.plot.kt .tri.ok { fill: rgba(251, 191, 36, .12); stroke: none; }
+.plot.kt .knot { fill: #fff; stroke: #f59e0b; stroke-width: 3; } .plot.kt .loose { fill: #ef4444; stroke: #fff; stroke-width: 2; }
+.plot.kt .gapl { fill: #fca5a5; font-size: 14px; font-weight: 700; paint-order: stroke; stroke: #1c1917; stroke-width: 3px; text-anchor: middle; }
+.sl { gap: 8px; }
+</style>
+</head>
+<body>
+<nav class="ribbon" aria-label="محطات الدرس">
+  <div class="ribbon-in">
+    <b>خيوط الزينة</b>
+    <div class="stations" id="stations"></div>
+    <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 0: the trimming threads -->
+  <section class="card hero" id="s0" data-name="خيوط الزينة">
+    <div class="logos"><img src="/img/moe.webp" alt="وزارة التعليم"><img src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة"></div>
+    <h1>خيوط <span>الزينة</span></h1>
+    <p class="sub">الدرس 4-5 · متباينة المثلث · رياضيات 1 · الفصل الرابع</p>
+    <p class="lead">تريد مصمِّمة أن تزيّن وسادة بثلاث قطع من خيط الزينة دون قصّها، فتشكّل منها مثلثًا. هل تنجح دائمًا؟ غيّري أطوال القطع الثلاث وانظري متى تلتقي.</p>
+        <div class="rail" id="hX" style="margin-top:8px"></div>
+    <div class="sl" style="margin-top:8px"><label><span>القطعة الأولى</span><input type="range" id="hA" min="1" max="18" value="8" dir="ltr"></label><label><span>القطعة الثانية</span><input type="range" id="hB" min="1" max="18" value="6" dir="ltr"></label><label><span>القاعدة</span><input type="range" id="hC" min="1" max="20" value="16" dir="ltr"></label></div>
+    <p class="narr" id="hNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 1: can they make a triangle -->
+  <section class="card" id="s1" data-name="هل تكوّن مثلثًا؟">
+    <div class="head"><span class="sign">1</span><div><span class="kicker">النظرية 4.11 · المثال 1</span><h2>هل تكوّن مثلثًا؟</h2></div></div>
+    <p class="lead"><b>نظرية متباينة المثلث:</b> مجموع طولي أي ضلعين في مثلث أكبر من طول الضلع الثالث. فإذا لم يتحقق ذلك لأي زوج، فلا تكوّن الأطوال مثلثًا.</p>
+    <div class="chips" id="aPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="aFig" style="margin-top:10px"></div>
+    <p class="conj" id="aAsk" style="margin-top:6px"></p>
+    <div class="chips" id="aC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="aNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 2: range of the third side -->
+  <section class="card" id="s2" data-name="الضلع الثالث">
+    <div class="head"><span class="sign">2</span><div><span class="kicker">المثال 2 · من الاختبار</span><h2>مدى الضلع الثالث</h2></div></div>
+    <p class="lead">إذا عُلم طولا ضلعين <span class="m">a</span> و <span class="m">b</span>، فطول الضلع الثالث <span class="m">x</span> يحقق <span class="m">|a - b| < x < a + b</span>.</p>
+    <div class="chips" id="bPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="bFig" style="margin-top:10px"></div>
+    <p class="conj" id="bAsk" style="margin-top:6px"></p>
+    <div class="chips" id="bC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="bNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3: proofs -->
+  <section class="card" id="s3" data-name="البراهين">
+    <div class="head"><span class="sign">3</span><div><span class="kicker">المثال 3 · من واقع الحياة</span><h2>براهين بمتباينة المثلث</h2></div></div>
+    <p class="lead">الطيران من الرياض إلى ينبع ثم إلى أبها مرورًا ببريدة أطول من المباشر. اختاري مبرر كل سطر في البراهين ذات العمودين.</p>
+    <div class="chips" id="cPick" style="margin-top:12px"></div>
+    <div class="rail sm" id="cFig" style="margin-top:10px"></div>
+    <div id="cAsk" style="margin-top:8px"></div>
+    <div class="chips" id="cC" style="justify-content:center;margin-top:10px"></div>
+    <p class="narr" id="cNarr" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 4: game -->
+  <section class="card" id="s4" data-name="القطع">
+    <div class="head"><span class="sign">4</span><div><span class="kicker">تدرب وحل المسائل</span><h2>ثماني قطع</h2></div></div>
+    <p class="lead">هل تكوّن مثلثًا؟ وما مدى الضلع الثالث؟ وما أصغر طول وأكبره؟ وأي طول مستحيل؟</p>
+    <div class="box" style="margin-top:14px">
+      <div class="lamps" id="gLamps"></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:6px" id="gNo"></p>
+      <p style="text-align:center;font-weight:700;margin-top:6px" id="gAsk"></p>
+      <div id="gM" style="margin-top:8px"></div>
+      <div class="chips" id="gC" style="justify-content:center;margin-top:10px"></div>
+      <p class="narr" id="gNarr" style="margin-top:12px">ابدئي.</p>
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn go" id="gNext" type="button" disabled>القطعة التالية</button><button class="btn" id="gReset" type="button">من جديد</button></div>
+    </div>
+  </section>
+
+  <!-- 5: quiz -->
+  <section class="card" id="s5" data-name="الاختبار">
+    <div class="head"><span class="sign">5</span><div><span class="kicker">من «تأكد» في الكتاب</span><h2>اختبري نفسك</h2></div></div>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score"></p>
+  </section>
+
+  <!-- 6: summary -->
+  <section class="card" id="s6" data-name="الخلاصة">
+    <div class="head"><span class="sign">✓</span><div><span class="kicker">آخر محطة</span><h2>الخلاصة</h2></div></div>
+    <div class="cards3">
+      <div class="plate"><h3>متباينة المثلث</h3><p>مجموع طولي أي ضلعين أكبر من الثالث. يكفي أن نختبر أن مجموع الضلعين الأقصرين أكبر من الأطول.</p></div>
+      <div class="plate"><h3>الضلع الثالث</h3><p>يقع بين فرق الضلعين ومجموعهما: <span class="m">|a - b| < x < a + b</span>، ولا يساوي أيًّا منهما.</p></div>
+      <div class="plate"><h3>في البراهين</h3><p>الطريق المنكسر عبر نقطة ثالثة أطول من الطريق المباشر، ونربطه بالمعطيات بالتعويض أو بخاصية التعدي.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">الثانوية الثامنة والخمسون بعد المائة · أ. فائزة جبوع · 1448 هـ</p>
+</main>
+
+<script src="/lessons/quiz.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const neg = v => String(v).replace("-", "−");
+const r6 = v => Math.round(v * 1e6) / 1e6;
+
+/* ---------- A tiny math renderer ----------
+   ^x power, _x subscript, @f{a}{b} fraction, @0..@3 colours, @t{..} Arabic words, \{ a literal brace, <= >= as ≤ ≥. */
+function tex(src) {
+  src = src.replace(/<=/g, "≤").replace(/>=/g, "≥");
+  let i = 0;
+  const atom = ch => /[a-zA-Z]/.test(ch) ? `<i>${ch}</i>` : ch === "-" ? "−" : ch === "*" ? "·" : esc(ch);
+  function group() {
+    if (src[i] === "{") { i++; return parse("}"); }
+    const m = /^\d+/.exec(src.slice(i));
+    if (m) { i += m[0].length; return m[0]; }
+    return atom(src[i++] || "");
+  }
+  function parse(stop) {
+    let out = "";
+    while (i < src.length) {
+      const ch = src[i];
+      if (stop && ch === stop) { i++; return out; }
+      if (ch === "^") { i++; out += `<sup>${group()}</sup>`; }
+      else if (ch === "_") { i++; out += `<sub>${group()}</sub>`; }
+      else if (ch === "@") {
+        const k = src[i + 1]; i += 2;
+        if (k === "f") { const a = group(), b = group(); out += `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+        else if (k === "t") { i++; let u = ""; while (i < src.length && src[i] !== "}") u += src[i++]; i++; out += `<span class="ar">${esc(u)}</span>`; }
+        else out += `<span class="c${k}">${group()}</span>`;
+      }
+      else if (ch === "\\") { out += esc(src[i + 1] || ""); i += 2; }
+      else if (ch === "{") { i++; out += parse("}"); }
+      else { out += atom(ch); i++; }
+    }
+    return out;
+  }
+  return `<span class="m">${parse()}</span>`;
+}
+const T = s => String(s ?? "").replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+const isDark = () => document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+/* ---------- Stations ribbon and theme ---------- */
+const redraws = [];
+const sections = $$("main > section");
+$("#stations").innerHTML = sections.map(s => `<a href="#${s.id}">${s.dataset.name}</a>`).join("");
+const links = $$("#stations a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = sections.indexOf(e.target);
+  links.forEach((a, j) => { a.classList.toggle("on", j === k); a.classList.toggle("done", j < k); });
+  links[k].scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}), { rootMargin: "-45% 0px -50% 0px" });
+sections.forEach(s => io.observe(s));
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redraws.forEach(f => f());
+};
+function pickChips(el, items, label, onPick, first = 0) {
+  el.innerHTML = items.map((it, k) => `<button type="button" class="chip" aria-pressed="${k === first}">${label(it)}</button>`).join("");
+  [...el.children].forEach((b, k) => b.onclick = () => { [...el.children].forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(items[k], k); });
+  if (first >= 0) onPick(items[first], first);
+}
+
+
+/* ---------- Matrices ----------
+   M(rows, o) draws a matrix as one table so the brackets always span the rows. Entries are numbers or tex strings.
+   o.cols: headings over the columns; o.rl: labels after the closing bracket (on the right, as in the book);
+   o.cls(i, j): extra classes for an entry; o.tap: entries are buttons-like cells; o.big: hero size. */
+const range = n => [...Array(n).keys()];
+const val = v => typeof v === "number" ? neg(String(v)) : tex(v);
+function M(rows, o = {}) {
+  const m = rows.length;
+  let h = `<table class="mx${o.big ? " big" : ""}${o.tap ? " tap" : ""}${o.sm ? " sm" : ""}">`;
+  if (o.cols) h += `<tr class="hd"><th></th>${o.cols.map((c, j) => `<th data-j="${j}" class="${o.tapHead ? "th-tap" : ""}">${c}</th>`).join("")}<th></th>${o.rl ? "<th></th>" : ""}</tr>`;
+  rows.forEach((r, i) => {
+    h += `<tr>${i === 0 ? `<td class="bl" rowspan="${m}"></td>` : ""}${r.map((v, j) => `<td class="e ${o.cls ? o.cls(i, j) : ""}" data-i="${i}" data-j="${j}"${o.tap ? ` tabindex="0" role="button" aria-label="الصف ${i + 1} العمود ${j + 1}"` : ""}>${val(v)}</td>`).join("")}${i === 0 ? `<td class="br" rowspan="${m}"></td>` : ""}${o.rl ? `<th class="rl${o.tapHead ? " th-tap" : ""}" data-i="${i}">${o.rl[i]}</th>` : ""}</tr>`;
+  });
+  return h + "</table>";
+}
+const sub = (L, i, j) => `${L.toLowerCase()}_{${i}${j}}`;
+const ordTx = (m, n) => `${m} × ${n}`;
+const cnt = (k, one, two, many) => k === 1 ? one : k === 2 ? two : `<b>${k}</b> ${many}`;
+function kinds(rows) {
+  const m = rows.length, n = rows[0].length, k = [];
+  if (m === 1) k.push("row");
+  if (n === 1) k.push("col");
+  if (m === n) k.push("sq");
+  if (rows.every(r => r.every(v => v === 0))) k.push("zero");
+  return k;
+}
+const KN = { row: "مصفوفة صف", col: "مصفوفة عمود", sq: "مصفوفة مربعة", zero: "مصفوفة صفرية" };
+function onCell(el, fn) {
+  el.addEventListener("click", e => { const td = e.target.closest("td.e"); if (td) fn(+td.dataset.i, +td.dataset.j, td); });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("td.e")) { e.preventDefault(); fn(+e.target.dataset.i, +e.target.dataset.j, e.target); } });
+}
+const randRows = (m, n, lo = -9, hi = 20) => range(m).map(() => range(n).map(() => rnd(lo, hi)));
+
+/* ---------- Helpers ---------- */
+$$(".lead .m, .plate .m, h2 .m").forEach(m => { if (!m.children.length) m.outerHTML = tex(m.textContent); });
+const svgEl = (w, h, inner, cls = "plot kt") => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+const tag = ok => ok ? `<span class="tagok">صحيح</span>` : `<span class="tagno">راجعي</span>`;
+function pickOne(el, opts, onDone) {
+  let done = false;
+  el.innerHTML = opts.map((o, k) => `<button type="button" class="chip" data-k="${k}" data-ok="${!!o.ok}">${o.h}</button>`).join("");
+  el.onclick = e => {
+    const b = e.target.closest(".chip"); if (!b || done) return; done = true;
+    const k = +b.dataset.k, ok = opts[k].ok;
+    el.querySelectorAll(".chip").forEach(x => opts[+x.dataset.k].ok && x.classList.add("right"));
+    if (!ok) b.classList.add("wrong");
+    onDone(ok, k);
+  };
+}
+const f1 = v => Math.round(v * 10) / 10;
+const sv = s => String(s).replace(/-/g, "−");
+
+/* ---------- Plane geometry ---------- */
+const pa = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const pd = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const pk = (a, k) => [a[0] * k, a[1] * k];
+const pl = v => Math.hypot(v[0], v[1]);
+const pu = v => pk(v, 1 / (pl(v) || 1));
+const dd = (a, b) => pl(pd(a, b));
+const midp = (a, b) => pk(pa(a, b), .5);
+const pdot = (a, b) => a[0] * b[0] + a[1] * b[1];
+const pcr = (a, b) => a[0] * b[1] - a[1] * b[0];
+const proj = (P, A, B) => { const u = pu(pd(B, A)); return pa(A, pk(u, pdot(pd(P, A), u))); };
+function circum(A, B, C) {
+  const d = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1])), a2 = pdot(A, A), b2 = pdot(B, B), c2 = pdot(C, C);
+  return [(a2 * (B[1] - C[1]) + b2 * (C[1] - A[1]) + c2 * (A[1] - B[1])) / d, (a2 * (C[0] - B[0]) + b2 * (A[0] - C[0]) + c2 * (B[0] - A[0])) / d];
+}
+function incen(A, B, C) { const a = dd(B, C), b = dd(A, C), c = dd(A, B), s = a + b + c; return [(a * A[0] + b * B[0] + c * C[0]) / s, (a * A[1] + b * B[1] + c * C[1]) / s]; }
+const angAt = (P, Q, R) => Math.acos(Math.max(-1, Math.min(1, pdot(pu(pd(P, Q)), pu(pd(R, Q)))))) * 180 / Math.PI;
+
+/* ---------- SVG pieces ---------- */
+const ln = (a, b, cls) => `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" class="${cls}"/>`;
+const tx = (p, s, cls, an = "middle") => `<text x="${f1(p[0])}" y="${f1(p[1]) + 5}" class="${cls}" text-anchor="${an}">${s}</text>`;
+const dotAt = (p, cls = "dot", r = 3.5) => `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" class="${cls}"/>`;
+function rmk(F, u, w, s = 8) { const a = pa(F, pk(u, s)), b = pa(a, pk(w, s)), c = pa(F, pk(w, s)); return `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(b[0])} ${f1(b[1])} L${f1(c[0])} ${f1(c[1])}" class="rm"/>`; }
+function tick(a, b, n = 1) {
+  const m = midp(a, b), u = pu(pd(b, a)), w = [-u[1], u[0]];
+  return range(n).map(k => { const c = pa(m, pk(u, (k - (n - 1) / 2) * 5)); return ln(pa(c, pk(w, 6)), pa(c, pk(w, -6)), "tk"); }).join("");
+}
+function arcAt(V, u1, u2, r, cls = "arc") {
+  const p = pa(V, pk(u1, r)), q = pa(V, pk(u2, r)), sw = pcr(u1, u2) > 0 ? 1 : 0;
+  return `<path d="M${f1(p[0])} ${f1(p[1])} A${r} ${r} 0 0 ${sw} ${f1(q[0])} ${f1(q[1])}" class="${cls}"/>`;
+}
+const floor = (w, h) => `<rect width="${w}" height="${h}" rx="14" class="floor"/>` +
+  range(Math.ceil(w / 30)).map(k => `<line x1="${k * 30 + 15}" y1="0" x2="${k * 30 + 15}" y2="${h}" class="tile"/>`).join("") +
+  range(Math.ceil(h / 30)).map(k => `<line x1="0" y1="${k * 30 + 15}" x2="${w}" y2="${k * 30 + 15}" class="tile"/>`).join("");
+const askLab = (d, key, val, done) => d.ask === key ? (done ? d.al : "؟") : val;
+
+const poly = P => `<polygon points="${P.map(p => p.map(f1).join(",")).join(" ")}" class="tri"/>`;
+const sortN = a => [...a].sort((x, y) => x - y);
+const canTri = s => { const [a, b, c] = sortN(s); return a + b > c; };
+const nn = v => String(f1(v));
+function checks(s) {
+  const [a, b, c] = s;
+  return [[a, b, c], [a, c, b], [b, c, a]].map(([x, y, z]) => `${tex(`${nn(x)} + ${nn(y)} ${x + y > z ? ">" : "≤"} ${nn(z)}`)} ${x + y > z ? "✓" : "✗"}`).join("، ");
+}
+
+/* Three pieces: base c along the floor, arms a (left) and b (right). If they make a triangle the arms meet at the apex;
+   otherwise the arms are laid as close as they can get and the gap (or overshoot) shows. k = pixels per unit. */
+function piecesSvg(a, b, c, k, lab = true) {
+  const W = 340, H = 220, L = [(W - c * k) / 2, 180], R = [(W + c * k) / 2, 180];
+  let s = floor(W, H) + ln(L, R, "pc pc0");
+  if (canTri([a, b, c])) {
+    const x = (a * a - b * b + c * c) / (2 * c), y = Math.sqrt(Math.max(a * a - x * x, 0)), A = [L[0] + x * k, 180 - y * k];
+    s += `<polygon points="${[L, R, A].map(p => p.map(f1).join(",")).join(" ")}" class="tri ok"/>` + ln(L, A, "pc pc1") + ln(R, A, "pc pc2") + dotAt(A, "knot", 6);
+    if (lab) s += tx(pa(midp(L, A), [-16, -4]), nn(a), "vl", "end") + tx(pa(midp(R, A), [16, -4]), nn(b), "vl", "start");
+  } else if (a + b <= c) {
+    /* the arms lie flat along the base and still do not reach each other */
+    const A1 = [L[0] + a * k, 172], B1 = [R[0] - b * k, 172];
+    s += ln([L[0], 172], A1, "pc pc1") + ln([R[0], 172], B1, "pc pc2") + dotAt(A1, "loose", 5) + dotAt(B1, "loose", 5);
+    if (lab) s += tx([(L[0] + A1[0]) / 2, 156], nn(a), "vl") + tx([(R[0] + B1[0]) / 2, 156], nn(b), "vl");
+    if (B1[0] - A1[0] > 2) s += tx([(A1[0] + B1[0]) / 2, 150], "فجوة", "gapl");
+    else s += tx([A1[0], 140], "تلتقيان مستلقيتين فقط", "gapl");
+  } else {
+    /* one arm is too long: even folded flat over the base it overshoots */
+    const big = a >= b ? "a" : "b", A2 = big === "a" ? [L[0] + a * k, 166] : [R[0] - b * k, 166];
+    s += ln(big === "a" ? [L[0], 166] : [R[0], 166], A2, big === "a" ? "pc pc1" : "pc pc2");
+    const o = big === "a" ? [R[0], 158] : [L[0], 158], o2 = big === "a" ? [R[0] - b * k, 158] : [L[0] + a * k, 158];
+    s += ln(o, o2, big === "a" ? "pc pc2" : "pc pc1") + tx([W / 2, 140], "ضلع أطول من مجموع الآخرين", "gapl");
+    if (lab) s += tx(pa(midp(big === "a" ? [L[0], 166] : [R[0], 166], A2), [0, 22]), nn(big === "a" ? a : b), "vl");
+  }
+  if (lab) s += tx([W / 2, 204], nn(c), "vl");
+  return svgEl(W, H, s);
+}
+
+function piecesFlat(s) {
+  const k = 280 / Math.max(...s);
+  let g = floor(340, 150);
+  s.forEach((v, j) => { const y = 34 + j * 42; g += ln([30, y], [30 + v * k, y], `pc pc${j}`) + tx([38 + v * k, y], nn(v), "vl", "start"); });
+  return svgEl(340, 150, g);
+}
+
+/* ---------- 0. The trimming threads ---------- */
+function hDraw() {
+  const a = +$("#hA").value, b = +$("#hB").value, c = +$("#hC").value, ok = canTri([a, b, c]);
+  $("#hX").innerHTML = piecesSvg(a, b, c, 12);
+  $("#hNarr").innerHTML = `${checks([a, b, c])}<br>${ok ? "كل مجموع ضلعين أكبر من الثالث: <b>تكوّن القطع مثلثًا</b>." : "أحد المجاميع لا يزيد على الضلع الثالث: <b>لا تكوّن مثلثًا</b> مهما أدرناها."}`;
+}
+["#hA", "#hB", "#hC"].forEach(id => $(id).addEventListener("input", hDraw));
+hDraw();
+
+function station(pick, fig, ask, ch, narr, list, draw, hint, after) {
+  pickChips($(pick), list, d => d.name, d => {
+    $(fig).innerHTML = draw(d, false);
+    $(ask).innerHTML = T(d.q);
+    $(narr).textContent = hint;
+    pickOne($(ch), shuffle(d.opts.map((h, j) => ({ h: T(h), ok: j === 0 }))), ok => { $(fig).innerHTML = draw(d, true); $(narr).innerHTML = `${tag(ok)} ${T(d.why)}`; after && after(d); });
+  });
+}
+
+/* ---------- 1. Can these be a triangle? ---------- */
+const YN = ok => ok ? ["نعم، تكوّن مثلثًا", "لا، لا تكوّن مثلثًا"] : ["لا، لا تكوّن مثلثًا", "نعم، تكوّن مثلثًا"];
+const S1 = [["مثال 1a", [8, 15, 17], "in"], ["مثال 1b", [6, 8, 14], "m"], ["تحقق 1A", [15, 16, 30], "cm"], ["تحقق 1B", [2, 8, 11], "ft"], ["أطوال متساوية", [5, 5, 5], "cm"], ["قريب جدًا", [4, 7, 10.9], "cm"]]
+  .map(([name, s, u]) => ({ name, s, q: `هل يمكن أن تكون ${s.map(v => `$${v}$`).join(" و ")} ${u} أطوال أضلاع مثلث؟`, opts: YN(canTri(s)),
+    why: `${checks(s)}. ${canTri(s) ? "المتباينات الثلاث صحيحة، فالأطوال تكوّن مثلثًا." : `مجموع أقصر ضلعين ${nn(sortN(s)[0] + sortN(s)[1])} لا يزيد على ${nn(sortN(s)[2])}، فلا تكوّن مثلثًا.`} يكفي دائمًا اختبار مجموع الضلعين الأقصرين.` }));
+station("#aPick", "#aFig", "#aAsk", "#aC", "#aNarr", S1, (d, dn) => dn ? piecesSvg(...d.s, 280 / Math.max(...d.s) / 1.15) : piecesFlat(d.s),
+  "اجمعي كل ضلعين وقارني بالثالث.");
+
+/* ---------- 2. The range of the third side ---------- */
+const S2 = [
+  { name: "مثال 2", a: 3, b: 7, q: "ضلعان في مثلث طولاهما $3$ cm و $7$ cm. ما أصغر عدد طبيعي يمكن أن يكون طول الضلع الثالث؟", opts: ["$5$", "$4$", "$3$", "$10$"],
+    why: "$7 - 3 < x < 7 + 3$ أي $4 < x < 10$، وأصغر عدد طبيعي أكبر من 4 هو $5$. لاحظي أن $x = 4$ يجعل $3 + 4 = 7$ فلا يتكون مثلث." },
+  { name: "تحقق 2", a: 13, b: 9, q: "ضلعان طولاهما $13$ cm و $9$ cm. أي الأعداد لا يمكن أن يكون طول الضلع الثالث $n$؟", opts: ["$22$", "$7$", "$10$", "$13$"],
+    why: "$13 - 9 < n < 13 + 9$ أي $4 < n < 22$، فالعدد $22$ خارج المدى (يجعل $13 + 9 = 22$)." },
+  { name: "تأكد 4", a: 5, b: 9, q: "ضلعان طولاهما $5$ m و $9$ m. ما أصغر عدد صحيح يمكن أن يمثل طول الضلع الثالث؟", opts: ["$5$", "$4$", "$14$", "$6$"],
+    why: "$9 - 5 < x < 9 + 5$ أي $4 < x < 14$، وأصغر عدد صحيح فيه $5$." },
+  { name: "أكبر طول", a: 6, b: 11, q: "ضلعان طولاهما $6$ و $11$. ما <b>أكبر</b> عدد صحيح يمكن أن يكون طول الضلع الثالث؟", opts: ["$16$", "$17$", "$15$", "$11$"],
+    why: "$5 < x < 17$، فأكبر عدد صحيح أقل من 17 هو $16$." },
+];
+const SB = { d: null };
+function bFigHtml(d, done) {
+  const lo = Math.abs(d.a - d.b), hi = d.a + d.b, x = SB.x ?? Math.round((lo + hi) / 2);
+  return `<div id="bSvg">${piecesSvg(d.a, d.b, x, 270 / (hi + 1))}</div><div class="sl"><label><span>الضلع الثالث ${tex(`x = ${x}`)}</span><input type="range" id="bX" min="1" max="${hi + 3}" value="${x}" dir="ltr"></label></div>` +
+    `<p class="muted" style="text-align:center;margin-top:4px">${done ? `المدى: ${tex(`${lo} < x < ${hi}`)}` : "حرّكي الضلع الثالث وراقبي متى يتكون المثلث."}</p>`;
+}
+function bWire(d, done) {
+  $("#bX").oninput = e => { SB.x = +e.target.value; $("#bFig").innerHTML = bFigHtml(d, done); bWire(d, done); };
+}
+station("#bPick", "#bFig", "#bAsk", "#bC", "#bNarr", S2, (d, dn) => { if (SB.d !== d) { SB.d = d; SB.x = null; } setTimeout(() => bWire(d, dn)); return bFigHtml(d, dn); },
+  "الضلع الثالث أكبر من فرق الضلعين وأصغر من مجموعهما.", d => bWire(d, true));
+
+/* ---------- 3. Proofs ---------- */
+function tcTable(rows, cur) {
+  return `<div class="tc"><table><thead><tr><th>العبارات</th><th>المبررات</th></tr></thead><tbody>${rows.map((r, k) => `<tr class="${k === cur ? "cur" : ""}"><td><span class="no">${k + 1})</span> ${T(r[0])}</td><td>${r[1] == null ? "؟" : r[1]}</td></tr>`).join("")}</tbody></table></div>`;
+}
+const GIV = "معطى", TI = "نظرية متباينة المثلث", SUB = "بالتعويض", SEG = "مسلّمة جمع القطع المستقيمة", DC = "تعريف تطابق القطع المستقيمة", TRN = "خاصية التعدي للمتباينة";
+function yraFig() {
+  const B = [150, 30], R = [250, 70], Y = [60, 75], A = [150, 215];
+  let s = floor(330, 235) + `<polygon points="${[Y, B, R].map(p => p.join(",")).join(" ")}" class="tri"/>` + ln(Y, A, "seg") + ln(R, A, "seg") + tick(Y, R) + tick(R, A);
+  s += [B, R, Y, A].map(p => dotAt(p)).join("") + tx([150, 18], "B", "pt") + tx([264, 70], "R", "pt") + tx([44, 75], "Y", "pt") + tx([150, 232], "A", "pt");
+  s += tx([150, 14], "", "pt") + tx([164, 34], "بريدة", "dvl", "start") + tx([270, 92], "الرياض", "dvl", "start") + tx([60, 100], "ينبع", "dvl") + tx([176, 212], "أبها", "dvl", "start");
+  return svgEl(330, 240, s);
+}
+function ghjFig() {
+  const G = [40, 120], J = [300, 120], H = [150, 28], L = [130, 120], K = [184, 192];
+  let s = floor(330, 220) + `<polygon points="${[G, H, J].map(p => p.join(",")).join(" ")}" class="tri"/>` + ln(L, K, "seg") + ln(K, J, "seg") + tick(G, L) + tick(L, K);
+  s += [G, J, H, L, K].map(p => dotAt(p)).join("") + tx([26, 122], "G", "pt") + tx([314, 122], "J", "pt") + tx([150, 16], "H", "pt") + tx([126, 140], "L", "pt") + tx([190, 210], "K", "pt");
+  return svgEl(330, 220, s);
+}
+function xyzFig() {
+  const X = [50, 70], Y = [170, 30], Z = [290, 110], W = [140, 205];
+  let s = floor(330, 230) + `<polygon points="${[Y, Z, W].map(p => p.join(",")).join(" ")}" class="tri"/>` + ln(X, Y, "seg") + ln(X, W, "seg") + tick(X, W) + tick(Y, W);
+  s += [X, Y, Z, W].map(p => dotAt(p)).join("") + tx([36, 66], "X", "pt") + tx([176, 18], "Y", "pt") + tx([304, 112], "Z", "pt") + tx([140, 224], "W", "pt");
+  return svgEl(330, 230, s);
+}
+const PR = [
+  { name: "مثال 3 (الطيران)", fig: yraFig, given: "$RY = RA$", prove: "$RB + BY > RA$",
+    rows: [["$RY = RA$", GIV], ["$RB + BY > RY$", TI], ["$RB + BY > RA$", SUB]], extra: [SEG, TRN] },
+  { name: "تحقق 3", fig: ghjFig, given: "$GL = LK$", prove: "$JH + GH > JK$",
+    rows: [["$GL = LK$", GIV], ["$JH + GH > GJ$", TI], ["$GJ = GL + LJ$", SEG], ["$GJ = LK + LJ$", SUB], ["$LK + LJ > JK$", TI], ["$JH + GH > JK$", TRN]], extra: [DC] },
+  { name: "تأكد 5", fig: xyzFig, given: "$@o{XW} ≅ @o{YW}$", prove: "$YZ + ZW > XW$",
+    rows: [["$@o{XW} ≅ @o{YW}$", GIV], ["$XW = YW$", DC], ["$YZ + ZW > YW$", TI], ["$YZ + ZW > XW$", SUB]], extra: [SEG, TRN] },
+];
+const PB = { d: null, k: 1, miss: 0, opts: [] };
+function cDraw() {
+  const d = PB.d;
+  $("#cAsk").innerHTML = `<div class="gp"><div><small>المعطيات</small>${T(d.given)}</div><div><small>المطلوب</small>${T(d.prove)}</div></div>` + tcTable(d.rows.map((r, k) => [r[0], k < PB.k ? r[1] : null]), PB.k);
+  $("#cC").innerHTML = PB.k >= d.rows.length ? "" : PB.opts.map(o => `<button type="button" class="chip" data-ok="${o === d.rows[PB.k][1]}">${o}</button>`).join("");
+}
+pickChips($("#cPick"), PR, d => d.name, d => {
+  Object.assign(PB, { d, k: 1, miss: 0, opts: shuffle([...new Set([...d.rows.slice(1).map(r => r[1]), ...d.extra])]) });
+  $("#cFig").innerHTML = d.fig();
+  $("#cNarr").textContent = "السطر الأول معطى. ما مبرر السطر الثاني؟";
+  cDraw();
+});
+$("#cC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const d = PB.d;
+  if (b.dataset.ok !== "true") { PB.miss++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake", "wrong"); $("#cNarr").innerHTML = `${tag(false)} ليس هذا. هل السطر مقارنة بين مجموع ضلعين في مثلث وضلعه الثالث؟ أم تعويض؟`; return; }
+  PB.k++; cDraw();
+  $("#cNarr").innerHTML = PB.k >= d.rows.length ? `${tag(true)} اكتمل البرهان${PB.miss ? ` (مع ${PB.miss === 1 ? "محاولة خاطئة واحدة" : PB.miss === 2 ? "محاولتين خاطئتين" : `${PB.miss} محاولات خاطئة`})` : " من أول مرة"}.` : `${tag(true)} والسطر ${PB.k + 1}؟`;
+});
+
+/* ---------- 4. Game ---------- */
+const ROUNDS = 8;
+const G = { n: 0, right: 0, res: [], cur: null, done: false };
+function gLamps() { $("#gLamps").innerHTML = range(ROUNDS).map(k => `<i class="${G.res[k] === true ? "on" : G.res[k] === false ? "bad" : ""}"></i>`).join(""); }
+function gMake() {
+  const t = G.n % 4;
+  if (t === 0) {
+    const a = rnd(2, 12), b = rnd(2, 12), mode = rnd(0, 2), c = mode === 0 ? a + b : mode === 1 ? a + b + rnd(1, 4) : rnd(Math.abs(a - b) + 1, a + b - 1), s = shuffle([a, b, c]);
+    return { ask: T(`هل تكوّن الأطوال ${s.map(v => `$${v}$`).join(" و ")} مثلثًا؟`), fig: dn => dn ? piecesSvg(...s, 280 / Math.max(...s) / 1.15) : "", fixed: true,
+      opts: [{ h: "نعم", ok: canTri(s) }, { h: "لا", ok: !canTri(s) }], why: `${checks(s)}.` };
+  }
+  const a = rnd(3, 15); let b = rnd(3, 15); while (b === a) b = rnd(3, 15);
+  const lo = Math.abs(a - b), hi = a + b;
+  if (t === 1) {
+    const w = [`${lo} ≤ x ≤ ${hi}`, `0 < x < ${hi}`, `${Math.min(a, b)} < x < ${Math.max(a, b)}`];
+    return { ask: T(`ضلعان طولاهما $${a}$ و $${b}$. ما مدى طول الضلع الثالث $x$؟`), fig: () => "", opts: [`${lo} < x < ${hi}`, ...w].filter((v, j, A) => A.indexOf(v) === j).map((h, j) => ({ h: tex(h), ok: j === 0 })),
+      why: T(`$${Math.max(a, b)} - ${Math.min(a, b)} < x < ${a} + ${b}$، أي $${lo} < x < ${hi}$.`) };
+  }
+  if (t === 2) {
+    const big = rnd(0, 1), ans = big ? hi - 1 : lo + 1, opts = big ? [hi - 1, hi, hi + 1, hi - 2] : [lo + 1, lo, Math.max(lo - 1, 1), lo + 2];
+    return { ask: T(`ضلعان طولاهما $${a}$ و $${b}$. ما ${big ? "أكبر" : "أصغر"} عدد صحيح يمكن أن يكون طول الضلع الثالث؟`), fig: () => "",
+      opts: opts.filter((v, j, A) => A.indexOf(v) === j && v > 0).map((v, j) => ({ h: tex(`${v}`), ok: v === ans })), why: T(`$${lo} < x < ${hi}$، ف${big ? "أكبر" : "أصغر"} عدد صحيح فيه $${ans}$.`) };
+  }
+  const bad = rnd(0, 1) ? hi : lo, good = shuffle(range(hi - lo - 1).map(i => lo + 1 + i)).slice(0, 3);
+  return { ask: T(`ضلعان طولاهما $${a}$ و $${b}$. أي الأعداد <b>لا</b> يمكن أن يكون طول الضلع الثالث؟`), fig: () => "",
+    opts: [bad, ...good].filter((v, j, A) => A.indexOf(v) === j).map((v, j) => ({ h: tex(`${v}`), ok: j === 0 })), why: T(`$${lo} < x < ${hi}$، والعدد $${bad}$ ${bad === hi ? "يساوي المجموع" : "يساوي الفرق"} فهو خارج المدى.`) };
+}
+function gRound() {
+  const c = G.cur = gMake(); G.done = false;
+  $("#gNo").textContent = `القطعة ${G.n + 1} من ${ROUNDS}`;
+  $("#gNext").disabled = true;
+  $("#gAsk").innerHTML = c.ask; $("#gM").innerHTML = c.fig(false) ? `<div class="rail sm">${c.fig(false)}</div>` : "";
+  $("#gC").innerHTML = (c.fixed ? c.opts : shuffle(c.opts)).map(x => `<button type="button" class="chip" data-ok="${!!x.ok}">${x.h}</button>`).join("");
+  $("#gNarr").textContent = "اختاري الإجابة.";
+}
+$("#gC").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || G.done) return;
+  const c = G.cur, ok = b.dataset.ok === "true"; G.done = true;
+  $("#gC").querySelectorAll(".chip").forEach(x => x.dataset.ok === "true" && x.classList.add("right"));
+  if (!ok) b.classList.add("wrong");
+  G.res[G.n] = ok; if (ok) G.right++; gLamps();
+  const f = c.fig(true); if (f) $("#gM").innerHTML = `<div class="rail sm">${f}</div>`;
+  $("#gNarr").innerHTML = `${tag(ok)} ${c.why}`;
+  if (G.n + 1 < ROUNDS) $("#gNext").disabled = false;
+  else $("#gNarr").innerHTML += `<br><b>أصبتِ ${G.right} من ${ROUNDS}${G.right === ROUNDS ? " 🧵 كل الخيوط في مكانها!" : ""}</b>`;
+});
+$("#gNext").onclick = () => { G.n++; gRound(); };
+$("#gReset").onclick = () => { Object.assign(G, { n: 0, right: 0, res: [] }); gLamps(); gRound(); };
+gLamps(); gRound();
+
+/* ---------- 5. Quiz from «تأكد» ----------
+   In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
+const QUIZ = [
+  { q: () => "هل يمكن أن تكون $5$ cm و $7$ cm و $10$ cm أطوال أضلاع مثلث؟", ref: "تأكد 1",
+    opts: ["نعم، لأن $5 + 7 > 10$", "لا، لأن $5 + 7 < 10$", "لا، لأن $10$ أطولها", "نعم، لأن $10 - 7 > 5$"], why: "أقصر ضلعين مجموعهما $12 > 10$، والمتباينتان الأخريان واضحتان." },
+  { q: () => "هل يمكن أن تكون $3$ in و $4$ in و $8$ in أطوال أضلاع مثلث؟", ref: "تأكد 2",
+    opts: ["لا، لأن $3 + 4 < 8$", "نعم، لأن $4 + 8 > 3$", "نعم، لأن $3 + 8 > 4$", "لا، لأن $4 + 8 > 3$"], why: "$3 + 4 = 7$ وهو ليس أكبر من $8$." },
+  { q: () => "هل يمكن أن تكون $6$ m و $14$ m و $10$ m أطوال أضلاع مثلث؟", ref: "تأكد 3",
+    opts: ["نعم، لأن $6 + 10 > 14$", "لا، لأن $6 + 10 < 14$", "لا، لأن $14$ أكبر من $10$", "نعم، لأن الأطوال زوجية"], why: "$6 + 10 = 16 > 14$، فالمتباينات الثلاث صحيحة." },
+  { q: () => "ضلعان في مثلث طولاهما $5$ m و $9$ m. ما أصغر عدد صحيح يمكن أن يمثل طول الضلع الثالث؟", ref: "تأكد 4",
+    opts: ["$5$ m", "$4$ m", "$14$ m", "$6$ m"], why: "$4 < x < 14$، فأصغر عدد صحيح $5$." },
+  { q: () => "في برهان تأكد 5، ما مبرر العبارة $YZ + ZW > YW$؟", fig: () => xyzFig(), ref: "تأكد 5",
+    opts: ["نظرية متباينة المثلث", "بالتعويض", "تعريف تطابق القطع المستقيمة", "مسلّمة جمع القطع المستقيمة"], why: "في $△YZW$ مجموع طولي ضلعين أكبر من الثالث." },
+  { q: () => "ضلعان طولاهما $13$ cm و $9$ cm. أي الأعداد لا يمكن أن يكون طول الضلع الثالث؟", ref: "تحقق 2",
+    opts: ["$22$", "$7$", "$10$", "$13$"], why: "$4 < n < 22$، والعدد $22$ خارج المدى." },
+];
+let answered = 0, right = 0;
+function buildQuiz() {
+  $("#quiz").innerHTML = QUIZ.map((it, k) => {
+    const opts = shuffle(it.opts.map((o, j) => ({ h: T(o), ok: j === 0 })));
+    return `<div class="qcard" data-k="${k}"><div class="qq">${k + 1}) ${T(it.q())} <span class="muted" style="font-size:13px">(${it.ref})</span></div>${it.fig ? `<div class="qfig">${it.fig()}</div>` : ""}
+      <div class="opts">${opts.map((o, j) => `<button type="button" class="opt" data-ok="${o.ok}"><b>${"أبجد"[j]}</b><span>${o.h}</span></button>`).join("")}</div><p class="why" hidden></p></div>`;
+  }).join("");
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const card = b.closest(".qcard"); if (card.dataset.done) return;
+  card.dataset.done = 1; answered++;
+  const ok = b.dataset.ok === "true"; if (ok) right++;
+  LessonQuiz.answer(+card.dataset.k, ok, card.querySelector(".qq"), b, card.querySelector('.opt[data-ok="true"]'));
+  card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "true") o.classList.add("right"); });
+  if (!ok) b.classList.add("wrong");
+  const why = card.querySelector(".why"); why.hidden = false;
+  why.innerHTML = `${tag(ok)} ${T(QUIZ[+card.dataset.k].why)}`;
+  $("#score").innerHTML = answered === QUIZ.length ? `نتيجتك ${right} من ${QUIZ.length} ${right === QUIZ.length ? "🧵 خيوطٌ متقنة!" : ""} <button class="btn" id="again" type="button">أعيدي الاختبار</button>` : `${right} من ${answered}`;
+  $("#again")?.addEventListener("click", restartQuiz);
+  if (answered === QUIZ.length) LessonQuiz.done(right);
+});
+function restartQuiz() { answered = right = 0; $("#score").textContent = ""; buildQuiz(); }
+buildQuiz();
+LessonQuiz.gate("triangle-inequality", $("#quiz"), restartQuiz);
+</script>
+</body>
+</html>

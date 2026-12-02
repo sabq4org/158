@@ -40,11 +40,136 @@
 .t-scale .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #422006 55%, #1c0f02); }
 .t-fabric .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #500724 55%, #2a0414); }
 .t-crossroads .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
+.t-railway .cover { background: radial-gradient(120% 120% at 85% 0%, #475569, #1e293b 55%, #0f172a); }
+.t-scaffold .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #7c2d12 55%, #431407); }
+.t-mountainroad .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #164e63 55%, #082f3a); }
+.t-phoneplan .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #4c1d95 55%, #2e1065); }
+.t-workshop .cover { background: radial-gradient(120% 120% at 85% 0%, #15803d, #14532d 55%, #052e16); }
+.t-kitchen .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
+.t-glasstable .cover { background: radial-gradient(120% 120% at 85% 0%, #4f46e5, #312e81 55%, #1e1b4b); }
+.t-lifeguard .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #0c4a6e 55%, #082f49); }
+.t-sale .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #831843 55%, #500724); }
+.t-threads .cover { background: radial-gradient(120% 120% at 85% 0%, #b45309, #78350f 55%, #451a03); }
+.t-garage .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #042f2e); }
+.t-honey .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #713f12 55%, #422006); }
+.t-court .cover { background: radial-gradient(120% 120% at 85% 0%, #c2410c, #7c2d12 55%, #431407); }
+.t-tools .cover { background: radial-gradient(120% 120% at 85% 0%, #4338ca, #312e81 55%, #1e1b4b); }
+.t-board .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #075985 55%, #0c2a3e); }
+.t-gem .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #4c1d95 55%, #2e1065); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  gem: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#2e1065"/>
+    <polygon points="150,14 215,75 150,136 85,75" fill="#6d28d9" stroke="#ede9fe" stroke-width="5" stroke-linejoin="round"/>
+    <line x1="150" y1="14" x2="150" y2="136" stroke="#f0abfc" stroke-width="3"/><line x1="85" y1="75" x2="215" y2="75" stroke="#f0abfc" stroke-width="3"/>
+    <path d="M150 75 h10 v-10 h-10" fill="none" stroke="#fff" stroke-width="2"/>
+  </svg>`,
+  board: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#0c2a3e"/>
+    <line x1="150" y1="0" x2="150" y2="22" stroke="#7dd3fc" stroke-width="2"/>
+    <rect x="85" y="22" width="130" height="95" rx="3" fill="#075985" stroke="#e0f2fe" stroke-width="6"/>
+    <line x1="88" y1="25" x2="212" y2="114" stroke="#4ade80" stroke-width="3"/><line x1="212" y1="25" x2="88" y2="114" stroke="#4ade80" stroke-width="3"/>
+  </svg>`,
+  tools: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1e1b4b"/>
+    <rect x="70" y="105" width="160" height="30" rx="4" fill="#4338ca"/>
+    <line x1="90" y1="105" x2="130" y2="50" stroke="#f472b6" stroke-width="6" stroke-linecap="round"/><line x1="190" y1="105" x2="230" y2="50" stroke="#f472b6" stroke-width="6" stroke-linecap="round"/>
+    <rect x="110" y="38" width="140" height="16" rx="4" fill="#a5b4fc"/>
+  </svg>`,
+  court: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#431407"/>
+    <rect x="200" y="20" width="10" height="130" fill="#57534e"/>
+    <polygon points="200,40 200,90 110,105 110,55" fill="none" stroke="#fb923c" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="60" y="30" width="60" height="42" rx="4" fill="#fff" stroke="#fb923c" stroke-width="3"/>
+    <ellipse cx="90" cy="80" rx="22" ry="6" fill="none" stroke="#ef4444" stroke-width="4"/>
+  </svg>`,
+  honey: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#422006"/>
+    <g fill="#a16207" stroke="#facc15" stroke-width="3">
+      <polygon points="150,30 176,45 176,75 150,90 124,75 124,45"/><polygon points="202,60 228,75 228,105 202,120 176,105 176,75"/><polygon points="98,60 124,75 124,105 98,120 72,105 72,75"/>
+      <polygon points="150,90 176,105 176,135 150,150 124,135 124,105"/>
+    </g>
+    <polygon points="150,30 176,45 176,75 150,90 124,75 124,45" fill="#facc15"/>
+  </svg>`,
+  garage: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#042f2e"/>
+    <rect x="0" y="128" width="300" height="22" fill="#134e4a"/>
+    <circle cx="210" cy="62" r="34" fill="#1c1917" stroke="#94a3b8" stroke-width="6"/><circle cx="210" cy="62" r="12" fill="#94a3b8"/>
+    <line x1="90" y1="122" x2="200" y2="122" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+    <line x1="90" y1="122" x2="150" y2="62" stroke="#f472b6" stroke-width="7" stroke-linecap="round"/><line x1="200" y1="122" x2="150" y2="62" stroke="#60a5fa" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="90" cy="122" r="7" fill="#fff" stroke="#14b8a6" stroke-width="3"/>
+  </svg>`,
+  threads: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#451a03"/>
+    <rect x="30" y="20" width="240" height="110" rx="26" fill="#78350f" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/>
+    <line x1="70" y1="112" x2="230" y2="112" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>
+    <line x1="70" y1="112" x2="130" y2="40" stroke="#f472b6" stroke-width="6" stroke-linecap="round"/><line x1="230" y1="112" x2="130" y2="40" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="130" cy="40" r="7" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+  </svg>`,
+  sale: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#3b0a2a"/>
+    <path d="M70 30 h90 l40 40 l-40 40 h-90 z" fill="#f472b6" stroke="#fff" stroke-width="3"/><circle cx="175" cy="70" r="7" fill="#3b0a2a"/>
+    <text x="115" y="84" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="sans-serif">25%</text>
+    <line x1="215" y1="30" x2="275" y2="120" stroke="#fde047" stroke-width="6"/><line x1="275" y1="30" x2="215" y2="120" stroke="#fde047" stroke-width="6"/>
+  </svg>`,
+  lifeguard: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#0c4a6e"/>
+    <path d="M0 40 q40 -8 80 0 t80 0 t80 0 t80 0 M0 80 q40 -8 80 0 t80 0 t80 0 t80 0 M0 120 q40 -8 80 0 t80 0 t80 0 t80 0" fill="none" stroke="rgba(186,230,253,.25)" stroke-width="3"/>
+    <polygon points="110,30 40,128 262,128" fill="rgba(255,255,255,.08)"/>
+    <line x1="40" y1="128" x2="262" y2="128" stroke="#fb923c" stroke-width="5"/><line x1="110" y1="30" x2="40" y2="128" stroke="#2dd4bf" stroke-width="4"/><line x1="110" y1="30" x2="262" y2="128" stroke="#c4b5fd" stroke-width="4"/>
+    <rect x="101" y="6" width="18" height="26" rx="3" fill="#ef4444" stroke="#fff" stroke-width="2"/><circle cx="40" cy="128" r="8" fill="#fde047"/><circle cx="262" cy="128" r="8" fill="#fde047"/>
+  </svg>`,
+  glasstable: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1e1b4b"/>
+    <polygon points="55,110 255,110 120,18" fill="rgba(165,243,252,.25)" stroke="#a5f3fc" stroke-width="3"/>
+    <path d="M55 110 L187 64 M255 110 L87 64 M120 18 L155 110" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="6 4"/>
+    <circle cx="143" cy="79" r="6" fill="#f43f5e" stroke="#fff" stroke-width="2"/>
+    <rect x="137" y="118" width="12" height="26" fill="#94a3b8"/><rect x="118" y="140" width="50" height="6" rx="3" fill="#94a3b8"/>
+  </svg>`,
+  kitchen: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#16343a"/>
+    <path d="M0 15 H300 M0 45 H300 M0 75 H300 M0 105 H300 M0 135 H300 M15 0 V150 M45 0 V150 M75 0 V150 M105 0 V150 M135 0 V150 M165 0 V150 M195 0 V150 M225 0 V150 M255 0 V150 M285 0 V150" stroke="rgba(255,255,255,.07)"/>
+    <polygon points="60,128 250,128 170,24" fill="rgba(255,255,255,.06)" stroke="#f1f5f9" stroke-width="3"/>
+    <circle cx="166" cy="92" r="31" fill="#be123c" opacity=".9"/>
+    <rect x="47" y="115" width="26" height="26" rx="5" fill="#38bdf8"/><rect x="237" y="115" width="26" height="26" rx="5" fill="#f97316"/><rect x="157" y="11" width="26" height="26" rx="5" fill="#e2e8f0"/>
+  </svg>`,
+  workshop: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#7c4a24"/>
+    <path d="M0 30 q75 8 150 0 t150 0 M0 75 q75 8 150 0 t150 0 M0 120 q75 8 150 0 t150 0" fill="none" stroke="#5b3418" stroke-width="3" opacity=".6"/>
+    <line x1="0" y1="45" x2="300" y2="45" stroke="#f5deb3" stroke-width="9"/><line x1="0" y1="105" x2="300" y2="105" stroke="#f5deb3" stroke-width="9"/>
+    <line x1="100" y1="160" x2="200" y2="-10" stroke="#d6a96c" stroke-width="7"/>
+    <path d="M174 45 L204 45 A30 30 0 0 0 189 19 Z" fill="#facc15" opacity=".85"/><path d="M139 105 L169 105 A30 30 0 0 0 154 79 Z" fill="#facc15" opacity=".85"/>
+  </svg>`,
+  phoneplan: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#2e1065"/>
+    <rect x="112" y="14" width="76" height="130" rx="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="3"/>
+    <line x1="124" y1="120" x2="176" y2="60" stroke="#f59e0b" stroke-width="4"/><line x1="124" y1="106" x2="176" y2="70" stroke="#a78bfa" stroke-width="4"/>
+    <g fill="#22c55e"><rect x="200" y="96" width="10" height="16" rx="2"/><rect x="214" y="84" width="10" height="28" rx="2"/><rect x="228" y="70" width="10" height="42" rx="2"/><rect x="242" y="56" width="10" height="56" rx="2"/></g>
+  </svg>`,
+  mountainroad: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#164e63"/>
+    <path d="M0 150 L70 60 L120 95 L190 30 L300 110 L300 150 Z" fill="#334155"/>
+    <path d="M20 150 L110 112 L60 88 L160 66 L120 48 L210 30" fill="none" stroke="#64748b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 150 L110 112 L60 88 L160 66 L120 48 L210 30" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="8 7"/>
+    <rect x="232" y="22" width="46" height="40" rx="5" fill="#f8fafc" stroke="#dc2626" stroke-width="4"/><text x="255" y="48" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">6%</text>
+  </svg>`,
+  scaffold: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1e293b"/>
+    <rect x="30" y="0" width="8" height="150" fill="#64748b"/><rect x="262" y="0" width="8" height="150" fill="#64748b"/>
+    <rect x="0" y="40" width="300" height="12" fill="#b45309"/><rect x="0" y="100" width="300" height="12" fill="#b45309"/>
+    <line x1="95" y1="160" x2="205" y2="-10" stroke="#ea580c" stroke-width="9" stroke-linecap="round"/>
+    <path d="M157 46 L187 46 A30 30 0 0 0 173 21 Z" fill="#fbbf24" opacity=".85"/><path d="M118 106 L148 106 A30 30 0 0 0 134 81 Z" fill="#fbbf24" opacity=".85"/>
+  </svg>`,
+  railway: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1f2937"/>
+    <g fill="#78350f"><rect x="6" y="40" width="8" height="70" rx="2"/><rect x="28" y="40" width="8" height="70" rx="2"/><rect x="50" y="40" width="8" height="70" rx="2"/><rect x="72" y="40" width="8" height="70" rx="2"/><rect x="94" y="40" width="8" height="70" rx="2"/><rect x="116" y="40" width="8" height="70" rx="2"/><rect x="138" y="40" width="8" height="70" rx="2"/><rect x="160" y="40" width="8" height="70" rx="2"/><rect x="182" y="40" width="8" height="70" rx="2"/><rect x="204" y="40" width="8" height="70" rx="2"/><rect x="226" y="40" width="8" height="70" rx="2"/><rect x="248" y="40" width="8" height="70" rx="2"/><rect x="270" y="40" width="8" height="70" rx="2"/><rect x="292" y="40" width="8" height="70" rx="2"/></g>
+    <line x1="110" y1="170" x2="200" y2="-20" stroke="#64748b" stroke-width="30"/><line x1="110" y1="170" x2="200" y2="-20" stroke="#f8fafc" stroke-width="2" stroke-dasharray="10 9"/>
+    <line x1="0" y1="46" x2="300" y2="46" stroke="#e2e8f0" stroke-width="4"/><line x1="0" y1="104" x2="300" y2="104" stroke="#e2e8f0" stroke-width="4"/>
+    <path d="M166 46 L196 46 A30 30 0 0 0 179 19 Z" fill="#fbbf24" opacity=".8"/><path d="M138 104 L108 104 A30 30 0 0 0 125 131 Z" fill="#fbbf24" opacity=".8"/>
+  </svg>`,
   crossroads: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#1e293b"/>
     <line x1="0" y1="80" x2="300" y2="80" stroke="#64748b" stroke-width="30"/><line x1="60" y1="170" x2="240" y2="-10" stroke="#64748b" stroke-width="30"/>
