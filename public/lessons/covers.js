@@ -75,11 +75,17 @@
 .t-beach .cover { background: radial-gradient(120% 120% at 85% 0%, #b45309, #78350f 55%, #1c0d02); }
 .t-mashrabiya .cover { background: radial-gradient(120% 120% at 85% 0%, #7e22ce, #4c1d95 55%, #13062a); }
 .t-darkroom .cover { background: radial-gradient(120% 120% at 85% 0%, #b91c1c, #7f1d1d 55%, #1a0505); }
+.t-scouts .cover { background: radial-gradient(120% 120% at 85% 0%, #3f6212, #365314 55%, #111a05); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  scouts: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#365314"/>
+    <g fill="#d9f99d"><path d="M150 30l10 16h-20z"/><path d="M130 62l10 16h-20zM170 62l10 16h-20z"/><path d="M110 94l10 16h-20zM150 94l10 16h-20zM190 94l10 16h-20z"/><path d="M90 126l10 16h-20zM130 126l10 16h-20zM170 126l10 16h-20zM210 126l10 16h-20z"/></g>
+    <line x1="150" y1="6" x2="150" y2="30" stroke="#fde68a" stroke-width="2"/><path d="M150 6h16l-4 5 4 5h-16z" fill="#fbbf24"/>
+  </svg>`,
   darkroom: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#7f1d1d"/><circle cx="150" cy="18" r="9" fill="#facc15"/>
     <g stroke="#fecaca" stroke-width="2" stroke-dasharray="6 4"><line x1="150" y1="18" x2="60" y2="135"/><line x1="150" y1="18" x2="240" y2="135"/></g>
