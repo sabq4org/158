@@ -80,11 +80,17 @@
 .t-mail .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #075985 55%, #03141f); }
 .t-swing .cover { background: radial-gradient(120% 120% at 85% 0%, #7c3aed, #5b21b6 55%, #160a2e); }
 .t-pegs .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #115e59 55%, #04201d); }
+.t-dominoes .cover { background: radial-gradient(120% 120% at 85% 0%, #b45309, #78350f 55%, #1c1005); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  dominoes: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#78350f"/>
+    <g fill="#1f2937" stroke="#fde68a" stroke-width="2"><rect x="30" y="50" width="22" height="80" rx="3" transform="rotate(-60 41 130)"/><rect x="80" y="50" width="22" height="80" rx="3" transform="rotate(-35 91 130)"/><rect x="130" y="50" width="22" height="80" rx="3" transform="rotate(-12 141 130)"/><rect x="180" y="50" width="22" height="80" rx="3"/><rect x="230" y="50" width="22" height="80" rx="3"/></g>
+    <g fill="#fde68a"><circle cx="191" cy="70" r="3"/><circle cx="191" cy="110" r="3"/><circle cx="241" cy="70" r="3"/><circle cx="241" cy="100" r="3"/><circle cx="241" cy="115" r="3"/></g>
+  </svg>`,
   pegs: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#115e59"/>
     <g fill="#99f6e4"><circle cx="150" cy="22" r="4"/><circle cx="135" cy="42" r="4"/><circle cx="165" cy="42" r="4"/><circle cx="120" cy="62" r="4"/><circle cx="150" cy="62" r="4"/><circle cx="180" cy="62" r="4"/><circle cx="105" cy="82" r="4"/><circle cx="135" cy="82" r="4"/><circle cx="165" cy="82" r="4"/><circle cx="195" cy="82" r="4"/></g>
