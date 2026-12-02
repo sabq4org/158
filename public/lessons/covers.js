@@ -108,11 +108,51 @@
 .t-press .cover { background: radial-gradient(120% 120% at 85% 0%, #475569, #1e293b 55%, #0b1120); }
 .t-library .cover { background: radial-gradient(120% 120% at 85% 0%, #a16207, #713f12 55%, #2b1806); }
 .t-tickets .cover { background: radial-gradient(120% 120% at 85% 0%, #9333ea, #581c87 55%, #200733); }
+.t-hive .cover { background: radial-gradient(120% 120% at 85% 0%, #d97706, #92400e 55%, #2a1503); }
+.t-petri .cover { background: radial-gradient(120% 120% at 85% 0%, #0d9488, #115e59 55%, #042f2e); }
+.t-quake .cover { background: radial-gradient(120% 120% at 85% 0%, #78716c, #44403c 55%, #0c0a09); }
+.t-ph .cover { background: radial-gradient(120% 120% at 85% 0%, #7c3aed, #4c1d95 55%, #1e0b3d); }
+.t-tornado .cover { background: radial-gradient(120% 120% at 85% 0%, #475569, #1e293b 55%, #020617); }
+.t-radio .cover { background: radial-gradient(120% 120% at 85% 0%, #be123c, #881337 55%, #2a0612); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  radio: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#881337"/>
+    <rect x="70" y="22" width="40" height="66" rx="20" fill="#fecdd3"/>
+    <path d="M58 64 a32 32 0 0 0 64 0" fill="none" stroke="#fecdd3" stroke-width="5"/><path d="M90 96 v26 M72 124 h36" stroke="#fecdd3" stroke-width="5"/>
+    <g fill="#fda4af"><rect x="170" y="90" width="12" height="40"/><rect x="190" y="70" width="12" height="60"/><rect x="210" y="45" width="12" height="85"/><rect x="230" y="25" width="12" height="105"/><rect x="250" y="60" width="12" height="70"/></g>
+  </svg>`,
+  tornado: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#1e293b"/>
+    <g fill="none" stroke="#bae6fd" stroke-width="5" stroke-linecap="round"><path d="M70 22 h120"/><path d="M82 44 h96"/><path d="M96 66 h70"/><path d="M108 88 h46"/><path d="M118 110 h26"/><path d="M126 130 h10"/></g>
+    <path d="M200 140 Q 215 60 290 40" fill="none" stroke="#fde68a" stroke-width="4"/>
+  </svg>`,
+  ph: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#4c1d95"/>
+    <g><rect x="20" y="110" width="37" height="16" fill="#dc2626"/><rect x="57" y="110" width="37" height="16" fill="#f97316"/><rect x="94" y="110" width="37" height="16" fill="#eab308"/><rect x="131" y="110" width="37" height="16" fill="#22c55e"/><rect x="168" y="110" width="37" height="16" fill="#0ea5e9"/><rect x="205" y="110" width="37" height="16" fill="#6366f1"/><rect x="242" y="110" width="37" height="16" fill="#a855f7"/></g>
+    <path d="M128 20 h44 v14 h-6 v30 l26 40 h-84 l26 -40 v-30 h-6 z" fill="#ede9fe" opacity=".9"/>
+    <path d="M118 90 l18 -26 h28 l18 26 z" fill="#f0abfc"/>
+  </svg>`,
+  quake: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#292524"/>
+    <path d="M0 75 L60 75 L70 60 L80 92 L90 40 L100 112 L110 25 L120 120 L130 52 L140 96 L150 66 L160 82 L175 75 L300 75" fill="none" stroke="#fca5a5" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M200 140 Q 215 60 290 40" fill="none" stroke="#fde68a" stroke-width="4"/>
+  </svg>`,
+  petri: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#115e59"/>
+    <circle cx="95" cy="78" r="54" fill="#0d9488" stroke="#a7f3d0" stroke-width="4"/>
+    <g fill="#a7f3d0"><circle cx="80" cy="64" r="6"/><circle cx="96" cy="70" r="6"/><circle cx="110" cy="88" r="6"/><circle cx="84" cy="92" r="6"/><circle cx="104" cy="58" r="5"/><circle cx="70" cy="80" r="5"/><circle cx="120" cy="72" r="5"/></g>
+    <path d="M170 130 Q 230 125 255 90 T 290 12" fill="none" stroke="#a7f3d0" stroke-width="5"/>
+  </svg>`,
+  hive: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#92400e"/>
+    <g fill="#d97706" stroke="#fde68a" stroke-width="3"><polygon points="60,40 80,28 100,40 100,64 80,76 60,64"/><polygon points="100,64 120,52 140,64 140,88 120,100 100,88"/><polygon points="60,88 80,76 100,88 100,112 80,124 60,112"/><polygon points="140,40 160,28 180,40 180,64 160,76 140,64"/></g>
+    <path d="M190 135 Q 230 128 255 95 T 290 10" fill="none" stroke="#fde047" stroke-width="5"/>
+    <g><ellipse cx="232" cy="52" rx="13" ry="9" fill="#fbbf24"/><rect x="226" y="44" width="4" height="16" fill="#1c1917"/><rect x="234" y="44" width="4" height="16" fill="#1c1917"/><ellipse cx="228" cy="40" rx="8" ry="5" fill="#fff" opacity=".8"/></g>
+  </svg>`,
   tickets: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#581c87"/>
     <path d="M30 140L270 10" stroke="#d8b4fe" stroke-width="2" stroke-dasharray="6 5"/>

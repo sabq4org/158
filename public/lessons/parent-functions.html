@@ -364,6 +364,7 @@ h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
 .itbl th, .itbl td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--line); } .itbl th { background: var(--rail-soft); font-size: 14px; }
 .itbl tr.bad td { background: var(--rail-soft); color: var(--rail); font-weight: 800; }
 .hero .gp .pt.open { fill: var(--hero-c3, #1c1917); stroke: #fde68a; stroke-width: 2.4; } .hero .gp .pt.c2 { fill: #fff; }
+.hero .gp .pl { stroke: rgba(15, 10, 5, .7); fill: #fff; } .hero .gp .pl.c2 { fill: #bfdbfe; } .hero .gp .pl.c3 { fill: #fecaca; } .hero .gp .pl.c1 { fill: var(--hero-accent, #fde68a); }
 
 </style>
 </head>
@@ -1024,7 +1025,7 @@ Game({
       return { ask: `اكتبي معادلة صورة $f(x) = ${PAR[fi][0]}$ بعد انسحاب $${Math.abs(h)}$ ${h >= 0 ? "يمينًا" : "يسارًا"} و $${Math.abs(k)}$ ${k >= 0 ? "إلى أعلى" : "إلى أسفل"}.`, ...mix(ok, [`$g(x) = ${gtx(fi, 1, -h, k)}$`, `$g(x) = ${gtx(fi, 1, h, -k)}$`, `$g(x) = ${gtx(fi, 1, -h, -k)}$`, `$g(x) = ${gtx(fi, -1, h, k)}$`]), why: `$f(x - h) + k$ مع $h = ${h}$ و $k = ${k}$.` }; }
     if (kind === 1) { const a = [-1, 2, -2, 3, .5][rnd(0, 4)], g = gtx(fi, a, 0, 0);
       const d = a < 0 ? `انعكاس حول المحور $x$${Math.abs(a) !== 1 ? ` وتوسع رأسي بمعامل $${Math.abs(a)}$` : ""}` : a > 1 ? `توسع رأسي بمعامل $${a}$` : `تضييق رأسي بمعامل $${a}$`;
-      return { ask: `ما العلاقة بين $f(x) = ${PAR[fi][0]}$ و $g(x) = ${g}$؟`, ...mix(d, ["انعكاس حول المحور $y$", `انسحاب $${Math.abs(a)}$ وحدة إلى أعلى`, "تضييق أفقي", "توسع رأسي بمعامل $3$", "انعكاس حول المحور $x$"]), why: `$g(x) = ${nm(a)}·f(x)$.` }; }
+      return { ask: `ما العلاقة بين $f(x) = ${PAR[fi][0]}$ و $g(x) = ${g}$؟`, ...mix(d, [`انسحاب $${Math.abs(a)}$ وحدة إلى أعلى`, `انسحاب $${Math.abs(a)}$ وحدة إلى اليمين`, "توسع رأسي بمعامل $3$", "انعكاس حول المحور $x$", "تضييق رأسي بمعامل $0.5$"]), why: `$g(x) = ${nm(a)}·f(x)$.` }; }
     if (kind === 2) { const P = [["$f(x) = |x|$", "$[0, ∞)$"], ["$f(x) = @s{x}$", "$[0, ∞)$"], ["$f(x) = x^3$", "$R$"], ["$f(x) = @f{1}{x}$", "$R - \\{0\\}$"], ["$f(x) = ⟦x⟧$", "$Z$"], ["$f(x) = c$", "$\\{c\\}$"]], [f, r] = P[rnd(0, P.length - 1)];
       return { ask: `مدى الدالة الرئيسة ${f}:`, ...mix(r, P.map(z => z[1]).filter(z => z !== r)), why: "تذكري شكل منحنى الدالة الأم." }; }
     return { ask: `أين رأس منحنى $g(x) = ${gtx(1, 1, h, k)}$؟`, ...mix(`$(${h}, ${k})$`, [`$(${-h}, ${k})$`, `$(${h}, ${-k})$`, `$(${k}, ${h})$`, `$(${-h}, ${-k})$`]), why: `الرأس ينتقل من $(0, 0)$ إلى $(h, k) = (${h}, ${k})$.` };
