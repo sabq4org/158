@@ -71,11 +71,18 @@
 .t-campaign .cover { background: radial-gradient(120% 120% at 85% 0%, #6d28d9, #4c1d95 55%, #12062b); }
 .t-carpark .cover { background: radial-gradient(120% 120% at 85% 0%, #0e7490, #164e63 55%, #04161c); }
 .t-parade .cover { background: radial-gradient(120% 120% at 85% 0%, #15803d, #14532d 55%, #04140a); }
+.t-windfarm .cover { background: radial-gradient(120% 120% at 85% 0%, #0369a1, #0c4a6e 55%, #03131f); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  windfarm: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#bae6fd"/><rect y="128" width="300" height="22" fill="#86efac"/>
+    <g stroke="#f8fafc" stroke-width="5" stroke-linecap="round"><line x1="150" y1="60" x2="150" y2="130"/></g>
+    <g fill="#f8fafc" stroke="#94a3b8"><path d="M150 60 L146 14 L154 14 Z"/><path d="M150 60 L192 80 L188 87 Z"/><path d="M150 60 L108 80 L112 87 Z"/></g><circle cx="150" cy="60" r="5" fill="#0369a1"/>
+    <path d="M200 40 A 56 56 0 0 0 150 4" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 4"/>
+  </svg>`,
   parade: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#16a34a"/><g stroke="#f8fafc" stroke-width="2" opacity=".6"><line x1="0" y1="40" x2="300" y2="40"/><line x1="0" y1="110" x2="300" y2="110"/></g>
     <g fill="#14532d"><circle cx="50" cy="60" r="7"/><circle cx="70" cy="60" r="7"/><circle cx="60" cy="80" r="7"/></g>
