@@ -65,11 +65,16 @@
 .t-park .cover { background: radial-gradient(120% 120% at 85% 0%, #ea580c, #9a3412 55%, #2a0f05); }
 .t-oasis .cover { background: radial-gradient(120% 120% at 85% 0%, #15803d, #14532d 55%, #05160b); }
 .t-highway .cover { background: radial-gradient(120% 120% at 85% 0%, #0f766e, #134e4a 55%, #041615); }
+.t-gift .cover { background: radial-gradient(120% 120% at 85% 0%, #be185d, #831843 55%, #22040f); }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; }`;
   document.head.insertAdjacentHTML("beforeend", `<style id="covers-css">${css}</style>`);
 })();
 
 const COVERS = {
+  gift: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="300" height="150" fill="#fce7f3"/><path d="M20 20 C 40 120, 120 135, 290 138" stroke="#be185d" stroke-width="5" fill="none"/>
+    <rect x="170" y="40" width="70" height="56" fill="#be185d"/><rect x="200" y="40" width="10" height="56" fill="#fbbf24"/><rect x="164" y="30" width="82" height="16" fill="#db2777"/><rect x="200" y="30" width="10" height="16" fill="#fbbf24"/>
+  </svg>`,
   highway: `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="300" height="150" fill="#fcd9a0"/><path d="M-10 120 C 80 60, 200 140, 310 40" stroke="#334155" stroke-width="18" fill="none"/>
     <path d="M-10 120 C 80 60, 200 140, 310 40" stroke="#fde68a" stroke-width="2" stroke-dasharray="10 8" fill="none"/>
