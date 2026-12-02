@@ -980,7 +980,7 @@ function hero() {
   if (e === 0) fns = ell(0, 0, LL, LL);
   else if (e < 1) { const x1 = -LL / (1 - e), x2 = LL / (1 + e), h = (x1 + x2) / 2, a = (x2 - x1) / 2; fns = ell(h, 0, a, Math.sqrt(LL * a)); }
   else if (e === 1) fns = [1, -1].map(s => ({ f: x => s * sq(g(x)), to: 1, n: 600 }));
-  else { const x1 = LL / (1 + e), x2 = -LL / (e - 1), h = (x1 + x2) / 2, a = Math.abs(x1 - x2) / 2; fns = hypH(h, 0, a, Math.sqrt(LL * a)); }
+  else { const x1 = LL / (1 + e), x2 = LL / (e - 1), h = (x1 + x2) / 2, a = Math.abs(x1 - x2) / 2; fns = hypH(h, 0, a, Math.sqrt(LL * a)); }
   $("#hEv").textContent = nm(e);
   $("#hB").innerHTML = plot({ win: [-8, 8, -6, 6], step: 1, lab: 2, stepY: 1, labY: 2, W: 320, H: 240, fns,
     pts: [{ x: 0, y: 0, cls: "c1", r: 7, t: "☀", dx: -6, dy: 22 }], aria: "مسار المذنب" });
