@@ -633,6 +633,49 @@ function mountPanel(router, pool) {
     res.json({ vis: visView(l, await visibility()) });
   });
 
+  // Show, hide or schedule many of her lessons at once (a whole chapter, or the ones she ticked), all or nothing.
+  // items: [{ key, mode, opens, closes }]. The same mode for every lesson, or each its own (an undo puts back what was).
+  router.put("/lessons/visibility", async (req, res) => {
+    const m = await mineOf(req, res); if (!m) return;
+    const items = req.body?.items;
+    if (!Array.isArray(items) || !items.length || items.length > 300) return res.status(400).json({ error: "invalid", errors: ["اختاري درس واحد على الأقل"] });
+    const at = v => { if (v == null || v === "") return null; const t = Date.parse(v); return Number.isFinite(t) ? new Date(t) : undefined; };
+    const rows = [], seen = new Set();
+    for (const it of items) {
+      const l = m.mine.find(x => x.key === it?.key);
+      if (!l) return res.status(404).json({ error: "not_found", errors: ["فيه درس غير موجود في دروسك"] });
+      if (seen.has(l.key)) continue;
+      seen.add(l.key);
+      const mode = it.mode;
+      if (!MODES.includes(mode)) return res.status(400).json({ error: "invalid", errors: ["اختاري: ظاهر أو مخفي أو مجدول"] });
+      let opens = null, closes = null;
+      if (mode === "scheduled") {
+        opens = at(it.opens); closes = at(it.closes);
+        if (opens === undefined || closes === undefined) return res.status(400).json({ error: "invalid", errors: ["الوقت غير صحيح"] });
+        if (!opens && !closes) return res.status(400).json({ error: "invalid", errors: ["حددي وقت الفتح أو وقت القفل، أو الاثنين"] });
+        if (opens && closes && closes <= opens) return res.status(400).json({ error: "invalid", errors: ["وقت القفل لازم يكون بعد وقت الفتح"] });
+      }
+      rows.push({ l, mode, opens, closes });
+    }
+    await visibility();
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      for (const r of rows) await client.query(
+        `INSERT INTO lesson_visibility (lesson, mode, opens_at, closes_at) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (lesson) DO UPDATE SET mode = EXCLUDED.mode, opens_at = EXCLUDED.opens_at, closes_at = EXCLUDED.closes_at, updated_at = now()`,
+        [r.l.key, r.mode, r.opens, r.closes]);
+      await client.query("COMMIT");
+    } catch (err) {
+      await client.query("ROLLBACK").catch(() => {}); console.error(err);
+      return res.status(500).json({ error: "server_error", errors: ["ما قدرنا نحفظ. حاولي مرة ثانية."] });
+    }
+    finally { client.release(); }
+    if (vis) for (const r of rows) vis.set(r.l.key, { mode: r.mode, opens: r.opens?.toISOString() || null, closes: r.closes?.toISOString() || null });
+    const map = await visibility();
+    res.json({ vis: Object.fromEntries(rows.map(r => [r.l.key, visView(r.l, map)])) });
+  });
+
   // Put one of her lessons on her public page or take it off.
   router.put("/lessons/:key/showcase", async (req, res) => {
     const m = await mineOf(req, res); if (!m) return;
