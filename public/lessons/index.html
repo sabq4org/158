@@ -195,7 +195,8 @@ function achieveLinks(list) {
   for (const l of list) {
     if (!l.bank) continue;
     const ch = String(l.ref).split("-")[0], id = `${l.book}|${ch}`;
-    groups.set(id, { book: l.book, ch, n: (groups.get(id)?.n || 0) + 1 });
+    const g = groups.get(id) || { book: l.book, ch, refs: new Set() };
+    g.refs.add(l.ref); g.n = g.refs.size; groups.set(id, g);
   }
   if (!groups.size) return "";
   return `<div class="achieve">${[...groups.values()].map(g =>
