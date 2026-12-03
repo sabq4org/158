@@ -551,7 +551,7 @@ function mount(app, pool) {
   }));
 }
 
-// The panel's "الدروس" tab: the owner's students and their scores, in the lessons she owns that fit the grades she teaches.
+// The panel's "الدروس" tab: the owner's students and their scores, in every lesson she owns (all grades).
 // The overview carries each result's right/wrong marks; one lesson's page carries the full answers, for its question
 // analysis and each student's answer sheet.
 function mountPanel(router, pool) {
@@ -583,11 +583,10 @@ function mountPanel(router, pool) {
       students.set(r.national_id, s);
     }
     const list = [...students.values()];
-    // Her lessons for the grades she teaches, and any of hers her students have already taken.
-    const grades = new Set(list.map(s => Report.classParts(s.class)?.grade).filter(Boolean));
-    const taken = new Set(list.flatMap(s => Object.keys(s.results)));
+    // Every lesson of hers, every grade: she shows, hides or schedules a grade's lessons even before she has a class in it
+    // (the user asked, 2026-12-03, for الثالث الثانوي). The grade she opens on is the one most of her students are in.
     const map = await visibility(), pmap = await showcased();
-    const lessons = mine.filter(l => taken.has(l.key) || !grades.size || grades.has(l.grade))
+    const lessons = mine
       .map(l => ({ key: l.key, name: l.name, title: l.title, ref: l.ref, grade: l.grade, gradeLabel: Report.GRADES[l.grade - 1], total: l.total, vis: visView(l, map), pub: pubView(l, pmap) }));
     res.json({ subject, lessons, students: lessons.length ? list : [] });
   });
