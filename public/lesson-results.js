@@ -7,6 +7,9 @@
 // Runs inside admin.html and uses its helpers ($, esc, api, levelPill, Report, withT, toast).
 const LessonResults = (() => {
   let data = null, grade = null, cls = "", key = null, sid = null, missing = false, sched = null;
+  // «إدارة الظهور»: every lesson of the grade by book chapter, to show, hide or schedule many at once.
+  let manage = false, filter = "all", bulkSched = null, undo = null;
+  const picked = new Set();
   const detail = new Map();
   const host = () => $("#lessonsPanel");
   const pct = r => Math.round((100 * r.score) / r.total);
@@ -73,6 +76,85 @@ const LessonResults = (() => {
       lesson.vis = d.vis; const dl = detail.get(lesson.key)?.lesson; if (dl) dl.vis = d.vis;
       sched = null; render(); toast(d.vis.open ? `الدرس الحين ${d.vis.text}` : `تم: ${d.vis.text}`);
     } catch (x) { toast(x.data?.errors?.[0] || "ما قدرنا نحفظ. حاولي مرة ثانية."); }
+  }
+
+  // Many lessons at once. Before it saves, the old state of each is kept, so «تراجع» puts every one back as it was.
+  const chapterOf = l => Number(String(l.ref).split("-")[0]) || 0;
+  const visOf = k => data.lessons.find(l => l.key === k)?.vis || { mode: "shown" };
+  function setVis(map) {
+    for (const [k, v] of Object.entries(map)) {
+      const l = data.lessons.find(x => x.key === k); if (l) l.vis = v;
+      const dl = detail.get(k)?.lesson; if (dl) dl.vis = v;
+    }
+  }
+  const count = n => (n === 1 ? "درس واحد" : n === 2 ? "درسين" : n <= 10 ? `${n} دروس` : `${n} درسًا`);
+  async function bulk(keys, body, done, ask) {
+    if (!keys.length) return;
+    if (ask && !(await confirmBox(ask[0], ask[1], ask[2]))) return;
+    const before = keys.map(k => { const v = visOf(k); return { key: k, mode: v.mode, opens: v.opens || null, closes: v.closes || null }; });
+    try {
+      const d = await api("/lessons/visibility", { method: "PUT", body: { items: keys.map(k => ({ key: k, ...body })) } });
+      setVis(d.vis); picked.clear(); bulkSched = null; undo = { items: before, text: done };
+      render(); toast(done);
+    } catch (x) { toast(x.data?.errors?.[0] || "ما قدرنا نحفظ. حاولي مرة ثانية."); }
+  }
+  async function undoLast() {
+    if (!undo) return;
+    try {
+      const d = await api("/lessons/visibility", { method: "PUT", body: { items: undo.items } });
+      setVis(d.vis); undo = null; render(); toast("رجّعنا الدروس مثل ما كانت");
+    } catch (x) { toast(x.data?.errors?.[0] || "ما قدرنا نتراجع. حاولي مرة ثانية."); }
+  }
+  const showAll = (keys, where) => bulk(keys, { mode: "shown" }, `صار ${count(keys.length)} ظاهر للطالبات`,
+    keys.length > 1 ? [`إظهار ${count(keys.length)}؟`, `${where} يصير ظاهر لطالبات الصف في مكتبة الدروس على طول.`, "أظهري"] : null);
+  const hideAll = (keys, where) => bulk(keys, { mode: "hidden" }, `صار ${count(keys.length)} مخفي عن الطالبات`,
+    keys.length > 1 ? [`إخفاء ${count(keys.length)}؟`, `${where} يختفي من مكتبة الدروس، وما تقدر طالبة تفتحه أو تحل اختباره.`, "أخفي"] : null);
+
+  // The grade's lessons by book chapter, each with a tick box and its state, and a bar for what she ticked.
+  function managePage() {
+    const all = data.lessons.filter(l => l.grade === grade);
+    const isOpen = l => !!(l.vis ? l.vis.open : true);
+    const fits = l => filter === "all" || (filter === "shown" ? isOpen(l) : !isOpen(l));
+    const chapters = [...new Set(all.map(chapterOf))].sort((a, b) => a - b);
+    const nShown = all.filter(isOpen).length;
+    const fchip = (v, label) => `<button type="button" data-lv-filter="${v}" aria-pressed="${filter === v}">${label}</button>`;
+    const visible = all.filter(fits);
+    const allOn = visible.length && visible.every(l => picked.has(l.key));
+    const top = `<div class="lv-top">
+        <div class="grow note">ظاهر ${nShown} من ${all.length} في ${esc(Report.GRADES[grade - 1])}. حدّدي الدروس اللي تبينها، أو استعملي أزرار الفصل كامل.</div>
+        <div class="al-chips">${fchip("all", "الكل")}${fchip("shown", "الظاهرة")}${fchip("hidden", "المخفية")}</div>
+        ${visible.length ? `<label class="lv-pickall"><input type="checkbox" data-lv-all ${allOn ? "checked" : ""}> تحديد الكل</label>` : ""}</div>`;
+    const undoBar = undo ? `<div class="lv-undo"><span>${esc(undo.text)}</span><button type="button" class="btn sm quiet" data-lv-undo>تراجع</button></div>` : "";
+    const groups = chapters.map(c => {
+      const ls = all.filter(l => chapterOf(l) === c), shownHere = ls.filter(fits);
+      if (!shownHere.length) return "";
+      const on = ls.filter(isOpen).length;
+      const chOn = shownHere.every(l => picked.has(l.key)), some = shownHere.some(l => picked.has(l.key));
+      return `<section class="lv-ch">
+        <header><label><input type="checkbox" data-lv-ch="${c}" ${chOn ? "checked" : ""} ${!chOn && some ? 'data-mixed="1"' : ""}> <b>الفصل ${c}</b></label>
+          <span class="note">${on === ls.length ? "كله ظاهر" : on ? `ظاهر ${on} من ${ls.length}` : "كله مخفي"}</span>
+          <span class="grow"></span>
+          <button type="button" class="btn sm quiet" data-lv-chshow="${c}" ${ls.every(l => (l.vis?.mode || "shown") === "shown") ? "disabled" : ""}>أظهري الفصل كله</button>
+          <button type="button" class="btn sm quiet" data-lv-chhide="${c}" ${ls.every(l => l.vis?.mode === "hidden") ? "disabled" : ""}>أخفي الفصل كله</button></header>
+        <div class="lv-list">${shownHere.map(l => `<label class="lv-row${picked.has(l.key) ? " on" : ""}">
+          <input type="checkbox" data-lv-pick="${esc(l.key)}" ${picked.has(l.key) ? "checked" : ""}>
+          <bdi dir="ltr" class="lv-ref">${esc(l.ref)}</bdi>
+          <span class="lv-name"><b>${esc(l.name)}</b> <span class="note">${esc(l.title)}</span></span>
+          ${visPill(l.vis || { open: true, text: "ظاهر للطالبات" })}</label>`).join("")}</div></section>`;
+    }).join("") || `<div class="note" style="padding:16px 4px">${filter === "all" ? "ما فيه دروس لهذا الصف." : filter === "shown" ? "ما فيه دروس ظاهرة في هذا الصف." : "كل دروس هذا الصف ظاهرة ✓"}</div>`;
+    const n = picked.size;
+    const when = bulkSched ? `<div class="lv-when">
+        <label>يفتح <input type="datetime-local" data-lv-from value="${esc(bulkSched.opens)}"></label>
+        <label>ويقفل <input type="datetime-local" data-lv-to value="${esc(bulkSched.closes)}"></label>
+        <button type="button" class="btn sm" data-lv-sched-save>حفظ الجدولة لـ${esc(count(n))}</button>
+        <button type="button" class="btn sm quiet" data-lv-sched-cancel>إلغاء</button>
+        <span class="note">بتوقيت الرياض. تقدرين تتركين واحد منهم فاضي.</span></div>` : "";
+    const bar = n ? `<div class="lv-bar"><b>محدد ${esc(count(n))}</b>
+        <button type="button" class="btn sm" data-lv-show>أظهري المحدد</button>
+        <button type="button" class="btn sm quiet" data-lv-hide>أخفي المحدد</button>
+        <button type="button" class="btn sm quiet" data-lv-sched aria-pressed="${!!bulkSched}">جدولي المحدد</button>
+        <span class="grow"></span><button type="button" class="btn sm quiet" data-lv-clear>إلغاء التحديد</button>${when}</div>` : "";
+    return `<div class="lv">${top}${undoBar}${groups}${bar}</div>`;
   }
 
   async function load() {
@@ -145,11 +227,12 @@ const LessonResults = (() => {
     const chip = (attr, v, label, on) => `<button type="button" ${attr}="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
     const bar = `<div class="toolbar lr-bar">
         ${grades.length > 1 ? `<span class="note">الصف</span><div class="al-chips">${grades.map(g => chip("data-lr-grade", g, Report.GRADES[g - 1], g === grade)).join("")}</div>` : `<b>${esc(Report.GRADES[grade - 1])}</b>`}
-        ${classes.length > 1 ? `<span class="note lr-gap">الفصل</span><div class="al-chips">${chip("data-lr-cls", "", "كل الفصول", !cls)}${classes.map(c => chip("data-lr-cls", c, Report.classLabel(c), c === cls)).join("")}</div>` : ""}
-        <div class="grow"></div>${lib}</div>`;
+        ${classes.length > 1 && !manage ? `<span class="note lr-gap">الفصل</span><div class="al-chips">${chip("data-lr-cls", "", "كل الفصول", !cls)}${classes.map(c => chip("data-lr-cls", c, Report.classLabel(c), c === cls)).join("")}</div>` : ""}
+        <div class="grow"></div>${lesson ? "" : `<button type="button" class="btn sm ${manage ? "" : "quiet"}" data-lv-toggle aria-pressed="${manage}">${manage ? "✓ إدارة الظهور" : "إدارة الظهور"}</button>`}${lib}</div>`;
 
     let body;
-    if (!lesson) {
+    if (!lesson && manage) { key = null; sid = null; body = managePage(); }
+    else if (!lesson) {
       key = null; sid = null;
       const mine = data.lessons.filter(l => l.grade === grade);
       body = `<div class="lr-note note">درجة <b>أول محاولة</b> في اختبار آخر كل درس، للمتابعة فقط وما تدخل في بطاقة النتيجة. اضغطي على درس لتشوفين إجابات كل طالبة.</div>
@@ -260,7 +343,9 @@ const LessonResults = (() => {
 
   function bind() {
     const h = host();
-    h.querySelectorAll("[data-lr-grade]").forEach(b => b.onclick = () => { grade = +b.dataset.lrGrade; cls = ""; key = null; sid = null; render(); });
+    h.querySelectorAll("[data-lr-grade]").forEach(b => b.onclick = () => { grade = +b.dataset.lrGrade; cls = ""; key = null; sid = null; picked.clear(); bulkSched = null; render(); });
+    h.querySelector("[data-lv-toggle]")?.addEventListener("click", () => { manage = !manage; picked.clear(); bulkSched = null; undo = null; render(); });
+    if (manage && !key) bindManage(h);
     h.querySelectorAll("[data-lr-cls]").forEach(b => b.onclick = () => { cls = b.dataset.lrCls; sid = null; render(); });
     h.querySelectorAll("[data-lr-open]").forEach(b => b.onclick = () => { sid = null; missing = false; sched = null; loadLesson(b.dataset.lrOpen); });
     h.querySelector("[data-lr-back]")?.addEventListener("click", () => { key = null; sid = null; missing = false; sched = null; render(); });
@@ -292,7 +377,46 @@ const LessonResults = (() => {
     h.querySelector("[data-lr-sheet-print]")?.addEventListener("click", () => printSheet(lesson, detail.get(key).students.find(s => s.id === sid)));
   }
 
+  function bindManage(h) {
+    const inGradeL = () => data.lessons.filter(l => l.grade === grade);
+    const chapter = c => inGradeL().filter(l => chapterOf(l) === +c);
+    const visibleKeys = () => [...h.querySelectorAll("[data-lv-pick]")].map(i => i.dataset.lvPick);
+    h.querySelectorAll("[data-lv-filter]").forEach(b => b.onclick = () => { filter = b.dataset.lvFilter; render(); });
+    h.querySelectorAll("[data-mixed]").forEach(i => (i.indeterminate = true));
+    h.querySelector("[data-lv-all]")?.addEventListener("change", e => { visibleKeys().forEach(k => (e.target.checked ? picked.add(k) : picked.delete(k))); render(); });
+    h.querySelectorAll("[data-lv-ch]").forEach(i => i.onchange = () => {
+      const keys = [...i.closest(".lv-ch").querySelectorAll("[data-lv-pick]")].map(x => x.dataset.lvPick);
+      keys.forEach(k => (i.checked ? picked.add(k) : picked.delete(k))); render();
+    });
+    h.querySelectorAll("[data-lv-pick]").forEach(i => i.onchange = () => { i.checked ? picked.add(i.dataset.lvPick) : picked.delete(i.dataset.lvPick); render(); });
+    h.querySelectorAll("[data-lv-chshow]").forEach(b => b.onclick = () => {
+      const ls = chapter(b.dataset.lvChshow).filter(l => (l.vis?.mode || "shown") !== "shown");
+      showAll(ls.map(l => l.key), `كل درس مخفي أو مجدول في الفصل ${b.dataset.lvChshow}`);
+    });
+    h.querySelectorAll("[data-lv-chhide]").forEach(b => b.onclick = () => {
+      const ls = chapter(b.dataset.lvChhide).filter(l => l.vis?.mode !== "hidden");
+      hideAll(ls.map(l => l.key), `كل درس في الفصل ${b.dataset.lvChhide}`);
+    });
+    h.querySelector("[data-lv-show]")?.addEventListener("click", () => showAll([...picked], "كل درس حددتيه"));
+    h.querySelector("[data-lv-hide]")?.addEventListener("click", () => hideAll([...picked], "كل درس حددتيه"));
+    h.querySelector("[data-lv-clear]")?.addEventListener("click", () => { picked.clear(); bulkSched = null; render(); });
+    h.querySelector("[data-lv-undo]")?.addEventListener("click", undoLast);
+    h.querySelector("[data-lv-sched]")?.addEventListener("click", () => { bulkSched = bulkSched ? null : { opens: "", closes: "" }; render(); });
+    h.querySelector("[data-lv-sched-cancel]")?.addEventListener("click", () => { bulkSched = null; render(); });
+    h.querySelectorAll("[data-lv-from], [data-lv-to]").forEach(i => i.oninput = () => {
+      bulkSched.opens = h.querySelector("[data-lv-from]").value; bulkSched.closes = h.querySelector("[data-lv-to]").value;
+    });
+    h.querySelector("[data-lv-sched-save]")?.addEventListener("click", () => {
+      const from = h.querySelector("[data-lv-from]").value, to = h.querySelector("[data-lv-to]").value;
+      if (!from && !to) return toast("حددي وقت الفتح أو وقت القفل، أو الاثنين");
+      if (from && to && to <= from) return toast("وقت القفل لازم يكون بعد وقت الفتح");
+      const keys = [...picked];
+      bulk(keys, { mode: "scheduled", opens: fromLocal(from), closes: fromLocal(to) }, `تمت جدولة ${count(keys.length)}`, null);
+    });
+  }
+
   // A different teacher's panel (the principal switching) starts from a fresh read.
-  const reset = () => { data = null; grade = null; cls = ""; key = null; sid = null; missing = false; sched = null; detail.clear(); };
+  const reset = () => { data = null; grade = null; cls = ""; key = null; sid = null; missing = false; sched = null; detail.clear();
+    manage = false; filter = "all"; bulkSched = null; undo = null; picked.clear(); };
   return { load, reset };
 })();

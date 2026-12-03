@@ -240,6 +240,28 @@ td.det details li, .glog li { margin: 3px 0; }
 .lr-visbox input { font: inherit; font-size: 13.5px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); max-width: 100%; }
 .lr-visbox .lr-when { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; flex-basis: 100%; }
 .lr-detail.lr-busy { opacity: .6; }
+/* «إدارة الظهور»: the grade's lessons by chapter, tick boxes, and a sticky bar for what is ticked. */
+.lv { padding: 12px 14px 16px; }
+.lv .grow { flex: 1 1 200px; }
+.lv-top { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 8px; }
+.lv-pickall, .lv-ch header label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; font-size: 14px; }
+.lv-undo { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: var(--accent-soft); border-radius: 10px; padding: 6px 12px; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.lv-ch { border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; overflow: hidden; }
+.lv-ch header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; background: var(--surface-2); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.lv-ch header b { font-size: 15px; }
+.lv-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.lv-row { display: flex; gap: 10px; align-items: center; padding: 7px 12px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 14px; }
+.lv-row:hover { background: var(--surface-2); }
+.lv-row.on { background: var(--accent-soft); }
+.lv-row .lr-vis { align-self: center; white-space: nowrap; }
+.lv-ref { font-weight: 700; color: var(--muted); min-width: 30px; }
+.lv-name { flex: 1; min-width: 0; }
+.lv input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); flex: none; }
+.lv-bar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 12px; background: var(--surface); box-shadow: 0 -6px 18px rgba(0,0,0,.10); }
+.lv-when { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; flex-basis: 100%; }
+.lv-when label { display: inline-flex; gap: 6px; align-items: center; font-size: 13.5px; }
+.lv-when input { font: inherit; font-size: 13.5px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); max-width: 100%; }
+@media (max-width: 600px) { .lv-list { grid-template-columns: 1fr; } .lv-ch header .grow { display: none; } }
 .lr-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .lr-acts { display: flex; flex-wrap: wrap; gap: 6px; }
 .lr-qs { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin: 8px 0; }
