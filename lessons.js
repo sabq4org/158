@@ -2,6 +2,14 @@ const express = require("express");
 const ExcelJS = require("exceljs");
 const { getTeacher } = require("./settings");
 const { Report } = require("./grades");
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+// The achievement test's question bank: one file per lesson in public/lessons/bank/. The value is a hash of the file,
+// used as ?v= so the CDN never keeps an old copy.
+const BANK_DIR = path.join(__dirname, "public", "lessons", "bank");
+const BANKS = Object.fromEntries((fs.existsSync(BANK_DIR) ? fs.readdirSync(BANK_DIR) : []).filter(f => f.endsWith(".js"))
+  .map(f => [f.slice(0, -3), crypto.createHash("sha1").update(fs.readFileSync(path.join(BANK_DIR, f))).digest("hex").slice(0, 8)]));
 
 // The interactive lessons, gathered in one library, and the score each student got in a lesson's quiz.
 // The first finished attempt is the one the teacher reads; later ones are practice and only raise "best".
@@ -499,7 +507,7 @@ function mount(app, pool) {
     try { map = await visibility(); } catch (err) { console.error(err); return res.status(500).json({ error: "server_error" }); }
     const list = LESSONS.map(l => ({ l, s: stateOf(l, map) })).filter(x => staff || x.s.open);
     res.json({ staff, lessons: list.map(({ l: { key, name, title, ref, book, grade, pages, total, quiz, about, theme }, s }) =>
-      ({ key, name, title, ref, book, grade, gradeLabel: Report.GRADES[grade - 1], pages, total, quiz, about, theme,
+      ({ key, name, title, ref, book, grade, gradeLabel: Report.GRADES[grade - 1], pages, total, quiz, about, theme, bank: BANKS[key] || null,
         ...(staff ? { open: s.open, state: stateText(s) } : {}) })) });
   });
 
@@ -731,4 +739,4 @@ function mountPanel(router, pool) {
   });
 }
 
-module.exports = { SCHEMA, LESSONS, SHOWCASES, panelLessons, forGrade, gatePage, mount, mountPanel };
+module.exports = { SCHEMA, LESSONS, SHOWCASES, BANKS, panelLessons, forGrade, gatePage, mount, mountPanel };
