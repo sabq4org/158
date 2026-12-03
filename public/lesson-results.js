@@ -235,7 +235,7 @@ const LessonResults = (() => {
     else if (!lesson) {
       key = null; sid = null;
       const mine = data.lessons.filter(l => l.grade === grade);
-      body = `<div class="lr-note note">درجة <b>أول محاولة</b> في اختبار آخر كل درس، للمتابعة فقط وما تدخل في بطاقة النتيجة. اضغطي على درس لتشوفين إجابات كل طالبة.</div>
+      body = `${list.length ? "" : `<div class="lr-note note">ما عندك فصل في ${esc(Report.GRADES[grade - 1])}، فما فيه درجات هنا. تقدرين تفتحين الدروس وتتحكمين بظهورها من «إدارة الظهور».</div>`}<div class="lr-note note">درجة <b>أول محاولة</b> في اختبار آخر كل درس، للمتابعة فقط وما تدخل في بطاقة النتيجة. اضغطي على درس لتشوفين إجابات كل طالبة.</div>
         <div class="lr-cards">${mine.map(l => {
           const rs = list.map(s => s.results[l.key]).filter(Boolean);
           const avg = rs.length ? Math.round(rs.reduce((a, r) => a + pct(r), 0) / rs.length) : null;
