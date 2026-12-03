@@ -191,7 +191,10 @@ app.get("/vendor/jspdf.umd.min.js", (req, res) => res.sendFile(require.resolve("
 // for the strongest students, added to the page as it is served (enrich.js draws it, the lesson's file holds the questions).
 const enrichDir = path.join(__dirname, "public", "lessons", "enrich");
 const enriched = new Set(fs.existsSync(enrichDir) ? fs.readdirSync(enrichDir).filter(f => f.endsWith(".js")).map(f => f.slice(0, -3)) : []);
-const enrichTail = name => enriched.has(name) ? `<script src="/lessons/enrich.js"></script><script src="/lessons/enrich/${name}.js"></script>` : "";
+// ?v= changes with each file's content, so the CDN in front of the site never keeps an old copy (or an old 404).
+const ver = file => require("crypto").createHash("sha1").update(fs.readFileSync(file)).digest("hex").slice(0, 8);
+const enrichVer = fs.existsSync(path.join(__dirname, "public", "lessons", "enrich.js")) ? ver(path.join(__dirname, "public", "lessons", "enrich.js")) : "0";
+const enrichTail = name => enriched.has(name) ? `<script src="/lessons/enrich.js?v=${enrichVer}"></script><script src="/lessons/enrich/${name}.js?v=${ver(path.join(enrichDir, `${name}.js`))}"></script>` : "";
 const page = (file, name) => protect.page(path.join(__dirname, "public", "lessons", file), { mark: !/^(index|showcase|polynomials-(attendance|feedback|dashboard))\.html$/.test(file), tail: enrichTail(name) });
 for (const js of ["quiz.js", "covers.js", "enrich.js"]) app.get(`/lessons/${js}`, protect.script(path.join(__dirname, "public", "lessons", js)));
 for (const name of enriched) app.get(`/lessons/enrich/${name}.js`, protect.script(path.join(enrichDir, `${name}.js`)));
