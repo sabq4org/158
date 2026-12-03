@@ -184,8 +184,8 @@ function build({ keys, levels, count }) {
   // Easy questions first, then medium, then hard: a test that starts gently.
   const items = shuffle(picked).sort((a, b) => a.level - b.level).map(item => ({ item, order: orderOf(item) }));
   const allIds = new Set(pool.map(it => it.id));
-  let next = [...seen].filter(id => allIds.has(id)).concat(items.map(x => x.item.id));
-  if (next.filter(id => allIds.has(id)).length >= allIds.size) next = items.map(x => x.item.id); // met them all: start over
+  let next = [...new Set([...seen].filter(id => allIds.has(id)).concat(items.map(x => x.item.id)))];
+  if (next.length >= allIds.size) next = items.map(x => x.item.id); // met them all: start over
   store.set(KEY + ":seen", [...new Set(next)]);
   return { items, answers: items.map(() => null), at: Date.now(), cur: 0 };
 }
@@ -233,6 +233,7 @@ function drawSetup(msg) {
 const save = () => store.set(KEY + ":cfg", cfg);
 
 function start() {
+  save(); // the settings this test was built with, so a reload can still finish it and offer «اختبار جديد»
   test = build(cfg);
   store.set(KEY + ":test", test);
   drawQuestion();
@@ -328,7 +329,7 @@ const load = (src) => new Promise((ok, no) => { const s = document.createElement
   catch { app.innerHTML = '<p class="empty">تعذّر تحميل الأسئلة. حدّثي الصفحة.</p>'; return; }
   // A test left half way (page reloaded) carries on where she was.
   const open = store.get(KEY + ":test", null);
-  if (open && open.items?.every(x => BANK[x.item.lesson])) { test = open; drawQuestion(); }
+  if (open && cfg?.levels && open.items?.every(x => BANK[x.item.lesson])) { test = open; drawQuestion(); }
   else drawSetup();
 })();
 </script>
