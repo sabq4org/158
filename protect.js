@@ -40,7 +40,8 @@ async function minifyJs(code, guarded) {
 }
 
 // Build the protected HTML: guard first in <head>, every inline script minified and guarded, watermark before </body>.
-async function build(html, { mark }) {
+// tail is extra markup put before </body> (the lesson's «توسّع وإثراء» scripts), outside the minifier.
+async function build(html, { mark, tail = "" }) {
   const parts = [];
   const re = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi;
   let last = 0, m;
@@ -55,9 +56,10 @@ async function build(html, { mark }) {
   let out = parts.join("");
   const guard = `<script>${(await minify(GUARD)).code}</script>`;
   out = /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i, h => h + guard) : guard + out;
-  if (mark) {
+  const end = (mark ? WATERMARK : "") + tail;
+  if (end) {
     const at = out.toLowerCase().lastIndexOf("</body>");
-    out = at < 0 ? out + WATERMARK : out.slice(0, at) + WATERMARK + out.slice(at);
+    out = at < 0 ? out + end : out.slice(0, at) + end + out.slice(at);
   }
   return out;
 }
@@ -65,7 +67,7 @@ async function build(html, { mark }) {
 const cache = new Map(); // file -> { mtime, html }
 async function render(file, opts) {
   const { mtimeMs } = await fs.promises.stat(file);
-  const key = file + (opts.mark ? "#m" : "");
+  const key = file + (opts.mark ? "#m" : "") + (opts.tail ? "#t" + opts.tail : "");
   const hit = cache.get(key);
   if (hit && hit.mtime === mtimeMs) return hit.html;
   const html = build(await fs.promises.readFile(file, "utf8"), opts);
@@ -75,8 +77,8 @@ async function render(file, opts) {
 }
 
 // Express handler serving a protected page. mark=false skips the watermark (library, forms, dashboards).
-const page = (file, { mark = true } = {}) => (req, res, next) => {
-  render(file, { mark }).then(html => {
+const page = (file, { mark = true, tail = "" } = {}) => (req, res, next) => {
+  render(file, { mark, tail }).then(html => {
     res.set({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache", "X-Frame-Options": "SAMEORIGIN" });
     res.send(html);
   }, next);
