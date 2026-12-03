@@ -83,6 +83,12 @@ main { max-width: 1080px; margin: -46px auto 0; padding: 0 16px 40px; position: 
 .quiz { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .quiz span { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
 
+.achieve { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.achieve a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 15px;
+  background: var(--card); color: var(--accent); border: 1.5px dashed var(--accent); }
+.achieve a:hover { background: var(--accent); color: #fff; }
+.achieve small { font-weight: 500; opacity: .8; }
+
 .foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
 .empty { color: var(--muted); padding: 20px; text-align: center; }
 
@@ -183,6 +189,19 @@ function card(l) {
     </div></article>`;
 }
 
+// An achievement test per book chapter, once at least one of its lessons with a question bank is shown on this shelf.
+function achieveLinks(list) {
+  const groups = new Map();
+  for (const l of list) {
+    if (!l.bank) continue;
+    const ch = String(l.ref).split("-")[0], id = `${l.book}|${ch}`;
+    groups.set(id, { book: l.book, ch, n: (groups.get(id)?.n || 0) + 1 });
+  }
+  if (!groups.size) return "";
+  return `<div class="achieve">${[...groups.values()].map(g =>
+    `<a href="/lessons/achievement?book=${encodeURIComponent(g.book)}&ch=${encodeURIComponent(g.ch)}">🎯 اختبار تحصيلي · ${esc(g.book)} الفصل <bdi dir="ltr">${esc(g.ch)}</bdi> <small>(${g.n} ${g.n > 2 ? "دروس" : g.n === 2 ? "درسان" : "درس"})</small></a>`).join("")}</div>`;
+}
+
 function drawShelves() {
   const shown = visible();
   if (!shown.length) {
@@ -193,7 +212,7 @@ function drawShelves() {
   $("#shelves").innerHTML = grades.map(g => {
     const list = shown.filter(l => l.grade === g);
     return `<section class="shelf"><h2>${esc(list[0].gradeLabel)} <small>${list.length} ${list.length > 2 ? "دروس" : list.length === 2 ? "درسان" : "درس"}</small></h2>
-      <div class="grid">${list.map(card).join("")}</div></section>`;
+      ${achieveLinks(list)}<div class="grid">${list.map(card).join("")}</div></section>`;
   }).join("");
 }
 

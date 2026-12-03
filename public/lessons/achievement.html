@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الاختبار التحصيلي</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d3f3d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* The achievement test: the student picks the chapter's lessons, how many questions and which levels; a new test is put
+   together from the chapter's question bank (public/lessons/bank/<lesson>.js) every time. Nothing is sent to the server. */
+:root {
+  --bg: #f4f7f6; --card: #ffffff; --ink: #12302e; --muted: #5b6f6d; --line: #dbe5e3; --brand: #0d3f3d; --accent: #0f766e;
+  --soft: #e6f4f1; --good: #15803d; --goodbg: #ecfdf3; --bad: #be123c; --badbg: #fff1f3; --warn: #b45309;
+  --l1: #0f766e; --l2: #b45309; --l3: #7c3aed;
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1716; --card: #16211f; --ink: #e6f0ee; --muted: #9db1ae; --line: #26332f; --brand: #0b2f2d; --accent: #2bb3a4;
+    --soft: #13302c; --good: #4ade80; --goodbg: #0f2a1c; --bad: #fb7185; --badbg: #331219; --warn: #fbbf24;
+    --l1: #2bb3a4; --l2: #fbbf24; --l3: #a78bfa; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.75; font-size: 16px; }
+a { color: inherit; }
+.hero { background: linear-gradient(160deg, #0d3f3d, #145c57 60%, #1b7a72); color: #fff; padding: 16px 16px 64px; }
+.hero .bar { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hero .back { color: #fff; text-decoration: none; font-weight: 600; opacity: .9; }
+.hero .logo { height: 46px; width: auto; background: #fff; border-radius: 10px; padding: 3px 7px; }
+.hero .copy { max-width: 760px; margin: 18px auto 0; }
+.hero h1 { margin: 0; font-size: clamp(24px, 5vw, 34px); line-height: 1.35; }
+.hero p { margin: 6px 0 0; opacity: .88; }
+main { max-width: 760px; margin: -40px auto 0; padding: 0 16px 48px; position: relative; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px -18px rgba(13, 63, 61, .45); margin-bottom: 16px; }
+.box h2 { margin: 0 0 4px; font-size: 18px; }
+.box .sub { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 14.5px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 12px; padding: 7px 12px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); font-weight: 700; }
+.chip[aria-pressed="true"]::before { content: "✓"; color: var(--accent); }
+.chip:focus-visible, .btn:focus-visible, .opt:focus-visible, .dot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chip small { color: var(--muted); font-weight: 500; }
+.row { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.btn { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 10px 20px; background: var(--accent); color: #fff; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.btn.ghost { background: none; color: var(--ink); border: 1.5px solid var(--line); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.note { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+.warn { color: var(--warn); font-size: 14px; margin: 10px 0 0; font-weight: 600; }
+.lv1 { --lv: var(--l1); } .lv2 { --lv: var(--l2); } .lv3 { --lv: var(--l3); }
+.lvl { color: var(--lv); border: 1px solid currentColor; border-radius: 99px; padding: 1px 10px; font-size: 12.5px; font-weight: 700; }
+.hist { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 14px; }
+.hist li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.hist b { color: var(--accent); }
+
+/* The test */
+.prog { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 8px 0 14px; }
+.prog i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .25s; }
+.qhead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
+.qhead .n { font-weight: 700; color: var(--ink); font-size: 15px; }
+.q { font-size: 17.5px; line-height: 2; margin: 0 0 14px; }
+.m { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.08em; unicode-bidi: isolate; white-space: normal; overflow-wrap: anywhere; }
+.m sup, .m sub { font-size: .72em; }
+.opts { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 520px) { .opts { grid-template-columns: 1fr; } }
+.opt { font: inherit; font-size: 16px; text-align: start; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card);
+  color: inherit; cursor: pointer; min-height: 52px; display: flex; gap: 10px; align-items: center; }
+.opt .k { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); font-weight: 700; font-size: 14px; }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+.opt[aria-pressed="true"] .k { background: var(--accent); color: #fff; }
+.nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.dot { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.dot.ans { background: var(--soft); border-color: var(--accent); }
+.dot.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.confirm { margin-top: 14px; border: 1.5px dashed var(--warn); border-radius: 14px; padding: 12px 14px; }
+.confirm p { margin: 0 0 10px; font-weight: 600; }
+
+/* Result */
+.score { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.ring { --p: 0; width: 120px; height: 120px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0); }
+.ring div { width: 96px; height: 96px; border-radius: 50%; background: var(--card); display: grid; place-items: center; text-align: center; line-height: 1.2; }
+.ring b { font-size: 26px; } .ring small { color: var(--muted); font-size: 13px; }
+.score h2 { margin: 0; font-size: 20px; } .score p { margin: 4px 0 0; color: var(--muted); }
+.bars { display: grid; gap: 10px; }
+.brow { display: grid; grid-template-columns: minmax(90px, 34%) 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
+.brow .t { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.brow .t i { display: block; height: 100%; border-radius: 99px; background: var(--lv, var(--accent)); }
+.brow b { font-variant-numeric: tabular-nums; }
+.rev { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.rq { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.rq.ok { border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+.rq.no { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+.rq .qhead .st { margin-inline-start: auto; font-weight: 700; }
+.rq.ok .st { color: var(--good); } .rq.no .st { color: var(--bad); }
+.rq .q { font-size: 16px; margin-bottom: 8px; }
+.ans { font-size: 15px; margin: 2px 0; }
+.ans.mine.bad { color: var(--bad); } .ans.right { color: var(--good); font-weight: 600; }
+details.sol { margin-top: 8px; background: var(--bg); border-radius: 10px; padding: 8px 12px; }
+details.sol summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+details.sol div { margin-top: 6px; line-height: 1.95; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 24px; }
+.empty { text-align: center; color: var(--muted); padding: 24px 8px; }
+@media print { .hero .back, .nav, .dots, .act { display: none !important; } body { background: #fff; } .box { box-shadow: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="bar">
+    <a class="back" href="/lessons">→ مكتبة الدروس</a>
+    <img class="logo" src="/img/school.webp" alt="الثانوية الثامنة والخمسون بعد المائة" width="54" height="46">
+  </div>
+  <div class="copy">
+    <h1>الاختبار التحصيلي</h1>
+    <p id="subtitle">اختاري الدروس وعدد الأسئلة والمستوى، ويتكوّن لك اختبار جديد في كل مرة.</p>
+  </div>
+</header>
+
+<main id="app" aria-live="polite"><p class="empty">جاري التحميل…</p></main>
+<p class="foot">الثانوية الثامنة والخمسون بعد المائة · الرياضيات</p>
+
+<script>
+"use strict";
+// Bank files call Bank.add({ lesson, items: [{ level: 1|2|3, q, choices, answer, solution }] }).
+// q, choices and solution use the same writing as «توسّع وإثراء»: $...$ is math, ^2 / ^{..} a power, _1 / _{..} a subscript.
+const BANK = {};
+window.Bank = { add: d => { BANK[d.lesson] = d.items.map((it, i) => ({ ...it, id: `${d.lesson}#${i}`, lesson: d.lesson })); } };
+
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const mathHtml = s => esc(s)
+  .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/\^([0-9a-zA-Z]+)/g, "<sup>$1</sup>")
+  .replace(/_\{([^}]*)\}/g, "<sub>$1</sub>").replace(/_([0-9a-zA-Z]+)/g, "<sub>$1</sub>");
+const rich = s => String(s).split(/(\$[^$]*\$)/).map(part => part.startsWith("$") && part.endsWith("$") && part.length > 1
+  ? `<span class="m" dir="ltr">${mathHtml(part.slice(1, -1))}</span>` : esc(part)).join("").replace(/\n/g, "<br>");
+const LEVELS = { 1: "سهل", 2: "متوسط", 3: "صعب" };
+const LETTERS = ["أ", "ب", "ج", "د"];
+const num = n => String(n);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+
+const params = new URLSearchParams(location.search);
+const BOOK = params.get("book") || "", CH = params.get("ch") || "";
+const KEY = `achieve158:${BOOK}:${CH}`;
+let lessons = [];            // the chapter's lessons this visitor may see, that have a bank
+let cfg = store.get(KEY + ":cfg", null);
+let test = null;             // { items: [{ item, order }], answers: [], at }
+
+// The lesson's 4 choices in a new random order for each test; a «صحيح/خطأ» scale keeps its order.
+const orderOf = it => /^صحيح/.test(it.choices[0]) ? it.choices.map((_, k) => k) : shuffle(it.choices.map((_, k) => k));
+
+// Build a test: the count is shared out over the chosen levels as evenly as the bank allows, and inside a level over the
+// chosen lessons; questions she has not met yet come first, so a new test brings new questions while there are any.
+function build({ keys, levels, count }) {
+  const seen = new Set(store.get(KEY + ":seen", []));
+  const pool = keys.flatMap(k => BANK[k] || []).filter(it => levels.includes(it.level));
+  const fresh = it => (seen.has(it.id) ? 1 : 0);
+  // One queue per level and lesson, unseen first, each shuffled.
+  const queues = {};
+  for (const it of shuffle(pool).sort((a, b) => fresh(a) - fresh(b))) (queues[`${it.level}|${it.lesson}`] ||= []).push(it);
+  const picked = [];
+  const want = Math.min(count, pool.length);
+  let guard = 0;
+  while (picked.length < want && guard++ < 10000) {
+    for (const lv of levels) {
+      for (const k of shuffle(keys)) {
+        const q = queues[`${lv}|${k}`];
+        if (q && q.length && picked.length < want) { picked.push(q.shift()); break; }
+      }
+    }
+  }
+  // Easy questions first, then medium, then hard: a test that starts gently.
+  const items = shuffle(picked).sort((a, b) => a.level - b.level).map(item => ({ item, order: orderOf(item) }));
+  const allIds = new Set(pool.map(it => it.id));
+  let next = [...seen].filter(id => allIds.has(id)).concat(items.map(x => x.item.id));
+  if (next.filter(id => allIds.has(id)).length >= allIds.size) next = items.map(x => x.item.id); // met them all: start over
+  store.set(KEY + ":seen", [...new Set(next)]);
+  return { items, answers: items.map(() => null), at: Date.now(), cur: 0 };
+}
+
+const titleOf = k => lessons.find(l => l.key === k)?.title || k;
+const refOf = k => lessons.find(l => l.key === k)?.ref || "";
+
+function drawSetup(msg) {
+  const keys = lessons.map(l => l.key);
+  cfg = cfg && cfg.keys ? { ...cfg, keys: cfg.keys.filter(k => keys.includes(k)) } : null;
+  if (!cfg || !cfg.keys.length) cfg = { keys, levels: [1, 2, 3], count: 10 };
+  const pool = cfg.keys.flatMap(k => BANK[k] || []).filter(it => cfg.levels.includes(it.level));
+  const hist = store.get(KEY + ":hist", []);
+  app.innerHTML = `
+  <section class="box">
+    <h2>١. الدروس</h2>
+    <p class="sub">الأسئلة من الدروس اللي تختارينها.</p>
+    <div class="chips" id="keys">${lessons.map(l => `<button class="chip" type="button" data-k="${esc(l.key)}" aria-pressed="${cfg.keys.includes(l.key)}"><bdi dir="ltr">${esc(l.ref)}</bdi> ${esc(l.title)}</button>`).join("")}</div>
+  </section>
+  <section class="box">
+    <h2>٢. المستوى</h2>
+    <p class="sub">اختاري مستوى واحدًا أو أكثر.</p>
+    <div class="chips" id="levels">${[1, 2, 3].map(v => `<button class="chip lv${v}" type="button" data-v="${v}" aria-pressed="${cfg.levels.includes(v)}"><span class="lvl">${LEVELS[v]}</span></button>`).join("")}</div>
+  </section>
+  <section class="box">
+    <h2>٣. عدد الأسئلة</h2>
+    <div class="chips" id="count">${[5, 10, 15, 20, 30].map(n => `<button class="chip" type="button" data-n="${n}" aria-pressed="${cfg.count === n}">${num(n)} أسئلة</button>`).join("")}</div>
+    <p class="note">في البنك الحين ${num(pool.length)} سؤالًا تناسب اختيارك${pool.length < cfg.count ? `، فبيكون اختبارك ${num(pool.length)} أسئلة` : ""}.</p>
+    ${msg ? `<p class="warn" role="alert">${esc(msg)}</p>` : ""}
+    <div class="row" style="margin-top:14px"><button class="btn" type="button" id="go">ابدئي الاختبار ←</button></div>
+  </section>
+  ${hist.length ? `<section class="box"><h2>محاولاتك السابقة</h2><p class="sub">محفوظة على جهازك فقط.</p>
+    <ul class="hist">${hist.slice(0, 6).map(h => `<li><span>${esc(new Date(h.at).toLocaleDateString("ar-SA-u-nu-latn", { day: "numeric", month: "long" }))} · ${num(h.total)} أسئلة · ${h.levels.map(v => LEVELS[v]).join("، ")}</span><b>${num(h.score)} / ${num(h.total)}</b></li>`).join("")}</ul></section>` : ""}`;
+  const toggle = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : arr.concat(v);
+  app.querySelectorAll("#keys .chip").forEach(b => b.onclick = () => { cfg.keys = toggle(cfg.keys, b.dataset.k); save(); drawSetup(); });
+  app.querySelectorAll("#levels .chip").forEach(b => b.onclick = () => { cfg.levels = toggle(cfg.levels, +b.dataset.v).sort(); save(); drawSetup(); });
+  app.querySelectorAll("#count .chip").forEach(b => b.onclick = () => { cfg.count = +b.dataset.n; save(); drawSetup(); });
+  $("#go").onclick = () => {
+    if (!cfg.keys.length) return drawSetup("اختاري درسًا واحدًا على الأقل.");
+    if (!cfg.levels.length) return drawSetup("اختاري مستوى واحدًا على الأقل.");
+    if (!pool.length) return drawSetup("ما فيه أسئلة بهذا الاختيار. غيّري الدروس أو المستوى.");
+    start();
+  };
+}
+const save = () => store.set(KEY + ":cfg", cfg);
+
+function start() {
+  test = build(cfg);
+  store.set(KEY + ":test", test);
+  drawQuestion();
+  scrollTo({ top: 0 });
+}
+
+function drawQuestion(confirming) {
+  const i = test.cur, { item, order } = test.items[i], n = test.items.length, done = test.answers.filter(a => a !== null).length;
+  app.innerHTML = `<section class="box">
+    <div class="row"><b>السؤال ${num(i + 1)} من ${num(n)}</b><span class="sub" style="margin:0">أجبتِ ${num(done)}</span></div>
+    <div class="prog"><i style="width:${(100 * done) / n}%"></i></div>
+    <div class="qhead lv${item.level}"><span class="lvl">${LEVELS[item.level]}</span><span>الدرس <bdi dir="ltr">${esc(refOf(item.lesson))}</bdi> · ${esc(titleOf(item.lesson))}</span></div>
+    <p class="q">${rich(item.q)}</p>
+    <div class="opts" role="group" aria-label="الخيارات">${order.map((k, j) => `<button class="opt" type="button" data-k="${k}" aria-pressed="${test.answers[i] === k}"><span class="k">${LETTERS[j]}</span><span>${rich(item.choices[k])}</span></button>`).join("")}</div>
+    <div class="nav act">
+      <button class="btn ghost" type="button" id="prev" ${i === 0 ? "disabled" : ""}>→ السابق</button>
+      ${i < n - 1 ? `<button class="btn" type="button" id="next">التالي ←</button>` : `<button class="btn" type="button" id="end">سلّمي الاختبار ✓</button>`}
+    </div>
+    <div class="dots act" aria-label="انتقلي إلى سؤال">${test.items.map((_, j) => `<button class="dot ${test.answers[j] !== null ? "ans" : ""} ${j === i ? "cur" : ""}" type="button" data-j="${j}" aria-label="السؤال ${j + 1}">${num(j + 1)}</button>`).join("")}</div>
+    ${confirming ? `<div class="confirm" role="alert"><p>باقي ${num(n - done)} ${n - done === 1 ? "سؤال" : "أسئلة"} بدون إجابة. تسلّمين الحين؟</p>
+      <div class="row" style="justify-content:flex-start"><button class="btn" type="button" id="sure">نعم، سلّمي</button><button class="btn ghost" type="button" id="stay">أكمل الإجابة</button></div></div>` : ""}
+    <div class="row act" style="margin-top:12px"><button class="btn ghost" type="button" id="quit" style="font-weight:500">إلغاء الاختبار</button></div>
+  </section>`;
+  const go = j => { test.cur = j; store.set(KEY + ":test", test); drawQuestion(); };
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    test.answers[i] = +b.dataset.k; store.set(KEY + ":test", test);
+    app.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const d = app.querySelector(`.dot[data-j="${i}"]`); if (d) d.classList.add("ans");
+    const nd = test.answers.filter(a => a !== null).length;
+    app.querySelector(".prog i").style.width = `${(100 * nd) / n}%`;
+  });
+  app.querySelectorAll(".dot").forEach(b => b.onclick = () => go(+b.dataset.j));
+  $("#prev").onclick = () => i > 0 && go(i - 1);
+  if ($("#next")) $("#next").onclick = () => go(i + 1);
+  if ($("#end")) $("#end").onclick = () => (test.answers.some(a => a === null) ? drawQuestion(true) : finish());
+  if ($("#sure")) { $("#sure").onclick = finish; $("#stay").onclick = () => { const j = test.answers.findIndex(a => a === null); go(j < 0 ? i : j); }; $("#sure").focus(); }
+  $("#quit").onclick = () => { test = null; store.set(KEY + ":test", null); drawSetup(); };
+}
+
+function finish() {
+  const res = test.items.map((x, i) => ({ ...x, mine: test.answers[i], ok: test.answers[i] === x.item.answer }));
+  const score = res.filter(r => r.ok).length, total = res.length;
+  const hist = store.get(KEY + ":hist", []);
+  hist.unshift({ at: Date.now(), score, total, levels: cfg.levels });
+  store.set(KEY + ":hist", hist.slice(0, 20));
+  store.set(KEY + ":test", null);
+  const pct = Math.round((100 * score) / total);
+  const say = pct >= 90 ? "ممتاز! متمكنة من دروس هذا الفصل 🌟" : pct >= 75 ? "أداء جيد جدًا، راجعي الأسئلة اللي فاتتك." : pct >= 50 ? "بداية طيبة. ارجعي للدروس اللي أخطأتي فيها وجرّبي اختبارًا جديدًا." : "تحتاجين مراجعة. افتحي الدروس من المكتبة ثم جرّبي اختبارًا جديدًا بمستوى سهل.";
+  const group = (keyOf, label, cls) => {
+    const g = {};
+    for (const r of res) { const k = keyOf(r); (g[k] ||= { ok: 0, n: 0 }); g[k].n++; if (r.ok) g[k].ok++; }
+    return Object.entries(g).map(([k, v]) => `<div class="brow ${cls ? cls(k) : ""}"><span>${label(k)}</span><span class="t"><i style="width:${(100 * v.ok) / v.n}%"></i></span><b>${num(v.ok)}/${num(v.n)}</b></div>`).join("");
+  };
+  test = null;
+  app.innerHTML = `<section class="box">
+    <div class="score"><div class="ring" style="--p:${pct}"><div><b>${num(pct)}٪</b><small>${num(score)} من ${num(total)}</small></div></div>
+      <div><h2>نتيجتك</h2><p>${esc(say)}</p></div></div>
+    <div class="row act" style="margin-top:16px;justify-content:flex-start">
+      <button class="btn" type="button" id="again">اختبار جديد بنفس الإعدادات ↻</button>
+      <button class="btn ghost" type="button" id="setup">غيّري الإعدادات</button>
+    </div>
+  </section>
+  <section class="box"><h2>حسب المستوى</h2><div class="bars" style="margin-top:10px">${group(r => r.item.level, k => `<span class="lvl">${LEVELS[k]}</span>`, k => `lv${k}`)}</div></section>
+  <section class="box"><h2>حسب الدرس</h2><div class="bars" style="margin-top:10px">${group(r => r.item.lesson, k => `<bdi dir="ltr">${esc(refOf(k))}</bdi> ${esc(titleOf(k))}`)}</div></section>
+  <section class="box"><h2>مراجعة الإجابات</h2><p class="sub">افتحي «الحل» لأي سؤال تبين تعرفين طريقته.</p>
+    <div class="rev">${res.map((r, i) => `<div class="rq ${r.ok ? "ok" : "no"}">
+      <div class="qhead lv${r.item.level}"><span class="n">${num(i + 1)}.</span><span class="lvl">${LEVELS[r.item.level]}</span><span>${esc(titleOf(r.item.lesson))}</span><span class="st">${r.ok ? "✓ صحيحة" : r.mine === null ? "— بدون إجابة" : "✗ خطأ"}</span></div>
+      <p class="q">${rich(r.item.q)}</p>
+      ${r.ok ? `<p class="ans right">إجابتك: ${rich(r.item.choices[r.mine])}</p>` : `${r.mine !== null ? `<p class="ans mine bad">إجابتك: ${rich(r.item.choices[r.mine])}</p>` : ""}<p class="ans right">الصحيحة: ${rich(r.item.choices[r.item.answer])}</p>`}
+      <details class="sol"${r.ok ? "" : " open"}><summary>الحل</summary><div>${rich(r.item.solution)}</div></details>
+    </div>`).join("")}</div>
+  </section>`;
+  $("#again").onclick = start;
+  $("#setup").onclick = () => { drawSetup(); scrollTo({ top: 0 }); };
+  scrollTo({ top: 0 });
+}
+
+const load = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.body.appendChild(s); });
+
+(async () => {
+  let d;
+  try { d = await (await fetch("/api/lessons", { credentials: "same-origin" })).json(); }
+  catch { app.innerHTML = '<p class="empty">تعذّر التحميل. حدّثي الصفحة.</p>'; return; }
+  const who = (() => { try { return JSON.parse(sessionStorage.getItem("lessonStudent")); } catch { return null; } })();
+  lessons = d.lessons.filter(l => l.bank && l.book === BOOK && String(l.ref).split("-")[0] === CH && (d.staff || !who?.grade || l.grade === who.grade))
+    .sort((a, b) => Number(String(a.ref).split("-")[1]) - Number(String(b.ref).split("-")[1]));
+  if (!lessons.length) {
+    app.innerHTML = `<section class="box empty">ما فيه اختبار تحصيلي متاح لهذا الفصل للحين. أول ما تفتح معلمتك دروسه يطلع لك هنا.<br><br><a class="btn" href="/lessons">مكتبة الدروس</a></section>`;
+    return;
+  }
+  $("#subtitle").textContent = `${BOOK} · الفصل ${CH}. اختاري الدروس وعدد الأسئلة والمستوى، ويتكوّن لك اختبار جديد في كل مرة.`;
+  try { await Promise.all(lessons.map(l => load(`/lessons/bank/${encodeURIComponent(l.key)}.js?v=${l.bank}`))); }
+  catch { app.innerHTML = '<p class="empty">تعذّر تحميل الأسئلة. حدّثي الصفحة.</p>'; return; }
+  // A test left half way (page reloaded) carries on where she was.
+  const open = store.get(KEY + ":test", null);
+  if (open && open.items?.every(x => BANK[x.item.lesson])) { test = open; drawQuestion(); }
+  else drawSetup();
+})();
+</script>
+</body>
+</html>
