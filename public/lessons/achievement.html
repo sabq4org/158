@@ -318,15 +318,20 @@ const load = (src) => new Promise((ok, no) => { const s = document.createElement
   try { d = await (await fetch("/api/lessons", { credentials: "same-origin" })).json(); }
   catch { app.innerHTML = '<p class="empty">تعذّر التحميل. حدّثي الصفحة.</p>'; return; }
   const who = (() => { try { return JSON.parse(sessionStorage.getItem("lessonStudent")); } catch { return null; } })();
+  // One entry per lesson: when both versions of a lesson are open they share one bank, so the second is left out.
+  const seenRef = new Set();
   lessons = d.lessons.filter(l => l.bank && l.book === BOOK && String(l.ref).split("-")[0] === CH && (d.staff || !who?.grade || l.grade === who.grade))
-    .sort((a, b) => Number(String(a.ref).split("-")[1]) - Number(String(b.ref).split("-")[1]));
+    .sort((a, b) => Number(String(a.ref).split("-")[1]) - Number(String(b.ref).split("-")[1]))
+    .filter(l => !seenRef.has(l.ref) && seenRef.add(l.ref));
   if (!lessons.length) {
     app.innerHTML = `<section class="box empty">ما فيه اختبار تحصيلي متاح لهذا الفصل للحين. أول ما تفتح معلمتك دروسه يطلع لك هنا.<br><br><a class="btn" href="/lessons">مكتبة الدروس</a></section>`;
     return;
   }
   $("#subtitle").textContent = `${BOOK} · الفصل ${CH}. اختاري الدروس وعدد الأسئلة والمستوى، ويتكوّن لك اختبار جديد في كل مرة.`;
-  try { await Promise.all(lessons.map(l => load(`/lessons/bank/${encodeURIComponent(l.key)}.js?v=${l.bank}`))); }
+  try { await Promise.all(lessons.map(l => load(`/lessons/bank/${encodeURIComponent(l.bankKey || l.key)}.js?v=${l.bank}`))); }
   catch { app.innerHTML = '<p class="empty">تعذّر تحميل الأسئلة. حدّثي الصفحة.</p>'; return; }
+  // A second version reads the first version's bank under its own key.
+  for (const l of lessons) if (l.bankKey && !BANK[l.key]) BANK[l.key] = (BANK[l.bankKey] || []).map((it, i) => ({ ...it, id: `${l.key}#${i}`, lesson: l.key }));
   // A test left half way (page reloaded) carries on where she was.
   const open = store.get(KEY + ":test", null);
   if (open && cfg?.levels && open.items?.every(x => BANK[x.item.lesson])) { test = open; drawQuestion(); }
