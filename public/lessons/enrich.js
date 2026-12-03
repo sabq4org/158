@@ -7,7 +7,7 @@
 //   kind     the book's name for the question type: «اكتشفي الخطأ»، «تحدٍّ»، «تبرير»، «مسألة مفتوحة»، «من الحياة»
 //   level    the thinking level: «تحليل»، «تقويم»، «إبداع»
 //   q        the question. $...$ is math, written left to right; ^2 or ^{..} is a power, _1 or _{..} a subscript.
-//   choices  optional: the answer is checked on the spot. answer is the index of the right choice.
+//   choices  optional: the answer is checked on the spot. answer is the index of the right choice (shown mixed).
 //            Without choices the student writes her answer for herself, then opens the model solution.
 //   hint     one nudge, shown on request.  solution: the model solution; each line is a step.
 // Nothing is sent to the server: what a student solved is kept on her own device only.
@@ -76,6 +76,21 @@ textarea:focus { outline: none; border-color: #8b5cf6; }
 @media (prefers-reduced-motion: reduce) { .panel, .open .panel, .shade, .bar i { transition: none; } }
 @media print { .fab, .shade { display: none; } }`;
 
+  // The data lists the right choice wherever it was written (often first). Show the choices in an order mixed by the
+  // lesson and question, the same on every visit; data-k keeps each choice's own index. A scale such as
+  // «صحيحة دائمًا / أحيانًا / أبدًا» or «صحيح / خطأ» keeps its written order.
+  const order = (choices, seed) => {
+    const idx = choices.map((_, k) => k);
+    if (/^صحيح/.test(choices[0])) return idx;
+    let h = 2166136261;
+    for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+    for (let k = idx.length - 1; k > 0; k--) {
+      h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
+      const j = h % (k + 1); [idx[k], idx[j]] = [idx[j], idx[k]];
+    }
+    return idx;
+  };
+
   function mount({ lesson, title, items }) {
     if (!items || !items.length || document.getElementById("enrich158")) return;
     const KEY = "enrich158:" + lesson;
@@ -117,7 +132,7 @@ textarea:focus { outline: none; border-color: #8b5cf6; }
       const mc = Array.isArray(it.choices) && it.choices.length;
       card.innerHTML = `<div class="tags"><span class="num">${i + 1}</span><span class="tag">${esc(it.kind)}</span>${it.level ? `<span class="lvl">${esc(it.level)}</span>` : ""}${solved[i] ? `<span class="ok">✓ أُنجز</span>` : ""}</div>
 <p class="q">${rich(it.q)}</p>
-${mc ? `<div class="choices">${it.choices.map((c, k) => `<button class="ch" type="button" data-k="${k}">${rich(c)}</button>`).join("")}</div><div class="say" aria-live="polite"></div>`
+${mc ? `<div class="choices">${order(it.choices, lesson + i).map(k => `<button class="ch" type="button" data-k="${k}">${rich(it.choices[k])}</button>`).join("")}</div><div class="say" aria-live="polite"></div>`
      : `<textarea placeholder="اكتبي فكرتك أو إجابتك هنا… (تبقى عندك فقط)" aria-label="إجابتك"></textarea>`}
 <div class="btns">${it.hint ? `<button class="b hb" type="button">💡 تلميح</button>` : ""}<button class="b p sb" type="button">${mc ? "الحل النموذجي" : "قارني بالحل النموذجي"}</button></div>
 ${it.hint ? `<div class="hint" hidden>${rich(it.hint)}</div>` : ""}<div class="sol" hidden><b>الحل:</b><br>${rich(it.solution)}</div>`;
