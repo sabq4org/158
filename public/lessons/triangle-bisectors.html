@@ -626,7 +626,11 @@ function abFig(d, done) {
   s += ln(P, F1, "seg") + ln(P, F2, "seg");
   if (d.ask === "P1") s += ln(P, F1, "seg ask"); if (d.ask === "P2") s += ln(P, F2, "seg ask");
   s += rmk(F1, pu(pd(V, F1)), pu(pd(P, F1))) + rmk(F2, pu(pd(V, F2)), pu(pd(P, F2)));
-  if (d.ang) s += arcAt(V, u1, b, 40) + arcAt(V, b, u2, 40);
+  /* two separate arcs, each with one tick, so ∠1 ≅ ∠2 (P on the bisector) is a stated given, not a merged arc */
+  if (d.ang) [[u1, b], [b, u2]].forEach(([x, y]) => {
+    const m = pu(pa(x, y)), mx = pu(pa(x, m)), my = pu(pa(m, y));
+    s += arcAt(V, pu(pa(x, mx)), pu(pa(y, my)), 44) + ln(pa(V, pk(m, 37)), pa(V, pk(m, 51)), "arc");
+  });
   if (d.leg) s += tick(P, F1) + tick(P, F2);
   s += [V, P, F1, F2].map(p => dotAt(p)).join("");
   s += tx(pa(V, [14, 0]), nV, "pt", "start") + tx(pa(P, [-12, 14]), nP, "pt") + tx(pa(F1, pk(pu(pd(F1, P)), 15)), n1, "pt") + tx(pa(F2, pk(pu(pd(F2, P)), 15)), n2, "pt");
@@ -854,11 +858,11 @@ const QUIZ = [
     opts: ["$AC = 14$", "$AC = 7$", "$AC = 3.5$", "$AC = 21$"], why: "$BA = BC$، فـ $B$ على العمود المنصِّف لـ $@o{AC}$ و $D$ منتصفها: $AC = 2(7) = 14$." },
   { q: () => "أوجدي $LP$.", fig: () => pbFig({ n: ["M", "P", "N", "L"], lab: { PL: "7x + 1", PR: "10x - 5" }, base: true }), ref: "تأكد 3",
     opts: ["$LP = 15$", "$LP = 2$", "$LP = 30$", "$LP = 7.5$"], why: "$LP = LM$، إذن $10x - 5 = 7x + 1$ ومنها $x = 2$، فيكون $LP = 10(2) - 5 = 15$." },
-  { q: () => "أوجدي $CP$.", fig: () => abFig({ n: ["B", "P", "C", "A"], lab: { P2: "8" }, ang: true, ask: "P1" }), ref: "تأكد 5",
+  { q: () => "$BP$ منصِّف $∠ABC$. أوجدي $CP$.", fig: () => abFig({ n: ["B", "P", "C", "A"], lab: { P2: "8" }, ang: true, ask: "P1" }), ref: "تأكد 5",
     opts: ["$CP = 8$", "$CP = 16$", "$CP = 4$", "$CP = 12$"], why: "$P$ على منصِّف $∠ABC$، فتبعد المسافة نفسها عن ضلعيها: $CP = AP = 8$." },
   { q: () => "أوجدي $m∠WYZ$.", fig: () => abFig({ n: ["Y", "W", "X", "Z"], lab: { P1: "4", P2: "4", a1: "23°" }, leg: true, ask: "a2" }), ref: "تأكد 6",
     opts: ["$m∠WYZ = 23°$", "$m∠WYZ = 46°$", "$m∠WYZ = 67°$", "$m∠WYZ = 11.5°$"], why: "$W$ تبعد المسافة نفسها (4) عن ضلعي $∠XYZ$، فتقع على منصِّفها: $m∠WYZ = m∠XYW = 23°$." },
-  { q: () => "أوجدي $QM$.", fig: () => abFig({ n: ["N", "Q", "M", "P"], lab: { P1: "2x + 2", P2: "4x - 8" }, ang: true }), ref: "تأكد 7",
+  { q: () => "$NQ$ منصِّف $∠MNP$. أوجدي $QM$.", fig: () => abFig({ n: ["N", "Q", "M", "P"], lab: { P1: "2x + 2", P2: "4x - 8" }, ang: true }), ref: "تأكد 7",
     opts: ["$QM = 12$", "$QM = 5$", "$QM = 24$", "$QM = 10$"], why: "$QM = QP$، إذن $2x + 2 = 4x - 8$ ومنها $x = 5$، فيكون $QM = 2(5) + 2 = 12$." },
 ];
 let answered = 0, right = 0;
