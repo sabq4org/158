@@ -56,7 +56,8 @@ async function build(html, { mark, tail = "" }) {
   let out = parts.join("");
   const guard = `<script>${(await minify(GUARD)).code}</script>`;
   out = /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i, h => h + guard) : guard + out;
-  const end = (mark ? WATERMARK : "") + tail;
+  // bidi.js keeps math such as «(2, -7)» left to right inside Arabic text on every lesson and exam page.
+  const end = (mark ? WATERMARK : "") + tail + '<script src="/bidi.js" defer></script>';
   if (end) {
     const at = out.toLowerCase().lastIndexOf("</body>");
     out = at < 0 ? out + end : out.slice(0, at) + end + out.slice(at);
