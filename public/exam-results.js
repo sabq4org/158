@@ -12,7 +12,9 @@ const ExamResults = (() => {
   // The exam's maths marks, as the student's page shows them.
   const rich = s => esc(s)
     .replace(/\{p:(-?[\d.]+),(-?[\d.]+)\}/g, (_, x, y) => `<bdi dir="ltr">(${x}, ${y})</bdi>`)
-    .replace(/\{f:(-?)([^/}]+)\/([^}]+)\}/g, (_, n, a, b) => `<bdi dir="ltr">${n ? "−" : ""}${a}/${b}</bdi>`)
+    .replace(/\{r(\d*):([^{}]+)\}/g, (_, n, r) => `${n ? [...n].map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("") : ""}√${/^[\w²³⁴⁵⁶]+$/.test(r) ? r : `(${r})`}`)
+    .replace(/\{s:([^{}]+)\}/g, (_, x) => `^(${x})`)
+    .replace(/\{f:(-?)((?:<\/|[^/}])+)\/([^}]+)\}/g, (_, n, a, b) => `<bdi dir="ltr">${n ? "−" : ""}${/\s/.test(a) ? `(${a})` : a}/${/\s/.test(b) ? `(${b})` : b}</bdi>`)
     .replace(/\{d:(\d+)\}/g, (_, d) => `<bdi dir="ltr">${d}°</bdi>`)
     .replace(/\{e:([^}]+)\}/g, (_, e) => `<bdi dir="ltr">${e}</bdi>`);
 
