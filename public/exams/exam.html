@@ -134,20 +134,28 @@ bdi.eq, bdi.pt { white-space: nowrap; }
 .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.15; font-size: .88em; margin: 0 2px; }
 .fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
 .fw { white-space: nowrap; }
+.rad { white-space: nowrap; }
+.rad .rs { margin-inline-end: -.14em; }
+.rad .rc { border-top: 1.5px solid currentColor; padding: 1px 2px 0; margin-inline-start: 1px; }
+.rad .ri { font-size: .62em; margin-inline-end: -.42em; vertical-align: .75em; }
+sup.xp { font-size: .66em; vertical-align: .7em; }
 /* Each exam can have its own look (exam.theme): the colours, the header's drawing, the progress marks, the celebration. */
 :root[data-look="curve"] { --bg: #e9e7f5; --sheet: #fcfbff; --ink: #1b1530; --muted: #625c80; --line: #d9d4ee; --teal: #5a3fc0; --teal-soft: #e8e2fb; --chip: #f0edf9; }
 :root[data-look] { --ok: #1f8a5b; }
 :root[data-look="argand"] { --bg: #e6eef8; --sheet: #fbfdff; --ink: #0d1b33; --muted: #536683; --line: #d3dff0; --teal: #0f6fd6; --teal-soft: #dcebfd; --chip: #edf3fb; }
+:root[data-look="mirror"] { --bg: #efecf7; --sheet: #ffffff; --ink: #1d1636; --muted: #625b7e; --line: #dcd6ee; --teal: #5531c2; --teal-soft: #ece6fc; --chip: #f3f0fa; }
 :root[data-look="sadu"] { --bg: #f1e8de; --sheet: #fffaf4; --ink: #2a1712; --muted: #7a6152; --line: #e6d6c3; --teal: #a8322b; --teal-soft: #f7dfd9; --chip: #f4ebe1; }
 @media (prefers-color-scheme: dark) {
   :root[data-look]:not([data-theme="light"]) { --ok: #5fd39a; }
   :root[data-look="curve"]:not([data-theme="light"]) { --bg: #0e0b1c; --sheet: #161229; --panel: #120f22; --ink: #ebe7ff; --muted: #a59fc6; --line: #2e2750; --teal: #b49cff; --teal-ink: #1a1036; --teal-soft: #2a2050; --chip: #221c40; }
   :root[data-look="argand"]:not([data-theme="light"]) { --bg: #060b18; --sheet: #0d1528; --panel: #0a1122; --ink: #e6f0ff; --muted: #93a6c6; --line: #1f2d4b; --teal: #5cc8ff; --teal-ink: #04203a; --teal-soft: #10294a; --chip: #14203a; }
+  :root[data-look="mirror"]:not([data-theme="light"]) { --bg: #0f0c1d; --sheet: #17132a; --panel: #131024; --ink: #ece8ff; --muted: #a49ec4; --line: #2d2750; --teal: #b39dff; --teal-ink: #1a1036; --teal-soft: #2a2152; --chip: #211b3f; }
   :root[data-look="sadu"]:not([data-theme="light"]) { --bg: #160e0b; --sheet: #21150f; --panel: #1a110c; --ink: #f6e9df; --muted: #c2a593; --line: #3d2a20; --teal: #ff8d7c; --teal-ink: #2a0d08; --teal-soft: #3e1d17; --chip: #2d1d16; }
 }
 :root[data-look][data-theme="dark"] { --ok: #5fd39a; }
 :root[data-look="curve"][data-theme="dark"] { --bg: #0e0b1c; --sheet: #161229; --panel: #120f22; --ink: #ebe7ff; --muted: #a59fc6; --line: #2e2750; --teal: #b49cff; --teal-ink: #1a1036; --teal-soft: #2a2050; --chip: #221c40; }
 :root[data-look="argand"][data-theme="dark"] { --bg: #060b18; --sheet: #0d1528; --panel: #0a1122; --ink: #e6f0ff; --muted: #93a6c6; --line: #1f2d4b; --teal: #5cc8ff; --teal-ink: #04203a; --teal-soft: #10294a; --chip: #14203a; }
+:root[data-look="mirror"][data-theme="dark"] { --bg: #0f0c1d; --sheet: #17132a; --panel: #131024; --ink: #ece8ff; --muted: #a49ec4; --line: #2d2750; --teal: #b39dff; --teal-ink: #1a1036; --teal-soft: #2a2152; --chip: #211b3f; }
 :root[data-look="sadu"][data-theme="dark"] { --bg: #160e0b; --sheet: #21150f; --panel: #1a110c; --ink: #f6e9df; --muted: #c2a593; --line: #3d2a20; --teal: #ff8d7c; --teal-ink: #2a0d08; --teal-soft: #3e1d17; --chip: #2d1d16; }
 .head { position: relative; overflow: hidden; }
 .head > img, .head > div:not(.art) { position: relative; z-index: 1; }
@@ -199,6 +207,19 @@ bdi.eq, bdi.pt { white-space: nowrap; }
 :root[data-look="argand"] .dots button { border-radius: 6px 50% 6px 50%; }
 :root[data-look="argand"] .dots button.cur { box-shadow: 0 0 0 3px var(--teal-soft), 0 0 12px var(--teal); }
 @media (prefers-reduced-motion: reduce) { :root[data-look="argand"] .art *, :root[data-look="argand"] .head::before { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1; } }
+/* mirror: a function and its inverse. x² draws itself, then √x appears as its reflection in the dashed y = x, and a point
+   and its image swap places across the mirror. One flat purple, no gradient. */
+:root[data-look="mirror"] .head { background: #4a2aa6; color: #fff; }
+:root[data-look="mirror"] .art .grid { stroke: rgba(255, 255, 255, .12); stroke-width: 1; }
+:root[data-look="mirror"] .art .axis { stroke: rgba(255, 255, 255, .45); stroke-width: 1.2; }
+:root[data-look="mirror"] .art .yx { stroke: rgba(255, 255, 255, .7); stroke-width: 1.4; stroke-dasharray: 5 5; }
+:root[data-look="mirror"] .art .f { fill: none; stroke: #ffd36b; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.8s .2s ease-out forwards; }
+:root[data-look="mirror"] .art .g { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.8s 1.6s ease-out forwards; }
+:root[data-look="mirror"] .art .pair { stroke: rgba(255, 255, 255, .55); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0; animation: pop .4s 3.2s forwards; }
+:root[data-look="mirror"] .art .pt1 { fill: #ffd36b; opacity: 0; animation: pop .4s 1.9s forwards; }
+:root[data-look="mirror"] .art .pt2 { fill: #fff; opacity: 0; animation: pop .4s 3.3s forwards, glow 2.2s 4s ease-in-out infinite alternate; }
+:root[data-look="mirror"] .art .lbl { fill: rgba(255, 255, 255, .9); font: 700 12px var(--font); direction: ltr; }
+:root[data-look="mirror"] .dots button { border-radius: 50% 4px; }
 :root[data-look="curve"] .dots button { border-radius: 50%; }
 :root[data-look="sadu"] .dots button { border-radius: 2px; transform: rotate(45deg) scale(.74); }
 :root[data-look="sadu"] .dots button.cur { transform: rotate(45deg) scale(.95); }
@@ -262,9 +283,12 @@ bdi.eq, bdi.pt { white-space: nowrap; }
     del: k => { try { localStorage.removeItem(k); } catch {} } };
 
   // {p:2,1} a point, {f:-2/3} a fraction, {e:…} an equation (read right to left), {d:90} degrees.
+  // {r:x − 4} a square root with its bar over the whole radicand, {r3:x} or {r4:x} an index root, {s:2/3} a raised exponent.
   const rich = s => esc(s)
     .replace(/\{p:(-?[\d.]+),(-?[\d.]+)\}/g, (_, x, y) => `<bdi dir="ltr" class="pt">(${x}, ${y})</bdi>`)
-    .replace(/\{f:(-?)([^/}]+)\/([^}]+)\}/g, (_, n, a, b) => `<bdi dir="ltr" class="fw">${n ? "−" : ""}<span class="fr"><span>${a}</span><span>${b}</span></span></bdi>`)
+    .replace(/\{r(\d*):([^{}]+)\}/g, (_, n, r) => `<bdi dir="ltr" class="rad">${n ? `<sup class="ri">${n}</sup>` : ""}<span class="rs">√</span><span class="rc">${r}</span></bdi>`)
+    .replace(/\{s:([^{}]+)\}/g, (_, x) => `<sup class="xp">${x}</sup>`)
+    .replace(/\{f:(-?)((?:<\/|[^/}])+)\/([^}]+)\}/g, (_, n, a, b) => `<bdi dir="ltr" class="fw">${n ? "−" : ""}<span class="fr"><span>${a}</span><span>${b}</span></span></bdi>`)
     .replace(/\{d:(\d+)\}/g, (_, d) => `<bdi dir="ltr">${d}°</bdi>`)
     .replace(/\{e:([^}]+)\}/g, (_, e) => `<bdi dir="ltr" class="eq">${e}</bdi>`);
 
@@ -281,6 +305,20 @@ bdi.eq, bdi.pt { white-space: nowrap; }
       const roots = [-2.6, .4, 2.8].map((r, i) => `<circle class="root" cx="${X(r)}" cy="${Y(0)}" r="4.5" style="animation-delay:${1 + i * .45}s, ${3 + i * .3}s"/>`).join("");
       return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMinYMid slice">${grid}<line class="axis" x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}"/>
         <line class="axis" x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}"/><polyline class="graph" points="${pts.join(" ")}"/>${roots}</svg>`;
+    },
+    // A function and its inverse: y = x² (x ≥ 0) and y = √x, mirror images in the dashed line y = x.
+    mirror() {
+      const W = 300, H = 84, O = [44, 76], U = 19, X = x => O[0] + x * U, Y = y => O[1] - y * U;
+      let grid = ""; for (let gx = O[0] % U; gx <= W; gx += U) grid += `<line class="grid" x1="${gx}" y1="0" x2="${gx}" y2="${H}"/>`;
+      for (let gy = O[1] % U; gy <= H; gy += U) grid += `<line class="grid" x1="0" y1="${gy}" x2="${W}" y2="${gy}"/>`;
+      const f = [], g = []; for (let t = 0; t <= 1.94; t += .02) { f.push(`${X(t).toFixed(1)},${Y(t * t).toFixed(1)}`); g.push(`${X(t * t).toFixed(1)},${Y(t).toFixed(1)}`); }
+      for (let x = 3.8; x <= 13; x += .2) g.push(`${X(x).toFixed(1)},${Y(Math.sqrt(x)).toFixed(1)}`);
+      const L = (x, y, s) => `<text class="lbl" x="${x}" y="${y}">${s}</text>`;
+      return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMinYMid slice">${grid}<line class="axis" x1="0" y1="${O[1]}" x2="${W}" y2="${O[1]}"/>
+        <line class="axis" x1="${O[0]}" y1="0" x2="${O[0]}" y2="${H}"/><line class="yx" x1="${X(-.4)}" y1="${Y(-.4)}" x2="${X(4)}" y2="${Y(4)}"/>
+        <polyline class="f" points="${f.join(" ")}"/><polyline class="g" points="${g.join(" ")}"/>
+        <line class="pair" x1="${X(1.5)}" y1="${Y(2.25)}" x2="${X(2.25)}" y2="${Y(1.5)}"/><circle class="pt1" cx="${X(1.5)}" cy="${Y(2.25)}" r="3.6"/><circle class="pt2" cx="${X(2.25)}" cy="${Y(1.5)}" r="3.6"/>
+        ${L(4, Y(3.1), "x²")}${L(X(6.2), Y(2.8) - 2, "√x")}${L(X(4) + 3, Y(3.7), "y = x")}</svg>`;
     },
     // The complex plane: z = 1.18(cos 30° + i sin 30°) raised to n spirals out, while i turns the vector a quarter at a time.
     argand() {
@@ -391,8 +429,8 @@ bdi.eq, bdi.pt { white-space: nowrap; }
   function celebrate() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const look = document.documentElement.dataset.look;
-    const shapes = look === "argand" ? ["i", "z", "√", "±", "✦", "i²"] : look === "sadu" ? ["▲", "◆", "▼", "△"] : look === "curve" ? ["x²", "i", "●", "∿", "x³"] : ["●", "◆", "★"];
-    const colors = look === "argand" ? ["#0f6fd6", "#5cc8ff", "#ff5fae", "#b48bff", "#ffd24a"] : look === "sadu" ? ["#b3261e", "#d9a441", "#1d1411", "#e9d3b0"] : look === "curve" ? ["#5a3fc0", "#ffb648", "#8d6cf0", "#2fb5a6"] : ["#0a7c78", "#ffb648", "#2257b5"];
+    const shapes = look === "mirror" ? ["√", "f⁻¹", "∛", "x²", "∘"] : look === "argand" ? ["i", "z", "√", "±", "✦", "i²"] : look === "sadu" ? ["▲", "◆", "▼", "△"] : look === "curve" ? ["x²", "i", "●", "∿", "x³"] : ["●", "◆", "★"];
+    const colors = look === "mirror" ? ["#5531c2", "#ffb648", "#8d6cf0"] : look === "argand" ? ["#0f6fd6", "#5cc8ff", "#ff5fae", "#b48bff", "#ffd24a"] : look === "sadu" ? ["#b3261e", "#d9a441", "#1d1411", "#e9d3b0"] : look === "curve" ? ["#5a3fc0", "#ffb648", "#8d6cf0", "#2fb5a6"] : ["#0a7c78", "#ffb648", "#2257b5"];
     const box = document.createElement("div"); box.className = "party"; box.setAttribute("aria-hidden", "true");
     for (let i = 0; i < 46; i++) {
       const el = document.createElement("i");
