@@ -69,8 +69,6 @@ const FIELDS = [
   ["projects", "المشاريع والمهام"],
   ["homework", "الواجبات"],
   ["final_exam", "الاختبار النهائي"],
-  // Times late: the teacher's alone, like the notes. It feeds the early alerts and never reaches the student's card.
-  ["lateness", "التأخير"],
   ["notes", "ملاحظات"],
   // The ID and email sit after the notes (the user's order, 2026-11-16).
   ["national_id", "رقم الهوية"],
@@ -80,14 +78,12 @@ const FIELDS = [
 ];
 const LABEL = Object.fromEntries(FIELDS);
 const GRADE_COLS = ["test1", "test2", "test3", "test4", "test_avg", "participation", "projects", "homework", "final_exam"];
-// What a period clears and an archive keeps: the grades and the lateness.
-const PERIOD_COLS = [...GRADE_COLS, "lateness"];
-const NUMERIC = new Set(PERIOD_COLS);
-const TERM_COLS = ["national_id", "name", "class", ...PERIOD_COLS, "learning_style", "learning_difficulty"];
+const NUMERIC = new Set(GRADE_COLS);
+const TERM_COLS = ["national_id", "name", "class", ...GRADE_COLS, "learning_style", "learning_difficulty"];
 const TERM_TYPES = { national_id: "TEXT", name: "TEXT", class: "TEXT", learning_style: "TEXT", learning_difficulty: "BOOLEAN" };
 // Homework and the final exam have no maximum until the teacher sets one; 100 keeps a typo out meanwhile.
 const limitsFor = max => ({ test1: max.test, test2: max.test, test3: max.test, test4: max.test, test_avg: max.test, participation: max.participation, projects: max.projects,
-  homework: max.homework || 100, final_exam: max.final || 100, lateness: 365 });
+  homework: max.homework || 100, final_exam: max.final || 100 });
 const STYLES = ["بصري", "سمعي", "حركي", "كتابي"];
 const NOTES_MAX = 1000;
 
@@ -107,14 +103,13 @@ const HEADER_MAP = {
   "المهام الأدائية والمشاريع": "projects", "المشاريع والمهام": "projects", "المشاريع": "projects", "المهام والمشاريع": "projects",
   "الواجبات": "homework", "الواجب": "homework", "واجبات": "homework",
   "الاختبار النهائي": "final_exam", "اختبار نهائي": "final_exam", "النهائي": "final_exam",
-  "التأخير": "lateness", "التأخر": "lateness", "عدد مرات التأخير": "lateness", "مرات التأخير": "lateness", "أيام التأخير": "lateness",
   "ملاحظات": "notes", "الملاحظات": "notes", "ملاحظة": "notes",
   "نمط التعلم": "learning_style",
   "صعوبات التعلم": "learning_difficulty", "صعوبات تعلم": "learning_difficulty",
   "الايميل الوزاري": "email", "الإيميل الوزاري": "email", "الإيميل": "email", "الايميل": "email", "البريد الإلكتروني": "email",
 };
 // Columns the panel's own tables show and the system works out by itself; a sheet may carry them, unread.
-const COMPUTED_HEADERS = ["النسبة", "المجموع", "المستوى", "م", "#", "الاستعلام"];
+const COMPUTED_HEADERS = ["النسبة", "المجموع", "المجموع النهائي", "المستوى", "م", "#", "الاستعلام"];
 
 const norm = s => String(s ?? "").replace(/\s+/g, " ").trim();
 // Headers match loosely: أ/ا، ى/ي، ة/ه, Arabic digits, and a maximum after the name ("المشاركة (10)", "الاختبار الأول / 20").
@@ -701,14 +696,12 @@ module.exports = function mountAdmin(app, pool) {
         const d = e.details;
         await client.query("DELETE FROM terms WHERE teacher_id = $1 AND id = $2", [T, d.term_id]);
         if (d.grades?.length) {
-          // A student graded again since is left as she is. Lateness alone doesn't count: archives from before it was
-          // cleared left it in place.
+          // A student graded again since is left as she is.
           const graded = `coalesce(${GRADE_COLS.map(c => "s." + c).join(", ")}) IS NOT NULL`;
-          const g = `jsonb_to_recordset($2) AS g(national_id TEXT, ${PERIOD_COLS.map(c => c + " NUMERIC").join(", ")})`;
+          const g = `jsonb_to_recordset($2) AS g(national_id TEXT, ${GRADE_COLS.map(c => c + " NUMERIC").join(", ")})`;
           const list = JSON.stringify(d.grades);
           skipped = (await client.query(`SELECT s.name FROM students s JOIN ${g} ON g.national_id = s.national_id WHERE s.teacher_id = $1 AND ${graded} ORDER BY s.name`, [T, list])).rows.map(r => r.name);
-          // Lateness counted since, or kept by an archive from before it was cleared, stays; otherwise the archived one comes back.
-          await client.query(`UPDATE students s SET ${PERIOD_COLS.map(c => c === "lateness" ? "lateness = coalesce(s.lateness, g.lateness)" : `${c} = g.${c}`).join(", ")} FROM ${g}
+          await client.query(`UPDATE students s SET ${GRADE_COLS.map(c => `${c} = g.${c}`).join(", ")} FROM ${g}
             WHERE s.teacher_id = $1 AND g.national_id = s.national_id AND NOT (${graded})`, [T, list]);
         }
         if (d.cleared && getSettings(T).term_title === (d.next_title || "")) title = d.prev_title ?? "";
@@ -802,13 +795,16 @@ module.exports = function mountAdmin(app, pool) {
   });
 
   // Columns in the order of the students table. The class is split into الصف and الشعبة; the import joins them back.
-  const EXPORT_COLS = FIELDS.flatMap(f => (f[0] === "class" ? [["grade", "الصف"], ["section", "الشعبة"]] : [f]));
-  const WIDTHS = { name: 30, email: 28, national_id: 14, grade: 16, notes: 40 };
+  // The final total is worked out after the final exam; the import leaves it unread.
+  const EXPORT_COLS = FIELDS.flatMap(f => (f[0] === "class" ? [["grade", "الصف"], ["section", "الشعبة"]]
+    : f[0] === "final_exam" ? [f, ["final_total", "المجموع النهائي (100)"]] : [f]));
+  const WIDTHS = { name: 30, email: 28, national_id: 14, grade: 16, final_total: 20, notes: 40 };
   function exportRow(r) {
     const o = fromRow(r), p = grades.Report.classParts(o.class);
     o.grade = p ? grades.Report.GRADES[p.grade - 1] : o.class;
     o.section = p ? p.section : null;
     o.learning_difficulty = o.learning_difficulty ? "نعم" : "";
+    o.final_total = Report.finalTotal(o);
     return o;
   }
   async function sendExcel(res, rows, cols, fileName) {
@@ -889,9 +885,9 @@ module.exports = function mountAdmin(app, pool) {
       if (clear) {
         const rows = await studentsOf(client, T);
         await backup(client, T, "قبل أرشفة الفترة ومسح الدرجات", rows);
-        details.grades = rows.filter(r => PERIOD_COLS.some(c => r[c] != null))
-          .map(r => Object.fromEntries(["national_id", ...PERIOD_COLS].map(c => [c, r[c]])));
-        await client.query(`UPDATE students SET ${PERIOD_COLS.map(c => `${c} = NULL`).join(", ")} WHERE teacher_id = $1`, [T]);
+        details.grades = rows.filter(r => GRADE_COLS.some(c => r[c] != null))
+          .map(r => Object.fromEntries(["national_id", ...GRADE_COLS].map(c => [c, r[c]])));
+        await client.query(`UPDATE students SET ${GRADE_COLS.map(c => `${c} = NULL`).join(", ")} WHERE teacher_id = $1`, [T]);
       }
       await log(client, T, "term_archive", null, details);
       await client.query("COMMIT");
