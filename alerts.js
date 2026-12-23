@@ -1,5 +1,5 @@
-// Early alerts: the teacher's panel lists the students whose grades are low or dropping, or who are often late,
-// so she steps in early. Each alert says why in numbers. A follow-up she records moves the student aside until
+// Early alerts: the teacher's panel lists the students whose grades are low or dropping, so she steps in early.
+// Each alert says why in numbers. A follow-up she records moves the student aside until
 // her numbers get worse again. The thresholds are the teacher's settings (alert_*); an empty one is off.
 const { Report } = require("./grades");
 
@@ -20,7 +20,7 @@ const ACTIONS = ["كلمتها", "تواصلت مع ولي الأمر", "حصة 
 const NOTE_MAX = 500;
 
 // Setting key → what it measures. Defaults live in settings.js.
-const KEYS = ["alert_below", "alert_urgent", "alert_test_drop", "alert_term_drop", "alert_class_gap", "alert_participation", "alert_lateness"];
+const KEYS = ["alert_below", "alert_urgent", "alert_test_drop", "alert_term_drop", "alert_class_gap", "alert_participation"];
 
 const fmt = Report.fmt;
 // Arabic counting: 1 درجة, 2 درجتين, 3–10 درجات, 11+ درجة. A fraction reads with the singular.
@@ -30,7 +30,6 @@ const count = (n, [one, two, few, many]) => {
 };
 const DEGREES = ["درجة", "درجتين", "درجات", "درجة"];
 const POINTS = ["نقطة", "نقطتين", "نقاط", "نقطة"];
-const TIMES = ["مرة", "مرتين", "مرات", "مرة"];
 
 // The parts a class is graded in. Homework and the final exam only once their maximum is set.
 const PARTS = [["test1", "الاختبار الأول"], ["test2", "الاختبار الثاني"], ["test3", "الاختبار الثالث"], ["test4", "الاختبار الرابع"], ["participation", "المشاركة"], ["projects", "المشاريع والمهام"],
@@ -61,7 +60,6 @@ function compute(students, history, max, settings) {
     const pct = sc.pct;
     const prev = (history[s.national_id] || []).filter(h => h.pct != null).pop()?.pct ?? null;
     const cls = s.learning_difficulty ? null : classPct.get(s.class ?? "");
-    const late = on(s.lateness) ? Number(s.lateness) : null;
     const signals = [];
     const add = (key, sev, text) => signals.push({ key, sev, text });
 
@@ -82,9 +80,6 @@ function compute(students, history, max, settings) {
     if (th.participation != null && sc.part != null && sc.part < th.participation) {
       add("participation", "warn", `المشاركة ${fmt(sc.part)} من ${fmt(max.participation)}`);
     }
-    if (th.lateness != null && late != null && late > 0 && late >= th.lateness) {
-      add("lateness", late >= th.lateness * 2 ? "low" : "warn", `تأخير ${count(late, TIMES)}`);
-    }
     const missing = (graded.get(s.class ?? "") || []).filter(([f]) => s[f] == null);
     if (missing.length) {
       add("missing", "warn", missing.length === parts.length ? "ما انرصد لها شي من درجات فصلها"
@@ -93,24 +88,21 @@ function compute(students, history, max, settings) {
     out.push({
       national_id: s.national_id, name: s.name, class: s.class, learning_difficulty: !!s.learning_difficulty,
       signals, urgent: signals.length >= 2 || (signals.length > 0 && th.urgent != null && pct != null && pct < th.urgent),
-      facts: { t1: sc.t1, t2: sc.t2, last: tests.slice(-2).map(([v, i]) => ({ n: i + 1, v })), pct, prev, classPct: cls, lateness: late, part: sc.part },
+      facts: { t1: sc.t1, t2: sc.t2, last: tests.slice(-2).map(([v, i]) => ({ n: i + 1, v })), pct, prev, classPct: cls, part: sc.part },
     });
   }
   return out;
 }
 
 // What a follow-up remembers: the reasons and the numbers that can get worse.
-const snapshotOf = a => ({ keys: a.signals.map(x => x.key), pct: a.facts.pct, lateness: a.facts.lateness, t2: a.facts.t2 });
+const snapshotOf = a => ({ keys: a.signals.map(x => x.key), pct: a.facts.pct, t2: a.facts.t2 });
 
-// After a follow-up the alert stays aside while nothing got worse: no new reason, no lower percentage, no more lateness.
+// After a follow-up the alert stays aside while nothing got worse: no new reason, no lower percentage.
 function worseSince(a, snap) {
   const why = [];
   const fresh = a.signals.filter(x => !(snap.keys || []).includes(x.key));
   if (fresh.length) why.push(...fresh.map(x => x.text));
   if (a.facts.pct != null && snap.pct != null && a.facts.pct < snap.pct) why.push(`نسبتها نزلت من ${snap.pct}% إلى ${a.facts.pct}%`);
-  if (a.facts.lateness != null && a.facts.lateness > (snap.lateness ?? 0) && (snap.keys || []).includes("lateness")) {
-    why.push(`تأخرت ${count(a.facts.lateness - (snap.lateness ?? 0), TIMES)} بعد المتابعة`);
-  }
   return why;
 }
 

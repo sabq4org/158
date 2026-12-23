@@ -46,6 +46,14 @@ const Report = (() => {
     return { t1, t2, t3, t4, test, part, proj, ...extra, total, maxTotal, pct, has: pct != null, any };
   }
 
+  // The final total, out of 100 (the user's rule, 2026-12-23): the exam average, participation, projects, homework and the
+  // final exam added up as recorded. It grows as parts are graded, and is null until the first one is.
+  const FINAL_MAX = 100;
+  function finalTotal(r) {
+    const parts = [num(r.test_avg) ?? testAvg(r), ...["participation", "projects", "homework", "final_exam"].map(k => num(r[k]))].filter(v => v != null);
+    return parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) * 100) / 100 : null;
+  }
+
   function classStats(list, max) {
     const graded = list.map(r => scores(r, max)).filter(s => s.has);
     if (graded.length < MIN_CLASS) return null;
@@ -435,7 +443,7 @@ const Report = (() => {
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   }
 
-  return { MIN_CLASS, STAR, SPROUT, fmt, esc, sheetHead: head, sheetSigns: signs, sheetFoot: foot, EXTRAS, extrasOf, TESTS, TEST_NAMES, testsShown, testAvg, scores, classStats, level, GRADES, className, classParts, classLabel, shortClass, praiseFor, styleOf, STYLES, nextSteps, CHARTS, isChart, chartOf, compareItems, versusClass, progress, gradeLine, cardSheet, classSheets, sheetPages, show, toPdf, save };
+  return { MIN_CLASS, STAR, SPROUT, fmt, esc, sheetHead: head, sheetSigns: signs, sheetFoot: foot, EXTRAS, extrasOf, TESTS, TEST_NAMES, testsShown, testAvg, FINAL_MAX, finalTotal, scores, classStats, level, GRADES, className, classParts, classLabel, shortClass, praiseFor, styleOf, STYLES, nextSteps, CHARTS, isChart, chartOf, compareItems, versusClass, progress, gradeLine, cardSheet, classSheets, sheetPages, show, toPdf, save };
 })();
 
 if (typeof module === "object" && module.exports) module.exports = Report;

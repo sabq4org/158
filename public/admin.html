@@ -727,7 +727,6 @@ body:not(.is-teacher) #rpxPdf { display: none; }
             <label class="f">نزلت عن الفترة السابقة<span class="al-in"><input class="in ltr" name="alert_term_drop" inputmode="decimal"><i>نقاط أو أكثر</i></span></label>
             <label class="f">أقل من متوسط فصلها بـ<span class="al-in"><input class="in ltr" name="alert_class_gap" inputmode="decimal"><i>نقطة أو أكثر</i></span></label>
             <label class="f">المشاركة أقل من<span class="al-in"><input class="in ltr" name="alert_participation" inputmode="decimal"><i>من <span data-max="participation">10</span></i></span></label>
-            <label class="f">التأخير<span class="al-in"><input class="in ltr" name="alert_lateness" inputmode="decimal"><i>مرات أو أكثر</i></span></label>
             <label class="f">عاجل إذا نسبتها أقل من<span class="al-in"><input class="in ltr" name="alert_urgent" inputmode="decimal"><i>%</i></span></label>
           </div>
           <p class="note" style="margin:10px 0 0">الخانة الفاضية توقف هذا السبب. وتطلع الطالبة بعد إذا انرصد بند لأغلب فصلها وهو ناقص عندها. سببين أو أكثر يخلّون التنبيه <b>عاجل</b>. طالبات صعوبات التعلم ما يتقارنّ بمتوسط الفصل.</p>
@@ -757,7 +756,7 @@ body:not(.is-teacher) #rpxPdf { display: none; }
           <thead><tr>
             <th>اسم الطالبة</th><th>الصف</th><th class="num">الشعبة</th>
             <th class="num">الاختبار الأول</th><th class="num">الاختبار الثاني</th><th class="num">الاختبار الثالث</th><th class="num">الاختبار الرابع</th><th class="num">المتوسط</th>
-            <th class="num">المشاركة</th><th class="num">المشاريع</th><th class="num">الواجبات</th><th class="num">الاختبار النهائي</th><th class="num">التأخير</th>
+            <th class="num">المشاركة</th><th class="num">المشاريع</th><th class="num">الواجبات</th><th class="num">الاختبار النهائي</th><th class="num">المجموع النهائي<br><small>من 100</small></th>
             <th>ملاحظات</th><th>رقم الهوية</th><th>الإيميل</th><th class="num">النسبة</th><th>الاستعلام</th><th></th>
           </tr></thead>
           <tbody id="rows"></tbody>
@@ -804,7 +803,7 @@ body:not(.is-teacher) #rpxPdf { display: none; }
               <thead><tr>
                 <th>اسم الطالبة</th>
                 <th class="num">الاختبار الأول</th><th class="num">الاختبار الثاني</th><th class="num">الاختبار الثالث</th><th class="num">الاختبار الرابع</th><th class="num">المتوسط</th>
-                <th class="num">المشاركة</th><th class="num">المشاريع</th><th class="num">الواجبات</th><th class="num">الاختبار النهائي</th><th class="num">التأخير</th>
+                <th class="num">المشاركة</th><th class="num">المشاريع</th><th class="num">الواجبات</th><th class="num">الاختبار النهائي</th><th class="num">المجموع النهائي<br><small>من 100</small></th>
                 <th>ملاحظات</th><th>رقم الهوية</th><th>الإيميل</th><th class="num">النسبة</th><th>الاستعلام</th><th></th>
               </tr></thead>
               <tbody id="cvRows"></tbody>
@@ -853,7 +852,7 @@ body:not(.is-teacher) #rpxPdf { display: none; }
             <li>الطالبات يتطابقن برقم الهوية، وإذا كان فاضي فباسم الطالبة داخل فصلها.</li>
             <li>في المعاينة تختارين الأعمدة اللي تتحدث، مثلاً "الاختبار الثاني" بس.</li>
             <li>ملف فيه ورقة لكل فصل ينقرا كله: سمّي كل ورقة باسم فصلها، مثل "الثاني - 1".</li>
-            <li>عناوين الأعمدة مثل جدول الطالبات: الاسم، رقم الهوية، الإيميل، الصف، الشعبة، الاختبار الأول، الاختبار الثاني، الاختبار الثالث، الاختبار الرابع، المشاركة، المشاريع، الواجبات، الاختبار النهائي، التأخير، ملاحظات.</li>
+            <li>عناوين الأعمدة مثل جدول الطالبات: الاسم، رقم الهوية، الإيميل، الصف، الشعبة، الاختبار الأول، الاختبار الثاني، الاختبار الثالث، الاختبار الرابع، المشاركة، المشاريع، الواجبات، الاختبار النهائي، ملاحظات. "المجموع النهائي" ينحسب تلقائياً وما ينقرا من الملف.</li>
             <li>لملف فصل واحد اختاري الفصل فوق، أو ارفعيه من صفحة الفصل في تبويب "الفصول".</li>
             <li>الخانة الفاضية في الملف ما تمسح قيمة محفوظة.</li>
             <li>الطالبة اللي مو موجودة في الملف ما تنحذف، تظهر لك في المعاينة فقط.</li>
@@ -1159,7 +1158,6 @@ body:not(.is-teacher) #rpxPdf { display: none; }
       <label class="f" for="e_proj"><span>المشاريع والمهام (من <span data-max="projects">10</span>)</span><input class="in ltr" id="e_proj" name="projects" inputmode="decimal"></label>
       <label class="f" for="e_hw"><span>الواجبات <span data-part="homework"></span></span><input class="in ltr" id="e_hw" name="homework" inputmode="decimal"></label>
       <label class="f" for="e_fin"><span>الاختبار النهائي <span data-part="final"></span></span><input class="in ltr" id="e_fin" name="final_exam" inputmode="decimal"></label>
-      <label class="f" for="e_late"><span>التأخير <span style="font-weight:400">(عدد المرات، للوحة فقط)</span></span><input class="in ltr" id="e_late" name="lateness" inputmode="numeric"></label>
       <label class="f full" for="e_notes"><span>ملاحظات <span style="font-weight:400">(تظهر في اللوحة فقط، والطالبة ما تشوفها)</span></span><textarea class="in" id="e_notes" name="notes" rows="2" maxlength="1000"></textarea></label>
       <label class="switch full" for="e_ld"><input type="checkbox" id="e_ld" name="learning_difficulty"> صعوبات التعلم <span class="note" style="font-weight:400">تبقى في فصلها، وما تدخل درجاتها في متوسطه</span></label>
     </div></fieldset>
@@ -1595,7 +1593,7 @@ const studentRow = (s, withClass) => `<tr>
     <td class="name">${esc(s.name)}${s.learning_difficulty ? '<span class="pill ld">صعوبات تعلم</span>' : ""}</td>
     ${withClass ? gradeAndSection(s.class).map((v, i) => `<td${i ? ' class="num"' : ""}>${esc(v)}</td>`).join("") : ""}
     <td class="num">${fmt(s.test1)}</td><td class="num">${fmt(s.test2)}</td><td class="num">${fmt(s.test3)}</td><td class="num">${fmt(s.test4)}</td><td class="num"><b>${fmt(s.test_avg)}</b></td>
-    <td class="num">${fmt(s.participation)}</td><td class="num">${fmt(s.projects)}</td><td class="num">${fmt(s.homework)}</td><td class="num">${fmt(s.final_exam)}</td><td class="num">${fmt(s.lateness)}</td>
+    <td class="num">${fmt(s.participation)}</td><td class="num">${fmt(s.projects)}</td><td class="num">${fmt(s.homework)}</td><td class="num">${fmt(s.final_exam)}</td><td class="num"><b>${fmt(Report.finalTotal(s))}</b></td>
     <td class="notes"${s.notes ? ` title="${esc(s.notes)}"` : ""}>${s.notes ? esc(s.notes) : "—"}</td>
     <td class="ltr">${esc(s.national_id)}</td><td class="ltr mail">${s.email ? esc(s.email) : "—"}</td>
     <td class="num">${levelPill(pctOf(s))}</td>
@@ -1666,9 +1664,11 @@ function updateAvg() {
   const v = Object.fromEntries(TEST_INPUTS.map((sel, i) => [`test${i + 1}`, $(sel).value.trim() === "" ? null : $(sel).value.trim()]));
   const ok = Object.values(v).every(x => x == null || Number.isFinite(Number(x)));
   const avg = ok ? Report.testAvg(v) : null;
-  $("#avgNote").textContent = avg != null ? `المتوسط يُحسب تلقائياً: ${fmt(avg)} من ${MAX.test}` : "المتوسط يُحسب تلقائياً من أعلى درجتين في الاختبارات المرصودة (بعد رصد الأول والثاني).";
+  const avgText = avg != null ? `المتوسط يُحسب تلقائياً: ${fmt(avg)} من ${MAX.test}` : "المتوسط يُحسب تلقائياً من أعلى درجتين في الاختبارات المرصودة (بعد رصد الأول والثاني).";
+  const total = Report.finalTotal(Object.fromEntries(["test1", "test2", "test3", "test4", "participation", "projects", "homework", "final_exam"].map(k => [k, $("#editForm").elements[k].value.trim()])));
+  $("#avgNote").textContent = avgText + (total == null || Number.isNaN(total) ? "" : ` · المجموع النهائي: ${fmt(total)} من ${Report.FINAL_MAX}`);
 }
-TEST_INPUTS.forEach(s => $(s).addEventListener("input", updateAvg));
+$("#editForm").addEventListener("input", updateAvg);
 document.querySelectorAll("dialog [data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
 
 $("#editForm").addEventListener("submit", async e => {
@@ -2064,7 +2064,6 @@ const alFacts = a => {
   if (f.pct != null) out.push(`النسبة <b>${f.pct}%</b>`);
   if (f.prev != null) out.push(`الفترة السابقة <b>${f.prev}%</b>${f.pct != null && f.pct < f.prev ? ` <span class="down">▼ ${f.prev - f.pct}</span>` : ""}`);
   if (f.classPct != null) out.push(`متوسط فصلها <b>${f.classPct}%</b>`);
-  if (f.lateness) out.push(`التأخير <b>${fmt(f.lateness)}</b>`);
   return out.join(" · ");
 };
 const alFollowup = (a, f) => `<div class="al-fu">✓ ${esc(f.action)} · ${esc(hijriOf(new Date(f.created_at)))} (${esc(gregOf(new Date(f.created_at)))})${f.note ? ` · <span class="q">«${esc(f.note)}»</span>` : ""}`
