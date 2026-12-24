@@ -783,7 +783,7 @@ const SEM1_LD = {
 // {m:1,2;3,4} is a matrix by rows and {v:1,2;3,4} its determinant (see rich() in public/exams/exam.html).
 const SEM1_G2_KEYS = "BDACDABCCADBBCADACDBABDCBDACCABDDBCAADCB";
 const SEM1_G2_LD_KEYS = "BAABABBAABBAABABBABA" + "ABBABAABABBAABBABAAB";
-const SEM1_G2_HEAD = { subject: "الرياضيات 2", book: "رياضيات 2", grade: 2, semester: "الفصل الدراسي الأول", theme: "mirror", total: 40, minutes: 120, final: true, owner: FAIZA };
+const SEM1_G2_HEAD = { subject: "الرياضيات 2", book: "رياضيات 2", grade: 2, semester: "الفصل الدراسي الأول", theme: "mirror", total: 40, minutes: 150, final: true, owner: FAIZA };
 const SEM1_G2 = {
   key: "grade2-semester1", title: "الاختبار الشامل للفصل الدراسي الأول", ...SEM1_G2_HEAD,
   sections: [
