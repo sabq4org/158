@@ -6,6 +6,7 @@ const { Report } = require("./grades");
 // the server. A student has one attempt; her answers are saved as she goes, and the attempt closes itself at the deadline.
 // The score is for following up until the teacher approves it: then it goes into الاختبار الأول or الثاني on the card
 // (the user chose this, 2026-11-03), through the panel's own edit so the change is logged and can be undone.
+// An exam with `final: true` (a whole-semester one) goes into الاختبار النهائي instead (the user, 2026-12-24).
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS exam_attempts (
   exam            TEXT NOT NULL,
@@ -607,7 +608,7 @@ const placed = (items, keys) => items.map(([q, right, wrong, extra], i) => {
 });
 const SEM1_KEYS = "CADBBDACCABDCADBADCBDBACCBADBCADCABDDBAC";
 const SEM1_LD_KEYS = TWO_KEYS + "BAABABBAABBABAABBABA";
-const SEM1_HEAD = { subject: "الرياضيات 1", book: "رياضيات 1", grade: 1, semester: "الفصل الدراسي الأول", theme: "centroid", total: 40, minutes: 120, owner: FAIZA };
+const SEM1_HEAD = { subject: "الرياضيات 1", book: "رياضيات 1", grade: 1, semester: "الفصل الدراسي الأول", theme: "centroid", total: 40, minutes: 120, final: true, owner: FAIZA };
 const SEM1 = {
   key: "grade1-semester1", title: "الاختبار الشامل للفصل الدراسي الأول", ...SEM1_HEAD,
   sections: [
@@ -914,6 +915,10 @@ function grade(ex, answers) {
 // The owner's math panels: a student of the exam is on one of them.
 const ownerPanels = ex => listTeachers().filter(t => t.active !== false && (t.id === ex.owner || t.owner_id === ex.owner)
   && (!t.subject || String(t.subject).includes(SUBJECT)));
+// Where an exam's marks may be approved into, and out of how much. While the teacher has set no maximum for the final
+// exam, the mark goes in as it is, out of the exam's own total.
+const fieldsOf = ex => (ex.final ? ["final_exam"] : Report.TESTS);
+const approveMax = (ex, tid) => { const max = maxOf(getSettings(tid)); return ex.final ? max.final || ex.total : max.test; };
 const panelExams = (role, login, subject) =>
   role !== "teacher" ? [] : EXAMS.filter(e => e.owner === login && (!subject || String(subject).includes(SUBJECT)));
 
@@ -1095,7 +1100,7 @@ function mountPanel(router, pool, { applyGrade }) {
     for (const ex of list) {
       await closeExpired(pool, ex);
       const { rows } = await pool.query(
-        `SELECT s.national_id, s.name, s.class, s.test1, s.test2, s.test3, s.test4, s.learning_difficulty, a.started_at, a.deadline, a.answers, a.submitted_at, a.auto_submitted,
+        `SELECT s.national_id, s.name, s.class, s.test1, s.test2, s.test3, s.test4, s.final_exam, s.learning_difficulty, a.started_at, a.deadline, a.answers, a.submitted_at, a.auto_submitted,
            a.approved_at, a.approved_field, a.approved_value
          FROM students s LEFT JOIN exam_attempts a ON a.exam = $2 AND a.national_id = s.national_id
          WHERE s.teacher_id = $1 ORDER BY s.class NULLS LAST, s.name`, [req.tid, ex.key]);
@@ -1103,7 +1108,7 @@ function mountPanel(router, pool, { applyGrade }) {
       // Each model lists the students it is for: صعوبات التعلم in the two-choice model, the others in the main one.
       const students = rows.filter(r => r.started_at || (!!r.learning_difficulty === !!ex.ld
         && (!Report.classParts(r.class) || Report.classParts(r.class).grade === ex.grade))).map(r => {
-        const base = { id: r.national_id, name: r.name, class: r.class, ...Object.fromEntries(Report.TESTS.map(t => [t, r[t] == null ? null : Number(r[t])])) };
+        const base = { id: r.national_id, name: r.name, class: r.class, ...Object.fromEntries(fieldsOf(ex).map(t => [t, r[t] == null ? null : Number(r[t])])) };
         if (!r.started_at) return { ...base, status: "none" };
         const g = grade(ex, r.answers);
         return { ...base, status: r.submitted_at ? "submitted" : "in_progress", startedAt: r.started_at, deadline: r.deadline, submittedAt: r.submitted_at,
@@ -1113,9 +1118,10 @@ function mountPanel(router, pool, { applyGrade }) {
       });
       const sections = ex.sections.map(s => ({ key: s.key, type: s.type, title: s.title, marks: s.marks, choices: s.choices?.map(([sym, text]) => ({ sym, text })),
         items: s.items.map(({ id, q, options, answer }) => ({ id, q, options, answer })) }));
-      out.push({ ...meta(ex), open: await isOpen(pool, ex), published: await isPublished(pool, ex), skills: !ex.parent && !!require("./skills").CATALOG[ex.key], sections, students });
+      out.push({ ...meta(ex), open: await isOpen(pool, ex), published: await isPublished(pool, ex), skills: !ex.parent && !!require("./skills").CATALOG[ex.key],
+        fields: fieldsOf(ex), max: approveMax(ex, req.tid), sections, students });
     }
-    res.json({ max: maxOf(getSettings(req.tid)).test, exams: out });
+    res.json({ exams: out });
   });
 
   router.put("/exams/:exam/open", async (req, res) => {
@@ -1146,16 +1152,16 @@ function mountPanel(router, pool, { applyGrade }) {
     res.json({ ok: true });
   });
 
-  // Puts the marks of handed-in attempts into one of the four tests (الأول to الرابع), scaled to the teacher's maximum.
+  // Puts the marks of handed-in attempts into one of the four tests (الأول to الرابع), or the final exam for a `final` one, scaled to the teacher's maximum.
   router.post("/exams/:exam/approve", async (req, res) => {
     const ex = pick(req, res);
     if (!ex) return;
     const field = req.body?.field;
-    if (!Report.TESTS.includes(field)) return res.status(400).json({ error: "invalid", errors: ["اختاري الاختبار الأول أو الثاني أو الثالث أو الرابع"] });
+    if (!fieldsOf(ex).includes(field)) return res.status(400).json({ error: "invalid", errors: [ex.final ? "درجة هذا الاختبار تنكتب في الاختبار النهائي فقط" : "اختاري الاختبار الأول أو الثاني أو الثالث أو الرابع"] });
     const ids = Array.isArray(req.body?.ids) ? req.body.ids.map(idOf).filter(Boolean).slice(0, 500) : [];
     if (!ids.length) return res.status(400).json({ error: "invalid", errors: ["ما فيه طالبات للاعتماد"] });
     await closeExpired(pool, ex);
-    const max = maxOf(getSettings(req.tid)).test;
+    const max = approveMax(ex, req.tid);
     const { rows } = await pool.query(
       `SELECT a.national_id, a.answers FROM exam_attempts a JOIN students s ON s.national_id = a.national_id AND s.teacher_id = $3
        WHERE a.exam = $1 AND a.national_id = ANY($2) AND a.submitted_at IS NOT NULL`, [ex.key, ids, req.tid]);
