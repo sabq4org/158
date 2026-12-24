@@ -1,5 +1,5 @@
 // The panel's «الاختبارات» tab: the teacher opens and closes an interactive exam, follows who is taking it, reads the
-// marks and the hardest items, prints a student's answer sheet, and approves marks into one of the four tests.
+// marks and the hardest items, prints a student's answer sheet, and approves marks into one of the four tests (or the final exam, for a whole-semester one).
 // Runs inside admin.html and uses its helpers ($, esc, api, toast, confirmBox, levelPill, Report, students).
 const ExamResults = (() => {
   let data = null, cls = "", field = "test1", view = "students", timer = null, pick = "";
@@ -7,7 +7,9 @@ const ExamResults = (() => {
   const fmt = n => (n == null ? "—" : String(Math.round(Number(n) * 100) / 100));
   const when = at => new Date(at).toLocaleString("ar-SA-u-nu-latn", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
   const mins = (a, b) => Math.max(1, Math.round((new Date(b) - new Date(a)) / 60000));
-  const FIELD = { test1: "الاختبار الأول", test2: "الاختبار الثاني", test3: "الاختبار الثالث", test4: "الاختبار الرابع" };
+  const FIELD = { test1: "الاختبار الأول", test2: "الاختبار الثاني", test3: "الاختبار الثالث", test4: "الاختبار الرابع", final_exam: "الاختبار النهائي" };
+  // The column an exam's marks go into: the test picked on the bar, or the only one the exam allows.
+  const fieldOf = ex => (ex.fields.includes(field) ? field : ex.fields[0]);
   const LETTERS = ["أ", "ب", "ج", "د"];
   // The exam's maths marks, as the student's page shows them.
   const rich = s => esc(s)
@@ -59,8 +61,8 @@ const ExamResults = (() => {
     const list = ex.students.filter(s => !cls || s.class === cls);
     const done = list.filter(s => s.status === "submitted"), going = list.filter(s => s.status === "in_progress");
     const avg = done.length ? done.reduce((a, s) => a + s.score, 0) / done.length : null;
+    const field = fieldOf(ex), max = ex.max;
     const pending = done.filter(s => !s.approved || s.approved.field !== field || s[field] !== s.approved.value);
-    const max = data.max;
     const head = `<div class="toolbar" style="border-bottom:1px solid var(--line)">
         <div class="grow"><b style="font-size:17px">${esc(ex.title)}</b>${ex.model ? ` <span class="pill warn">${esc(ex.model)}</span>` : ""}<div class="note">${esc(ex.subject)} · ${esc(ex.gradeLabel)} · ${ex.total} درجة · ${ex.minutes} دقيقة · ${ex.count} فقرة</div></div>
         <span class="pill ${ex.open ? "good" : "none"}">${ex.open ? "مفتوح للطالبات" : "مقفل"}</span>
@@ -84,8 +86,8 @@ const ExamResults = (() => {
         <select class="in" data-ex-view aria-label="العرض"><option value="students"${view === "students" ? " selected" : ""}>الطالبات</option><option value="items"${view === "items" ? " selected" : ""}>تحليل الفقرات</option>${ex.skills ? `<option value="skills"${view === "skills" ? " selected" : ""}>تقرير المهارات</option>` : ""}</select>
       </div>`;
     const approveBar = done.length && view !== "skills" ? `<div class="toolbar" style="background:var(--surface-2);border-block:1px solid var(--line)">
-        <div class="grow note">الاعتماد ينقل الدرجة لبطاقة النتيجة محوّلة من ${ex.total} إلى ${max} (درجة الاختبار عندك)، وينكتب في السجل وتقدرين تتراجعين عنه.</div>
-        <label class="note">اعتماد في <select class="in" data-ex-field>${Object.entries(FIELD).map(([k, v]) => `<option value="${k}"${k === field ? " selected" : ""}>${v}</option>`).join("")}</select></label>
+        <div class="grow note">الاعتماد ينقل الدرجة ${field === "final_exam" ? "لخانة الاختبار النهائي" : "لبطاقة النتيجة"} ${max === ex.total ? `كما هي من ${max}` : `محوّلة من ${ex.total} إلى ${max} (درجة الاختبار عندك)`}، وينكتب في السجل وتقدرين تتراجعين عنه.</div>
+        ${ex.fields.length > 1 ? `<label class="note">اعتماد في <select class="in" data-ex-field>${ex.fields.map(k => `<option value="${k}"${k === field ? " selected" : ""}>${FIELD[k]}</option>`).join("")}</select></label>` : `<span class="note">اعتماد في <b>${FIELD[field]}</b></span>`}
         <button class="btn sm" data-ex-approve-all ${pending.length ? "" : "disabled"}>اعتماد ${pending.length ? `${pending.length} درجة` : "الكل"}</button>
       </div>` : "";
     const body = view === "skills" ? "<div data-skills></div>" : view === "items" ? itemsTable(ex, done) : studentsTable(ex, list, max);
@@ -93,6 +95,7 @@ const ExamResults = (() => {
   }
 
   function studentsTable(ex, list, max) {
+    const field = fieldOf(ex);
     const row = s => {
       let status, score = "—", act = "";
       if (s.status === "none") status = '<span class="pill none">ما بدأت</span>';
@@ -188,24 +191,25 @@ const ExamResults = (() => {
     q("[data-ex-view]").onchange = e => { view = e.target.value; render(); };
     q("[data-ex-skills]")?.addEventListener("click", () => { view = view === "skills" ? "students" : "skills"; render(); });
     q("[data-ex-field]")?.addEventListener("change", e => { field = e.target.value; render(); });
+    const target = fieldOf(ex);
     const approve = async ids => {
       try {
-        const d = await api(`/exams/${ex.key}/approve`, { method: "POST", body: { ids, field } });
-        toast(`اعتمدتي ${d.done.length} درجة في ${FIELD[field]}`);
+        const d = await api(`/exams/${ex.key}/approve`, { method: "POST", body: { ids, field: target } });
+        toast(`اعتمدتي ${d.done.length} درجة في ${FIELD[target]}`);
         try { students = await api("/students"); renderStats(); renderRows(); renderOverview(); } catch {}
       } catch (x) { toast((x.data?.errors || ["تعذّر الاعتماد"])[0]); }
       load();
     };
     q("[data-ex-approve-all]")?.addEventListener("click", async () => {
-      const list = ex.students.filter(s => s.status === "submitted" && (!cls || s.class === cls) && (!s.approved || s.approved.field !== field || s[field] !== s.approved.value));
-      const over = list.filter(s => { const st = students.find(x => x.national_id === s.id); return st && st[field] != null; }).length;
-      const ok = await confirmBox(`اعتماد ${list.length} درجة في ${FIELD[field]}؟`,
-        `تنكتب الدرجات في بطاقات الطالبات محوّلة إلى ${data.max}.${over ? ` ${over} منهن عندهن درجة مكتوبة في ${FIELD[field]} وبتنستبدل.` : ""} تقدرين تتراجعين من السجل.`, "اعتماد");
+      const list = ex.students.filter(s => s.status === "submitted" && (!cls || s.class === cls) && (!s.approved || s.approved.field !== target || s[target] !== s.approved.value));
+      const over = list.filter(s => { const st = students.find(x => x.national_id === s.id); return st && st[target] != null; }).length;
+      const ok = await confirmBox(`اعتماد ${list.length} درجة في ${FIELD[target]}؟`,
+        `تنكتب الدرجات في بطاقات الطالبات ${ex.max === ex.total ? "كما هي من" : "محوّلة إلى"} ${ex.max}.${over ? ` ${over} منهن عندهن درجة مكتوبة في ${FIELD[target]} وبتنستبدل.` : ""} تقدرين تتراجعين من السجل.`, "اعتماد");
       if (ok) approve(list.map(s => s.id));
     });
     card.querySelectorAll("[data-ex-approve]").forEach(b => b.onclick = async () => {
       const s = ex.students.find(x => x.id === b.dataset.exApprove), st = students.find(x => x.national_id === s.id);
-      if (st && st[field] != null && !(await confirmBox(`استبدال ${FIELD[field]}؟`, `${s.name} عندها ${fmt(st[field])} في ${FIELD[field]}، وبتنستبدل بدرجة هذا الاختبار.`, "استبدال"))) return;
+      if (st && st[target] != null && !(await confirmBox(`استبدال ${FIELD[target]}؟`, `${s.name} عندها ${fmt(st[target])} في ${FIELD[target]}، وبتنستبدل بدرجة هذا الاختبار.`, "استبدال"))) return;
       approve([s.id]);
     });
     card.querySelectorAll("[data-ex-sheet]").forEach(b => b.onclick = () => sheet(ex, ex.students.find(x => x.id === b.dataset.exSheet)));
