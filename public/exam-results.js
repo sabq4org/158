@@ -11,6 +11,8 @@ const ExamResults = (() => {
   const LETTERS = ["أ", "ب", "ج", "د"];
   // The exam's maths marks, as the student's page shows them.
   const rich = s => esc(s)
+    .replace(/\{([mv]):([^{}]+)\}/g, (_, t, m, _i, _s, rows = m.split(";").map(r => r.split(",")), line = "1.3px solid currentColor") =>
+      `<bdi dir="ltr" style="display:inline-grid;grid-template-columns:repeat(${rows[0].length},auto);gap:0 .7em;padding:0 .4em;margin:2px .2em;vertical-align:middle;text-align:center;line-height:1.4;border-left:${line};border-right:${line}${t === "m" ? ";border-radius:.4em" : ""}">${rows.flat().map(c => `<span>${c}</span>`).join("")}</bdi>`)
     .replace(/\{p:(-?[\d.]+),(-?[\d.]+)\}/g, (_, x, y) => `<bdi dir="ltr">(${x}, ${y})</bdi>`)
     .replace(/\{r(\d*):([^{}]+)\}/g, (_, n, r) => `${n ? [...n].map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("") : ""}√${/^[\w²³⁴⁵⁶]+$/.test(r) ? r : `(${r})`}`)
     .replace(/\{s:([^{}]+)\}/g, (_, x) => `^(${x})`)
