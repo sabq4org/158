@@ -293,7 +293,7 @@ sup.xp { font-size: .66em; vertical-align: .7em; }
   // {p:2,1} a point, {f:-2/3} a fraction, {e:…} an equation (read right to left), {d:90} degrees.
   // {r:x − 4} a square root with its bar over the whole radicand, {r3:x} or {r4:x} an index root, {s:2/3} a raised exponent.
   const rich = s => esc(s)
-    .replace(/\{p:(-?[\d.]+),(-?[\d.]+)\}/g, (_, x, y) => `<bdi dir="ltr" class="pt">(${x}, ${y})</bdi>`)
+    .replace(/\{p:(-?[\d.]+),(-?[\d.]+)\}/g, (_, x, y) => `<bdi dir="ltr" class="pt">(${x.replace("-", "−")}, ${y.replace("-", "−")})</bdi>`)
     .replace(/\{r(\d*):([^{}]+)\}/g, (_, n, r) => `<bdi dir="ltr" class="rad">${n ? `<sup class="ri">${n}</sup>` : ""}<span class="rs">√</span><span class="rc">${r}</span></bdi>`)
     .replace(/\{s:([^{}]+)\}/g, (_, x) => `<sup class="xp">${x}</sup>`)
     .replace(/\{f:(-?)((?:<\/|[^/}])+)\/([^}]+)\}/g, (_, n, a, b) => `<bdi dir="ltr" class="fw">${n ? "−" : ""}<span class="fr"><span>${a}</span><span>${b}</span></span></bdi>`)
@@ -403,9 +403,11 @@ sup.xp { font-size: .66em; vertical-align: .7em; }
   const poly = pts => `<polygon class="sh" points="${pts.map(P).join(" ")}"/>`;
   const W = 320, H = 180;
   const FIGS = {
+    // labels: the angles A, B, C; sides (optional): the lengths of AB, BC, CA.
     tri(f) {
       const [t] = fit([tri(f.A, f.B)], W, H, 34), [A, B, C] = t;
-      return poly(t) + [[A, B, C], [B, C, A], [C, A, B]].map(([V, P1, P2], i) => arcs(V, P1, P2) + lbl(inward(V, P1, P2, 38), f.labels[i])).join("") + names(t, ["A", "B", "C"]);
+      return poly(t) + [[A, B, C], [B, C, A], [C, A, B]].map(([V, P1, P2], i) => arcs(V, P1, P2) + lbl(inward(V, P1, P2, 38), f.labels[i])).join("") + names(t, ["A", "B", "C"])
+        + [[A, B], [B, C], [C, A]].map(([P1, P2], i) => f.sides ? lbl(add(mul(add(P1, P2), .5), mul(unit(sub(mul(add(P1, P2), .5), mul(add(add(A, B), C), 1 / 3))), 13)), f.sides[i]) : "").join("");
     },
     // Base BC drawn on past C: the exterior angle at C, and the two remote interior angles at A and B.
     ext(f) {
@@ -422,8 +424,18 @@ sup.xp { font-size: .66em; vertical-align: .7em; }
     },
     equi(f) {
       const [t] = fit([tri(60, 60)], W, H, 36), [B, C, A] = t, g = mul(add(add(A, B), C), 1 / 3);
-      const side = (P1, P2, s) => text(add(mul(add(P1, P2), .5), mul(unit(sub(mul(add(P1, P2), .5), g)), 26)), s, "lb");
+      const side = (P1, P2, s) => text(add(mul(add(P1, P2), .5), mul(unit(sub(mul(add(P1, P2), .5), g)), 18 + s.length * 2.4)), s, "lb");
       return poly(t) + hatch(A, B, 1) + hatch(B, C, 1) + hatch(C, A, 1) + side(B, A, f.labels[0]) + side(A, C, f.labels[1]);
+    },
+    // Two lines and a transversal. labels: the angles 1 to 8 (upper left, upper right, lower left, lower right, at the upper line
+    // then at the lower one); an empty one is not shown. par: the lines are given parallel, so they carry the arrows.
+    cut(f) {
+      const top = [178, 58], low = [142, 126], ends = [[199, 18], [121, 166]];
+      const line = (a, b) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width="2"/>`;
+      const arrow = (x, y) => f.par ? `<path class="mk" d="M${x - 6} ${y - 6}L${x} ${y}L${x - 6} ${y + 6}"/>` : "";
+      const spots = [[-22, -15], [28, -15], [-28, 16], [22, 16]];
+      return line([40, 58], [280, 58]) + line([40, 126], [280, 126]) + line(ends[0], ends[1]) + arrow(258, 58) + arrow(258, 126)
+        + f.labels.map((s, i) => s ? lbl(add(i < 4 ? top : low, spots[i % 4]), s) : "").join("");
     },
     // Two congruent triangles, ABC and DEF, with the marks the question gives.
     pair(f) {
@@ -561,7 +573,7 @@ sup.xp { font-size: .66em; vertical-align: .7em; }
       ${me.demo ? `<div class="banner wait">هذا رقم تجريبي: تقدرين تجربين الاختبار متى ما بغيتي، وما تنحفظ درجته عند المعلمة.</div>` : ""}
       ${going ? `<div class="banner info">بدأتي الاختبار من قبل، وباقي لك تقريبًا ${left} دقيقة. إجاباتك المحفوظة بترجع لك.</div>`
         : me.open ? `<ul class="rules">
-          ${exam.sections.map(s => `<li>${esc(s.title)}: ${s.count} فقرات (${s.marks} درجات)</li>`).join("")}
+          ${exam.sections.map(s => `<li>${esc(s.title)}: ${s.count} ${s.count > 10 ? "فقرة" : "فقرات"} (${s.marks} ${s.marks > 10 ? "درجة" : "درجات"})</li>`).join("")}
           <li>المؤقت ${exam.minutes} دقيقة، ويبدأ أول ما تضغطين «ابدئي».</li>
           <li>إجاباتك تنحفظ أول بأول، ولو طفى الجهاز أو انقطع النت ترجعين لها برقم هويتك.</li>
           <li>تقدرين تتنقلين بين الفقرات وتعلّمين ⚑ على اللي تبين ترجعين لها.</li>
