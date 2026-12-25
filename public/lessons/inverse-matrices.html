@@ -248,6 +248,8 @@ h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
 .ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
 .ftbl th { background: var(--rail-soft); }
 .qq .mx { margin: 4px 0; }
+/* An expression with matrices reads left to right as in the book, and stays on one line. */
+.mxq { display: inline-block; white-space: nowrap; }
 @media (max-width: 760px) {
   .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
@@ -590,7 +592,7 @@ function gMake() {
     const A = FM(unimod()), Ai = finv(A), good = Math.random() < .5, B = good ? Ai : [[Ai[0][0], fneg(Ai[0][1])], [fneg(Ai[1][0]), Ai[1][1]]];
     const ok = isI(fmul(A, B)) && isI(fmul(B, A));
     return { kind, ask: `هل ${tex("B")} هي النظير الضربي لـ ${tex("A")}؟`, html: `<span class="m">${tex("A =")}</span>${M(ftx(A), { sm: true })}<span class="m">${tex("   B =")}</span>${M(ftx(B), { sm: true })}`,
-      opts: ["نعم", "لا"], ans: ok ? 0 : 1, why: `$AB =$ ${M(ftx(fmul(A, B)), { sm: true })} ${ok ? "$= I$، و $BA = I$ كذلك." : "$≠ I$."}` };
+      opts: ["نعم", "لا"], ans: ok ? 0 : 1, why: `<span dir="ltr" class="bd">$AB =$ ${M(ftx(fmul(A, B)), { sm: true })} ${ok ? "$= I$" : "$≠ I$"}</span>${ok ? "، و $BA = I$ كذلك." : "."}` };
   }
   if (kind === "find") {
     let A; do A = randRows(2, 2, -5, 7); while (!(A[0][0] * A[1][1] - A[1][0] * A[0][1]) || A[0][1] === 0 || A[1][0] === 0 || A[0][0] === A[1][1]);
@@ -634,9 +636,9 @@ gLamps(); gRound();
    In the book's order; each card is numbered by its place here (q), which is what the teacher's sheet shows. */
 const S = r => M(ftx(FM(r)), { sm: true });
 const QUIZ = [
-  { q: () => `هل المصفوفتان $A = $ ${S([[2, 1], [-1, 0]])} و $B = $ ${S([[1, 2], [2, 1]])} نظيران ضربيان؟`, ref: "تأكد 1",
+  { q: () => `هل المصفوفتان <span dir="ltr" class="bd mxq">$A = $ ${S([[2, 1], [-1, 0]])}</span> و <span dir="ltr" class="bd mxq">$B = $ ${S([[1, 2], [2, 1]])}</span> نظيران ضربيان؟`, ref: "تأكد 1",
     opts: ["لا، لأن $AB ≠ I$", "نعم، لأن $AB = I$", "نعم، لأن $|A| ≠ 0$", "لا، لأن رتبتيهما مختلفتان"], why: "$AB = [4 \\ 5; -1 \\ -2] ≠ I$، فليستا نظيرين ضربيين." },
-  { q: () => `هل المصفوفتان $F = $ ${S([[-1, 1], [0, -1]])} و $G = $ ${S([[-1, -1], [0, -1]])} نظيران ضربيان؟`, ref: "تأكد 2",
+  { q: () => `هل المصفوفتان <span dir="ltr" class="bd mxq">$F = $ ${S([[-1, 1], [0, -1]])}</span> و <span dir="ltr" class="bd mxq">$G = $ ${S([[-1, -1], [0, -1]])}</span> نظيران ضربيان؟`, ref: "تأكد 2",
     opts: ["نعم، لأن $FG = GF = I$", "لا، لأن $FG ≠ I$", "لا، لأن فيهما أعدادًا سالبة", "نعم، لأن $F = G$"], why: "$FG = [1 \\ 0; 0 \\ 1] = I$ و $GF = I$، فهما نظيران ضربيان." },
   { q: () => `أوجدي النظير الضربي للمصفوفة ${S([[6, -3], [-1, 0]])} إن وُجد`, ref: "تأكد 3",
     opts: [M(ftx([[F(0), F(-1)], [F(-1, 3), F(-2)]]), { sm: true }), M(ftx([[F(0), F(1)], [F(1, 3), F(2)]]), { sm: true }), M(ftx([[F(0), F(3)], [F(1), F(6)]]), { sm: true }), "ليس لها نظير"],
