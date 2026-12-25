@@ -248,8 +248,8 @@ h2 { margin: 0; font-size: clamp(23px, 4.2vw, 31px); line-height: 1.35; }
 .ftbl th, .ftbl td { border: 1.5px solid var(--line); padding: 2px 10px; }
 .ftbl th { background: var(--rail-soft); }
 .qq .mx { margin: 4px 0; }
-/* An expression with matrices reads left to right as in the book, and stays on one line. */
-.mxq { display: inline-block; white-space: nowrap; }
+/* An expression with matrices reads left to right as in the book, and stays on one line (scrolls if the screen is too narrow). */
+.mxq { display: inline-block; white-space: nowrap; max-width: 100%; overflow-x: auto; vertical-align: middle; }
 @media (max-width: 760px) {
   .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mx.big td.e { font-size: 1.2em; padding: 3px 8px; }
