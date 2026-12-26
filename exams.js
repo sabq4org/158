@@ -667,7 +667,7 @@ const TREL_LD = {
 // true/false five a chapter.
 const SEM1_KEYS = "CADBBDACCABDCADBADCBDBACCBADBCADCABDDBAC";
 const SEM1_LD_KEYS = TWO_KEYS + "BAABABBAABBABAABBABA";
-const SEM1_HEAD = { subject: "الرياضيات 1", book: "رياضيات 1", grade: 1, semester: "الفصل الدراسي الأول", theme: "centroid", total: 40, minutes: 120, final: true, owner: FAIZA };
+const SEM1_HEAD = { subject: "الرياضيات 1", book: "رياضيات 1", grade: 1, semester: "الفصل الدراسي الأول", theme: "centroid", total: 40, minutes: 150, final: true, owner: FAIZA };
 const SEM1 = {
   key: "grade1-semester1", title: "الاختبار الشامل للفصل الدراسي الأول", ...SEM1_HEAD,
   sections: [
