@@ -281,6 +281,7 @@ const CATALOG = {
   "triangle-relations": { skills: TREL_SKILLS, maps: { "triangle-relations": TREL_MAIN, "triangle-relations-2": TREL_LD_MAP }, enrich: TREL_ENRICH },
   "inverse-radical": { skills: INV_SKILLS, maps: { "inverse-radical": INV_MAIN, "inverse-radical-2": INV_LD_MAP }, enrich: INV_ENRICH },
   "inverse-radical-b": { skills: INV_SKILLS, maps: { "inverse-radical-b": INV_MAIN, "inverse-radical-b-2": INV_LD_MAP }, enrich: INV_ENRICH },
+  "inverse-radical-c": { skills: INV_SKILLS, maps: { "inverse-radical-c": INV_MAIN, "inverse-radical-c-2": INV_LD_MAP }, enrich: INV_ENRICH },
   polynomials: { skills: POLY_SKILLS, maps: {
     polynomials: POLY_MAIN,
     "polynomials-2": { imag: ["m1", "m6", "t1", "t3"], cplx: ["m3", "m10", "t6"], quad: ["m7"], ops: ["m2", "m9", "t2", "t9", "t10"], div: ["m4"],
