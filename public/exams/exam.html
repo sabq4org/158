@@ -141,6 +141,11 @@ bdi.eq { margin: 0 .22em; }
 .rad .rc { border-top: 1.5px solid currentColor; padding: 1px 2px 0; margin-inline-start: 1px; }
 .rad .ri { font-size: .62em; margin-inline-end: -.42em; vertical-align: .75em; }
 sup.xp { font-size: .66em; vertical-align: .7em; }
+.mx { display: inline-grid; gap: 0 .7em; vertical-align: middle; text-align: center; line-height: 1.45; padding: 1px .45em; margin: 3px .2em; position: relative; font-weight: 500; }
+.mx.v { border-inline: 1.5px solid currentColor; }
+.mx.m::before, .mx.m::after { content: ""; position: absolute; top: 0; bottom: 0; width: .32em; border: 1.5px solid currentColor; }
+.mx.m::before { left: 0; border-right: 0; }
+.mx.m::after { right: 0; border-left: 0; }
 /* Each exam can have its own look (exam.theme): the colours, the header's drawing, the progress marks, the celebration. */
 :root[data-look="curve"] { --bg: #e9e7f5; --sheet: #fcfbff; --ink: #1b1530; --muted: #625c80; --line: #d9d4ee; --teal: #5a3fc0; --teal-soft: #e8e2fb; --chip: #f0edf9; }
 :root[data-look] { --ok: #1f8a5b; }
@@ -293,7 +298,10 @@ sup.xp { font-size: .66em; vertical-align: .7em; }
 
   // {p:2,1} a point, {f:-2/3} a fraction, {e:…} an equation (read right to left), {d:90} degrees.
   // {r:x − 4} a square root with its bar over the whole radicand, {r3:x} or {r4:x} an index root, {s:2/3} a raised exponent.
+  // {m:1,2;3,4} a matrix by its rows, {v:1,2;3,4} its determinant.
   const rich = s => esc(s)
+    .replace(/\{([mv]):([^{}]+)\}/g, (_, t, m, _i, _s, rows = m.split(";").map(r => r.split(","))) =>
+      `<bdi dir="ltr" class="mx ${t}" style="grid-template-columns:repeat(${rows[0].length},auto)">${rows.flat().map(c => `<span>${c}</span>`).join("")}</bdi>`)
     .replace(/\{p:(-?[\d.]+),(-?[\d.]+)\}/g, (_, x, y) => `<bdi dir="ltr" class="pt">(${x.replace("-", "−")}, ${y.replace("-", "−")})</bdi>`)
     .replace(/\{r(\d*):([^{}]+)\}/g, (_, n, r) => `<bdi dir="ltr" class="rad">${n ? `<sup class="ri">${n}</sup>` : ""}<span class="rs">√</span><span class="rc">${r}</span></bdi>`)
     .replace(/\{s:([^{}]+)\}/g, (_, x) => `<sup class="xp">${x}</sup>`)
