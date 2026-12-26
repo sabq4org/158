@@ -454,13 +454,20 @@ const INV_B = {
   ]]),
 };
 
+// An item is [question, right answer, wrong answers, extra]: placed() puts the right one where KEYS says.
+const placed = (items, keys) => items.map(([q, right, wrong, extra], i) => {
+  const at = keys.charCodeAt(i) - 65, options = wrong.slice();
+  options.splice(at, 0, right);
+  return [q, options, at, extra];
+});
+
 // Two-choice keys follow this pattern (10 of each, never a plain alternation): an item whose key is elsewhere has its options swapped.
 const TWO_KEYS = "ABBABAABBAABABBAABAB";
 const twoChoice = sections => sections.map(s => s.type !== "mcq" ? s : { ...s, items: s.items.map(([q, o, a], i) => {
   const want = TWO_KEYS.charCodeAt(i) - 65; return want === a ? [q, o, a] : [q, [o[1], o[0]], want]; }) });
 // The صعوبات التعلم model of the chapter-4 monthly exam (asked 2026-12-13): 20 two-choice items (half a mark) and 10
-// true/false (a mark each), no matching, out of 20. One set of questions serves both models: a flagged student is sent to
-// it from either link, so it is listed once under each parent (each parent keeps its own open and publish state).
+// true/false (a mark each), no matching, out of 20. One set of questions serves every model (A, B, C): a flagged student is sent to
+// it from any of the links, so it is listed once under each parent (each parent keeps its own open and publish state).
 const INV_LD_SECTIONS = [
   { key: "m", type: "mcq", title: "السؤال الأول: اختاري الإجابة الصحيحة", marks: 10, hint: "اختاري الإجابة الصحيحة من الخيارين (لكل فقرة نصف درجة).", items: [
     ["إذا كانت {e:f(x) = x + 2} و {e:g(x) = 3x}، فإن {e:(f + g)(x)} تساوي:", ["{e:4x + 2}", "{e:3x + 2}"], 0],
@@ -500,6 +507,63 @@ const INV_LD_SECTIONS = [
 const INV_LD = { key: "inverse-radical-2", parent: "inverse-radical", ld: true, model: "نموذج صعوبات التعلم (بخيارين)", ...INV_HEAD,
   title: INV.title, minutes: 45, sections: twoChoice(INV_LD_SECTIONS) };
 const INV_B_LD = { ...INV_LD, key: "inverse-radical-b-2", parent: "inverse-radical-b", title: INV_B.title };
+
+// Model C (asked 2026-12-26: a third model with new questions, same 20/10/10 format and marks). The items ask from other angles
+// than A and B: product and quotient, tables of pairs, shifts, a cube-root equation, a radical inequality. Same lesson order,
+// so INV_MAIN in skills.js serves it too.
+const INV_C_KEYS = "CADBBDACDBCAACBDCDAB";
+const INV_C = {
+  key: "inverse-radical-c",
+  title: "اختبار الفترة الرابعة: العلاقات والدوال العكسية والجذرية (النموذج ج)", ...INV_HEAD,
+  sections: invSections(placed([
+    ["إذا كانت {e:f(x) = x + 5} و {e:g(x) = x − 2}، فإن {e:(f · g)(x)} تساوي:", "{e:x² + 3x − 10}", ["{e:x² − 3x − 10}", "{e:x² + 7x − 10}", "{e:x² − 10}"]],
+    ["إذا كانت الدالة {e:f} مكوّنة من الأزواج {p:1,4} ، {p:2,7} ، {p:3,-1}، والدالة {e:g} مكوّنة من الأزواج {p:5,2} ، {p:6,3} ، {p:8,1}، فإن {e:[f ∘ g](6)} تساوي:", "{e:−1}", ["3", "4", "7"]],
+    ["إذا كانت {e:f(x) = x + 1} و {e:g(x) = x − 4}، فإن مجال الدالة {e:{f:f/g}} هو جميع الأعداد الحقيقية ما عدا:", "4", ["{e:−4}", "{e:−1}", "1"]],
+    ["إذا كانت النقطة {p:3,-7} تقع على التمثيل البياني للدالة {e:f}، فأيُّ النقاط الآتية تقع على التمثيل البياني لعلاقتها العكسية؟", "{p:-7,3}", ["{p:3,7}", "{p:7,-3}", "{p:-3,7}"]],
+    ["الدالة العكسية للدالة {e:f(x) = {f:x + 3/2}} هي:", "{e:f⁻¹(x) = 2x − 3}", ["{e:f⁻¹(x) = 2x + 3}", "{e:f⁻¹(x) = {f:x − 3/2}}", "{e:f⁻¹(x) = 2x − 6}"]],
+    ["في أيِّ زوج مما يأتي تكون كلٌّ من الدالتين دالة عكسية للأخرى؟", "{e:f(x) = 2x − 4} ، {e:g(x) = {f:x/2} + 2}", ["{e:f(x) = 3x} ، {e:g(x) = −3x}", "{e:f(x) = x + 6} ، {e:g(x) = 6 − x}", "{e:f(x) = 5x} ، {e:g(x) = x − 5}"]],
+    ["مجال الدالة {e:f(x) = {r:10 − 2x}} هو جميع قيم {e:x} التي تحقق:", "{e:x ≤ 5}", ["{e:x ≥ 5}", "{e:x ≤ −5}", "{e:x ≥ −5}"]],
+    ["التمثيل البياني للدالة {e:f(x) = {r:x − 3} + 2} هو التمثيل البياني للدالة {e:y = {r:x}} بعد إزاحته:", "3 وحدات يمينًا ووحدتين إلى أعلى", ["3 وحدات يسارًا ووحدتين إلى أعلى", "3 وحدات يمينًا ووحدتين إلى أسفل", "وحدتين يمينًا و3 وحدات إلى أعلى"]],
+    ["عند تمثيل المتباينة {e:y > {r:x − 2}} بيانيًا، يكون منحنى الحدّ:", "متقطعًا، والتظليل فوقه", ["متصلًا، والتظليل فوقه", "متقطعًا، والتظليل تحته", "متصلًا، والتظليل تحته"]],
+    ["الجذور الرباعية الحقيقية للعدد 16 هي:", "2 و {e:−2}", ["2 فقط", "4 و {e:−4}", "لا توجد جذور حقيقية"]],
+    ["أبسط صورة للعبارة {e:{r:(x − 5)²}} هي:", "{e:|x − 5|}", ["{e:x − 5}", "{e:x + 5}", "{e:|x| − 5}"]],
+    ["أبسط صورة للعبارة {e:{r3:8x³y⁶}} هي:", "{e:2xy²}", ["{e:2|x|y²}", "{e:8xy²}", "{e:2xy³}"]],
+    ["أبسط صورة للعبارة {e:{r:18x³}} حيث {e:x ≥ 0} هي:", "{e:3x{r:2x}}", ["{e:9x{r:2x}}", "{e:2x{r:3x}}", "{e:3x²{r:2x}}"]],
+    ["ناتج {e:({r:6} + {r:2})({r:6} − {r:2})} هو:", "4", ["8", "2", "{e:4{r:3}}"]],
+    ["عند إنطاق مقام الكسر {e:{f:2/{r:7} − {r:5}}} يصبح في أبسط صورة:", "{e:{r:7} + {r:5}}", ["{e:{r:7} − {r:5}}", "{e:2{r:7} + 2{r:5}}", "{e:{f:{r:7} + {r:5}/6}}"]],
+    ["قيمة {e:({f:16/81}){s:3/4}} تساوي:", "{f:8/27}", ["{f:2/3}", "{f:4/9}", "{f:27/8}"]],
+    ["الصورة الأسية للعبارة {e:{r3:x⁵}} هي:", "{e:x{s:5/3}}", ["{e:x{s:3/5}}", "{e:x²}", "{e:x¹⁵}"]],
+    ["أبسط صورة للعبارة {e:x{s:3/4} ÷ x{s:1/4}} حيث {e:x > 0} هي:", "{e:x{s:1/2}}", ["{e:x³}", "{e:x}", "{e:x{s:3/16}}"]],
+    ["حل المعادلة {e:{r3:x − 1} + 2 = 5} هو:", "28", ["10", "26", "344"]],
+    ["حل المتباينة {e:{r:x − 1} ≤ 3} هو:", "{e:1 ≤ x ≤ 10}", ["{e:x ≤ 10}", "{e:x ≥ 10}", "{e:0 ≤ x ≤ 9}"]],
+  ], INV_C_KEYS), [
+    ["لإيجاد {e:[f ∘ g](x)} نعوّض {e:g(x)} مكان {e:x} في الدالة {e:f}.", true],
+    ["إذا كانت {e:f(x) = x + 3}، فإن {e:f⁻¹(x) = {f:1/x + 3}}.", false],
+    ["إذا كان كل خط أفقي يقطع التمثيل البياني للدالة في نقطة واحدة على الأكثر، فإن علاقتها العكسية دالة.", true],
+    ["التمثيل البياني للدالة {e:f(x) = {r:x + 4}} يبدأ من النقطة {p:4,0}.", false],
+    ["للعدد {e:−8} جذران تكعيبيان حقيقيان.", false],
+    ["{e:{r:y⁸} = y⁴} لجميع قيم {e:y} الحقيقية.", true],
+    ["{e:{r:2} · {r:18} = 6}", true],
+    ["{e:x{s:2/3} · x{s:1/3} = x{s:2/9}} لجميع قيم {e:x > 0}.", false],
+    ["{e:32{s:2/5} = 4}", true],
+    ["كل حل ينتج بعد تربيع طرفي معادلة جذرية يكون حلًّا للمعادلة الأصلية دائمًا.", false],
+  ], [[
+    ["أ", "{e:3{r:2}}"], ["ب", "25"], ["ج", "{e:−6}"], ["د", "16"], ["هـ", "5"], ["و", "{e:x³}"],
+    ["ز", "10"], ["ح", "{f:1/7}"], ["ط", "2"], ["ي", "{e:3{r:7}}"], ["ك", "8"],
+  ], [
+    ["{e:(f − g)(5)} إذا كانت {e:f(x) = x²} و {e:g(x) = 3x}", "ز"],
+    ["{e:f⁻¹(7)} إذا كانت {e:f(x) = {f:x/2} − 1}", "د"],
+    ["قيمة {e:−{r:36}}", "ج"],
+    ["أبسط صورة للعبارة {e:{r3:x⁹}}", "و"],
+    ["ناتج {e:{r:3} · {r:21}} في أبسط صورة", "ي"],
+    ["ناتج {e:{r:98} − {r:32}} في أبسط صورة", "أ"],
+    ["قيمة {e:125{s:2/3}}", "ب"],
+    ["قيمة {e:49{s:−1/2}}", "ح"],
+    ["حل المعادلة {e:{r:3x + 1} = 5}", "ك"],
+    ["أكبر قيمة في مدى الدالة {e:f(x) = −{r:x} + 2}", "ط"],
+  ]]),
+};
+const INV_C_LD = { ...INV_LD, key: "inverse-radical-c-2", parent: "inverse-radical-c", title: INV_C.title };
 
 // Chapter 4 of رياضيات 1 (الأول الثانوي، الفصل الأول، طبعة 1448): «العلاقات في المثلث», monthly exam (asked 2026-12-13):
 // 20 multiple choice, 10 true/false, 10 matching, half a mark each, out of 20; plus a صعوبات التعلم model.
@@ -600,12 +664,7 @@ const TREL_LD = {
 // choice (20), 20 true/false (10), 20 matching (10), half a mark an item; plus a صعوبات التعلم model of 40 two-choice items, a
 // mark each. The matching comes in two sets of ten (chapters 1-2, then 3-4), each with its own eleven symbols, so a student
 // never searches a column of twenty. Ten multiple-choice items a chapter in the book's order: m1-10, m11-20, m21-30, m31-40;
-// true/false five a chapter. An item is [question, right answer, wrong answers, extra]: placed() puts the right one where KEYS says.
-const placed = (items, keys) => items.map(([q, right, wrong, extra], i) => {
-  const at = keys.charCodeAt(i) - 65, options = wrong.slice();
-  options.splice(at, 0, right);
-  return [q, options, at, extra];
-});
+// true/false five a chapter.
 const SEM1_KEYS = "CADBBDACCABDCADBADCBDBACCBADBCADCABDDBAC";
 const SEM1_LD_KEYS = TWO_KEYS + "BAABABBAABBABAABBABA";
 const SEM1_HEAD = { subject: "الرياضيات 1", book: "رياضيات 1", grade: 1, semester: "الفصل الدراسي الأول", theme: "centroid", total: 40, minutes: 120, final: true, owner: FAIZA };
@@ -778,7 +837,7 @@ const SEM1_LD = {
   ],
 };
 
-const EXAMS = [SEM1, SEM1_LD, TREL, TREL_LD, INV, INV_LD, INV_B, INV_B_LD, POLY_B, TRI, TRI_LD, POLY, POLY_LD, {
+const EXAMS = [INV_C, INV_C_LD, SEM1, SEM1_LD, TREL, TREL_LD, INV, INV_LD, INV_B, INV_B_LD, POLY_B, TRI, TRI_LD, POLY, POLY_LD, {
   key: "parallel-perpendicular",
   title: "اختبار الباب الثاني: التوازي والتعامد",
   subject: "الرياضيات 1", book: "رياضيات 1", grade: 1, semester: "الفصل الدراسي الأول",
